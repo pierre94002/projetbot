@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 90,
-    "minutesDeVeille": 0,
+    "minutesObservees": 230,
+    "minutesDeVeille": 231,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 10,
-    "toursReussis": 10
+    "tours": 26,
+    "toursReussis": 26
   },
   "serveur": {
     "demarrages": [],
@@ -20,16 +20,41 @@
         "minutes": 156,
         "cause": null,
         "id": "2026-11-29|trou|16644|02:26:38"
+      },
+      {
+        "de": "2026-11-29T05:06:37.801Z",
+        "a": "2026-11-29T08:14:38.161Z",
+        "minutes": 188,
+        "cause": null,
+        "id": "2026-11-29|trou|16644|08:14:38"
+      },
+      {
+        "de": "2026-11-29T08:14:38.161Z",
+        "a": "2026-11-29T12:05:37.987Z",
+        "minutes": 231,
+        "cause": null,
+        "id": "2026-11-29|trou|16644|12:05:37"
       }
     ]
   },
   "passes": {
-    "total": 1,
-    "ok": 1,
-    "partielles": 0,
+    "total": 3,
+    "ok": 2,
+    "partielles": 1,
     "enEchec": 0,
     "nuit": null,
-    "rattrapages": [],
+    "rattrapages": [
+      {
+        "id": "2026-11-29T02:26:38.975Z",
+        "dureeS": 1899,
+        "apresUnTrouDe": 156
+      },
+      {
+        "id": "2026-11-29T08:14:38.222Z",
+        "dureeS": 14347,
+        "apresUnTrouDe": 231
+      }
+    ],
     "liste": [
       {
         "id": "2026-11-28T22:42:54.192Z",
@@ -39,16 +64,55 @@
         "dureeS": 760,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-11-29T02:26:38.975Z",
+        "raison": "périodique",
+        "debut": "2026-11-29T02:26:38.975Z",
+        "fin": "2026-11-29T02:58:18.023Z",
+        "dureeS": 1899,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "iaAutoApresMatch",
+            "statut": "warn",
+            "resume": "11 rencontres terminées avec analyse avant-match, sans revue : 10 revues faites, 1 échec — Mode économe : 214,2 % du budget de la semaine (12 854 107 / 6 000 000 tokens)."
+          },
+          {
+            "cle": "controle",
+            "statut": "warn",
+            "resume": "Depuis le 2026-10-30 : 1 551 rencontres contrôlées, 6 anomalies (buteurs : 5, fichiers : 1). Rien n'est corrigé automatiquement."
+          },
+          {
+            "cle": "simulationSaisons",
+            "statut": "warn",
+            "resume": "Fins de saison : 34 championnats simulés 10 000 fois, 14 non calculés (Serie B - Italy : table et magasin en désaccord : Palermo (table 14, magasin 15), Modena (table 13, magasin  ; Premiership - Scotland : calendrier incomplet : 107 rencontres connues sur 110 attendues, non calculé ; Swiss Superlea"
+          }
+        ]
+      },
+      {
+        "id": "2026-11-29T08:14:38.222Z",
+        "raison": "périodique",
+        "debut": "2026-11-29T08:14:38.222Z",
+        "fin": "2026-11-29T12:13:44.880Z",
+        "dureeS": 14347,
+        "issue": "ok",
+        "etapes": [],
+        "figeeParLaVeille": true
       }
     ]
   },
   "alertes": {
-    "posees": [],
+    "posees": [
+      "enregistreurs"
+    ],
     "levees": [],
-    "changees": []
+    "changees": [
+      "simulationSaisons"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-11-28T22:55:31.060Z",
+    "releves": "2026-11-29T12:13:39.132Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -61,7 +125,7 @@
       "hors-reperes-buts",
       "hors-reperes-statistiques"
     ],
-    "presentsAuDepart": 46
+    "presentsAuDepart": 44
   },
   "fotmob": {
     "transitions": []
@@ -75,10 +139,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 18,
-    "ok": 17,
+    "appels": 36,
+    "ok": 35,
     "echecs": 1,
-    "tokens": 280491
+    "tokens": 639772
   },
   "direct": {
     "suspensions": 0,
@@ -139,6 +203,148 @@
       },
       "classe": "info",
       "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|etape-en-alerte|iaAutoApresMatch|02:58:18",
+      "le": "2026-11-29T02:58:18.023Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoApresMatch",
+      "texte": "iaAutoApresMatch : 11 rencontres terminées avec analyse avant-match, sans revue : 10 revues faites, 1 échec — Mode économe : 214,2 % du budget de la semaine (12 854 107 / 6 000 000 tokens).",
+      "details": {
+        "passe": "2026-11-29T02:26:38.975Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|etape-en-alerte|controle|02:58:18",
+      "le": "2026-11-29T02:58:18.023Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controle",
+      "texte": "controle : Depuis le 2026-10-30 : 1 551 rencontres contrôlées, 6 anomalies (buteurs : 5, fichiers : 1). Rien n'est corrigé automatiquement.",
+      "details": {
+        "passe": "2026-11-29T02:26:38.975Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "audit-buteurs-gardiens",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|etape-en-alerte|simulationSaisons|02:58:18",
+      "le": "2026-11-29T02:58:18.023Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "simulationSaisons",
+      "texte": "simulationSaisons : Fins de saison : 34 championnats simulés 10 000 fois, 14 non calculés (Serie B - Italy : table et magasin en désaccord : Palermo (table 14, magasin 15), Modena (table 13, magasin  ; Premiership - Scotland : calendrier incomplet : 107 rencontres connues sur 110 attendues, non calculé ; Swiss Superlea",
+      "details": {
+        "passe": "2026-11-29T02:26:38.975Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "calendriers-incomplets",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|alerte-changee|simulationSaisons|03:06:38",
+      "le": "2026-11-29T03:06:38.916Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "simulationSaisons",
+      "texte": "Alerte « simulationSaisons » : son contenu a changé.",
+      "details": {
+        "signature": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Odds Ballklubb\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\"]}",
+        "avant": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\",\\\"Östersunds FK\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Orlando City/FC Cincinnati\\\",\\\"Seattle Sounders FC/Real Salt Lake\\\"]}\"]}",
+        "nombres": {
+          "inconnus": 2
+        }
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un problème de plus dans l’alerte (1)",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|trou|16644|08:14:38",
+      "le": "2026-11-29T08:14:38.161Z",
+      "type": "trou",
+      "signal": "S10",
+      "cle": "16644",
+      "texte": "veille du PC trop courte : 0 min sur un trou de 188 min",
+      "details": {
+        "de": "2026-11-29T05:06:37.801Z",
+        "a": "2026-11-29T08:14:38.161Z",
+        "minutes": 188,
+        "minutesDeVeille": 0,
+        "pistes": [
+          "fenêtre du serveur figée ?",
+          "fil du serveur bloqué par un calcul ?"
+        ]
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|trou|16644|12:05:37",
+      "le": "2026-11-29T12:05:37.987Z",
+      "type": "trou",
+      "signal": "S10",
+      "cle": "16644",
+      "texte": "journal Windows illisible (aucune réponse de wevtutil)",
+      "details": {
+        "de": "2026-11-29T08:14:38.161Z",
+        "a": "2026-11-29T12:05:37.987Z",
+        "minutes": 231,
+        "minutesDeVeille": null,
+        "pistes": [
+          "fenêtre du serveur figée ?",
+          "fil du serveur bloqué par un calcul ?"
+        ]
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|trou-relu|2026-11-29|trou|16644|12:05:37|12:15:38",
+      "le": "2026-11-29T12:15:38.881Z",
+      "type": "trou-relu",
+      "signal": "S10",
+      "cle": "2026-11-29|trou|16644|12:05:37",
+      "texte": "veille du PC : 231 min sur un trou de 231 min",
+      "details": {
+        "trou": "2026-11-29|trou|16644|12:05:37",
+        "de": "2026-11-29T08:14:38.161Z",
+        "a": "2026-11-29T12:05:37.987Z",
+        "minutesDeVeille": 231
+      },
+      "classe": "connue",
+      "cause": "veille-du-pc",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|alerte-posee|enregistreurs|12:15:38",
+      "le": "2026-11-29T12:15:38.021Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"file\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "alerte des enregistreurs hors d’une panne de FotMob",
       "rodage": true
     }
   ],
@@ -206,11 +412,14 @@
       "2026-11-27T17:00:23.104Z",
       "2026-11-27T20:39:35.020Z",
       "2026-11-28T01:50:36.592Z",
-      "2026-11-28T22:42:54.192Z"
+      "2026-11-28T22:42:54.192Z",
+      "2026-11-29T02:26:38.975Z",
+      "2026-11-29T08:14:38.222Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
-      "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\",\\\"Östersunds FK\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Orlando City/FC Cincinnati\\\",\\\"Seattle Sounders FC/Real Salt Lake\\\"]}\"]}"
+      "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Odds Ballklubb\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\"]}",
+      "enregistreurs": "{\"releves\":[\"file\"]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -308,7 +517,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "calendriers-incomplets": [
         "2026-11-16",
@@ -323,7 +533,8 @@
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29"
       ],
       "controle-du-jour": [
         "2026-11-16",
@@ -332,7 +543,8 @@
       "ia-echec-isole": [
         "2026-11-17",
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2026-11-29"
       ],
       "classement-officiel": [
         "2026-11-20",
@@ -357,7 +569,8 @@
         "2026-11-24"
       ],
       "veille-du-pc": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-29"
       ],
       "quota-abonnement": [
         "2026-11-25"
