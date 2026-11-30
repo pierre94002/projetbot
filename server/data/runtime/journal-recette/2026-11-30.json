@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 80,
+    "minutesObservees": 90,
     "minutesDeVeille": 1005,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 9,
-    "toursReussis": 9
+    "tours": 10,
+    "toursReussis": 10
   },
   "serveur": {
     "demarrages": [],
@@ -24,26 +24,59 @@
     ]
   },
   "passes": {
-    "total": 0,
+    "total": 1,
     "ok": 0,
-    "partielles": 0,
+    "partielles": 1,
     "enEchec": 0,
     "nuit": null,
-    "rattrapages": [],
-    "liste": []
+    "rattrapages": [
+      {
+        "id": "2026-11-30T18:08:37.980Z",
+        "dureeS": 4917,
+        "apresUnTrouDe": 1189
+      }
+    ],
+    "liste": [
+      {
+        "id": "2026-11-30T18:08:37.980Z",
+        "raison": "périodique",
+        "debut": "2026-11-30T18:08:37.980Z",
+        "fin": "2026-11-30T19:30:34.586Z",
+        "dureeS": 4917,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controle",
+            "statut": "warn",
+            "resume": "Depuis le 2026-10-31 : 1 636 rencontres contrôlées, 7 anomalies (buteurs : 6, fichiers : 1). Rien n'est corrigé automatiquement."
+          },
+          {
+            "cle": "carnetSante",
+            "statut": "warn",
+            "resume": "190 rencontres nouvelles ou modifiées contrôlées, 40 saisons recomptées en 20,9 s (le serveur jamais tenu plus de 451 ms d'affilée) : 4 386 anomalies au carnet (rencontre en double : 9, mauvaise compétition : 1, match manquant : 22, chiffre impossible : 260, zéro « non relevé » : 655, club ou joueur"
+          },
+          {
+            "cle": "simulationSaisons",
+            "statut": "warn",
+            "resume": "Fins de saison : 26 championnats simulés 10 000 fois, 22 non calculés (Serie A - Italy : table et magasin en désaccord : Atalanta (table 13, magasin 12), Lecce (table 13, magasin  ; Serie B - Italy : table et magasin en désaccord : Palermo (table 14, magasin 15), Modena (table 14, magasin  ; Turkey "
+          }
+        ]
+      }
+    ]
   },
   "alertes": {
     "posees": [],
     "levees": [],
-    "changees": []
+    "changees": [
+      "simulationSaisons"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-11-29T22:11:14.691Z",
-    "pire": "rouge",
-    "rouges": [
-      "buteurs-score"
-    ],
+    "releves": "2026-11-30T19:30:29.687Z",
+    "pire": "orange",
+    "rouges": [],
     "oranges": [
+      "buteurs-score",
       "score-calendrier",
       "club-deux-fois",
       "mauvaise-competition",
@@ -52,7 +85,7 @@
       "hors-reperes-buts",
       "hors-reperes-statistiques"
     ],
-    "presentsAuDepart": 44
+    "presentsAuDepart": 43
   },
   "fotmob": {
     "transitions": []
@@ -132,6 +165,106 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-11-30|etape-en-alerte|controle|19:30:34",
+      "le": "2026-11-30T19:30:34.586Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controle",
+      "texte": "controle : Depuis le 2026-10-31 : 1 636 rencontres contrôlées, 7 anomalies (buteurs : 6, fichiers : 1). Rien n'est corrigé automatiquement.",
+      "details": {
+        "passe": "2026-11-30T18:08:37.980Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "audit-buteurs-gardiens",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-30|etape-en-alerte|carnetSante|19:30:34",
+      "le": "2026-11-30T19:30:34.586Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "carnetSante",
+      "texte": "carnetSante : 190 rencontres nouvelles ou modifiées contrôlées, 40 saisons recomptées en 20,9 s (le serveur jamais tenu plus de 451 ms d'affilée) : 4 386 anomalies au carnet (rencontre en double : 9, mauvaise compétition : 1, match manquant : 22, chiffre impossible : 260, zéro « non relevé » : 655, club ou joueur",
+      "details": {
+        "passe": "2026-11-30T18:08:37.980Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-11-30|etape-en-alerte|simulationSaisons|19:30:34",
+      "le": "2026-11-30T19:30:34.586Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "simulationSaisons",
+      "texte": "simulationSaisons : Fins de saison : 26 championnats simulés 10 000 fois, 22 non calculés (Serie A - Italy : table et magasin en désaccord : Atalanta (table 13, magasin 12), Lecce (table 13, magasin  ; Serie B - Italy : table et magasin en désaccord : Palermo (table 14, magasin 15), Modena (table 14, magasin  ; Turkey ",
+      "details": {
+        "passe": "2026-11-30T18:08:37.980Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "calendriers-incomplets",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-30|alerte-changee|simulationSaisons|19:38:38",
+      "le": "2026-11-30T19:38:38.005Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "simulationSaisons",
+      "texte": "Alerte « simulationSaisons » : son contenu a changé.",
+      "details": {
+        "signature": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
+        "avant": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Odds Ballklubb\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\"]}",
+        "nombres": {
+          "inconnus": 4
+        }
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un problème de plus dans l’alerte (3)",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-30|controle-couleur|buteurs-score|19:38:38",
+      "le": "2026-11-30T19:38:38.005Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "buteurs-score",
+      "texte": "Contrôle « Buteurs et score » : rouge → orange.",
+      "details": {
+        "de": "rouge",
+        "vers": "orange",
+        "constat": "6 constats, dont : Brann – Kristiansund du 29/11/2026 (2-0) — 2 buts crédités aux joueurs (+ 1 csc adverses) pour un score de 2 : buteur en trop"
+      },
+      "classe": "connue",
+      "cause": "audit-buteurs-gardiens",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-30|constat-nouveau|zeros-non-releves:zero:zeros:2026-11-29-deportivo-tachira-carabobo-fc|19:30:29",
+      "le": "2026-11-30T19:30:29.687Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "zeros-non-releves:zero:zeros:2026-11-29-deportivo-tachira-carabobo-fc",
+      "texte": "Constat nouveau (zeros-non-releves) : Deportivo Táchira – Carabobo FC du 29/11/2026 (2-1) — Deportivo Táchira : dégagements, interceptions, centres, longs ballons à 0 ; tirs dans et hors de la surface à 0 pour 16 tirs — Carabobo FC : déga",
+      "details": {
+        "controle": "zeros-non-releves",
+        "classe": "orange",
+        "trouveLe": "2026-11-30T19:30:29.687Z",
+        "league": "Primera División - Venezuela"
+      },
+      "classe": "connue",
+      "cause": "chiffres-non-publies",
+      "rodage": true
     }
   ],
   "vus": {
@@ -203,15 +336,16 @@
       "2026-11-29T08:14:38.222Z",
       "2026-11-29T15:49:16.398Z",
       "2026-11-29T19:02:50.582Z",
-      "2026-11-29T22:09:42.552Z"
+      "2026-11-29T22:09:42.552Z",
+      "2026-11-30T18:08:37.980Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
-      "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Odds Ballklubb\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\"]}"
+      "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}"
     },
     "controles": {
       "score-football-data": "vert",
-      "buteurs-score": "rouge",
+      "buteurs-score": "orange",
       "gardiens-score": "vert",
       "score-calendrier": "orange",
       "score-futur": "vert",
@@ -275,7 +409,8 @@
       "classement-officiel:manquant:classement-matchs:UEFA Europa Conference League|2026|fotmob-545012",
       "classement-officiel:manquant:classement-matchs:UEFA Europa Conference League|2026|fotmob-439132",
       "buteurs-score:impossible:buteurs:2026-11-26-salzburg-ararat-armenia:home",
-      "buteurs-score:impossible:buteurs:2026-11-29-brann-kristiansund:home"
+      "buteurs-score:impossible:buteurs:2026-11-29-brann-kristiansund:home",
+      "zeros-non-releves:zero:zeros:2026-11-29-deportivo-tachira-carabobo-fc"
     ],
     "fotmob": "ok",
     "sauvegarde": "2026-11-30T19:20:40.807Z",
@@ -307,7 +442,8 @@
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-11-30"
       ],
       "calendriers-incomplets": [
         "2026-11-16",
@@ -323,7 +459,8 @@
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-11-30"
       ],
       "controle-du-jour": [
         "2026-11-16",
@@ -346,7 +483,8 @@
       "chiffres-non-publies": [
         "2026-11-20",
         "2026-11-22",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-11-30"
       ],
       "hors-reperes": [
         "2026-11-20",

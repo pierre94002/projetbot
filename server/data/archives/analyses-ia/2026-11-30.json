@@ -1603,8 +1603,240 @@
         }
       ]
     },
-    "updatedAt": "2026-11-28T19:03:38.814Z",
-    "createdAt": "2026-11-28T19:03:38.814Z"
+    "updatedAt": "2026-11-30T22:36:58.060Z",
+    "createdAt": "2026-11-28T19:03:38.814Z",
+    "postMatchReview": {
+      "summary": "Atalanta s'est imposée 2-1 après deux buts en deux minutes (5' et 6'), ce qui confirme la lecture d'avant-match sur le 1N2. Le match a ensuite été dominé par Lecce (20 tirs à 8, 10 corners à 2). Cela a fait tomber trois avis : corners de Lecce, corners d'Atalanta et tirs cadrés de Lecce.",
+      "whatWasRight": "Atalanta a gagné, comme le moteur et ma lecture le disaient. Les marchés de tirs ont tenu : Lecce 20 tirs (moins de 20,5), Atalanta 8 (moins de 18,5), 28 au total (plus de 23,5). Atalanta a cadré 4 tirs (moins de 7,5), et le total de 12 tirs cadrés a dépassé 7,5. Le total de corners (12) est resté sous 13,5. Ma réserve sur un onze remanié s'est vérifiée en partie : De Ketelaere a eu un souci physique à la 36e, mais Elmas et Krstović ont marqué.",
+      "whatWasMissed": "Je n'ai pas anticipé un match déséquilibré par un 2-0 précoce : Lecce a poussé en continu, avec 10 corners (moyenne de 4,8 à 6,3) et 8 tirs cadrés (moyenne de 4,5). Atalanta, repliée, n'a eu que 2 corners. J'ai trop fait confiance à des seuils proches des moyennes de Lecce (7,5 tirs cadrés) et à un seuil bas pour Atalanta (2,5 corners) sans peser le scénario où l'équipe qui mène se replie.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2 (Atalanta 50 %, xG 2,4 contre 1). Le déroulé contredit en revanche les attendus par équipe : Lecce a tiré, cadré et obtenu bien plus que prévu (moteur : 15,29 tirs, 5,39 cadrés, 5,5 corners), et Atalanta moins (moteur : 4,73 corners). Les totaux ont tenu, pas la répartition entre équipes.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Atalanta BC gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Elmas (5') et Krstović (6') ont donné deux buts d'avance. Berisha a réduit l'écart à la 9e, puis Lecce a dominé sans égaliser. Kessié a manqué un penalty à la 78e, mais Atalanta a gardé son avantage.",
+          "lesson": "La lecture forme et classement a tenu. Garder ce critère, en notant que la victoire est venue d'un début de match très efficace (2 buts sur 3 grosses occasions) et non d'une domination durable."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Atalanta BC & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Lecce",
+          "marketId": "teamGoals",
+          "pick": "Lecce — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Atalanta BC",
+          "marketId": "teamGoals",
+          "pick": "Atalanta BC — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "12 corners (10 pour Lecce, 2 pour Atalanta), donc sous 13,5, mais avec une marge plus faible qu'attendu à cause de la pression de Lecce.",
+          "lesson": "Le seuil haut de 13,5 sur le total est robuste, même quand un camp accumule les corners. Garder ce type de marché, avec une marge moindre si un camp peut être mené."
+        },
+        {
+          "market": "Corners — Lecce",
+          "marketId": "teamCorners",
+          "pick": "Lecce — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Lecce a obtenu 10 corners, très au-dessus de sa moyenne (4,8, 6,3 à domicile) et du seuil de 7,5. Mené 0-2 dès la 6e, il a attaqué pendant tout le match (20 tirs).",
+          "lesson": "Pour une équipe à domicile qui peut être menée tôt, ne pas se fier à la moyenne : un retard au score fait monter corners et tirs. Se méfier des « moins de » sur son corner quand l'adversaire est favori."
+        },
+        {
+          "market": "Corners — Atalanta BC",
+          "marketId": "teamCorners",
+          "pick": "Atalanta BC — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Atalanta n'a eu que 2 corners (59 % de possession mais 8 tirs). Après son 2-0 avant la 6e, elle a géré, et Lecce a monopolisé le jeu offensif.",
+          "lesson": "Un seuil bas (2,5) n'est pas sûr pour l'équipe qui mène tôt : elle attaque moins et obtient peu de corners. La possession ne suffit pas, il faut regarder le scénario probable."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "28 tirs au total (20 pour Lecce, 8 pour Atalanta), au-dessus de 23,5 grâce à la pression de Lecce.",
+          "lesson": "Le total de tirs est solide, car quand un camp recule l'autre tire davantage. Garder ce marché."
+        },
+        {
+          "market": "Tirs — Lecce",
+          "marketId": "teamShots",
+          "pick": "Lecce — Moins de 20.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Lecce a tiré 20 fois, juste sous le seuil de 20,5, avec un match à sens unique après la 9e.",
+          "lesson": "Réussite de justesse : la moyenne (15 à domicile) était très sous-estimée dans ce scénario. Il faut prendre une marge supplémentaire quand l'équipe peut être menée."
+        },
+        {
+          "market": "Tirs — Atalanta BC",
+          "marketId": "teamShots",
+          "pick": "Atalanta BC — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Atalanta n'a tiré que 8 fois, très loin de 18,5, car elle a géré son avantage après la 6e.",
+          "lesson": "Le « moins de » sur les tirs d'un favori qui marque tôt est sûr. Garder ce raisonnement."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "12 tirs cadrés (8 pour Lecce, 4 pour Atalanta), au-dessus de 7,5.",
+          "lesson": "Le total tient grâce à la somme des deux équipes, même si la répartition a été différente de celle prévue. Garder le marché."
+        },
+        {
+          "market": "Tirs cadrés — Lecce",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Lecce — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Lecce a cadré 8 tirs (xG 1,67), soit un de plus que le seuil de 7,5, contre 4,5 en moyenne. Le retard dès la 6e et la domination (20 tirs) expliquent l'écart.",
+          "lesson": "Pour un outsider mené tôt à domicile, un « moins de 7,5 » sur les tirs cadrés n'est pas aussi sûr que ses moyennes l'indiquent. Il faut une marge plus grande ou ne pas suivre."
+        },
+        {
+          "market": "Tirs cadrés — Atalanta BC",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Atalanta BC — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Atalanta n'a cadré que 4 tirs, loin du seuil de 7,5, après son début rapide et un repli.",
+          "lesson": "Le « moins de » sur les tirs cadrés d'un favori qui mène tôt tient bien. Garder."
+        }
+      ],
+      "caveats": "Un seul match, au déroulé très marqué par deux buts en deux minutes : il ne permet pas de tirer de règle statistique. La fiche ne donne pas les compositions officielles, donc je ne peux pas confirmer le onze aligné. Le penalty manqué (78e) et les blessures (Fatah, De Ketelaere, Zalewski) ont pu modifier le rythme.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 16,
+        "commentaire": 5
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7926,
+        "cache_read_input_tokens": 10081,
+        "output_tokens": 5774,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7926,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2535,
+            "cache_read_input_tokens": 7993,
+            "cache_creation_input_tokens": 2021,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2021
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0914682,
+      "createdAt": "2026-11-30T22:36:58.059Z"
+    }
   },
   {
     "matchId": "cal-2026-11-30-catanzaro-avellino",
@@ -3153,8 +3385,240 @@
       "caveats": "Aucun avis n'est donné sur les marchés de buts, retirés de la liste. Les compositions sont quasi officielles (11 minutes avant le coup d'envoi). Les entraîneurs sont récents : Mignani à Catanzaro depuis novembre, avec seulement 3 matchs. Les échantillons de 5 matchs à domicile ou à l'extérieur sont réduits."
     },
     "kickoffRuns": 2,
-    "updatedAt": "2026-11-30T19:19:14.813Z",
-    "createdAt": "2026-11-30T18:39:36.866Z"
+    "updatedAt": "2026-11-30T22:38:35.201Z",
+    "createdAt": "2026-11-30T18:39:36.866Z",
+    "postMatchReview": {
+      "summary": "Catanzaro a gagné 2-1 malgré une nette domination d'Avellino (xG 0,34 contre 1,92, tirs 7 contre 18, possession 32 % contre 68 %). Antonini a marqué deux fois avant la pause (30e, 38e). Mon avis faible sur le 1N2 s'est trompé, mais tous les marchés de volume (corners, tirs, tirs cadrés) ont tenu.",
+      "whatWasRight": "J'avais bien lu qu'Avellino produirait plus et concéderait moins : xG 1,92 contre 0,34, 18 tirs contre 7. Les seuils de volume étaient bien calibrés : 7 corners au total (3+4), 25 tirs, 9 tirs cadrés (3+6), Catanzaro à 7 tirs, Avellino à 18. La prudence (confiance faible) sur le 1N2 était justifiée.",
+      "whatWasMissed": "Je n'avais pas prévu l'efficacité de Catanzaro : 2 buts pour un xG de 0,34, avec 3 tirs cadrés et 2 grosses occasions. Le doublé d'Antonini (30e, 38e) a donné le 2-0 à la mi-temps. Je n'avais pas non plus anticipé que la remontée d'Avellino viendrait d'un penalty (55e-59e) suivi d'un rouge pour Catanzaro (58e). Le match s'est ensuite joué à onze contre dix, mais Avellino n'a pas égalisé.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2, où Avellino était légèrement favori (36 %, PASS côté mise). Il le confirme sur le jeu : le xG d'Avellino (1,92) dépasse les 1,76 attendus. Il confirme aussi tous les marchés de volume. L'efficacité de Catanzaro a inversé le score.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Avellino gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "faible",
+          "aiWasRight": false,
+          "explanation": "Avellino a dominé (xG 1,92 contre 0,34, 18 tirs contre 7) mais a perdu 2-1. Antonini a marqué aux 30e et 38e. Cheddira n'a réduit l'écart que sur penalty (59e), après le rouge de Frosinini (58e).",
+          "lesson": "Une meilleure forme et un meilleur xG ne protègent pas d'un résultat contraire sur un 1N2 serré. Garder une confiance faible sur ce marché quand le pourcentage est modeste."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Avellino & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Catanzaro",
+          "marketId": "teamGoals",
+          "pick": "Catanzaro — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Avellino",
+          "marketId": "teamGoals",
+          "pick": "Avellino — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Seulement 7 corners (3 + 4), mais la ligne de 6,5 a été battue de justesse. Les 9,73 attendus étaient très loin du réel.",
+          "lesson": "Le sens était bon, mais la marge était mince. Un match où une équipe mène tôt et l'autre domine peut sous-produire des corners. Rester prudent sur la confiance forte."
+        },
+        {
+          "market": "Corners — Catanzaro",
+          "marketId": "teamCorners",
+          "pick": "Catanzaro — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Catanzaro a obtenu 3 corners, juste au-dessus de 2,5, alors qu'il a été dominé (32 % de possession).",
+          "lesson": "Un seuil très bas passe de justesse quand l'équipe subit le match. Un match déséquilibré contre elle était le vrai risque, et il s'est presque réalisé."
+        },
+        {
+          "market": "Corners — Avellino",
+          "marketId": "teamCorners",
+          "pick": "Avellino — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Avellino n'a eu que 4 corners malgré 18 tirs et 68 % de possession, largement sous 6,5.",
+          "lesson": "Les moyennes basses d'Avellino en corners tiennent même quand il domine. À garder."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "25 tirs (7 + 18), au-dessus de 23,5, grâce surtout aux 18 tirs d'Avellino, qui a joué en supériorité numérique après la 58e.",
+          "lesson": "Le seuil de 23,5 était bien choisi. Un rouge ou un score à sens unique gonfle le volume, mais le marge est restée modeste."
+        },
+        {
+          "market": "Tirs — Catanzaro",
+          "marketId": "teamShots",
+          "pick": "Catanzaro — Moins de 20.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Catanzaro n'a tiré que 7 fois, très sous 20,5, avec 32 % de possession et dix joueurs dès la 58e.",
+          "lesson": "Les plafonds de tirs pour l'équipe qui subit sont sûrs. À garder."
+        },
+        {
+          "market": "Tirs — Avellino",
+          "marketId": "teamShots",
+          "pick": "Avellino — Plus de 9.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Avellino a tiré 18 fois, bien au-dessus de 9,5, avec 68 % de possession et un adversaire à dix dès la 58e.",
+          "lesson": "Ses moyennes dépassent nettement le seuil, même à l'extérieur. Confirmé."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "9 tirs cadrés (3 + 6), sous 11,5.",
+          "lesson": "Les moyennes cumulées autour de 9 sont fiables pour une ligne haute. À garder."
+        },
+        {
+          "market": "Tirs cadrés — Catanzaro",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Catanzaro — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Catanzaro a cadré 3 tirs, bien sous 6,5, et en a transformé deux en buts.",
+          "lesson": "Le plafond est sûr, même si l'efficacité du jour était exceptionnelle."
+        },
+        {
+          "market": "Tirs cadrés — Avellino",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Avellino — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Avellino a cadré 6 tirs malgré 18 tirs et un adversaire à dix, soit juste sous 6,5.",
+          "lesson": "La marge était très mince : un tir cadré de plus perdait le pari. Prudence sur ce plafond quand le match peut basculer en supériorité numérique."
+        }
+      ],
+      "caveats": "Un seul match. Le score tient à l'efficacité exceptionnelle de Catanzaro (2 buts pour 0,34 xG) et à un rouge à la 58e, non prévisibles. Les volumes d'Avellino ont été gonflés par la supériorité numérique en fin de match.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 19,
+        "commentaire": 4
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6741,
+        "cache_read_input_tokens": 8980,
+        "output_tokens": 4492,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6741,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2150,
+            "cache_read_input_tokens": 6892,
+            "cache_creation_input_tokens": 1937,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1937
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.073688,
+      "createdAt": "2026-11-30T22:38:35.201Z"
+    }
   },
   {
     "matchId": "cal-2026-11-30-oviedo-celta-fortuna",
@@ -4666,8 +5130,240 @@
       ]
     },
     "kickoffRuns": 1,
-    "updatedAt": "2026-11-30T18:39:07.585Z",
-    "createdAt": "2026-11-30T18:39:07.585Z"
+    "updatedAt": "2026-11-30T22:39:43.720Z",
+    "createdAt": "2026-11-30T18:39:07.585Z",
+    "postMatchReview": {
+      "summary": "Oviedo menait 2-0 (Ișfan 22' et 67') mais le Celta Fortuna a égalisé 2-2 sur penalty (75') puis à la 89'. Le Celta a dominé en volume (19 tirs à 9, 9 corners à 2, xG 2,66 à 1,84), ce que la lecture d'avant-match n'avait pas prévu. Les marchés centrés sur Oviedo et les totaux ont tenu. Les marchés du Celta sur les corners et les tirs cadrés ont été dépassés.",
+      "whatWasRight": "La prudence sur le 1N2 (nuance, confiance faible) était justifiée : Oviedo n'a pas gagné, ce que laissaient craindre sa méforme et son nouvel entraîneur. Les marchés d'Oviedo sont passés : 2 corners, 9 tirs et 5 tirs cadrés. Le total de tirs sous 35,5 (28 tirs) et le total de tirs cadrés au-dessus de 7,5 (15) étaient bien vus. Le Celta a dépassé 7,5 tirs.",
+      "whatWasMissed": "J'ai sous-estimé le Celta : 19 tirs, 10 cadrés et 9 corners, très au-dessus de ses moyennes à l'extérieur (9,4 tirs, 3,8 corners, 3,2 cadrés). J'ai aussi surestimé le volume d'Oviedo en corners (2 contre 7,48 attendus). Menés puis relancés par deux penaltys concédés (41', manqué, et 73', marqué), les deux équipes ont changé de rythme. Ma confiance « forte » sur les corners du Celta était excessive.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2 : Oviedo était donné gagnant à 65 % et le match finit 2-2. Les xG réels (1,84 / 2,66) contredisent aussi les xG attendus (1,35 / 0,75). Les totaux et les marchés d'Oviedo vont dans son sens. Les deux marchés du Celta (corners et tirs cadrés) le contredisent.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Oviedo gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Oviedo a mené 2-0 jusqu'à la 67' mais a concédé deux penaltys (41', manqué ; 73', marqué à 2-1 à la 75') puis a encaissé à la 89'. Résultat 2-2.",
+          "lesson": "Une équipe en méforme avec un nouvel entraîneur ne justifie pas un fort favori, même à domicile. Garder la nuance et la faible confiance. Un Celta battu peut sortir un gros volume offensif."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Oviedo & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Oviedo",
+          "marketId": "teamGoals",
+          "pick": "Oviedo — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Celta Fortuna",
+          "marketId": "teamGoals",
+          "pick": "Celta Fortuna — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Total de 11 corners (2 + 9), au-dessus de 8,5. Le Celta a fait grimper le total à lui seul.",
+          "lesson": "Le total tient même si la répartition est inversée. Garder ce type de marché de total, plus robuste que les marchés par équipe."
+        },
+        {
+          "market": "Corners — Oviedo",
+          "marketId": "teamCorners",
+          "pick": "Oviedo — Moins de 10.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Oviedo n'a obtenu que 2 corners, très loin de 10,5.",
+          "lesson": "La ligne haute était sûre. Mais Oviedo peut tomber très bas quand l'adversaire a la possession territoriale : les moyennes à domicile ne garantissent pas son volume."
+        },
+        {
+          "market": "Corners — Celta Fortuna",
+          "marketId": "teamCorners",
+          "pick": "Celta Fortuna — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": false,
+          "explanation": "Le Celta a obtenu 9 corners, au-dessus de 6,5, avec 19 tirs. Il a poussé à 0-1 puis 0-2 et a eu un penalty manqué à la 43'.",
+          "lesson": "Ne pas mettre une confiance forte sur un « moins de » d'un outsider mené : son volume monte quand il court derrière. Les moyennes à l'extérieur sous-estiment ce scénario."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 35.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "28 tirs au total (9 + 19), sous 35,5.",
+          "lesson": "Le total est passé malgré une répartition très différente de l'attendu. Marge confortable à conserver."
+        },
+        {
+          "market": "Tirs — Oviedo",
+          "marketId": "teamShots",
+          "pick": "Oviedo — Moins de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Oviedo n'a tiré que 9 fois, très sous 23,5 malgré 5 grosses occasions.",
+          "lesson": "La ligne était sûre. Oviedo a été efficace plus que volumineux (xG 1,84 pour 9 tirs)."
+        },
+        {
+          "market": "Tirs — Celta Fortuna",
+          "marketId": "teamShots",
+          "pick": "Celta Fortuna — Plus de 7.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "19 tirs, bien au-dessus de 7,5, avec 4 grosses occasions.",
+          "lesson": "Ma nuance était trop prudente : la marge était réelle. Quand un outsider est mené, le plancher de tirs est solide."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "15 tirs cadrés (5 + 10), au-dessus de 7,5.",
+          "lesson": "Le total a tenu grâce au Celta. Confirmer ce type de ligne bien sous l'attendu cumulé."
+        },
+        {
+          "market": "Tirs cadrés — Oviedo",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Oviedo — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "5 tirs cadrés, sous 8,5.",
+          "lesson": "La ligne était assez haute pour absorber une baisse du volume. Garder ce raisonnement."
+        },
+        {
+          "market": "Tirs cadrés — Celta Fortuna",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Celta Fortuna — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "10 tirs cadrés pour le Celta, bien au-dessus de 6,5. Marín a eu un penalty arrêté (43') puis a marqué le sien (75'). Le xG a atteint 2,66.",
+          "lesson": "Les 3,2 cadrés par match à l'extérieur n'ont pas protégé contre un match de dominance. Ne pas exclure une explosion de volume d'un outsider, surtout quand son adversaire est en méforme et cède des penaltys."
+        }
+      ],
+      "caveats": "Un seul match. Les deux penaltys et le but à la 89' relèvent de la variance. Aucune donnée sur le contexte de jeu après 2-0 : la fiche ne donne pas la répartition des tirs par période. La possession (50-50) cache la domination en tirs du Celta.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 19,
+        "commentaire": 2
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6172,
+        "cache_read_input_tokens": 8957,
+        "output_tokens": 3144,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6172,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2226,
+            "cache_read_input_tokens": 6869,
+            "cache_creation_input_tokens": 1391,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1391
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.057927400000000004,
+      "createdAt": "2026-11-30T22:39:43.719Z"
+    }
   },
   {
     "matchId": "3d57da6bdb20b65145bc2479ee5f2ae7",
@@ -6167,7 +6863,7 @@
       ],
       "caveats": "Les cotes du marché datent de 21 jours (relevé du 09/11), donc inutilisables pour juger la value. Cagliari a un nouvel entraîneur depuis 5 matchs, ce qui donne un échantillon réduit. Les marchés de buts sont exclus de l'analyse, comme demandé. La composition est lue 51 min avant le coup d'envoi."
     },
-    "updatedAt": "2026-11-30T18:54:06.458Z",
+    "updatedAt": "2026-11-30T22:35:50.563Z",
     "createdAt": "2026-11-28T22:44:15.362Z",
     "kickoffRuns": 1,
     "earlierAnalysis": {
@@ -6635,6 +7331,238 @@
         "engineVersion": 6
       },
       "analysedAt": "2026-11-28T22:44:15.362Z"
+    },
+    "postMatchReview": {
+      "summary": "Milan a gagné 0-1 (but de Rabiot à la 8e), ce qui confirme la lecture favorable à Milan. Les marchés de tirs et de tirs cadrés se sont bien passés. Les deux marchés de corners par équipe ont échoué, car le match a donné 2 corners à Cagliari et 7 à Milan, à l'inverse des moyennes.",
+      "whatWasRight": "Le favori Milan et le faible volume de tirs sont justes. Les totaux sont restés sous les seuils : 27 tirs pour 31,5, 7 tirs cadrés pour 12,5 et 9 corners pour 11,5. Cagliari a fait 13 tirs (seuil 18,5) et 3 tirs cadrés (seuil 6,5). Milan a fait 14 tirs et 4 tirs cadrés, au-dessus des seuils bas. L'ouverture du score précoce (8e) a donné un match contrôlé et peu prolifique.",
+      "whatWasMissed": "Les corners par équipe ont été mal évalués. J'ai trop fait confiance aux moyennes saisonnières (Milan 2,2 corners, Cagliari 3,5). Milan en a obtenu 7 (seuil 5,5 dépassé) et Cagliari 2, soit sous 2,5, alors que Cagliari menait pourtant à la possession (52 %). J'avais noté le risque d'un match déséquilibré, mais je n'ai pas vu que le scénario inverse était possible : Milan en avance et dominant en occasions (3 grosses occasions contre 1), Cagliari moins de corners malgré la possession.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2, avec une victoire de Milan. Il valide aussi les marchés de tirs et de tirs cadrés. Il contredit le moteur sur les deux corners par équipe, avec 4,84 attendus pour Cagliari (2 réels) et 3,96 pour Milan (7 réels).",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "AC Milan gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Rabiot a marqué dès la 8e. Milan a ensuite mieux créé (xG 1,11 contre 0,54, 3 grosses occasions contre 1) et a tenu le 0-1 jusqu'au bout.",
+          "lesson": "Garder la confiance moyenne sur Milan favori à l'extérieur : son attaque titulaire a fait la différence malgré les blessés. Un seul but peut suffire, donc la marge reste mince."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "AC Milan & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Cagliari",
+          "marketId": "teamGoals",
+          "pick": "Cagliari — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — AC Milan",
+          "marketId": "teamGoals",
+          "pick": "AC Milan — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 11.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "9 corners (2 + 7), sous 11,5, comme attendu autour de 8,8.",
+          "lesson": "Le total de corners est stable, même quand sa répartition entre équipes est inversée. Ce marché mérite d'être gardé."
+        },
+        {
+          "market": "Corners — Cagliari",
+          "marketId": "teamCorners",
+          "pick": "Cagliari — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Cagliari n'a obtenu que 2 corners, sous le seuil de 2,5. Malgré 52 % de possession et 13 tirs, ses attaques ont peu fini en corners, et Milan a mené dès la 8e.",
+          "lesson": "Ne pas confirmer un plus de 2,5 corners pour une équipe en difficulté sur la seule moyenne saisonnière. Les petits seuils d'une équipe qui subit l'adversaire sont fragiles. Il faut tenir compte du scénario où elle ne fait que 2 corners."
+        },
+        {
+          "market": "Corners — AC Milan",
+          "marketId": "teamCorners",
+          "pick": "AC Milan — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": false,
+          "explanation": "Milan a obtenu 7 corners, au-dessus de 5,5, avec 14 tirs et une domination des occasions. Sa moyenne de 2,2 corners ne reflétait pas ce match, contre une défense qui concède beaucoup de tirs.",
+          "lesson": "Ne pas mettre une confiance forte sur la moyenne basse de corners d'une équipe quand l'adversaire concède beaucoup de tirs. La variance des corners est grande, et une confiance forte n'était pas justifiée."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 31.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "27 tirs au total (13 + 14), sous 31,5, proche des 26,4 attendus.",
+          "lesson": "Garder ce marché : deux équipes à faible volume restent loin d'un seuil élevé."
+        },
+        {
+          "market": "Tirs — Cagliari",
+          "marketId": "teamShots",
+          "pick": "Cagliari — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Cagliari a tiré 13 fois, loin de 18,5, avec un xG de 0,54 et un but contre en début de match.",
+          "lesson": "Le seuil très haut pour une équipe à environ 10 tirs par match est fiable, même contre une défense permissive."
+        },
+        {
+          "market": "Tirs — AC Milan",
+          "marketId": "teamShots",
+          "pick": "AC Milan — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Milan a tiré 14 fois, au-dessus de 8,5, avec 3 grosses occasions. Le but précoce n'a pas fait ralentir Milan autant que je le craignais.",
+          "lesson": "Ma prudence sur le ralentissement après un but était excessive ici. Le seuil sous la moyenne et l'adversaire permissif étaient les bons indices."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "7 tirs cadrés au total (3 + 4), nettement sous 12,5.",
+          "lesson": "Le seuil de 12,5 laisse une grande marge, à garder pour des attaques de faible volume."
+        },
+        {
+          "market": "Tirs cadrés — Cagliari",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Cagliari — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Cagliari a cadré 3 tirs, sous 6,5. Plusieurs tentatives ont été à côté ou déviées (14e, 19e, 28e).",
+          "lesson": "Pour une équipe qui cadre peu, le moins de 6,5 est solide. Le niveau de forme de Cagliari le confirme."
+        },
+        {
+          "market": "Tirs cadrés — AC Milan",
+          "marketId": "teamShotsOnTarget",
+          "pick": "AC Milan — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Milan a cadré 4 tirs, au-dessus de 2,5, sans excès. L'exemple du ciseau de Pulisic (50e) et de Jashari (45+1) montre qu'il avait des occasions.",
+          "lesson": "Le seuil bas, très en dessous de la moyenne de 4,8, était bien choisi. Le résultat de 4 reste proche, donc la marge reste faible."
+        }
+      ],
+      "caveats": "Un seul match. Le résultat serré (0-1) et les corners (variance élevée) peuvent tenir au hasard. Les cotes de la fiche datent de 21 jours, donc l'évaluation de la value n'est pas testable. Le texte minute par minute n'est que partiel.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 14,
+        "commentaire": 5
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8257,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2335,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8257,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2335,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 8257,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 8257
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.056382,
+      "createdAt": "2026-11-30T22:35:50.562Z"
     }
   },
   {
@@ -8343,7 +9271,7 @@
         }
       ]
     },
-    "updatedAt": "2026-11-30T19:09:05.765Z",
+    "updatedAt": "2026-11-30T22:36:16.197Z",
     "createdAt": "2026-11-28T22:44:41.100Z",
     "kickoffRuns": 1,
     "earlierAnalysis": {
@@ -8816,6 +9744,238 @@
         "engineVersion": 6
       },
       "analysedAt": "2026-11-28T22:44:41.100Z"
+    },
+    "postMatchReview": {
+      "summary": "0-0 : l'Espanyol a dominé (xG 1,39 contre 0,43, 70 % de possession, 5 grosses occasions contre 0) sans marquer. Mon avis sur le 1N2 et sur le total de corners était faux. Les marchés de tirs, de tirs cadrés et de corners par équipe ont tenu.",
+      "whatWasRight": "J'avais bien lu la domination de l'Espanyol (xG 1,39 contre 0,43, 5 grosses occasions contre 0). Les volumes de tirs sont conformes : 12 et 11, soit 23 au total, au-dessus des seuils de 9,5, 8,5 et 21,5. Les tirs cadrés sont restés bas (3 et 3). Les corners par équipe ont suivi (4 et 3). Ma confiance faible sur le 1N2 était justifiée, car j'avais noté que l'attaque de l'Espanyol marquait peu. Le PASS sur la mise était prudent.",
+      "whatWasMissed": "J'ai surestimé le total de corners : il y en a eu 7 (4 + 3), sous le seuil de 7,5, malgré les 10,59 attendus. Une forte domination peut produire peu de corners. J'ai aussi sous-estimé le risque de 0-0, avec un Getafe sans but depuis 4 matchs et un Espanyol qui gagne en 1-0. Mon avis « forte » sur les corners était trop sûr d'un seuil bas.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2 (Espanyol à 46 %, nul réel) et sur le total de corners (80 % pour plus de 7,5, 7 réalisés). Il le confirme sur tous les marchés de tirs, de tirs cadrés et de corners par équipe. Le xG allait dans le sens du moteur sur la domination, mais pas sur le score.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Espanyol gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "faible",
+          "aiWasRight": false,
+          "explanation": "Domination de l'Espanyol (xG 1,39 contre 0,43, 5 grosses occasions contre 0, 70 % de possession) mais aucun but. Score 0-0 à la mi-temps et à la fin, sans penalty ni carton rouge.",
+          "lesson": "Une domination en xG ne se convertit pas toujours en victoire quand l'attaque marque peu. Garder la prudence avec une attaque à 1,1 but par match et un avis faible."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Espanyol & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Espanyol",
+          "marketId": "teamGoals",
+          "pick": "Espanyol — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Getafe",
+          "marketId": "teamGoals",
+          "pick": "Getafe — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": false,
+          "explanation": "Seulement 7 corners (4 pour l'Espanyol, 3 pour Getafe), sous le seuil de 7,5 alors que le moteur en attendait 10,59. Aucun but n'a changé le rythme du match.",
+          "lesson": "Un seuil bas de corners n'est pas sûr même avec un total attendu élevé. Ne pas mettre une confiance forte sur la seule moyenne du moteur : la variance est grande sur un match fermé de 0-0."
+        },
+        {
+          "market": "Corners — Espanyol",
+          "marketId": "teamCorners",
+          "pick": "Espanyol — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "L'Espanyol a obtenu 4 corners, au-dessus de 2,5, avec 70 % de possession.",
+          "lesson": "Un seuil très bas par équipe est fiable pour l'équipe qui domine. Ce raisonnement mérite d'être gardé."
+        },
+        {
+          "market": "Corners — Getafe",
+          "marketId": "teamCorners",
+          "pick": "Getafe — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Getafe n'a eu que 3 corners, très loin de 7,5, avec 30 % de possession.",
+          "lesson": "Un seuil haut pour une équipe en crise qui subit le match est sûr. À garder."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Il y a eu 23 tirs (12 et 11), soit au-dessus de 21,5, mais de peu.",
+          "lesson": "Le marché a tenu avec une marge réduite : 23 contre un attendu de 27,12. Le moteur surestime légèrement les volumes quand le match est fermé."
+        },
+        {
+          "market": "Tirs — Espanyol",
+          "marketId": "teamShots",
+          "pick": "Espanyol — Plus de 9.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "12 tirs pour l'Espanyol, au-dessus de 9,5, avec une forte possession.",
+          "lesson": "Seuil sous la moyenne de l'équipe dominante : bonne base à garder."
+        },
+        {
+          "market": "Tirs — Getafe",
+          "marketId": "teamShots",
+          "pick": "Getafe — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "11 tirs pour Getafe, au-dessus de 8,5, malgré 30 % de possession et 0 grosse occasion.",
+          "lesson": "Getafe tire régulièrement même en étant dominé. La régularité de ses tirs est confirmée."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Seulement 6 tirs cadrés (3 et 3), très en dessous de 12,5.",
+          "lesson": "Les deux équipes cadrent peu : le marché « moins de » avec un seuil large est sûr. À garder."
+        },
+        {
+          "market": "Tirs cadrés — Espanyol",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Espanyol — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "3 tirs cadrés pour l'Espanyol, sous 6,5, malgré 12 tirs et un xG de 1,39.",
+          "lesson": "La moyenne basse de cadrage de l'Espanyol (3,5) s'est confirmée. Le moteur attendait 5,06, trop haut."
+        },
+        {
+          "market": "Tirs cadrés — Getafe",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Getafe — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "3 tirs cadrés pour Getafe, bien sous 6,5, avec un xG de 0,43.",
+          "lesson": "Une équipe sans but et dominée dépasse rarement 6 tirs cadrés. À garder."
+        }
+      ],
+      "caveats": "Un seul match : le 0-0 peut tenir à la variance de la finition (xG 1,39 sans but), non modélisable. Le relevé de cotes avait 21 jours. Les marchés de buts n'avaient pas d'avis.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 12,
+        "commentaire": 1
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7037,
+        "cache_read_input_tokens": 9902,
+        "output_tokens": 2990,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7037,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2070,
+            "cache_read_input_tokens": 7814,
+            "cache_creation_input_tokens": 1311,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1311
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0600364,
+      "createdAt": "2026-11-30T22:36:16.196Z"
     }
   },
   {
@@ -10252,8 +11412,228 @@
       "caveats": "Le moteur ne relève aucun edge chiffré et la mise est en PASS (trop peu de bookmakers). Ricardo Silva n'a dirigé que 4 matchs de Famalicão, et son dossier date du 09/11. Les statistiques de Famalicão s'arrêtent au 06/11 et mélangent deux entraîneurs. Les marchés de buts sont volontairement exclus de l'analyse."
     },
     "kickoffRuns": 1,
-    "updatedAt": "2026-11-30T19:24:15.582Z",
-    "createdAt": "2026-11-30T19:24:15.582Z"
+    "updatedAt": "2026-11-30T22:37:27.176Z",
+    "createdAt": "2026-11-30T19:24:15.582Z",
+    "postMatchReview": {
+      "summary": "Benfica a gagné 4-0 en dominant : xG 3,91 contre 0,85, 24 tirs contre 6, 60 % de possession. Les 9 marchés étaient justes. La lecture d'avant-match (Benfica dominant, Famalicão peu productif) s'est confirmée. Deux seuils ont tenu de très peu : les tirs de Benfica (24 pour moins de 24,5) et ceux de Famalicão (6 pour plus de 5,5).",
+      "whatWasRight": "J'avais bien lu le déséquilibre. Benfica a eu 9 corners, 8 tirs cadrés et 6 grosses occasions. Famalicão a fini avec 3 corners, 1 tir cadré et 6 tirs. Les totaux sont restés sous les seuils : 30 tirs pour 33,5 et 9 tirs cadrés pour 12,5. Famalicão est resté sous 5,5 corners et sous 5,5 tirs cadrés. Benfica a dépassé 3,5 tirs cadrés. Tous mes avis « confirme » ont tenu.",
+      "whatWasMissed": "J'ai sous-estimé le volume de Benfica. Le total de 24 tirs était à 1 tir de la limite de 24,5, et les 8 tirs cadrés et les 9 corners dépassaient les attendus du moteur (18,6 tirs, 5,7 tirs cadrés, 6,8 corners). Benfica a touché deux fois le poteau (1' et 37') et a vu un but refusé à la VAR (39'). Le match a basculé après la 70e : buts à la 71e, 75e (penalty) et 78e. Cela aurait pu faire monter les totaux. Mon avis « nuance » sur les tirs de Benfica était prudent, et le résultat l'a validé de justesse. Les 6 tirs de Famalicão ont tout juste passé 5,5.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur : Benfica favori net (xG attendus 1,85 contre 1,08, 1N2 à 1,18). Benfica a même fait mieux que prévu (3,91 xG). Le moteur sous-chiffrait légèrement le volume de Benfica, mais les seuils choisis laissaient assez de marge.",
+      "marketReviews": [
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Benfica & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Benfica",
+          "marketId": "teamGoals",
+          "pick": "Benfica — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Famalicão",
+          "marketId": "teamGoals",
+          "pick": "Famalicão — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Le match a compté 12 corners (9 Benfica, 3 Famalicão), au-dessus de 7,5. La pression de Benfica, avec 24 tirs, a produit ces corners.",
+          "lesson": "Pour Benfica à domicile contre une équipe qui produit peu, un seuil de 7,5 sur le total de corners est confortable. À garder."
+        },
+        {
+          "market": "Corners — Benfica",
+          "marketId": "teamCorners",
+          "pick": "Benfica — Moins de 9.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Benfica a obtenu 9 corners, sous 9,5 de justesse, malgré une domination écrasante (xG 3,91).",
+          "lesson": "Le moteur attendait 6,82 et le réel a été à 9. Dans un match à sens unique, ce marché peut passer très près du seuil. Il reste à manier avec prudence quand Benfica domine."
+        },
+        {
+          "market": "Corners — Famalicão",
+          "marketId": "teamCorners",
+          "pick": "Famalicão — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Famalicão n'a eu que 3 corners (40 % de possession), loin de 5,5.",
+          "lesson": "Une équipe visiteuse dominée produit peu de corners. Cette lecture est à garder."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 33.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "30 tirs au total (24 Benfica, 6 Famalicão), sous 33,5. Famalicão a très peu tiré.",
+          "lesson": "Même quand Benfica domine fortement, le total reste sous 33,5 si l'adversaire tire peu. À garder."
+        },
+        {
+          "market": "Tirs — Benfica",
+          "marketId": "teamShots",
+          "pick": "Benfica — Moins de 24.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Benfica a fait 24 tirs, soit 1 de moins que la limite de 24,5. Le moteur attendait 18,6, et le but refusé et les deux poteaux montrent que le volume était élevé.",
+          "lesson": "Mon avis « nuance » était justifié : la marge était d'un seul tir. Ne pas se fier à l'attendu du moteur pour un Benfica à 22,6 tirs de moyenne à domicile."
+        },
+        {
+          "market": "Tirs — Famalicão",
+          "marketId": "teamShots",
+          "pick": "Famalicão — Plus de 5.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Famalicão a tiré 6 fois, au-dessus de 5,5 de justesse. Un seul tir était cadré, avec 0,85 xG.",
+          "lesson": "Le seuil est passé de peu, car Famalicão n'a presque rien produit en infériorité de jeu. Sa moyenne de 10 tirs surestime sa production à l'extérieur contre Benfica."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "9 tirs cadrés au total (8 Benfica, 1 Famalicão), sous 12,5. Il y avait de la marge malgré le 4-0.",
+          "lesson": "Le total de tirs cadrés reste bas quand un camp en produit presque aucun. À garder."
+        },
+        {
+          "market": "Tirs cadrés — Benfica",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Benfica — Plus de 3.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Benfica a cadré 8 tirs, bien au-dessus de 3,5, avec 6 grosses occasions. Pavlidis a marqué deux fois (71e, 75e sur penalty).",
+          "lesson": "Contre Famalicão, la prudence sur ce marché n'était pas utile : Benfica cadre fort à domicile (7,4 de moyenne). Le pronostic était juste."
+        },
+        {
+          "market": "Tirs cadrés — Famalicão",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Famalicão — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Famalicão n'a cadré qu'un tir, très loin de 5,5.",
+          "lesson": "Une équipe dominée à l'extérieur cadre très peu. Cette lecture est à garder."
+        }
+      ],
+      "caveats": "Il s'agit d'un seul match. Le résultat est très marqué (4-0) et trois buts sont tombés après la 70e, ce qui a pu gonfler les volumes de Benfica. Je n'ai pas le détail des tirs par période. Le penalty de la 75e est un facteur non modélisable.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 15,
+        "commentaire": 4
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6291,
+        "cache_read_input_tokens": 8732,
+        "output_tokens": 3375,
+        "output_tokens_details": {
+          "thinking_tokens": 60
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6291,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2256,
+            "cache_read_input_tokens": 6644,
+            "cache_creation_input_tokens": 1735,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1735
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.06066840000000001,
+      "createdAt": "2026-11-30T22:37:27.176Z"
+    }
   },
   {
     "matchId": "cal-2026-11-30-casa-pia-ac-braga",
@@ -10270,8 +11650,8 @@
         "source": "fotmob"
       },
       "trueOdds": {
-        "home": 8.34,
-        "draw": 4.6,
+        "home": 8.29,
+        "draw": 4.58,
         "away": 1.51
       },
       "market": {
@@ -10350,7 +11730,7 @@
           "market": "Résultat + Total buts",
           "predictedOutcome": "awayOver",
           "predictedLabel": "Braga & Plus de 1.5 buts",
-          "predictedOdds": 1.85,
+          "predictedOdds": 1.86,
           "probability": 54,
           "minOdds": 1.2
         },
@@ -10513,10 +11893,10 @@
       "engineVersion": 6
     },
     "usage": {
-      "input_tokens": 4,
-      "cache_creation_input_tokens": 7436,
-      "cache_read_input_tokens": 14816,
-      "output_tokens": 7028,
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 6288,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 2816,
       "output_tokens_details": {
         "thinking_tokens": 0
       },
@@ -10526,19 +11906,19 @@
       },
       "service_tier": "standard",
       "cache_creation": {
-        "ephemeral_1h_input_tokens": 7436,
+        "ephemeral_1h_input_tokens": 6288,
         "ephemeral_5m_input_tokens": 0
       },
       "inference_geo": "global",
       "iterations": [
         {
           "input_tokens": 2,
-          "output_tokens": 2901,
-          "cache_read_input_tokens": 10346,
-          "cache_creation_input_tokens": 1560,
+          "output_tokens": 2816,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 6288,
           "cache_creation": {
             "ephemeral_5m_input_tokens": 0,
-            "ephemeral_1h_input_tokens": 1560
+            "ephemeral_1h_input_tokens": 6288
           },
           "type": "message"
         }
@@ -10546,8 +11926,8 @@
       "speed": "standard",
       "fallback_credit": null
     },
-    "costUsd": 0.1029952,
-    "analysedAt": "2026-11-30T19:25:00.675Z",
+    "costUsd": 0.054209999999999994,
+    "analysedAt": "2026-11-30T20:04:16.779Z",
     "timing": "coup-d-envoi",
     "fiche": "compacte",
     "memoire": {
@@ -10575,8 +11955,8 @@
     "lineupSnapshot": {
       "source": "FotMob",
       "fotmobMatchId": "5887683",
-      "fetchedAt": "2026-11-30T19:24:17.379Z",
-      "minutesBeforeKickoff": 51,
+      "fetchedAt": "2026-11-30T20:03:40.142Z",
+      "minutesBeforeKickoff": 11,
       "home": {
         "team": "Casa Pia AC",
         "teamId": "fotmob-212821",
@@ -10726,23 +12106,23 @@
             }
           },
           {
-            "id": "fotmob-697190",
-            "name": "Jérémy Livolant",
-            "number": 29,
+            "id": "fotmob-1388078",
+            "name": "Mohamed El Boukammiri",
+            "number": 11,
             "position": "Midfielder",
-            "age": 28,
-            "countryCode": "FRA",
-            "countryName": "France",
+            "age": 22,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
             "x": 0.678,
             "y": 0.837,
             "stats": {
-              "apps": 3,
-              "starts": 1,
-              "minutes": 130,
+              "apps": 10,
+              "starts": 6,
+              "minutes": 508,
               "goals": 0,
-              "assists": 0,
-              "xg": 0.14,
-              "rating": 6.43
+              "assists": 1,
+              "xg": 0.37,
+              "rating": 6.62
             }
           },
           {
@@ -10766,23 +12146,23 @@
             }
           },
           {
-            "id": "fotmob-1665354",
-            "name": "Benjamin Pauwels",
-            "number": 77,
+            "id": "fotmob-697190",
+            "name": "Jérémy Livolant",
+            "number": 29,
             "position": "Midfielder",
-            "age": 22,
-            "countryCode": "BEL",
-            "countryName": "Belgium",
+            "age": 28,
+            "countryCode": "FRA",
+            "countryName": "France",
             "x": 0.678,
             "y": 0.163,
             "stats": {
-              "apps": 9,
-              "starts": 7,
-              "minutes": 559,
-              "goals": 1,
+              "apps": 3,
+              "starts": 1,
+              "minutes": 130,
+              "goals": 0,
               "assists": 0,
-              "xg": 0.19,
-              "rating": 6.56
+              "xg": 0.14,
+              "rating": 6.43
             }
           },
           {
@@ -10806,7 +12186,224 @@
             }
           }
         ],
-        "bench": [],
+        "bench": [
+          {
+            "id": "fotmob-1508366",
+            "name": "Ivan Mandić",
+            "number": 95,
+            "position": "Goalkeeper",
+            "age": 23,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "stats": {
+              "apps": 5,
+              "starts": 4,
+              "minutes": 421,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-1368406",
+            "name": "Felipe Silva",
+            "number": 44,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 216,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.08
+            }
+          },
+          {
+            "id": "fotmob-1188577",
+            "name": "João Goulart",
+            "number": 4,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 568,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-1948618",
+            "name": "Abdu Dafe",
+            "number": 59,
+            "position": "Midfielder",
+            "age": 18,
+            "countryCode": "GNB",
+            "countryName": "Guinea-Bissau",
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 167,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.99,
+              "rating": 5.98
+            }
+          },
+          {
+            "id": "fotmob-1299499",
+            "name": "Evans Maurin",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 58,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.17
+            }
+          },
+          {
+            "id": "fotmob-1436250",
+            "name": "Gabi Pereira",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 393,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-890500",
+            "name": "Lawrence Ofori",
+            "number": 80,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "GHA",
+            "countryName": "Ghana",
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 874,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.3,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1820280",
+            "name": "Aymen Zouin",
+            "number": 21,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 13,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.82
+            }
+          },
+          {
+            "id": "fotmob-1665354",
+            "name": "Benjamin Pauwels",
+            "number": 77,
+            "position": "Forward",
+            "age": 22,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 559,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.56
+            }
+          },
+          {
+            "id": "fotmob-387525",
+            "name": "Cassiano",
+            "number": 90,
+            "position": "Forward",
+            "age": 37,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 6,
+              "starts": 1,
+              "minutes": 148,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-1685327",
+            "name": "Kevin Prieto",
+            "number": 19,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "URU",
+            "countryName": "Uruguay",
+            "stats": {
+              "apps": 6,
+              "starts": 4,
+              "minutes": 286,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-554285",
+            "name": "Rochinha",
+            "number": 10,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 398,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.41,
+              "rating": 6.03
+            }
+          }
+        ],
         "unavailable": [
           {
             "id": "fotmob-1374467",
@@ -10839,7 +12436,19 @@
             "starts": 10,
             "goals": 1,
             "assists": 1,
-            "status": "absent de la feuille de match"
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1665354",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Benjamin Pauwels",
+            "position": "Midfielder",
+            "starts": 7,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
           }
         ]
       },
@@ -10872,23 +12481,23 @@
             }
           },
           {
-            "id": "fotmob-1242261",
-            "name": "Adrian Barišić",
-            "number": 37,
+            "id": "fotmob-927647",
+            "name": "Víctor Gómez",
+            "number": 2,
             "position": "Defender",
-            "age": 25,
-            "countryCode": "BIH",
-            "countryName": "Bosnia and Herzegovina",
+            "age": 26,
+            "countryCode": "ESP",
+            "countryName": "Spain",
             "x": 0.357,
             "y": 0.79,
             "stats": {
-              "apps": 9,
-              "starts": 8,
-              "minutes": 682,
-              "goals": 0,
-              "assists": 1,
-              "xg": 0.47,
-              "rating": 7.24
+              "apps": 23,
+              "starts": 19,
+              "minutes": 1844,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.11,
+              "rating": 7.17
             }
           },
           {
@@ -10912,23 +12521,23 @@
             }
           },
           {
-            "id": "fotmob-1125232",
-            "name": "Bright Arrey-Mbi",
-            "number": 26,
+            "id": "fotmob-1242261",
+            "name": "Adrian Barišić",
+            "number": 37,
             "position": "Defender",
-            "age": 23,
-            "countryCode": "GER",
-            "countryName": "Germany",
+            "age": 25,
+            "countryCode": "BIH",
+            "countryName": "Bosnia and Herzegovina",
             "x": 0.357,
             "y": 0.21,
             "stats": {
-              "apps": 11,
-              "starts": 9,
-              "minutes": 677,
+              "apps": 9,
+              "starts": 8,
+              "minutes": 682,
               "goals": 0,
-              "assists": 0,
-              "xg": 0.1,
-              "rating": 6.56
+              "assists": 1,
+              "xg": 0.47,
+              "rating": 7.24
             }
           },
           {
@@ -11072,7 +12681,224 @@
             }
           }
         ],
-        "bench": [],
+        "bench": [
+          {
+            "id": "fotmob-470815",
+            "name": "Tiago Sá",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1348741",
+            "name": "Adrian Bajrami",
+            "number": 44,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "SUI",
+            "countryName": "Switzerland",
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 788,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1203886",
+            "name": "Sergio Barcia",
+            "number": 22,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 1020,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-1300653",
+            "name": "Demir Tıknaz",
+            "number": 34,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "TUR",
+            "countryName": "Turkiye",
+            "stats": {
+              "apps": 17,
+              "starts": 10,
+              "minutes": 968,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.77,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-1235068",
+            "name": "Denis Huseinbašić",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "BIH",
+            "countryName": "Bosnia and Herzegovina",
+            "stats": {
+              "apps": 14,
+              "starts": 5,
+              "minutes": 478,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.42,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1524670",
+            "name": "Diego Rodrigues",
+            "number": 50,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 362,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.78,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1395939",
+            "name": "Mario Dorgeles",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "stats": {
+              "apps": 17,
+              "starts": 8,
+              "minutes": 793,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.45,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1777474",
+            "name": "Tomás Marqués",
+            "number": 16,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 7,
+              "starts": 1,
+              "minutes": 169,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.57
+            }
+          },
+          {
+            "id": "fotmob-1797160",
+            "name": "Flinto Costa",
+            "number": 98,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "GNB",
+            "countryName": "Guinea-Bissau",
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 60,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.31
+            }
+          },
+          {
+            "id": "fotmob-1173684",
+            "name": "Gabriel Silva",
+            "number": 11,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 16,
+              "starts": 10,
+              "minutes": 874,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.64,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-889785",
+            "name": "Jonas Wind",
+            "number": 19,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 189,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.11,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-1366937",
+            "name": "Jovan Milošević",
+            "number": 17,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "SRB",
+            "countryName": "Serbia",
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 353,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.07,
+              "rating": 6.8
+            }
+          }
+        ],
         "unavailable": [
           {
             "id": "fotmob-816001",
@@ -11106,18 +12932,6 @@
           }
         ],
         "usualStartersMissing": [
-          {
-            "id": "fotmob-927647",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "name": "Víctor Gómez",
-            "position": "Midfielder",
-            "starts": 19,
-            "goals": 1,
-            "assists": 2,
-            "status": "absent de la feuille de match"
-          },
           {
             "id": "fotmob-816001",
             "age": null,
@@ -11157,35 +12971,40 @@
       }
     },
     "analysis": {
-      "summary": "Casa Pia (16e, 8 pts) n'a pas gagné à domicile en 5 matchs (1 but marqué, 15 encaissés). Braga (8e) est en hausse : 3 victoires de suite et 2,6 points par match sur les 5 derniers. Braga domine les stats : 18,9 tirs et 6,7 corners produits par match, contre 10,6 tirs pour Casa Pia, qui en concède 17. Braga aligne son trio offensif habituel, alors que Casa Pia est sans Ofori.",
+      "summary": "Casa Pia (16e, 8 pts, 0 victoire et 5 défaites à domicile, 1 but marqué pour 15 encaissés) reçoit un Braga 8e en hausse (3 victoires de suite, 2,6 pts/match sur les 5 derniers). Braga produit 18,9 tirs et 6,7 corners par match avec 57 % de possession ; Casa Pia concède 17 tirs et 7,8 corners. Le onze de Braga est solide (Pau Víctor, Horta, Moutinho), seul Vítor Carvalho manque. Casa Pia aligne Henrique Araújo en pointe, avec Ofori et Pauwels sur le banc. Le match se joue à Rio Maior.",
       "keyFactors": [
         {
-          "factor": "forme récente",
-          "observation": "Braga a la meilleure dynamique",
-          "evidence": "Braga : V 1-0 à Rio Ave, V 3-0 contre Famalicão, puis 3 défaites. Casa Pia : N 1-1, D 0-2, V 2-0, D 0-1, V 2-1 ; 0 victoire à domicile en 5."
+          "factor": "classement",
+          "observation": "Écart net entre un mal classé et un milieu de tableau en forme.",
+          "evidence": "Casa Pia 16e, 8 pts, diff -14 ; Braga 8e, 17 pts, diff +2."
         },
         {
           "factor": "statistiques et moyennes",
-          "observation": "Braga produit beaucoup et concède peu",
-          "evidence": "Braga : 18,9 tirs, 5,8 cadrés, 6,7 corners produits, 8 tirs concédés. Casa Pia : 10,6 tirs produits, 17 concédés, 7,8 corners concédés."
+          "observation": "Braga domine tirs et corners, Casa Pia est peu productif.",
+          "evidence": "Braga 18,9 tirs / 6,7 corners ; Casa Pia 10,6 tirs, concède 17 tirs et 7,8 corners."
         },
         {
           "factor": "compositions",
-          "observation": "Braga complet devant, Casa Pia amoindri au milieu",
-          "evidence": "Pau Víctor 8+5, Horta 8+1, Navarro 4+0 titulaires ; Ofori (10 titularisations) absent de la feuille de Casa Pia."
+          "observation": "Braga quasi complet, Casa Pia sans Ofori ni Pauwels dans le onze.",
+          "evidence": "Vítor Carvalho (13 titularisations) absent ; Pau Víctor 8+5, Horta 8+1 titulaires."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Pas d'edge ni de mise sur le résultat.",
+          "evidence": "Braga 66 % ; staking PASS (trop peu de bookmakers)."
         }
       ],
-      "alignmentWithModel": "Le contexte va dans le sens du moteur : Braga est favori net, avec beaucoup de tirs et de corners, face à une équipe faible à domicile. Une seule nuance : Braga marque peu à l'extérieur (0,6 but par match sur 5 matchs).",
-      "lineupImpact": "Source FotMob, 51 min avant le coup d'envoi : la composition est probablement officielle. Braga (3-4-3, Carvalho) aligne Pau Víctor, Horta et Navarro devant, avec Moutinho et Gorby au milieu. Víctor Gómez est absent de la feuille et Vítor Carvalho est blessé jusqu'à fin décembre. Casa Pia (4-2-3-1, Coelho) a Sequeira dans les buts (André Gomes est blessé) et Araújo en pointe (3,39 xG). Ofori manque au milieu. Le cadre ne pèse pas : temps clair, pelouse naturelle, arbitre un peu moins sévère que la moyenne.",
-      "caveats": "Le dossier de Casa Pia repose sur peu de matchs analysés. Les deux équipes ont changé d'entraîneur cette saison et l'historique avec le nouveau est court. Le match se joue à Rio Maior, pas au stade habituel de Casa Pia. Pour la forme, FotMob ne donne que 5 matchs par équipe.",
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : supériorité de Braga en volume de tirs et de corners, Casa Pia faible à domicile. Les lignes basses de Braga sont à lire avec prudence.",
+      "caveats": "Classement de début de saison, échantillons de 4 à 5 matchs pour les splits domicile/extérieur. Casa Pia a un nouvel entraîneur (Coelho) et Braga aussi (Carvalho, depuis le 22/10), donc l'historique est limité. Composition FotMob relue 11 min avant le coup d'envoi, donc quasi officielle. Marchés de buts non commentés.",
+      "lineupImpact": "Braga aligne son trio offensif Pau Víctor (8+5), Horta (8+1) et Navarro, avec Moutinho au milieu. Seul Vítor Carvalho est absent, et Gorby et Travassos le remplacent. Casa Pia aligne Sequeira au but, Araújo en pointe (xG 3,39) et laisse Ofori et Pauwels sur le banc. Cela soutient Braga en volume de tirs. Casa Pia produit peu, ce qui pèse sur ses lignes de tirs et de corners.",
       "marketViews": [
         {
           "market": "Résultat",
           "pick": "Braga gagne",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "66 % : Braga a gagné 3 de ses 4 derniers matchs relevés et Casa Pia n'a pas gagné à domicile en 5 matchs, avec 15 buts encaissés.",
-          "reasoning": "Le contexte soutient Braga, supérieur en tirs et en corners. Le pourcentage reste mesuré, car Braga marque peu à l'extérieur et le nul reste possible.",
+          "explanation": "66 % : Braga produit 1,5 but et 18,9 tirs par match, Casa Pia a perdu ses 5 matchs à domicile (1-15).",
+          "reasoning": "Forme, classement et volume de jeu favorisent Braga. Les 3 défaites sur 5 à l'extérieur de Braga freinent un peu.",
           "probability": 66
         },
         {
@@ -11193,17 +13012,17 @@
           "pick": "Plus de 6.5 corners",
           "verdict": "confirme",
           "confidence": "forte",
-          "explanation": "78 % : le moteur attend 9,12 corners au total (Braga 5,99, Casa Pia 3,14), nettement au-dessus de 6,5.",
-          "reasoning": "Braga produit 6,7 corners par match et Casa Pia en concède 7,8, ce qui confirme la ligne basse.",
+          "explanation": "78 % : le moteur attend 9,12 corners (3,14 + 5,99), Braga en obtient 6,7 par match.",
+          "reasoning": "Braga domine la possession (57 %) et Casa Pia concède 7,8 corners. La ligne de 6,5 laisse de la marge.",
           "probability": 78
         },
         {
           "market": "Corners — Casa Pia AC",
           "pick": "Casa Pia AC — Plus de 1.5 corners",
           "verdict": "confirme",
-          "confidence": "forte",
-          "explanation": "78 % : Casa Pia obtient 3,9 corners par match et le moteur en attend 3,14 ici.",
-          "reasoning": "Même dominée, Casa Pia devrait obtenir quelques corners, car Braga en concède 2,1 par match seulement. La ligne basse laisse de la marge, mais Casa Pia peut avoir peu le ballon.",
+          "confidence": "moyenne",
+          "explanation": "78 % : Casa Pia attend 3,14 corners, pour 3,9 en moyenne sur ses 10 derniers matchs.",
+          "reasoning": "La ligne est très basse, et même à domicile Casa Pia fait 4 corners par match. Braga concède seulement 2,1 corners par match.",
           "probability": 78
         },
         {
@@ -11211,17 +13030,17 @@
           "pick": "Braga — Moins de 8.5 corners",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "81 % : Braga fait 6,7 corners par match et le moteur en attend 5,99, bien sous 8,5.",
-          "reasoning": "Une moyenne de 6 corners à l'extérieur est loin de 8,5. Seule une domination exceptionnelle ferait dépasser la ligne.",
+          "explanation": "81 % : Braga attend 5,99 corners, pour 6,7 de moyenne (6 à l'extérieur).",
+          "reasoning": "Il faudrait un match très déséquilibré pour dépasser 8 corners. Casa Pia en concède 7,8, ce qui laisse un risque.",
           "probability": 81
         },
         {
           "market": "Total tirs",
           "pick": "Plus de 20.5 tirs",
           "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "81 % : le moteur attend 25,71 tirs, Braga en tirant 18,9 par match et Casa Pia en concédant 17.",
-          "reasoning": "Braga en tire beaucoup, mais Casa Pia en tire peu (10,6). Le total dépend surtout de la domination de Braga.",
+          "confidence": "forte",
+          "explanation": "81 % : 25,71 tirs attendus, Braga en tire 18,9 et Casa Pia en concède 17.",
+          "reasoning": "Braga tire beaucoup et Casa Pia (10,6) ajoute son volume. Le total est confortable.",
           "probability": 81
         },
         {
@@ -11229,17 +13048,17 @@
           "pick": "Casa Pia AC — Moins de 13.5 tirs",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "81 % : Casa Pia tire 10,6 fois par match (11,5 à domicile) et le moteur en attend 10,01.",
-          "reasoning": "Sa production reste sous la ligne, et Braga ne concède que 8 tirs par match.",
+          "explanation": "81 % : Casa Pia attend 10,01 tirs, pour 10,6 en moyenne et 11,5 à domicile.",
+          "reasoning": "Braga concède seulement 8 tirs par match. Casa Pia tirerait peu.",
           "probability": 81
         },
         {
           "market": "Tirs — Braga",
           "pick": "Braga — Plus de 10.5 tirs",
           "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "83 % : Braga tire 18,9 fois par match (16,3 à l'extérieur) et le moteur en attend 15,71.",
-          "reasoning": "Même en dessous de sa moyenne, Braga dépasse largement 10,5. Le dossier note une erreur passée sur ses tirs cadrés, pas sur ses tirs.",
+          "confidence": "forte",
+          "explanation": "83 % : 15,71 tirs attendus, Braga en tire 18,9 (16,3 à l'extérieur).",
+          "reasoning": "Même à l'extérieur Braga dépasse largement la ligne. Le onze offensif complet le confirme.",
           "probability": 83
         },
         {
@@ -11247,32 +13066,1903 @@
           "pick": "Plus de 5.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "83 % : le moteur attend 8,47 tirs cadrés, avec 5,8 pour Braga et 3,1 pour Casa Pia par match.",
-          "reasoning": "La ligne est basse face à ces moyennes cumulées. Braga a moins cadré à l'extérieur (3,3), d'où une confiance moyenne.",
+          "explanation": "83 % : 8,47 tirs cadrés attendus, Braga en fait 5,8 et Casa Pia en concède 5,9.",
+          "reasoning": "Le volume de Braga y suffit à lui seul presque. Le total reste cohérent avec les moyennes.",
           "probability": 83
         },
         {
           "market": "Tirs cadrés — Casa Pia AC",
           "pick": "Casa Pia AC — Plus de 1.5 tirs cadrés",
-          "verdict": "confirme",
+          "verdict": "nuance",
           "confidence": "moyenne",
-          "explanation": "82 % : Casa Pia cadre 3,1 tirs par match (2,8 à domicile) et le moteur en attend 3,3.",
-          "reasoning": "Elle dépasse 1,5 en moyenne, malgré 3,3 tirs cadrés concédés par Braga. L'écart est faible et son attaque marque peu.",
+          "explanation": "82 % : Casa Pia attend 3,3 tirs cadrés, pour 3,1 en moyenne (2,8 à domicile).",
+          "reasoning": "Braga en concède 3,3 par match, et seulement 4,5 de moyenne à l'extérieur. La ligne est basse mais Casa Pia peut rester muet si Braga contrôle le match.",
           "probability": 82
         },
         {
           "market": "Tirs cadrés — Braga",
           "pick": "Braga — Moins de 7.5 tirs cadrés",
           "verdict": "nuance",
-          "confidence": "moyenne",
-          "explanation": "83 % : Braga cadre 5,8 tirs par match (3,3 à l'extérieur) et le moteur en attend 5,17, sous 7,5.",
-          "reasoning": "Le chiffre colle aux moyennes, mais Casa Pia concède 5,9 tirs cadrés par match, donc un pic est possible. Le dossier de Braga signale des erreurs passées sur les tirs cadrés.",
+          "confidence": "faible",
+          "explanation": "83 % : Braga attend 5,17 tirs cadrés, pour 5,8 en moyenne (3,3 à l'extérieur).",
+          "reasoning": "Braga a une moyenne de 5,8 sur 10 matchs, une forte production et Casa Pia concède 5,9. Un match à sens unique pourrait dépasser 7. Ma leçon du 15/10 sur Braga appelle à la prudence sur les lignes de tirs cadrés.",
           "probability": 83
         }
       ]
     },
+    "kickoffRuns": 2,
+    "updatedAt": "2026-11-30T22:38:00.591Z",
+    "createdAt": "2026-11-30T19:25:00.675Z",
+    "postMatchReview": {
+      "summary": "Braga a dominé (xG 2,41 contre 0,74, 22 tirs contre 10, 12 corners contre 2, 62 % de possession) mais n'a fait que match nul 1-1. Casa Pia a marqué à la 41e. Horta a manqué un penalty à la 52e. Lagerbielke n'a égalisé qu'à la 90+4. La lecture des volumes était bonne. Le 1N2 était trop confiant, et la ligne de corners de Braga a cassé.",
+      "whatWasRight": "Le volume de Braga a été bien anticipé : 22 tirs contre 15,7 attendus, 12 corners, et Casa Pia limité à 10 tirs. Les marchés de tirs (total, Casa Pia, Braga), de corners (total et Casa Pia) et de tirs cadrés ont tous été justes. La prudence sur les tirs cadrés de Braga a été utile : il n'en a cadré que 4.",
+      "whatWasMissed": "La variance sur le résultat a été sous-estimée. Un but encaissé avant la pause (41e) et un penalty manqué (52e) ont suffi à priver Braga de la victoire malgré sa domination. Les corners de Braga ont été mal évalués : menant au score adverse puis poussant, il en a obtenu 12, contre 5,99 attendus et une ligne de 8,5. Les deux rouges (Casa Pia 61e, Braga 69e) ont aussi changé le scénario.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2 : Braga était donné à 66 % et n'a fait que match nul. Il le confirme sur les volumes de tirs et de corners. Le moteur a sous-estimé les corners de Braga.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Braga gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Braga a dominé (xG 2,41 contre 0,74) mais le match s'est fini 1-1. Casa Pia a marqué à la 41e. Horta a manqué un penalty à la 52e. Lagerbielke a égalisé à la 90+4, après les deux rouges (61e et 69e).",
+          "lesson": "Une domination en xG ne garantit pas la victoire. Un mal classé à domicile peut tenir un nul, surtout si un penalty est manqué. Pour le 1N2, garder une confiance modérée même avec un gros écart de volume."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Braga & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Casa Pia AC",
+          "marketId": "teamGoals",
+          "pick": "Casa Pia AC — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Braga",
+          "marketId": "teamGoals",
+          "pick": "Braga — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "14 corners au total (2 pour Casa Pia, 12 pour Braga), très au-dessus de la ligne de 6,5. Braga a poussé après avoir été mené.",
+          "lesson": "Quand un favori domine, le total de corners dépasse facilement les lignes basses. Cet avis est à garder."
+        },
+        {
+          "market": "Corners — Casa Pia AC",
+          "marketId": "teamCorners",
+          "pick": "Casa Pia AC — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Casa Pia a eu 2 corners, juste au-dessus de 1,5. La possession de 38 % et le rouge à la 61e l'ont limité.",
+          "lesson": "Le succès a tenu de justesse. Une équipe dominée, surtout à dix, peut tomber sous sa moyenne de corners. Ne pas surestimer la confiance sur une ligne aussi basse."
+        },
+        {
+          "market": "Corners — Braga",
+          "marketId": "teamCorners",
+          "pick": "Braga — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Braga a obtenu 12 corners, contre 5,99 attendus. Il a dominé tout le match, a été mené dès la 41e et a cherché l'égalisation jusqu'à la 90+4.",
+          "lesson": "Contre un adversaire mal classé et mené au score, le plafond de corners du favori est plus haut que sa moyenne. Ne pas confirmer une ligne « moins de » sur un favori dominant sans considérer le scénario où il est mené."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 20.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "32 tirs au total (10 + 22), bien au-dessus de 20,5.",
+          "lesson": "Le raisonnement sur le volume de Braga est à garder pour les totaux de tirs."
+        },
+        {
+          "market": "Tirs — Casa Pia AC",
+          "marketId": "teamShots",
+          "pick": "Casa Pia AC — Moins de 13.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Casa Pia a tiré 10 fois, sous la ligne de 13,5, comme prévu (10,01 attendus). Il n'a eu que 38 % de possession.",
+          "lesson": "Casa Pia produit peu de tirs, y compris quand il mène. Cela mérite d'être gardé."
+        },
+        {
+          "market": "Tirs — Braga",
+          "marketId": "teamShots",
+          "pick": "Braga — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Braga a tiré 22 fois, bien au-dessus de 10,5, avec 4 grosses occasions et un penalty manqué.",
+          "lesson": "Braga dépasse largement ses lignes de tirs, même à l'extérieur. Cela mérite d'être gardé."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "8 tirs cadrés au total (4 + 4), au-dessus de 5,5 mais avec peu de marge.",
+          "lesson": "Le total passe, mais Braga a tiré 22 fois pour seulement 4 cadrés. Le volume de tirs ne se transforme pas automatiquement en tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Casa Pia AC",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Casa Pia AC — Plus de 1.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Casa Pia a cadré 4 tirs, au-dessus de 1,5, malgré 10 tirs et 38 % de possession.",
+          "lesson": "L'avis nuancé n'a pas été utilisé. La ligne basse était bien couverte par l'efficacité de Casa Pia, et la nuance était trop prudente."
+        },
+        {
+          "market": "Tirs cadrés — Braga",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Braga — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Braga n'a cadré que 4 tirs, sous 7,5, malgré 22 tirs et un xG de 2,41.",
+          "lesson": "La prudence sur les tirs cadrés de Braga était justifiée : Braga tire beaucoup mais cadre peu. Cette ligne « moins de » est à garder."
+        }
+      ],
+      "caveats": "Il s'agit d'un seul match. Il a été fortement modifié par un penalty manqué (52e), deux rouges (61e et 69e) et un but à la 90+4. Les statistiques finales ne sont pas ventilées par période, donc l'effet exact des rouges sur les corners et les tirs n'est pas mesurable.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 17,
+        "commentaire": 5
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6185,
+        "cache_read_input_tokens": 8715,
+        "output_tokens": 4345,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6185,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2228,
+            "cache_read_input_tokens": 6627,
+            "cache_creation_input_tokens": 1646,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1646
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.069941,
+      "createdAt": "2026-11-30T22:38:00.591Z"
+    }
+  },
+  {
+    "matchId": "cal-2026-11-30-mushuc-runa-tecnico-universitario",
+    "homeName": "Mushuc Runa",
+    "awayName": "Técnico Universitario",
+    "league": "Serie A - Ecuador",
+    "commenceTime": "2026-11-30T20:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Mushuc Runa vs Técnico Universitario",
+      "expectedGoals": {
+        "home": 1.231,
+        "away": 0.692,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.73,
+        "draw": 3.41,
+        "away": 2.94
+      },
+      "market": {
+        "odds1": 2.52,
+        "oddsDraw": 3.1,
+        "odds2": 2.7
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 6.82,
+          "away": 3.87,
+          "total": 10.69
+        },
+        "shots": {
+          "home": 16.45,
+          "away": 10.98,
+          "total": 27.43
+        },
+        "shotsOnTarget": {
+          "home": 4.79,
+          "away": 3.51,
+          "total": 8.29
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Mushuc Runa gagne",
+          "predictedOdds": 2.73,
+          "probability": 37,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 2.5 buts",
+          "predictedOdds": 1.43,
+          "probability": 70,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.57,
+          "probability": 64,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 3.5,
+            "key": "homeUnder"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeUnder",
+          "predictedLabel": "Mushuc Runa & Moins de 3.5 buts",
+          "predictedOdds": 3.26,
+          "probability": 31,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Mushuc Runa",
+          "predictedOutcome": "over",
+          "predictedLabel": "Mushuc Runa — Plus de 0.5 buts",
+          "predictedOdds": 1.41,
+          "probability": 71,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Técnico Universitario",
+          "predictedOutcome": "over",
+          "predictedLabel": "Técnico Universitario — Plus de 0.5 buts",
+          "predictedOdds": 2,
+          "probability": 50,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 7.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 7.5 corners",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "under"
+          },
+          "market": "Corners — Mushuc Runa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Mushuc Runa — Moins de 9.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Técnico Universitario",
+          "predictedOutcome": "under",
+          "predictedLabel": "Técnico Universitario — Moins de 5.5 corners",
+          "predictedOdds": 1.28,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 21.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 21.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 21.5,
+            "side": "under"
+          },
+          "market": "Tirs — Mushuc Runa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Mushuc Runa — Moins de 21.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Tirs — Técnico Universitario",
+          "predictedOutcome": "under",
+          "predictedLabel": "Técnico Universitario — Moins de 14.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 tirs cadrés",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Mushuc Runa",
+          "predictedOutcome": "over",
+          "predictedLabel": "Mushuc Runa — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 4.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Técnico Universitario",
+          "predictedOutcome": "under",
+          "predictedLabel": "Técnico Universitario — Moins de 4.5 tirs cadrés",
+          "predictedOdds": 1.39,
+          "probability": 72,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 6015,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 3463,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6015,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3463,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 6015,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6015
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.059588,
+    "analysedAt": "2026-11-30T19:39:18.980Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 492,
+      "tokens": 1523,
+      "lecons": [
+        "cal-2026-11-03-mushuc-runa-manta|result",
+        "cal-2026-10-09-delfin-mushuc-runa|resultAndTotal"
+      ],
+      "dossiersDu": "2026-11-30T19:22:46.254Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-304929",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-113054",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Serie A - Ecuador",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "FotMob",
+      "fotmobMatchId": "1000022084",
+      "fetchedAt": "2026-11-30T19:38:39.884Z",
+      "minutesBeforeKickoff": 51,
+      "home": {
+        "team": "Mushuc Runa",
+        "teamId": "fotmob-304929",
+        "formation": "4-3-3",
+        "coach": "Paúl Vélez",
+        "statsSince": "2026-01-01",
+        "teamMatches": 37,
+        "startXI": [
+          {
+            "id": "fotmob-1021351",
+            "name": "Adonnis Pabón",
+            "number": 42,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 270,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1354084",
+            "name": "Cristopher Angulo",
+            "number": 99,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 33,
+              "starts": 30,
+              "minutes": 2620,
+              "goals": 4,
+              "assists": 2,
+              "xg": null,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1340585",
+            "name": "Ronny Biojó",
+            "number": 4,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 30,
+              "starts": 25,
+              "minutes": 2215,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-1764863",
+            "name": "Jeremy Cusme",
+            "number": 50,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 18,
+              "starts": 17,
+              "minutes": 1390,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.99
+            }
+          },
+          {
+            "id": "fotmob-1123046",
+            "name": "José Hernández",
+            "number": 33,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 34,
+              "starts": 34,
+              "minutes": 2996,
+              "goals": 0,
+              "assists": 2,
+              "xg": null,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1124185",
+            "name": "Nicolás Dávila",
+            "number": 5,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 35,
+              "starts": 34,
+              "minutes": 2931,
+              "goals": 2,
+              "assists": 5,
+              "xg": null,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-1910745",
+            "name": "Jackson González",
+            "number": 18,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 8,
+              "minutes": 932,
+              "goals": 1,
+              "assists": 2,
+              "xg": null,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1744406",
+            "name": "Miguel Perea",
+            "number": 28,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 31,
+              "starts": 31,
+              "minutes": 2546,
+              "goals": 2,
+              "assists": 3,
+              "xg": null,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1217325",
+            "name": "Tomson Minda",
+            "number": 7,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 32,
+              "starts": 19,
+              "minutes": 1751,
+              "goals": 3,
+              "assists": 4,
+              "xg": null,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1693390",
+            "name": "Elián Caicedo",
+            "number": 14,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 22,
+              "starts": 5,
+              "minutes": 572,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.2
+            }
+          },
+          {
+            "id": "fotmob-1697466",
+            "name": "Arnaldo Zambrano",
+            "number": 8,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 26,
+              "starts": 18,
+              "minutes": 1566,
+              "goals": 1,
+              "assists": 4,
+              "xg": null,
+              "rating": 6.83
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1828175",
+            "name": "José Collaguazo",
+            "number": 22,
+            "position": "Goalkeeper",
+            "age": 20,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-857208",
+            "name": "Franklin Carabalí",
+            "number": 30,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 27,
+              "starts": 12,
+              "minutes": 1309,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-1034069",
+            "name": "José Flor",
+            "number": 2,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1402,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1732744",
+            "name": "José Quiñones",
+            "number": 37,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 285,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.1
+            }
+          },
+          {
+            "id": "fotmob-1910512",
+            "name": "Derlys Gómez",
+            "number": 52,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 32,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-2140687",
+            "name": "Renso Tufiño",
+            "number": 9,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 270,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1828174",
+            "name": "Jhon Shulqui",
+            "number": 51,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-980354",
+            "name": "Jefferson Caicedo",
+            "number": 61,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 11,
+              "starts": 1,
+              "minutes": 250,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-1021346",
+            "name": "Darío Mina",
+            "number": 10,
+            "position": "Forward",
+            "age": 28,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 21,
+              "starts": 11,
+              "minutes": 897,
+              "goals": 4,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-905783",
+            "name": "Nazareno Bazán",
+            "number": 11,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 624,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.44
+            }
+          },
+          {
+            "id": null,
+            "name": "Jeremy Braye",
+            "number": 53,
+            "position": "Midfielder",
+            "age": 18,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": null
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-950401",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Rodrigo Formento",
+            "position": "Goalkeeper",
+            "starts": 34,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-971783",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Kevin Peralta",
+            "position": "Midfielder",
+            "starts": 22,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-207243",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Renato Ibarra",
+            "position": "Midfielder",
+            "starts": 20,
+            "goals": 5,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          }
+        ]
+      },
+      "away": {
+        "team": "Técnico Universitario",
+        "teamId": "fotmob-113054",
+        "formation": "5-3-2",
+        "coach": "Francisco Usúcar",
+        "statsSince": "2026-01-01",
+        "teamMatches": 37,
+        "startXI": [
+          {
+            "id": "fotmob-624768",
+            "name": "Ayrton Morales",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 19,
+              "starts": 18,
+              "minutes": 1684,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-1967696",
+            "name": "Rafael Chila",
+            "number": 53,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.357,
+            "y": 0.695,
+            "stats": {
+              "apps": 18,
+              "starts": 13,
+              "minutes": 1190,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-1331245",
+            "name": "Julian Anaya",
+            "number": 13,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 32,
+              "starts": 32,
+              "minutes": 2780,
+              "goals": 6,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1905245",
+            "name": "Yorlin Arce",
+            "number": 85,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.357,
+            "y": 0.305,
+            "stats": {
+              "apps": 34,
+              "starts": 33,
+              "minutes": 2763,
+              "goals": 0,
+              "assists": 4,
+              "xg": null,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1348054",
+            "name": "Edwin Mesa",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.371,
+            "y": 0.89,
+            "stats": {
+              "apps": 35,
+              "starts": 35,
+              "minutes": 3009,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-797139",
+            "name": "Carlos Cuero",
+            "number": 79,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.371,
+            "y": 0.11,
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 387,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.17
+            }
+          },
+          {
+            "id": "fotmob-207782",
+            "name": "Diego Armas",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 36,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 25,
+              "starts": 15,
+              "minutes": 1375,
+              "goals": 3,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-945023",
+            "name": "Matheo Castaño",
+            "number": 70,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 34,
+              "starts": 30,
+              "minutes": 2654,
+              "goals": 4,
+              "assists": 3,
+              "xg": null,
+              "rating": 7.09
+            }
+          },
+          {
+            "id": "fotmob-1828126",
+            "name": "Jonathan Majao",
+            "number": 33,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 33,
+              "starts": 33,
+              "minutes": 2639,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-1003280",
+            "name": "Luis Estupiñán",
+            "number": 7,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 32,
+              "starts": 30,
+              "minutes": 2344,
+              "goals": 4,
+              "assists": 4,
+              "xg": null,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1031507",
+            "name": "Bagner Delgado",
+            "number": 25,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 32,
+              "starts": 22,
+              "minutes": 1873,
+              "goals": 6,
+              "assists": 3,
+              "xg": null,
+              "rating": 6.91
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1909378",
+            "name": "Santiago Razzeto",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 25,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1642,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.44
+            }
+          },
+          {
+            "id": "fotmob-1473772",
+            "name": "Luis Cordova",
+            "number": 4,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 368,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.9
+            }
+          },
+          {
+            "id": "fotmob-1353280",
+            "name": "Stiwar Mena",
+            "number": 5,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "stats": {
+              "apps": 18,
+              "starts": 14,
+              "minutes": 1231,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.38
+            }
+          },
+          {
+            "id": "fotmob-207771",
+            "name": "Kener Arce",
+            "number": 30,
+            "position": "Defender",
+            "age": 38,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 12,
+              "starts": 1,
+              "minutes": 216,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.43
+            }
+          },
+          {
+            "id": "fotmob-1910726",
+            "name": "José Caicedo",
+            "number": 16,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 21,
+              "starts": 6,
+              "minutes": 788,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-497320",
+            "name": "Marco Carrasco",
+            "number": 67,
+            "position": "Midfielder",
+            "age": 33,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 8,
+              "starts": 0,
+              "minutes": 92,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.23
+            }
+          },
+          {
+            "id": "fotmob-1840815",
+            "name": "Felipe Castillo",
+            "number": 15,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 284,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-408158",
+            "name": "Bryan Oña",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 37,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.93
+            }
+          },
+          {
+            "id": "fotmob-1130690",
+            "name": "Adrian Cela",
+            "number": 29,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 15,
+              "starts": 8,
+              "minutes": 609,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.43
+            }
+          },
+          {
+            "id": "fotmob-1922551",
+            "name": "Cristopher Arteaga",
+            "number": 11,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 13,
+              "starts": 0,
+              "minutes": 236,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.25
+            }
+          },
+          {
+            "id": "fotmob-1966125",
+            "name": "Wagner Caicedo",
+            "number": 90,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 20,
+              "starts": 8,
+              "minutes": 773,
+              "goals": 2,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1829425",
+            "name": "Anthony Castillo",
+            "number": 19,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 22,
+              "starts": 5,
+              "minutes": 692,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.34
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-950569",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Johan Bocanegra",
+            "position": "Midfielder",
+            "starts": 30,
+            "goals": 3,
+            "assists": 7,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1909378",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Santiago Razzeto",
+            "position": "Goalkeeper",
+            "starts": 19,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ]
+      },
+      "matchInfo": {
+        "round": "Relegation Round - Round 8",
+        "stadium": "Estadio Mushuc Runa Cooperativa de Ahorro y Crédito",
+        "city": "Ambato",
+        "capacity": 10000,
+        "surface": "grass",
+        "weather": "Scattered Thunderstorms",
+        "temperature": 14,
+        "windSpeed": 14,
+        "precipitation": 0.43,
+        "referee": {
+          "name": "Bryan Loayza",
+          "country": "Ecuador",
+          "league": "Serie A",
+          "matches": 50,
+          "yellowCardsPerMatch": 4.28,
+          "yellowCardsLeagueAverage": 4.41,
+          "redCards": 17,
+          "penalties": 17,
+          "foulsPerMatch": 24.94,
+          "foulsLeagueAverage": 23.84
+        }
+      }
+    },
+    "analysis": {
+      "summary": "Mushuc Runa (2e du Relegation Round, 2 V sur ses 5 derniers matchs) reçoit Técnico Universitario (3e, nouvel entraîneur Usúcar, 2 V 1 N 1 D en 4 matchs). À domicile, Mushuc produit 17,5 tirs et 6,5 cadrés par match. Técnico produit peu à l'extérieur (11,4 tirs, 3,4 cadrés, 3,4 corners) et concède beaucoup (17,2 tirs, 8,2 corners). Mushuc est privé de ses habituels Formento (G), Peralta et Ibarra (5+2). Técnico est sans Bocanegra (3+7), son meilleur passeur.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Les deux équipes sont en hausse. Mushuc a gagné ses deux derniers matchs, mais a perdu 0-3 à Técnico le 26/10.",
+          "evidence": "Mushuc : V V D D N. Técnico : V D N V D. Dossiers : 1,4 point par match sur les 5 derniers pour chacune."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Mushuc domine les chiffres de volume à domicile. Técnico est discret en attaque à l'extérieur et fragile défensivement.",
+          "evidence": "Mushuc à domicile : 17,5 tirs, 6,5 cadrés, 6,5 corners. Técnico à l'extérieur : 11,4 tirs, 3,4 cadrés, concède 17,2 tirs et 8,2 corners."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Mushuc aligne un gardien remplaçant, Pabón (3 titularisations). Técnico n'a pas Bocanegra.",
+          "evidence": "Formento 34 titularisations, absent de la feuille de match. Bocanegra 30 titularisations, 3+7, absent."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Aucun edge n'est relevé et la mise est PASS faute de bookmakers.",
+          "evidence": "Résultat : 37 % pour Mushuc, cote juste 2,73, marché 2,52."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur sur les volumes (tirs, cadrés, corners), car Mushuc est plus productif à domicile et Técnico plus fragile à l'extérieur. Sur le résultat, il nuance : le match est ouvert, le favori n'est pas net, et le carnet signale une fragilité de Mushuc favori.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Mushuc Runa gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "37 % : Mushuc affiche 1,5 but marqué par match à domicile, mais Técnico l'a battu 3-0 le 26/10 et les xG sont de 1,23 contre 0,69.",
+          "reasoning": "L'avantage du terrain et le volume de tirs plaident pour Mushuc. Mais ce 37 % reste faible, le gardien titulaire est absent, et la leçon du 03/11 (Mushuc – Manta) invite à la prudence avec un favori.",
+          "probability": 37
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 10,69 corners au total (6,82 + 3,87), et Técnico en concède 8,2 par match à l'extérieur.",
+          "reasoning": "Mushuc obtient 6,5 corners à domicile et Técnico en cède beaucoup dehors. La moyenne du championnat est de 9,4, donc la ligne est bien en dessous.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — Mushuc Runa",
+          "pick": "Mushuc Runa — Moins de 9.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "80 % : le moteur attend 6,82 corners pour Mushuc, qui en obtient 6,5 à domicile, loin de 9,5.",
+          "reasoning": "Il faudrait un match très atypique pour dépasser 9 corners. Seul le fait que Técnico en concède 8,2 dehors laisse une marge de variance.",
+          "probability": 80
+        },
+        {
+          "market": "Corners — Técnico Universitario",
+          "pick": "Técnico Universitario — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : le moteur attend 3,87 corners pour Técnico, qui en obtient 3,4 à l'extérieur et 4,1 sur ses 10 derniers matchs.",
+          "reasoning": "Técnico a peu le ballon dehors (42 % de possession). Mushuc, au jeu direct, concède 4,5 corners en moyenne, ce qui limite le risque.",
+          "probability": 78
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 27,43 tirs au total, et Mushuc en tire 17,5 à domicile pour 17,2 concédés par Técnico dehors.",
+          "reasoning": "Le volume attendu est nettement au-dessus de la ligne. Técnico produit peu (11,4 tirs), donc l'essentiel viendra de Mushuc.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Mushuc Runa",
+          "pick": "Mushuc Runa — Moins de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 16,45 tirs pour Mushuc, dont la meilleure moyenne à domicile est de 17,5.",
+          "reasoning": "Dépasser 21 tirs serait nettement au-dessus de ses moyennes (14,1 sur 10 matchs). Un match où Técnico subit beaucoup reste possible.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Técnico Universitario",
+          "pick": "Técnico Universitario — Moins de 14.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 10,98 tirs pour Técnico, qui en produit 11,4 par match, que ce soit sur 10 matchs ou à l'extérieur.",
+          "reasoning": "Sa production reste basse. Mushuc concède 13 tirs par match, ce qui ne suffit pas à dépasser 14.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 8,29 tirs cadrés au total, et Mushuc en cadre 6,5 à domicile.",
+          "reasoning": "Les deux défenses concèdent plus de 4 tirs cadrés par match (4,6 chacune). La ligne est donc franchissable assez aisément.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs cadrés — Mushuc Runa",
+          "pick": "Mushuc Runa — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 4,79 tirs cadrés pour Mushuc, qui en cadre 6,5 à domicile pour 4,6 concédés par Técnico dehors.",
+          "reasoning": "Le volume est largement au-dessus de la ligne. Avec l'absence d'Ibarra (5+2), la finition peut varier, mais le nombre de tirs cadrés reste solide.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Técnico Universitario",
+          "pick": "Técnico Universitario — Moins de 4.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "72 % : le moteur attend 3,51 tirs cadrés pour Técnico, qui en cadre 3,4 à l'extérieur, contre 4,6 concédés par Mushuc.",
+          "reasoning": "La marge est plus mince que sur les autres marchés. La défense de Mushuc concède 4,6 tirs cadrés, et Técnico sera privé de Bocanegra (3+7).",
+          "probability": 72
+        }
+      ],
+      "lineupImpact": "Les compositions sont de la source FotMob, relues 51 minutes avant le coup d'envoi : elles sont probablement proches de l'officiel, sans certitude. Mushuc joue en 4-3-3 avec Pabón dans les buts (3 titularisations), car Formento (34 titularisations) est absent de la feuille de match. Peralta (22 titularisations) et Ibarra (5+2) manquent aussi. Il reste Minda, Zambrano, Dávila (2+5) et Angulo (4+2) pour produire des tirs. Técnico joue en 5-3-2 avec Usúcar, sans Bocanegra (3+7). Le onze s'appuie sur Castaño (4+3), Estupiñán (4+4), Delgado (6+3) et Anaya (6+0). Razzeto, gardien habituel, est remplaçant (Morales est titulaire). Le bloc bas à cinq défenseurs va dans le sens de peu de tirs et de corners pour Técnico. Des orages épars sont annoncés, mais ils sont sans effet net sur les marchés. L'arbitre est proche de la moyenne du championnat.",
+      "caveats": "Le classement est indisponible dans la fiche, mais les dossiers donnent les positions du Relegation Round (2e et 3e). Le changement d'entraîneur de Técnico (Usúcar depuis le 26/10) repose sur un échantillon de 4 matchs. Les marchés de buts sont volontairement exclus. Le bilan personnel sur ces deux équipes porte sur peu de matchs."
+    },
     "kickoffRuns": 1,
-    "updatedAt": "2026-11-30T19:25:00.675Z",
-    "createdAt": "2026-11-30T19:25:00.675Z"
+    "updatedAt": "2026-11-30T22:39:16.780Z",
+    "createdAt": "2026-11-30T19:39:18.980Z",
+    "postMatchReview": {
+      "summary": "Técnico Universitario a gagné 3-1 à Mushuc Runa. Mes avis sur les plafonds par équipe (tirs, tirs cadrés de Técnico, corners par équipe) ont tenu. Mes avis sur les totaux (corners, tirs, tirs cadrés) et sur les tirs cadrés de Mushuc ont été démentis. Técnico a été très efficace (3 buts sur 4 tirs cadrés, tous entre la 39e et la 50e). Mushuc n'a cadré qu'un tir.",
+      "whatWasRight": "Les plafonds par équipe ont tenu. Mushuc a tiré 13 fois, sous 21,5. Técnico a tiré 6 fois, sous 14,5, et cadré 4 fois, sous 4,5. Les corners par équipe sont restés sous les lignes (5 et 2). Ma nuance sur le 1N2 était justifiée : le favori Mushuc n'était pas net et il a perdu.",
+      "whatWasMissed": "J'ai surestimé le volume cumulé. Il y a eu 19 tirs contre 27,4 attendus, 7 corners contre 10,7 attendus, et 5 tirs cadrés dont un seul pour Mushuc. J'ai sous-estimé l'effet du score. Mené 0-3 dès la 50e, Mushuc a poussé sans cadrer, avec deux frappes sur la barre (57e et 87e). Técnico a défendu bas, ce qui a réduit son propre volume. Técnico a aussi été très efficace, avec 3 buts sur 4 tirs cadrés. Le 1-3 vient d'un but contre son camp de Morales à la 57e, compté pour Mushuc.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2, où Mushuc était légèrement favori (xG 1,23 contre 0,69). Il contredit aussi les totaux de volume, trop élevés pour les corners, les tirs et les tirs cadrés. Il confirme les plafonds par équipe sur les tirs de Mushuc et de Técnico, les tirs cadrés de Técnico et les corners par équipe.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Mushuc Runa gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Mushuc a perdu 1-3. Técnico a marqué à la 39e (Delgado), à la 47e (Anaya) et à la 50e (Delgado). Mushuc n'a cadré qu'une fois. Le but contre son camp de Morales (57e) n'a fait que réduire l'écart.",
+          "lesson": "Ma prudence face à un favori à 37 % s'est confirmée. Un favori à domicile avec un gardien remplaçant et un moteur proche de l'équilibre reste fragile. Il faut garder cette nuance."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Mushuc Runa & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Mushuc Runa",
+          "marketId": "teamGoals",
+          "pick": "Mushuc Runa — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Técnico Universitario",
+          "marketId": "teamGoals",
+          "pick": "Técnico Universitario — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": false,
+          "explanation": "Il y a eu 7 corners (5 pour Mushuc, 2 pour Técnico), sous la ligne de 7,5. Técnico, mené puis en contrôle, a peu attaqué. Mushuc a surtout centré et frappé sur coup franc.",
+          "lesson": "Ma confiance forte sur une ligne basse était excessive. Le total de corners dépend du scénario : quand l'équipe visiteuse prend l'avantage tôt et défend bas, ses corners s'effondrent. Je dois la modérer quand un des deux camps produit peu."
+        },
+        {
+          "market": "Corners — Mushuc Runa",
+          "marketId": "teamCorners",
+          "pick": "Mushuc Runa — Moins de 9.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": true,
+          "explanation": "Mushuc a obtenu 5 corners, très loin de 9,5.",
+          "lesson": "Les lignes hautes sur les corners d'une seule équipe se confirment. À garder."
+        },
+        {
+          "market": "Corners — Técnico Universitario",
+          "marketId": "teamCorners",
+          "pick": "Técnico Universitario — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Técnico n'a obtenu que 2 corners, avec 43 % de possession et 6 tirs. Cela confirme son profil discret à l'extérieur.",
+          "lesson": "Le profil de Técnico à l'extérieur (peu de volume) a bien tenu. À garder."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Il y a eu 19 tirs (13 + 6), sous 21,5. Mushuc est resté sous sa moyenne de 17,5 à domicile, et Técnico a fait 6 tirs, très en dessous de ses 11,4.",
+          "lesson": "Additionner le volume de Mushuc à domicile et la faiblesse défensive de Técnico a surestimé le total. Quand un camp marque tôt, l'autre baisse son volume. Il faut décoter les lignes de total quand l'une des équipes produit peu."
+        },
+        {
+          "market": "Tirs — Mushuc Runa",
+          "marketId": "teamShots",
+          "pick": "Mushuc Runa — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Mushuc a tiré 13 fois, sous 21,5, malgré 57 % de possession.",
+          "lesson": "Le plafond sur les tirs de Mushuc a tenu avec une grande marge. À garder."
+        },
+        {
+          "market": "Tirs — Técnico Universitario",
+          "marketId": "teamShots",
+          "pick": "Técnico Universitario — Moins de 14.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Técnico n'a tiré que 6 fois, très sous 14,5, avec un bloc bas après trois buts.",
+          "lesson": "Le plafond sur les tirs de Técnico a tenu, d'autant plus qu'il menait. À garder."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Il n'y a eu que 5 tirs cadrés (1 + 4), sous 5,5. Mushuc a beaucoup tiré sans cadrer, avec deux frappes sur la barre (57e, 87e).",
+          "lesson": "Le volume de tirs ne se traduit pas en tirs cadrés quand une équipe force. Le total de cadrés est sensible à la précision, donc à surveiller avec un attaquant clé absent."
+        },
+        {
+          "market": "Tirs cadrés — Mushuc Runa",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Mushuc Runa — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Mushuc n'a cadré qu'un tir sur 13. Une frappe de Perea sur coup franc (57e) et une tête de Bazán (87e) ont touché la barre.",
+          "lesson": "Ma confiance venait de la moyenne de 6,5 cadrés à domicile. Avec Formento, Peralta et Ibarra absents, la qualité de finition a baissé. Il faut décoter ce marché quand des titulaires offensifs manquent."
+        },
+        {
+          "market": "Tirs cadrés — Técnico Universitario",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Técnico Universitario — Moins de 4.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Técnico a cadré 4 fois, sous 4,5, et a marqué trois fois sur ces tirs. La marge était mince, comme je l'avais dit.",
+          "lesson": "J'avais bien signalé la marge mince. Le plafond a tenu de justesse, ce qui valide la prudence de la confiance moyenne."
+        }
+      ],
+      "caveats": "Un seul match. Le scénario (trois buts en 11 minutes, puis Mushuc qui force) pèse beaucoup sur les volumes. Les xG du match ne sont pas fournis. Les stats ne détaillent pas la précision des tirs de Mushuc.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": true,
+        "faits": 22,
+        "commentaire": 5
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7144,
+        "cache_read_input_tokens": 9579,
+        "output_tokens": 5715,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7144,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2486,
+            "cache_read_input_tokens": 7491,
+            "cache_creation_input_tokens": 1741,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1741
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0876498,
+      "createdAt": "2026-11-30T22:39:16.779Z"
+    }
   }
 ]
