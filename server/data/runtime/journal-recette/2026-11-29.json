@@ -4,12 +4,13 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 490,
+    "minutesObservees": 670,
     "minutesDeVeille": 388,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 53,
-    "toursReussis": 53
+    "tours": 71,
+    "toursReussis": 71,
+    "minutesNonObservees": 382
   },
   "serveur": {
     "demarrages": [],
@@ -45,9 +46,9 @@
     ]
   },
   "passes": {
-    "total": 5,
+    "total": 6,
     "ok": 2,
-    "partielles": 3,
+    "partielles": 4,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [
@@ -141,6 +142,21 @@
             "resume": "Feu rouge : 35 contrôles en 8,7 s sur 1 774 rencontres des 30 derniers jours (le serveur jamais tenu plus de 377 ms d'affilée) — rouge : buteurs et score, classement officiel — orange : score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, autres zéros « non relevé"
           }
         ]
+      },
+      {
+        "id": "2026-11-29T22:09:42.552Z",
+        "raison": "périodique",
+        "debut": "2026-11-29T22:09:42.552Z",
+        "fin": "2026-11-29T22:11:17.782Z",
+        "dureeS": 95,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3 s sur 1 796 rencontres des 30 derniers jours (le serveur jamais tenu plus de 320 ms d'affilée) — rouge : buteurs et score — orange : score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « non relevé »"
+          }
+        ]
       }
     ]
   },
@@ -156,16 +172,16 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-11-29T19:09:33.696Z",
+    "releves": "2026-11-29T22:11:14.691Z",
     "pire": "rouge",
     "rouges": [
-      "buteurs-score",
-      "classement-officiel"
+      "buteurs-score"
     ],
     "oranges": [
       "score-calendrier",
       "club-deux-fois",
       "mauvaise-competition",
+      "classement-officiel",
       "zeros-non-releves",
       "hors-reperes-buts",
       "hors-reperes-statistiques"
@@ -184,10 +200,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 133,
-    "ok": 131,
+    "appels": 152,
+    "ok": 150,
     "echecs": 2,
-    "tokens": 2588804
+    "tokens": 2974799
   },
   "direct": {
     "suspensions": 0,
@@ -506,6 +522,39 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-11-29|etape-en-alerte|controleQuotidien|22:11:17",
+      "le": "2026-11-29T22:11:17.782Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3 s sur 1 796 rencontres des 30 derniers jours (le serveur jamais tenu plus de 320 ms d'affilée) — rouge : buteurs et score — orange : score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « non relevé »",
+      "details": {
+        "passe": "2026-11-29T22:09:42.552Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Buteurs et score : un constat non reconnu",
+      "rodage": true
+    },
+    {
+      "id": "2026-11-29|controle-couleur|classement-officiel|22:19:16",
+      "le": "2026-11-29T22:19:16.411Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "classement-officiel",
+      "texte": "Contrôle « Classement officiel » : rouge → orange.",
+      "details": {
+        "de": "rouge",
+        "vers": "orange",
+        "constat": "20 constats, dont : Maccabi Netanya · classement officiel — Maccabi Netanya : bilan différent à matchs égaux — officiel 10 J 4V 4N 2D 16-8, magasin 10 J 3V 5N 2D 14-9 : un score faux ? ; 16 clubs comptent au classement officiel un match en cours ou pas encore enregistré (une information, rien à corriger) — par exemple : Athletico Paranaense · classement officiel — Athletico Paranaense : 37 matchs joués au classement officiel, 36 au magasin — match en cours ou pas encore enregistré (Mirassol – Athletico Paranaense du 29/11/2026) : une information, l’écart se referme quand le match est au magasin."
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
     }
   ],
   "vus": {
@@ -576,7 +625,8 @@
       "2026-11-29T02:26:38.975Z",
       "2026-11-29T08:14:38.222Z",
       "2026-11-29T15:49:16.398Z",
-      "2026-11-29T19:02:50.582Z"
+      "2026-11-29T19:02:50.582Z",
+      "2026-11-29T22:09:42.552Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
@@ -598,7 +648,7 @@
       "rencontres-sans-identifiant": "vert",
       "chiffres-equipe": "vert",
       "chiffres-joueurs": "vert",
-      "classement-officiel": "rouge",
+      "classement-officiel": "orange",
       "jaunes-non-releves": "vert",
       "corners-non-releves": "vert",
       "tirs-non-releves": "vert",
