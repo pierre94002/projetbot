@@ -1,0 +1,2809 @@
+[
+  {
+    "matchId": "cal-2026-12-04-aurora-independiente-petrolero",
+    "homeName": "Aurora",
+    "awayName": "Independiente Petrolero",
+    "league": "Primera División - Bolivia",
+    "commenceTime": "2026-12-04T00:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Aurora vs Independiente Petrolero",
+      "expectedGoals": {
+        "home": 1.784,
+        "away": 1.383,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.51,
+        "draw": 5.11,
+        "away": 7
+      },
+      "market": {
+        "odds1": 1.45,
+        "oddsDraw": 4.33,
+        "odds2": 5.75
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 6.55,
+          "away": 2.66,
+          "total": 9.2
+        },
+        "shots": {
+          "home": 20.35,
+          "away": 12.24,
+          "total": 32.59
+        },
+        "shotsOnTarget": {
+          "home": 7.04,
+          "away": 4.19,
+          "total": 11.23
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Aurora gagne",
+          "predictedOdds": 1.51,
+          "probability": 66,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.58,
+          "probability": 63,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Aurora & Plus de 1.5 buts",
+          "predictedOdds": 1.77,
+          "probability": 56,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Aurora",
+          "predictedOutcome": "over",
+          "predictedLabel": "Aurora — Plus de 0.5 buts",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Independiente Petrolero",
+          "predictedOutcome": "over",
+          "predictedLabel": "Independiente Petrolero — Plus de 0.5 buts",
+          "predictedOdds": 1.33,
+          "probability": 75,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 3.5,
+            "side": "over"
+          },
+          "market": "Corners — Aurora",
+          "predictedOutcome": "over",
+          "predictedLabel": "Aurora — Plus de 3.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Corners — Independiente Petrolero",
+          "predictedOutcome": "under",
+          "predictedLabel": "Independiente Petrolero — Moins de 3.5 corners",
+          "predictedOdds": 1.4,
+          "probability": 71,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 26.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 26.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 26.5,
+            "side": "under"
+          },
+          "market": "Tirs — Aurora",
+          "predictedOutcome": "under",
+          "predictedLabel": "Aurora — Moins de 26.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 16.5,
+            "side": "under"
+          },
+          "market": "Tirs — Independiente Petrolero",
+          "predictedOutcome": "under",
+          "predictedLabel": "Independiente Petrolero — Moins de 16.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 14.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Aurora",
+          "predictedOutcome": "under",
+          "predictedLabel": "Aurora — Moins de 9.5 tirs cadrés",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Independiente Petrolero",
+          "predictedOutcome": "over",
+          "predictedLabel": "Independiente Petrolero — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5772,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 3158,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5772,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3158,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 5772,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5772
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.055566000000000004,
+    "analysedAt": "2026-12-02T02:03:19.340Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 400,
+      "tokens": 1248,
+      "lecons": [],
+      "dossiersDu": "2026-12-01T19:25:30.360Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-49720",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-958325",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Primera División - Bolivia",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Aurora",
+        "teamId": "fotmob-49720",
+        "formation": "4-2-3-1",
+        "coach": "Enrique Díaz",
+        "statsSince": "2026-01-01",
+        "teamMatches": 27,
+        "startXI": [
+          {
+            "id": "fotmob-188477",
+            "name": "Julián Velázquez",
+            "number": 22,
+            "position": "Defender",
+            "age": 36,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 18,
+              "starts": 17,
+              "minutes": 1499,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-201800",
+            "name": "Jair Torrico",
+            "number": 70,
+            "position": "Defender",
+            "age": 40,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 26,
+              "starts": 26,
+              "minutes": 2243,
+              "goals": 2,
+              "assists": 7,
+              "xg": null,
+              "rating": 7.38
+            }
+          },
+          {
+            "id": "fotmob-214455",
+            "name": "Rodrigo Ramallo",
+            "number": 10,
+            "position": "Forward",
+            "age": 36,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 23,
+              "starts": 21,
+              "minutes": 1800,
+              "goals": 7,
+              "assists": 6,
+              "xg": null,
+              "rating": 7.58
+            }
+          },
+          {
+            "id": "fotmob-683969",
+            "name": "Erwin Sánchez",
+            "number": 19,
+            "position": "Midfielder",
+            "age": 34,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 25,
+              "starts": 24,
+              "minutes": 2051,
+              "goals": 3,
+              "assists": 3,
+              "xg": null,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-832397",
+            "name": "Rubén Cordano",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": 28,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 25,
+              "starts": 25,
+              "minutes": 2245,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-840183",
+            "name": "Henry Vaca",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 16,
+              "starts": 6,
+              "minutes": 746,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-851851",
+            "name": "Héctor Sánchez",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 7,
+              "minutes": 675,
+              "goals": 1,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.52
+            }
+          },
+          {
+            "id": "fotmob-1305063",
+            "name": "Alfredo Amarilla",
+            "number": 5,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "PAR",
+            "countryName": "Paraguay",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 23,
+              "starts": 21,
+              "minutes": 1737,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.06
+            }
+          },
+          {
+            "id": "fotmob-1353357",
+            "name": "Miyel Ortiz",
+            "number": 21,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 22,
+              "starts": 21,
+              "minutes": 1883,
+              "goals": 3,
+              "assists": 4,
+              "xg": null,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-1648050",
+            "name": "Leonardo Viviani",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 27,
+              "starts": 26,
+              "minutes": 2346,
+              "goals": 6,
+              "assists": 4,
+              "xg": null,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-1710545",
+            "name": "Leandro Barro",
+            "number": 16,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 25,
+              "starts": 18,
+              "minutes": 1644,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.65
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-71249",
+            "name": "Iván Huayhuata",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 37,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 19,
+              "starts": 13,
+              "minutes": 1005,
+              "goals": 2,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-425785",
+            "name": "Michael Rangel",
+            "number": 9,
+            "position": "Forward",
+            "age": 35,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "stats": {
+              "apps": 24,
+              "starts": 19,
+              "minutes": 1431,
+              "goals": 6,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-510382",
+            "name": "Óscar Vaca",
+            "number": 28,
+            "position": "Defender",
+            "age": 38,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 19,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": null,
+            "name": "José Pierola",
+            "number": 93,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": "fotmob-1613168",
+            "name": "Adrián Pacheco",
+            "number": 20,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 69,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.05
+            }
+          },
+          {
+            "id": "fotmob-1695284",
+            "name": "Ariel Flores",
+            "number": 27,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 6,
+              "starts": 1,
+              "minutes": 140,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.16
+            }
+          },
+          {
+            "id": "fotmob-1785967",
+            "name": "Alan Terrazas",
+            "number": 69,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 25,
+              "starts": 16,
+              "minutes": 1543,
+              "goals": 5,
+              "assists": 2,
+              "xg": null,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-1792572",
+            "name": "Cristhian Abastoflor",
+            "number": 51,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1792579",
+            "name": "Joel Terrázas",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 22,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 181,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-1857201",
+            "name": "Santiago Carrasco",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1909710",
+            "name": "David Villca",
+            "number": 26,
+            "position": "Forward",
+            "age": 17,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 22,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.89
+            }
+          },
+          {
+            "id": "fotmob-1909711",
+            "name": "Alvaro Rios Mallcu",
+            "number": 25,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-425785",
+            "age": 35,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "name": "Michael Rangel",
+            "position": "Midfielder",
+            "starts": 19,
+            "goals": 6,
+            "assists": 1,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1016306",
+            "age": 33,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "name": "René Barbosa",
+            "position": "Defender",
+            "starts": 19,
+            "goals": 1,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1785967",
+            "age": 27,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "name": "Alan Terrazas",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 5,
+            "assists": 2,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1625913",
+            "age": 20,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "name": "Sebastián Altamirano",
+            "position": "Defender",
+            "starts": 15,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Primera División - Bolivia",
+          "home": "Aurora",
+          "away": "The Strongest",
+          "homeGoals": 2,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Independiente Petrolero",
+        "teamId": "fotmob-958325",
+        "formation": "4-2-3-1",
+        "coach": "Richard Torrico",
+        "statsSince": "2026-01-01",
+        "teamMatches": 34,
+        "startXI": [
+          {
+            "id": "fotmob-186397",
+            "name": "Rudy Cardozo",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 36,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 32,
+              "starts": 28,
+              "minutes": 2105,
+              "goals": 1,
+              "assists": 2,
+              "xg": null,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-287517",
+            "name": "Cristian Urdininea",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 33,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 840,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-601756",
+            "name": "Alan Mercado",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 33,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 25,
+              "starts": 9,
+              "minutes": 1117,
+              "goals": 6,
+              "assists": 2,
+              "xg": null,
+              "rating": 6.6
+            }
+          },
+          {
+            "id": null,
+            "name": "Roni Santos",
+            "number": 50,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": null
+          },
+          {
+            "id": "fotmob-1291023",
+            "name": "Jhohan Gutiérrez",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 30,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 26,
+              "starts": 26,
+              "minutes": 2328,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1639717",
+            "name": "Gustavo Mendoza",
+            "number": 34,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 23,
+              "starts": 20,
+              "minutes": 1816,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.57
+            }
+          },
+          {
+            "id": "fotmob-1647022",
+            "name": "Lázaro Crescencio",
+            "number": 3,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 17,
+              "starts": 16,
+              "minutes": 1485,
+              "goals": 1,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-1785802",
+            "name": "Jefferson Ferreira",
+            "number": 99,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 14,
+              "starts": 5,
+              "minutes": 579,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1792565",
+            "name": "David Morales",
+            "number": 68,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 4,
+              "starts": 1,
+              "minutes": 212,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1792702",
+            "name": "Lucas Sánchez",
+            "number": 26,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 14,
+              "starts": 9,
+              "minutes": 750,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-1945977",
+            "name": "Gean",
+            "number": 9,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 9,
+              "minutes": 673,
+              "goals": 1,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.54
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-452726",
+            "name": "Willie",
+            "number": 93,
+            "position": "Midfielder",
+            "age": 33,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 34,
+              "starts": 27,
+              "minutes": 2529,
+              "goals": 14,
+              "assists": 2,
+              "xg": null,
+              "rating": 7.36
+            }
+          },
+          {
+            "id": "fotmob-493800",
+            "name": "Gilbert Álvarez",
+            "number": 91,
+            "position": "Forward",
+            "age": 34,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 18,
+              "starts": 13,
+              "minutes": 1049,
+              "goals": 3,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-941195",
+            "name": "Wilfredo Soleto",
+            "number": 28,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 9,
+              "starts": 6,
+              "minutes": 582,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.09
+            }
+          },
+          {
+            "id": "fotmob-1031885",
+            "name": "Daniel Rojas",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 31,
+              "starts": 26,
+              "minutes": 2403,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-1248641",
+            "name": "Luis Rodríguez",
+            "number": 4,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 201,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1741345",
+            "name": "Jhunior Vera",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": 23,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 9,
+              "starts": 8,
+              "minutes": 732,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-1787568",
+            "name": "José Gutiérrez",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "USA",
+            "countryName": "USA",
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 2,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1792555",
+            "name": "Rodrigo Zamora",
+            "number": 77,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 552,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.52
+            }
+          },
+          {
+            "id": "fotmob-1792559",
+            "name": "Kelvin Taborga",
+            "number": 38,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1792626",
+            "name": "Joshua Montaño",
+            "number": 30,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 10,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.02
+            }
+          },
+          {
+            "id": "fotmob-1909706",
+            "name": "Luis Palma",
+            "number": 5,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "PAR",
+            "countryName": "Paraguay",
+            "stats": {
+              "apps": 22,
+              "starts": 19,
+              "minutes": 1639,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-2454191",
+            "name": "José Soria",
+            "number": 88,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-452726",
+            "age": 33,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "name": "Willie",
+            "position": "Midfielder",
+            "starts": 27,
+            "goals": 14,
+            "assists": 2,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1031885",
+            "age": 26,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "name": "Daniel Rojas",
+            "position": "Midfielder",
+            "starts": 26,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-420913",
+            "age": 36,
+            "countryCode": "BOL",
+            "countryName": "Bolivia",
+            "name": "Saúl Torres",
+            "position": "Midfielder",
+            "starts": 22,
+            "goals": 0,
+            "assists": 5,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-200321",
+            "age": 37,
+            "countryCode": "PAR",
+            "countryName": "Paraguay",
+            "name": "Gustavo Cristaldo",
+            "position": "Midfielder",
+            "starts": 21,
+            "goals": 2,
+            "assists": 3,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1909706",
+            "age": 32,
+            "countryCode": "PAR",
+            "countryName": "Paraguay",
+            "name": "Luis Palma",
+            "position": "Defender",
+            "starts": 19,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Primera División - Bolivia",
+          "home": "Independiente Petrolero",
+          "away": "CDT Real Oruro",
+          "homeGoals": 4,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Aurora (6e, 42 pts) est invaincu depuis 5 matchs, a marqué dans chacun et reste invaincu à domicile en championnat depuis 6 matchs (5 matchs à domicile : 1,8 but marqué, 0,8 encaissé, 21,4 tirs). Independiente Petrolero (9e, 34 pts) est sans victoire à l'extérieur depuis 6 matchs en championnat, avec 0,8 but marqué et 1,6 encaissé en déplacement, mais sort d'un 4-1 à domicile sous son nouvel entraîneur Richard Torrico. Les compositions sont celles des derniers matchs : onze probable seulement, non officiel.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Aurora est plus solide et plus régulier que son adversaire, qui reste fragile loin de chez lui.",
+          "evidence": "Aurora : V V N N V sur les 5 derniers. Petrolero : V N D N V, dont 0 victoire sur ses 3 derniers déplacements du relevé."
+        },
+        {
+          "factor": "statistiques à domicile / extérieur",
+          "observation": "Aurora domine le volume à domicile. Petrolero concède beaucoup de tirs et de corners en déplacement.",
+          "evidence": "Aurora à domicile : 21,4 tirs, 7 corners. Petrolero à l'extérieur : 11,6 tirs produits, 22,8 concédés, 8,8 corners concédés."
+        },
+        {
+          "factor": "classement",
+          "observation": "Aurora est mieux classé, avec un avantage à domicile.",
+          "evidence": "6e, 42 pts, à domicile 6-6-1, contre 9e, 34 pts, à l'extérieur 3-5-5."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Le onze d'Aurora est proche de son onze type. Petrolero a plusieurs cadres sur le banc ou hors feuille de match lors de son dernier match.",
+          "evidence": "Aurora : Rangel 7+6 titulaire. Petrolero : Willie 14+2 remplaçant, Saúl Torres 0+5 et Cristaldo 2+3 absents de la feuille."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Aurora est favori à domicile et domine en volume. La nuance vient des tirs et des tirs cadrés, car les moyennes récentes d'Aurora sont inférieures aux attentes du moteur.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Aurora (4-2-3-1, Enrique Díaz) a ses buteurs Rodrigo Ramallo (7+6) et Leonardo Viviani (6+4) dans le onze, avec Rangel (6+1) et Terrazas (5+2) en relais. Les défenseurs Barbosa et Altamirano étaient hors feuille. Petrolero (4-2-3-1, Richard Torrico) alignait un onze remanié : Willie (14+2), son meilleur contributeur, était remplaçant, Saúl Torres et Cristaldo hors feuille. Aucun absent n'est annoncé par FotMob pour ce match.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Aurora gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "66 % : Aurora est invaincu à domicile depuis 6 matchs (1,8 but marqué, 0,8 encaissé) et Petrolero n'a pas gagné à l'extérieur depuis 6 matchs.",
+          "reasoning": "Le contexte confirme le favori. Un nul reste possible : Aurora a fait 6 nuls en 13 matchs à domicile. Le bilan du moteur sur ce marché est modeste (1069/2030).",
+          "probability": 66
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 9,2 corners, Aurora en obtient 7 à domicile et Petrolero en concède 8,8 à l'extérieur.",
+          "reasoning": "Les moyennes concordent nettement, et la moyenne du championnat est de 9,6 corners par match.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Aurora",
+          "pick": "Aurora — Plus de 3.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : Aurora attend 6,55 corners, avec 7 de moyenne à domicile, face à une équipe qui en concède 8,8 à l'extérieur.",
+          "reasoning": "La marge est large au-dessus de 3,5 et le style de possession d'Aurora joue en ce sens.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Independiente Petrolero",
+          "pick": "Independiente Petrolero — Moins de 3.5 corners",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "71 % : Petrolero attend 2,66 corners et en produit 3,4 à l'extérieur (3,2 sur 10 matchs), contre 3,6 concédés par Aurora à domicile.",
+          "reasoning": "Les moyennes sont proches du seuil de 3,5, donc le pronostic est moins sûr qu'il n'y paraît. Une série à 4 corners ou plus est possible.",
+          "probability": 71
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 26.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 32,6 tirs. Aurora en tire 21,4 à domicile et Petrolero en concède 22,8 à l'extérieur.",
+          "reasoning": "Les matchs d'Aurora à domicile donnent beaucoup de tirs (21,4 produits, 13 concédés). Le total dépasse donc facilement le seuil.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Aurora",
+          "pick": "Aurora — Moins de 26.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Aurora attend 20,35 tirs, avec 21,4 à domicile et 17,6 sur 10 matchs, bien sous 26,5.",
+          "reasoning": "Atteindre 27 tirs serait très au-dessus de ses moyennes. Le pronostic est cohérent.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Independiente Petrolero",
+          "pick": "Independiente Petrolero — Moins de 16.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Petrolero attend 12,2 tirs, avec 11,6 en déplacement et 12,8 sur 10 matchs.",
+          "reasoning": "Sa production est faible, et son meilleur passeur et buteur, Willie, était remplaçant lors du dernier match.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 14.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 11,2 tirs cadrés, avec 7,4 pour Aurora à domicile et 3,4 pour Petrolero à l'extérieur.",
+          "reasoning": "La somme des moyennes (environ 11) laisse une marge confortable sous 14,5.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Aurora",
+          "pick": "Aurora — Moins de 9.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Aurora attend 7,04 tirs cadrés, avec 7,4 à domicile et 5,8 sur 10 matchs.",
+          "reasoning": "Dépasser 9 tirs cadrés demanderait un match nettement au-dessus de ses moyennes, mais Petrolero en concède 7,6 à l'extérieur.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs cadrés — Independiente Petrolero",
+          "pick": "Independiente Petrolero — Plus de 2.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "76 % : Petrolero attend 4,19 tirs cadrés, mais n'en produit que 3,4 à l'extérieur et 4 sur 10 matchs, contre 5,4 concédés par Aurora à domicile.",
+          "reasoning": "La moyenne est au-dessus du seuil, mais son attaque est peu productive en déplacement (0,8 but par match). Le risque d'un match à 2 tirs cadrés ou moins n'est pas négligeable.",
+          "probability": 76
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin (dernier match aligné) et non du match. Les xG ne sont pas relevés. Petrolero a un nouvel entraîneur depuis le 21/11 (2 matchs seulement), donc l'échantillon est réduit. Les marchés de buts ne sont pas commentés : le moteur les a retirés."
+    },
+    "updatedAt": "2026-12-02T02:03:19.340Z",
+    "createdAt": "2026-12-02T02:03:19.340Z"
+  },
+  {
+    "matchId": "cal-2026-12-04-monterrey-chivas",
+    "homeName": "Monterrey",
+    "awayName": "Chivas",
+    "league": "Liga MX",
+    "commenceTime": "2026-12-04T03:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Monterrey vs Chivas",
+      "expectedGoals": {
+        "home": 1.023,
+        "away": 1.139,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.42,
+        "draw": 3.55,
+        "away": 3.27
+      },
+      "market": {
+        "odds1": 2.27,
+        "oddsDraw": 3.3,
+        "odds2": 3.08
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 6.16,
+          "away": 5.09,
+          "total": 11.25
+        },
+        "shots": {
+          "home": 12.6,
+          "away": 12.33,
+          "total": 24.93
+        },
+        "shotsOnTarget": {
+          "home": 4.9,
+          "away": 4.73,
+          "total": 9.62
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Monterrey gagne",
+          "predictedOdds": 2.42,
+          "probability": 41,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.8,
+          "probability": 56,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 3.5,
+            "key": "homeUnder"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeUnder",
+          "predictedLabel": "Monterrey & Moins de 3.5 buts",
+          "predictedOdds": 2.96,
+          "probability": 34,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Monterrey",
+          "predictedOutcome": "under",
+          "predictedLabel": "Monterrey — Moins de 1.5 buts",
+          "predictedOdds": 1.37,
+          "probability": 73,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Chivas",
+          "predictedOutcome": "under",
+          "predictedLabel": "Chivas — Moins de 1.5 buts",
+          "predictedOdds": 1.46,
+          "probability": 68,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 14.5 corners",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 3.5,
+            "side": "over"
+          },
+          "market": "Corners — Monterrey",
+          "predictedOutcome": "over",
+          "predictedLabel": "Monterrey — Plus de 3.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Chivas",
+          "predictedOutcome": "over",
+          "predictedLabel": "Chivas — Plus de 2.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 30.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 30.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Monterrey",
+          "predictedOutcome": "over",
+          "predictedLabel": "Monterrey — Plus de 8.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 16.5,
+            "side": "under"
+          },
+          "market": "Tirs — Chivas",
+          "predictedOutcome": "under",
+          "predictedLabel": "Chivas — Moins de 16.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Monterrey",
+          "predictedOutcome": "under",
+          "predictedLabel": "Monterrey — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Chivas",
+          "predictedOutcome": "over",
+          "predictedLabel": "Chivas — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 11583,
+      "cache_read_input_tokens": 10173,
+      "output_tokens": 7023,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11583,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2706,
+          "cache_read_input_tokens": 10173,
+          "cache_creation_input_tokens": 1410,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1410
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.1186046,
+    "analysedAt": "2026-12-02T05:23:25.888Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 392,
+      "tokens": 1183,
+      "lecons": [],
+      "dossiersDu": "2026-12-02T02:16:41.469Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-7849",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-7807",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Liga MX",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Monterrey",
+        "teamId": "fotmob-7849",
+        "formation": "4-2-3-1",
+        "coach": "Matías Almeyda",
+        "statsSince": "2026-07-01",
+        "teamMatches": 25,
+        "startXI": [
+          {
+            "id": "fotmob-210956",
+            "name": "Jesús Corona",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 22,
+              "starts": 19,
+              "minutes": 1486,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.49,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-316771",
+            "name": "Óliver Torres",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 23,
+              "starts": 18,
+              "minutes": 1650,
+              "goals": 0,
+              "assists": 6,
+              "xg": 0.35,
+              "rating": 7.17
+            }
+          },
+          {
+            "id": "fotmob-357080",
+            "name": "Lucas Ocampos",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 23,
+              "starts": 21,
+              "minutes": 1828,
+              "goals": 8,
+              "assists": 6,
+              "xg": 6.57,
+              "rating": 7.57
+            }
+          },
+          {
+            "id": "fotmob-514295",
+            "name": "Luis Cárdenas",
+            "number": 22,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-559986",
+            "name": "Orbelín Pineda",
+            "number": 25,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 21,
+              "starts": 19,
+              "minutes": 1572,
+              "goals": 3,
+              "assists": 3,
+              "xg": 1.55,
+              "rating": 7.28
+            }
+          },
+          {
+            "id": "fotmob-564610",
+            "name": "Jorge Rodríguez",
+            "number": 30,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 16,
+              "starts": 8,
+              "minutes": 849,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.11,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-797924",
+            "name": "Gerardo Arteaga",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 22,
+              "starts": 20,
+              "minutes": 1800,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.83,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-868061",
+            "name": "Roberto de la Rosa",
+            "number": 27,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 413,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.23,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-988833",
+            "name": "Luca Orellano",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 23,
+              "starts": 11,
+              "minutes": 1099,
+              "goals": 4,
+              "assists": 0,
+              "xg": 2.44,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1110661",
+            "name": "Fidel Ambríz",
+            "number": 5,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 20,
+              "starts": 7,
+              "minutes": 777,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.05,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1128493",
+            "name": "Víctor Guzmán",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1796,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.34,
+              "rating": 7.2
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-206767",
+            "name": "Stefan Medina",
+            "number": 33,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 360,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.23
+            }
+          },
+          {
+            "id": "fotmob-409152",
+            "name": "Uroš Djurdjevic",
+            "number": 32,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 169,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.11,
+              "rating": 6.11
+            }
+          },
+          {
+            "id": "fotmob-431992",
+            "name": "Carlos Salcedo",
+            "number": 13,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1157,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.35,
+              "rating": 6.42
+            }
+          },
+          {
+            "id": "fotmob-766849",
+            "name": "Luis Reyes",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 192,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1173458",
+            "name": "César Ramos",
+            "number": 31,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1203562",
+            "name": "Alonso Aceves",
+            "number": 19,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 8,
+              "minutes": 701,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.26,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-1513010",
+            "name": "Iker Fimbres",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 2,
+              "minutes": 280,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-1572849",
+            "name": "César Garza",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 766,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.11,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-1888864",
+            "name": "Omar Gálvez",
+            "number": 200,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 112,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.22,
+              "rating": 6.09
+            }
+          },
+          {
+            "id": "fotmob-2387991",
+            "name": "Paxon Ruffin",
+            "number": 244,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 31,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 5.97
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-743534",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Diego Rossi",
+            "position": "Midfielder",
+            "starts": 19,
+            "goals": 8,
+            "assists": 4,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-737974",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Hugo Cuypers",
+            "position": "Forward",
+            "starts": 19,
+            "goals": 9,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-659597",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Ricardo Chávez",
+            "position": "Defender",
+            "starts": 19,
+            "goals": 0,
+            "assists": 3,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-431992",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Carlos Salcedo",
+            "position": "Defender",
+            "starts": 15,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-184662",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Esteban Andrada",
+            "position": "Goalkeeper",
+            "starts": 13,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Liga MX",
+          "home": "CF América",
+          "away": "Monterrey",
+          "homeGoals": 0,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Chivas",
+        "teamId": "fotmob-7807",
+        "formation": "3-4-1-2",
+        "coach": "Gabriel Milito",
+        "statsSince": "2026-07-01",
+        "teamMatches": 22,
+        "startXI": [
+          {
+            "id": "fotmob-215428",
+            "name": "Ángel Sepúlveda",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 15,
+              "starts": 7,
+              "minutes": 642,
+              "goals": 2,
+              "assists": 2,
+              "xg": 2.45,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-430764",
+            "name": "Rubén González",
+            "number": 28,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.375,
+            "stats": {
+              "apps": 22,
+              "starts": 21,
+              "minutes": 1762,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.27,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-610473",
+            "name": "Omar Govea",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.625,
+            "stats": {
+              "apps": 17,
+              "starts": 16,
+              "minutes": 1301,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.55,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-693676",
+            "name": "Ricardo Marín",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 22,
+              "starts": 12,
+              "minutes": 1163,
+              "goals": 7,
+              "assists": 2,
+              "xg": 5.69,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-720737",
+            "name": "Roberto Alvarado",
+            "number": 25,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.875,
+            "stats": {
+              "apps": 21,
+              "starts": 21,
+              "minutes": 1822,
+              "goals": 6,
+              "assists": 1,
+              "xg": 3.57,
+              "rating": 7.78
+            }
+          },
+          {
+            "id": "fotmob-921174",
+            "name": "Luis Romo",
+            "number": 7,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.21,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1401,
+              "goals": 1,
+              "assists": 3,
+              "xg": 0.28,
+              "rating": 7.56
+            }
+          },
+          {
+            "id": "fotmob-1112940",
+            "name": "Bryan González",
+            "number": 5,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 13,
+              "minutes": 1123,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.58,
+              "rating": 7.1
+            }
+          },
+          {
+            "id": "fotmob-1169763",
+            "name": "Diego Campillo",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.5,
+            "stats": {
+              "apps": 21,
+              "starts": 19,
+              "minutes": 1654,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.18,
+              "rating": 7.19
+            }
+          },
+          {
+            "id": "fotmob-1227878",
+            "name": "Raúl Rangel",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1800,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.22
+            }
+          },
+          {
+            "id": "fotmob-1251789",
+            "name": "Daniel Aguirre",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.79,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1449,
+              "goals": 0,
+              "assists": 1,
+              "xg": 2.29,
+              "rating": 7.19
+            }
+          },
+          {
+            "id": "fotmob-1786010",
+            "name": "Santiago Sandoval",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 13,
+              "minutes": 1119,
+              "goals": 6,
+              "assists": 3,
+              "xg": 3.55,
+              "rating": 7.46
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-522580",
+            "name": "Óscar Whalley",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-927365",
+            "name": "Efraín Álvarez",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 19,
+              "starts": 9,
+              "minutes": 894,
+              "goals": 2,
+              "assists": 3,
+              "xg": 0.8,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-942980",
+            "name": "Richard Ledezma",
+            "number": 37,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 21,
+              "starts": 14,
+              "minutes": 1160,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.46,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-951049",
+            "name": "Kevin Castañeda",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 2,
+              "minutes": 345,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.54,
+              "rating": 6.26
+            }
+          },
+          {
+            "id": "fotmob-1170238",
+            "name": "Brian Gutiérrez",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 7,
+              "minutes": 825,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.38,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1184671",
+            "name": "José Castillo Pérez",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 415,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1222037",
+            "name": "Luis Gabriel Rey",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 6,
+              "minutes": 673,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.35,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1288840",
+            "name": "Jesús Hernández",
+            "number": 57,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 53,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.52,
+              "rating": 6.21
+            }
+          },
+          {
+            "id": "fotmob-1333094",
+            "name": "Miguel Gómez",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 361,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-1603101",
+            "name": "Hugo Camberos",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 559,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.13,
+              "rating": 7.01
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-942980",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Richard Ledezma",
+            "position": "Midfielder",
+            "starts": 14,
+            "goals": 1,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-30",
+          "league": "Liga MX",
+          "home": "Chivas",
+          "away": "Pachuca",
+          "homeGoals": 4,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Monterrey (9e, Almeyda depuis le 08/11) est invaincu sur 4 matchs et n'a pas encaissé sur cette série, dont un 2-0 chez América. Chivas (6e, Milito) vient de battre Pachuca 4-1 et a marqué lors de ses 9 derniers matchs. Chivas produit plus de tirs (15,4 contre 12,1) et a plus la balle (58 %). Les compositions sont des onzes probables tirés des derniers matchs. Monterrey y est privé de Rossi, Cuypers, Chávez et Andrada, absents de la dernière feuille de match.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Les deux équipes sont en bonne dynamique.",
+          "evidence": "Monterrey : V N V V D sur ses 5 derniers matchs. Chivas : V D V N V."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Chivas produit plus de tirs ; Monterrey est plus équilibré.",
+          "evidence": "Tirs sur 10 matchs : Chivas 15,4 / 10,8, Monterrey 12,1 / 12. Tirs cadrés : Chivas 5,5, Monterrey 4,4."
+        },
+        {
+          "factor": "absences",
+          "observation": "Plusieurs cadres de Monterrey manquaient à la dernière feuille de match, Chivas est quasi complet.",
+          "evidence": "Absents de la dernière feuille de Monterrey : Cuypers (9+1), Rossi (8+4), Andrada (G, 13 titularisations)."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur sur les corners et les tirs. Sur le résultat, il nuance : l'avantage de Monterrey est mince, car Chivas produit davantage et le classement est vide.",
+      "caveats": "Le classement affiche 0 match joué pour toutes les équipes, il n'est donc pas exploitable. Les compositions viennent du magasin (derniers onzes alignés), pas de ce match. Le moteur ne propose pas de mise (PASS, trop peu de bookmakers). Les marchés de buts sont retirés, je ne les commente pas. Historique d'entraîneur limité pour Monterrey (5 matchs avec Almeyda).",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Monterrey (4-2-3-1) s'appuie sur Ocampos (8+6) mais sans Cuypers ni Rossi, ses deux principaux buteurs, absents de la dernière feuille, ce qui pèse sur les tirs cadrés. Chivas (3-4-1-2) aligne Marín (7+2), Alvarado (6+1) et Sandoval (6+3), un onze offensif cohérent avec ses 15,4 tirs par match.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Monterrey gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "41 % : Monterrey est invaincu sur 4 matchs sans encaisser, mais les buts attendus sont proches (1,02 contre 1,14) et Chivas a marqué 9 matchs de suite.",
+          "reasoning": "L'avantage du domicile et la série de Monterrey plaident pour lui, mais Chivas produit plus et son onze est quasi complet. L'issue reste très ouverte.",
+          "probability": 41
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 14.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 11,25 corners au total, et les deux équipes en produisent 5,7 et 6 par match.",
+          "reasoning": "Le seuil est bien au-dessus des moyennes des deux équipes (autour de 11 en cumulé), ce qui confirme le pronostic.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — Monterrey",
+          "pick": "Monterrey — Plus de 3.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : Monterrey attendu à 6,16 corners, pour 5,7 produits en moyenne et 5,8 à domicile.",
+          "reasoning": "Sa moyenne, y compris à domicile, est nettement au-dessus de 3,5, et Chivas en concède 5,5.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Chivas",
+          "pick": "Chivas — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Chivas attendu à 5,09 corners, avec 6 produits en moyenne et 4,3 à l'extérieur.",
+          "reasoning": "Même sa moyenne à l'extérieur reste bien au-dessus du seuil, avec la possession à 58 %.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 30.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 24,93 tirs attendus au total, et les moyennes cumulées tournent autour de 25 à 27.",
+          "reasoning": "Il faudrait un match très ouvert pour dépasser 30 tirs. Les moyennes des deux équipes sont loin de ce niveau.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Monterrey",
+          "pick": "Monterrey — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Monterrey attendu à 12,6 tirs, pour 12,1 de moyenne sur 10 matchs et 12,3 à domicile.",
+          "reasoning": "La marge est confortable par rapport au seuil, même sans Cuypers et Rossi.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Chivas",
+          "pick": "Chivas — Moins de 16.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : Chivas attendu à 12,33 tirs, avec 15,4 de moyenne sur 10 matchs mais seulement 12 à l'extérieur.",
+          "reasoning": "Sa moyenne globale est proche du seuil, mais à l'extérieur elle descend à 12, ce qui soutient le pronostic.",
+          "probability": 82
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 9,62 tirs cadrés attendus au total, avec 4,4 et 5,5 de moyenne pour les deux équipes.",
+          "reasoning": "Les moyennes cumulées approchent 10, soit nettement au-dessus du seuil.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Monterrey",
+          "pick": "Monterrey — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "76 % : Monterrey attendu à 4,9 tirs cadrés, pour 4,4 de moyenne et 4,3 à domicile.",
+          "reasoning": "Il faudrait un pic offensif pour dépasser 6, ce que l'absence de Cuypers rend moins probable.",
+          "probability": 76
+        },
+        {
+          "market": "Tirs cadrés — Chivas",
+          "pick": "Chivas — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : Chivas attendu à 4,73 tirs cadrés, pour 5,5 de moyenne et 5 à l'extérieur.",
+          "reasoning": "Même à l'extérieur, sa moyenne est à deux fois le seuil.",
+          "probability": 82
+        }
+      ]
+    },
+    "updatedAt": "2026-12-02T05:23:25.888Z",
+    "createdAt": "2026-12-02T05:23:25.888Z"
+  }
+]
