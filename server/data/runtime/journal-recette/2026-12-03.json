@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 810,
+    "minutesObservees": 1000,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 81,
-    "toursReussis": 81
+    "tours": 100,
+    "toursReussis": 100
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 6,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 6,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -242,6 +242,46 @@
             "resume": "Feu rouge : 35 contrôles en 3,6 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 378 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no"
           }
         ]
+      },
+      {
+        "id": "2026-12-03T15:23:12.644Z",
+        "raison": "périodique",
+        "debut": "2026-12-03T15:23:12.644Z",
+        "fin": "2026-12-03T15:34:22.341Z",
+        "dureeS": 670,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier",
+            "statut": "warn",
+            "resume": "Du 2026-11-19 à J+45 : 0 rencontre ajoutée, 18 modifiées au calendrier ; 18 résultats nouveaux. 58 journées FotMob en échec sur 60."
+          },
+          {
+            "cle": "classements",
+            "statut": "error",
+            "resume": "0 compétition, 0 table relevée ; 54 compétitions en échec."
+          },
+          {
+            "cle": "nouvelles",
+            "statut": "warn",
+            "resume": "Depuis le 2026-11-18 : 0 rencontre nouvelle ; 14 journées en échec, 86 rencontres en échec."
+          },
+          {
+            "cle": "omissions",
+            "statut": "error",
+            "resume": "67 compétitions relues : 0 rencontre manquante, 0 importée ; 67 compétitions en échec."
+          },
+          {
+            "cle": "feuilles",
+            "statut": "warn",
+            "resume": "2 rencontres à compléter : 0 feuille obtenue ; 2 introuvable(s) chez la source."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 4,7 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 304 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no"
+          }
+        ]
       }
     ]
   },
@@ -251,9 +291,11 @@
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
+      "enregistreurs",
       "enregistreurs"
     ],
     "levees": [
+      "enregistreurs",
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
@@ -269,7 +311,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-03T12:23:08.808Z",
+    "releves": "2026-12-03T15:34:17.515Z",
     "pire": "rouge",
     "rouges": [
       "source-fotmob"
@@ -299,14 +341,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 18,
-    "ok": 18,
+    "appels": 32,
+    "ok": 32,
     "echecs": 0,
-    "tokens": 308240
+    "tokens": 567124
   },
   "direct": {
-    "suspensions": 3,
-    "minutesSuspendu": 560
+    "suspensions": 4,
+    "minutesSuspendu": 620
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1200,6 +1242,162 @@
       "cause": null,
       "raison": "contrôle Buteurs et score : un constat non reconnu",
       "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|13:34:23",
+      "le": "2026-12-03T13:34:23.748Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-repris|direct|13:34:23",
+      "le": "2026-12-03T13:34:23.748Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|calendrier|15:34:22",
+      "le": "2026-12-03T15:34:22.341Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "calendrier",
+      "texte": "calendrier : Du 2026-11-19 à J+45 : 0 rencontre ajoutée, 18 modifiées au calendrier ; 18 résultats nouveaux. 58 journées FotMob en échec sur 60.",
+      "details": {
+        "passe": "2026-12-03T15:23:12.644Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|classements|15:34:22",
+      "le": "2026-12-03T15:34:22.341Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "classements",
+      "texte": "classements : 0 compétition, 0 table relevée ; 54 compétitions en échec.",
+      "details": {
+        "passe": "2026-12-03T15:23:12.644Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|nouvelles|15:34:22",
+      "le": "2026-12-03T15:34:22.341Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "nouvelles",
+      "texte": "nouvelles : Depuis le 2026-11-18 : 0 rencontre nouvelle ; 14 journées en échec, 86 rencontres en échec.",
+      "details": {
+        "passe": "2026-12-03T15:23:12.644Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|omissions|15:34:22",
+      "le": "2026-12-03T15:34:22.341Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "omissions",
+      "texte": "omissions : 67 compétitions relues : 0 rencontre manquante, 0 importée ; 67 compétitions en échec.",
+      "details": {
+        "passe": "2026-12-03T15:23:12.644Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|feuilles|15:34:22",
+      "le": "2026-12-03T15:34:22.341Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "feuilles",
+      "texte": "feuilles : 2 rencontres à compléter : 0 feuille obtenue ; 2 introuvable(s) chez la source.",
+      "details": {
+        "passe": "2026-12-03T15:23:12.644Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|controleQuotidien|15:34:22",
+      "le": "2026-12-03T15:34:22.341Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 4,7 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 304 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no",
+      "details": {
+        "passe": "2026-12-03T15:23:12.644Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Buteurs et score : un constat non reconnu",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|15:34:23",
+      "le": "2026-12-03T15:34:23.868Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-suspendu|direct|15:34:23",
+      "le": "2026-12-03T15:34:23.868Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-03T15:59:30.176Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-03T15:59:30.176Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
     }
   ],
   "vus": {
@@ -1287,7 +1485,8 @@
       "2026-12-03T03:08:35.892Z",
       "2026-12-03T06:11:45.120Z",
       "2026-12-03T09:16:13.626Z",
-      "2026-12-03T12:20:00.104Z"
+      "2026-12-03T12:20:00.104Z",
+      "2026-12-03T15:23:12.644Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
@@ -1474,7 +1673,7 @@
     },
     "fotmobPanne": {
       "depuis": "2026-12-02T05:33:57.551Z",
-      "observeMs": 111024983,
+      "observeMs": 122426317,
       "signale": true
     },
     "depassements": {}

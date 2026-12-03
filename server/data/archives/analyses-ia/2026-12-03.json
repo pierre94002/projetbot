@@ -34009,1087 +34009,6 @@
     "createdAt": "2026-12-02T01:54:11.415Z"
   },
   {
-    "matchId": "cal-2026-12-03-ankaragucu-genclerbirligi",
-    "homeName": "Ankaragücü",
-    "awayName": "Gençlerbirliği",
-    "league": "Türkiye Kupası",
-    "commenceTime": "2026-12-03T12:00:00Z",
-    "model": "claude-code:sonnet",
-    "engineSnapshot": {
-      "label": "Ankaragücü vs Gençlerbirliği",
-      "expectedGoals": {
-        "home": 0.592,
-        "away": 1.462,
-        "source": "fotmob"
-      },
-      "trueOdds": {
-        "home": 3.61,
-        "draw": 3.65,
-        "away": 2.23
-      },
-      "market": {
-        "odds1": null,
-        "oddsDraw": null,
-        "odds2": null
-      },
-      "edgePercent": null,
-      "staking": {
-        "action": "PASS",
-        "stake": null,
-        "reason": "no_market_odds",
-        "candidates": []
-      },
-      "statExpectations": {
-        "corners": {
-          "home": 5.5,
-          "away": 3.74,
-          "total": 9.23
-        },
-        "shots": {
-          "home": 16.56,
-          "away": 9.72,
-          "total": 26.28
-        },
-        "shotsOnTarget": {
-          "home": 6.27,
-          "away": 3.33,
-          "total": 9.6
-        }
-      },
-      "marketPredictions": [
-        {
-          "marketId": "result",
-          "params": {
-            "outcome": "away"
-          },
-          "market": "Résultat",
-          "predictedOutcome": "away",
-          "predictedLabel": "Gençlerbirliği gagne",
-          "predictedOdds": 2.23,
-          "probability": 45,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "totalGoals",
-          "params": {
-            "line": 2.5,
-            "side": "under"
-          },
-          "market": "Total buts",
-          "predictedOutcome": "under",
-          "predictedLabel": "Moins de 2.5 buts",
-          "predictedOdds": 1.51,
-          "probability": 66,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "bothTeamsScore",
-          "params": {
-            "outcome": "no"
-          },
-          "market": "Les 2 équipes marquent",
-          "predictedOutcome": "no",
-          "predictedLabel": "Non",
-          "predictedOdds": 1.54,
-          "probability": 65,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "resultAndTotal",
-          "params": {
-            "line": 3.5,
-            "key": "awayUnder"
-          },
-          "market": "Résultat + Total buts",
-          "predictedOutcome": "awayUnder",
-          "predictedLabel": "Gençlerbirliği & Moins de 3.5 buts",
-          "predictedOdds": 2.76,
-          "probability": 36,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamGoals",
-          "params": {
-            "team": "home",
-            "line": 0.5,
-            "side": "under"
-          },
-          "market": "Buts — Ankaragücü",
-          "predictedOutcome": "under",
-          "predictedLabel": "Ankaragücü — Moins de 0.5 buts",
-          "predictedOdds": 1.81,
-          "probability": 55,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamGoals",
-          "params": {
-            "team": "away",
-            "line": 2.5,
-            "side": "under"
-          },
-          "market": "Buts — Gençlerbirliği",
-          "predictedOutcome": "under",
-          "predictedLabel": "Gençlerbirliği — Moins de 2.5 buts",
-          "predictedOdds": 1.22,
-          "probability": 82,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "totalCorners",
-          "params": {
-            "line": 6.5,
-            "side": "over"
-          },
-          "market": "Total corners",
-          "predictedOutcome": "over",
-          "predictedLabel": "Plus de 6.5 corners",
-          "predictedOdds": 1.27,
-          "probability": 79,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamCorners",
-          "params": {
-            "team": "home",
-            "line": 7.5,
-            "side": "under"
-          },
-          "market": "Corners — Ankaragücü",
-          "predictedOutcome": "under",
-          "predictedLabel": "Ankaragücü — Moins de 7.5 corners",
-          "predictedOdds": 1.29,
-          "probability": 78,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamCorners",
-          "params": {
-            "team": "away",
-            "line": 5.5,
-            "side": "under"
-          },
-          "market": "Corners — Gençlerbirliği",
-          "predictedOutcome": "under",
-          "predictedLabel": "Gençlerbirliği — Moins de 5.5 corners",
-          "predictedOdds": 1.25,
-          "probability": 80,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "totalShots",
-          "params": {
-            "line": 20.5,
-            "side": "over"
-          },
-          "market": "Total tirs",
-          "predictedOutcome": "over",
-          "predictedLabel": "Plus de 20.5 tirs",
-          "predictedOdds": 1.2,
-          "probability": 83,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamShots",
-          "params": {
-            "team": "home",
-            "line": 21.5,
-            "side": "under"
-          },
-          "market": "Tirs — Ankaragücü",
-          "predictedOutcome": "under",
-          "predictedLabel": "Ankaragücü — Moins de 21.5 tirs",
-          "predictedOdds": 1.23,
-          "probability": 81,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamShots",
-          "params": {
-            "team": "away",
-            "line": 13.5,
-            "side": "under"
-          },
-          "market": "Tirs — Gençlerbirliği",
-          "predictedOutcome": "under",
-          "predictedLabel": "Gençlerbirliği — Moins de 13.5 tirs",
-          "predictedOdds": 1.2,
-          "probability": 83,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "totalShotsOnTarget",
-          "params": {
-            "line": 6.5,
-            "side": "over"
-          },
-          "market": "Total tirs cadrés",
-          "predictedOutcome": "over",
-          "predictedLabel": "Plus de 6.5 tirs cadrés",
-          "predictedOdds": 1.22,
-          "probability": 82,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamShotsOnTarget",
-          "params": {
-            "team": "home",
-            "line": 3.5,
-            "side": "over"
-          },
-          "market": "Tirs cadrés — Ankaragücü",
-          "predictedOutcome": "over",
-          "predictedLabel": "Ankaragücü — Plus de 3.5 tirs cadrés",
-          "predictedOdds": 1.2,
-          "probability": 83,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamShotsOnTarget",
-          "params": {
-            "team": "away",
-            "line": 1.5,
-            "side": "over"
-          },
-          "market": "Tirs cadrés — Gençlerbirliği",
-          "predictedOutcome": "over",
-          "predictedLabel": "Gençlerbirliği — Plus de 1.5 tirs cadrés",
-          "predictedOdds": 1.21,
-          "probability": 83,
-          "minOdds": 1.2
-        }
-      ],
-      "baseDuCalcul": {
-        "montant": 300.92,
-        "origine": "capital-regle"
-      },
-      "engineVersion": 6
-    },
-    "usage": {
-      "input_tokens": 4,
-      "cache_creation_input_tokens": 6734,
-      "cache_read_input_tokens": 13983,
-      "output_tokens": 7741,
-      "output_tokens_details": {
-        "thinking_tokens": 0
-      },
-      "server_tool_use": {
-        "web_search_requests": 0,
-        "web_fetch_requests": 0
-      },
-      "service_tier": "standard",
-      "cache_creation": {
-        "ephemeral_1h_input_tokens": 6734,
-        "ephemeral_5m_input_tokens": 0
-      },
-      "inference_geo": "global",
-      "iterations": [
-        {
-          "input_tokens": 2,
-          "output_tokens": 3005,
-          "cache_read_input_tokens": 9513,
-          "cache_creation_input_tokens": 1691,
-          "cache_creation": {
-            "ephemeral_5m_input_tokens": 0,
-            "ephemeral_1h_input_tokens": 1691
-          },
-          "type": "message"
-        }
-      ],
-      "speed": "standard",
-      "fallback_credit": null
-    },
-    "costUsd": 0.10715059999999998,
-    "analysedAt": "2026-12-02T01:56:04.203Z",
-    "timing": "avance",
-    "fiche": "compacte",
-    "memoire": {
-      "mots": 311,
-      "tokens": 1016,
-      "lecons": [],
-      "dossiersDu": "2026-12-01T19:25:30.360Z",
-      "equipes": {
-        "home": {
-          "id": "fotmob-9742",
-          "dossier": true
-        },
-        "away": {
-          "id": "fotmob-7800",
-          "dossier": true
-        }
-      },
-      "championnat": {
-        "league": "Türkiye Kupası",
-        "dossier": true
-      }
-    },
-    "lineupSnapshot": {
-      "source": "magasin",
-      "home": {
-        "team": "Ankaragücü",
-        "teamId": "fotmob-9742",
-        "formation": "4-3-2-1",
-        "coach": null,
-        "statsSince": "2026-02-06",
-        "teamMatches": 1,
-        "startXI": [
-          {
-            "id": "fotmob-1621791",
-            "name": "Fatih Demir",
-            "number": 98,
-            "position": "Goalkeeper",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.1,
-            "y": 0.5,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-1202355",
-            "name": "Yusuf Göktas",
-            "number": 15,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.875,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 2,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": null,
-            "name": "Daglar Çubukçu",
-            "number": 58,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.625,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Arda Bayram",
-            "number": 61,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.375,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Muhammed Hüseyi̇n Sevgi̇li̇",
-            "number": 23,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.125,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Mahmut Kaan Beskale",
-            "number": 84,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.79,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Sükrü Kara",
-            "number": 38,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.5,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Mücahit Poyraz",
-            "number": 83,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.21,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Kadir Gürçocuk",
-            "number": 45,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.7,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Batuhan Gürsoy",
-            "number": 55,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.3,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Furkan Perker",
-            "number": 30,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.87,
-            "y": 0.5,
-            "stats": null
-          }
-        ],
-        "bench": [],
-        "unavailable": [],
-        "usualStartersMissing": [],
-        "lastMatch": {
-          "date": "2026-10-27",
-          "league": "Türkiye Kupası",
-          "home": "Adana Adaletgucu SF",
-          "away": "Ankaragücü",
-          "homeGoals": 1,
-          "awayGoals": 2
-        }
-      },
-      "away": {
-        "team": "Gençlerbirliği",
-        "teamId": "fotmob-7800",
-        "formation": "4-2-3-1",
-        "coach": "Bernd Storck",
-        "statsSince": "2026-07-01",
-        "teamMatches": 14,
-        "startXI": [
-          {
-            "id": "fotmob-547710",
-            "name": "Adama Traoré",
-            "number": 14,
-            "position": "Midfielder",
-            "age": 31,
-            "countryCode": "MLI",
-            "countryName": "Mali",
-            "x": 0.678,
-            "y": 0.837,
-            "stats": {
-              "apps": 12,
-              "starts": 11,
-              "minutes": 919,
-              "goals": 2,
-              "assists": 2,
-              "xg": 0.88,
-              "rating": 6.96
-            }
-          },
-          {
-            "id": "fotmob-660010",
-            "name": "Pedro Pereira",
-            "number": 13,
-            "position": "Defender",
-            "age": 28,
-            "countryCode": "POR",
-            "countryName": "Portugal",
-            "x": 0.292,
-            "y": 0.875,
-            "stats": {
-              "apps": 8,
-              "starts": 7,
-              "minutes": 627,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.51
-            }
-          },
-          {
-            "id": "fotmob-707777",
-            "name": "İrfan Eğribayat",
-            "number": 70,
-            "position": "Goalkeeper",
-            "age": 28,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "x": 0.1,
-            "y": 0.5,
-            "stats": {
-              "apps": 13,
-              "starts": 13,
-              "minutes": 1170,
-              "goals": 0,
-              "assists": 1,
-              "xg": null,
-              "rating": 7.29
-            }
-          },
-          {
-            "id": "fotmob-820089",
-            "name": "Oğulcan Ülgün",
-            "number": 35,
-            "position": "Midfielder",
-            "age": 28,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "x": 0.485,
-            "y": 0.3,
-            "stats": {
-              "apps": 13,
-              "starts": 11,
-              "minutes": 989,
-              "goals": 2,
-              "assists": 2,
-              "xg": 1.41,
-              "rating": 6.8
-            }
-          },
-          {
-            "id": "fotmob-863130",
-            "name": "Pedro Mendes",
-            "number": 9,
-            "position": "Forward",
-            "age": 27,
-            "countryCode": "POR",
-            "countryName": "Portugal",
-            "x": 0.87,
-            "y": 0.5,
-            "stats": {
-              "apps": 13,
-              "starts": 11,
-              "minutes": 922,
-              "goals": 3,
-              "assists": 0,
-              "xg": 2.31,
-              "rating": 6.55
-            }
-          },
-          {
-            "id": "fotmob-1011022",
-            "name": "Cheikh Niasse",
-            "number": 19,
-            "position": "Midfielder",
-            "age": 26,
-            "countryCode": "SEN",
-            "countryName": "Senegal",
-            "x": 0.485,
-            "y": 0.7,
-            "stats": {
-              "apps": 6,
-              "starts": 5,
-              "minutes": 460,
-              "goals": 1,
-              "assists": 0,
-              "xg": 0.19,
-              "rating": 6.74
-            }
-          },
-          {
-            "id": "fotmob-1072317",
-            "name": "Tiago Gouveia",
-            "number": 7,
-            "position": "Midfielder",
-            "age": 25,
-            "countryCode": "POR",
-            "countryName": "Portugal",
-            "x": 0.678,
-            "y": 0.163,
-            "stats": {
-              "apps": 14,
-              "starts": 12,
-              "minutes": 1026,
-              "goals": 2,
-              "assists": 1,
-              "xg": 2.14,
-              "rating": 6.97
-            }
-          },
-          {
-            "id": "fotmob-1388938",
-            "name": "Metehan Baltacı",
-            "number": 90,
-            "position": "Defender",
-            "age": 24,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "x": 0.292,
-            "y": 0.375,
-            "stats": {
-              "apps": 10,
-              "starts": 6,
-              "minutes": 490,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.15,
-              "rating": 6.26
-            }
-          },
-          {
-            "id": "fotmob-1526822",
-            "name": "Rafael Luís",
-            "number": 83,
-            "position": "Midfielder",
-            "age": 21,
-            "countryCode": "POR",
-            "countryName": "Portugal",
-            "x": 0.678,
-            "y": 0.5,
-            "stats": {
-              "apps": 10,
-              "starts": 5,
-              "minutes": 535,
-              "goals": 1,
-              "assists": 0,
-              "xg": 0.25,
-              "rating": 6.55
-            }
-          },
-          {
-            "id": "fotmob-1794424",
-            "name": "Arda Çelik",
-            "number": 15,
-            "position": "Defender",
-            "age": 21,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "x": 0.292,
-            "y": 0.625,
-            "stats": {
-              "apps": 5,
-              "starts": 5,
-              "minutes": 450,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.76
-            }
-          },
-          {
-            "id": "fotmob-1801058",
-            "name": "Hamza Aydar",
-            "number": 3,
-            "position": "Defender",
-            "age": 18,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "x": 0.292,
-            "y": 0.125,
-            "stats": {
-              "apps": 6,
-              "starts": 5,
-              "minutes": 472,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.38
-            }
-          }
-        ],
-        "bench": [
-          {
-            "id": "fotmob-239061",
-            "name": "Salih Uçan",
-            "number": 48,
-            "position": "Midfielder",
-            "age": 32,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "stats": {
-              "apps": 12,
-              "starts": 2,
-              "minutes": 358,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.88,
-              "rating": 6.39
-            }
-          },
-          {
-            "id": "fotmob-690411",
-            "name": "Sékou Koïta",
-            "number": 20,
-            "position": "Forward",
-            "age": 27,
-            "countryCode": "MLI",
-            "countryName": "Mali",
-            "stats": {
-              "apps": 11,
-              "starts": 5,
-              "minutes": 413,
-              "goals": 1,
-              "assists": 1,
-              "xg": 1.4,
-              "rating": 6.52
-            }
-          },
-          {
-            "id": null,
-            "name": "Ramazan Önder",
-            "number": 21,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": null
-          },
-          {
-            "id": "fotmob-848349",
-            "name": "Firatcan Üzüm",
-            "number": 88,
-            "position": "Defender",
-            "age": 27,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "stats": {
-              "apps": 10,
-              "starts": 4,
-              "minutes": 342,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.1,
-              "rating": 6.21
-            }
-          },
-          {
-            "id": "fotmob-1669931",
-            "name": "Victor Orakpo",
-            "number": 12,
-            "position": "Forward",
-            "age": 20,
-            "countryCode": "NGA",
-            "countryName": "Nigeria",
-            "stats": {
-              "apps": 7,
-              "starts": 0,
-              "minutes": 80,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.18,
-              "rating": 6
-            }
-          },
-          {
-            "id": "fotmob-1747244",
-            "name": "Batın Sarsmaz",
-            "number": 26,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 0,
-              "starts": 0,
-              "minutes": 0,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-1895450",
-            "name": "Prince Martor Jr.",
-            "number": 45,
-            "position": "Forward",
-            "age": 19,
-            "countryCode": "LBR",
-            "countryName": "Liberia",
-            "stats": {
-              "apps": 5,
-              "starts": 0,
-              "minutes": 30,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.17,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-1984830",
-            "name": "Erk Aslan",
-            "number": 17,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 1,
-              "starts": 0,
-              "minutes": 2,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-2089192",
-            "name": "Göktuğ Erdem",
-            "number": 52,
-            "position": "Midfielder",
-            "age": 23,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "stats": {
-              "apps": 1,
-              "starts": 0,
-              "minutes": 10,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 5.89
-            }
-          },
-          {
-            "id": "fotmob-2356305",
-            "name": "Hasan Oğul",
-            "number": 32,
-            "position": "Goalkeeper",
-            "age": 19,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "stats": {
-              "apps": 0,
-              "starts": 0,
-              "minutes": 0,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          }
-        ],
-        "unavailable": [],
-        "usualStartersMissing": [
-          {
-            "id": "fotmob-1051047",
-            "age": 24,
-            "countryCode": "ITA",
-            "countryName": "Italy",
-            "name": "Franco Tongya",
-            "position": "Midfielder",
-            "starts": 12,
-            "goals": 2,
-            "assists": 2,
-            "status": "absent de la feuille de match"
-          },
-          {
-            "id": "fotmob-1904467",
-            "age": 19,
-            "countryCode": "GUI",
-            "countryName": "Guinea",
-            "name": "Ousmane Diabate",
-            "position": "Midfielder",
-            "starts": 10,
-            "goals": 1,
-            "assists": 1,
-            "status": "absent de la feuille de match"
-          },
-          {
-            "id": "fotmob-282615",
-            "age": 32,
-            "countryCode": "GRE",
-            "countryName": "Greece",
-            "name": "Dimitrios Goutas",
-            "position": "Defender",
-            "starts": 9,
-            "goals": 0,
-            "assists": 1,
-            "status": "absent de la feuille de match"
-          },
-          {
-            "id": "fotmob-815997",
-            "age": 28,
-            "countryCode": "BRA",
-            "countryName": "Brazil",
-            "name": "Thalisson Kelven",
-            "position": "Defender",
-            "starts": 8,
-            "goals": 1,
-            "assists": 0,
-            "status": "absent de la feuille de match"
-          },
-          {
-            "id": "fotmob-851868",
-            "age": 28,
-            "countryCode": "TUR",
-            "countryName": "Türkiye",
-            "name": "Abdurrahim Dursun",
-            "position": "Midfielder",
-            "starts": 7,
-            "goals": 0,
-            "assists": 1,
-            "status": "absent de la feuille de match"
-          }
-        ],
-        "lastMatch": {
-          "date": "2026-11-28",
-          "league": "Turkey Super League",
-          "home": "Samsunspor",
-          "away": "Gençlerbirliği",
-          "homeGoals": 3,
-          "awayGoals": 1
-        }
-      },
-      "matchInfo": null
-    },
-    "analysis": {
-      "summary": "Ankaragücü a peu de forme récente exploitable : une victoire 2-1 à Adana en coupe le 27/10, le reste date de 2024-25. Sur 10 matchs, il produit 13,7 tirs et 5,3 corners par match. Gençlerbirliği (14e de Super Lig) est en difficulté à l'extérieur (4 défaites, 0,25 but marqué et 3 encaissés par match), mais a battu Karaköprü 5-0 en coupe. Les compositions sont les dernières alignées, pas officielles.",
-      "keyFactors": [
-        {
-          "factor": "forme récente",
-          "observation": "La forme d'Ankaragücü est mince et ancienne. Gençlerbirliği est irrégulier, avec un nouvel entraîneur.",
-          "evidence": "Ankaragücü : V 2-1 à Adana le 27/10. Gençlerbirliği : 5-0 en coupe le 29/10, 3 V 1 N 6 D sur 10 matchs, Storck depuis le 17/10 (2 V, 4 D)."
-        },
-        {
-          "factor": "statistiques et moyennes",
-          "observation": "Ankaragücü l'emporte en volume de tirs. Gençlerbirliği produit peu à l'extérieur et concède beaucoup.",
-          "evidence": "Gençlerbirliği à l'extérieur : 7,8 tirs produits / 17 concédés, 1,3 / 8,3 cadrés. Ankaragücü sur 10 matchs : 13,7 / 11,7 tirs, 6 / 4 cadrés."
-        },
-        {
-          "factor": "absences",
-          "observation": "Plusieurs titulaires habituels de Gençlerbirliği étaient absents de la dernière feuille de match. Aucun absent n'est annoncé pour ce match.",
-          "evidence": "Tongya (12 tit.), Diabate (10), Goutas (9, saison terminée), Kelven (8), Dursun (7)."
-        }
-      ],
-      "lineupImpact": "Source magasin : ce sont les derniers onze alignés, pas ceux du match. Le onze d'Ankaragücü (4-3-2-1, match du 27/10) est presque entièrement inconnu du magasin, donc sans chiffres individuels. Gençlerbirliği (Storck, 4-2-3-1) aligne Mendes (3 buts, xG 2,31) et Gouveia (2+1), mais sans Tongya, Diabate, Goutas, Kelven ni Dursun, ce qui fragilise son milieu et sa défense.",
-      "alignmentWithModel": "Le contexte va dans le sens du moteur : Gençlerbirliği est favori mais fragile à l'extérieur. Les marchés de tirs et de corners sont cohérents avec les moyennes, mais Ankaragücü a peu de données récentes.",
-      "caveats": "Classement indisponible (coupe). La forme d'Ankaragücü ne compte qu'un match récent, les autres datent de 2024-25. Les compositions viennent du magasin, pas de FotMob pour ce match. L'historique d'entraîneur d'Ankaragücü est incertain (pas de coach dans le onze). Les marchés de buts sont retirés et ne sont pas commentés.",
-      "marketViews": [
-        {
-          "market": "Résultat",
-          "pick": "Gençlerbirliği gagne",
-          "verdict": "nuance",
-          "confidence": "faible",
-          "explanation": "45 % : Gençlerbirliği marque 1,5 but par match mais perd ses quatre sorties (0,25 / 3), et Ankaragücü n'a que 3 nuls à domicile.",
-          "reasoning": "Le moteur voit Gençlerbirliği devant, mais sa forme à l'extérieur est mauvaise et ses cadres manquent. Ankaragücü a peu de données récentes, donc l'avis reste prudent.",
-          "probability": 45
-        },
-        {
-          "market": "Total corners",
-          "pick": "Plus de 6.5 corners",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "79 % : le moteur attend 9,23 corners (5,5 + 3,74), nettement au-dessus de 6,5.",
-          "reasoning": "Ankaragücü produit 5,3 corners par match et Gençlerbirliği en concède 5,3 à l'extérieur. La marge sur 6,5 est confortable.",
-          "probability": 79
-        },
-        {
-          "market": "Corners — Ankaragücü",
-          "pick": "Ankaragücü — Moins de 7.5 corners",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "78 % : 5,5 corners attendus pour Ankaragücü, contre 5,3 de moyenne sur 10 matchs.",
-          "reasoning": "Sa moyenne reste sous 7,5 et Gençlerbirliği concède 5,3 corners à l'extérieur. Un match très déséquilibré reste possible.",
-          "probability": 78
-        },
-        {
-          "market": "Corners — Gençlerbirliği",
-          "pick": "Gençlerbirliği — Moins de 5.5 corners",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "80 % : 3,74 corners attendus, et Gençlerbirliği n'en produit que 3 par match à l'extérieur.",
-          "reasoning": "Sa possession est faible (43 % à l'extérieur) et sa moyenne est de 4,3 corners sur 10 matchs. Le seuil de 5,5 est loin.",
-          "probability": 80
-        },
-        {
-          "market": "Total tirs",
-          "pick": "Plus de 20.5 tirs",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "83 % : 26,28 tirs attendus (16,56 + 9,72), contre 13,7 + 10,6 sur 10 matchs.",
-          "reasoning": "Gençlerbirliği concède 17 tirs à l'extérieur, ce qui pousse le total. La marge sur 20,5 est correcte.",
-          "probability": 83
-        },
-        {
-          "market": "Tirs — Ankaragücü",
-          "pick": "Ankaragücü — Moins de 21.5 tirs",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "81 % : 16,56 tirs attendus, contre 13,7 de moyenne sur 10 matchs.",
-          "reasoning": "Même avec une défense adverse perméable, 21,5 tirs est un seuil très haut pour lui. Un pic reste possible.",
-          "probability": 81
-        },
-        {
-          "market": "Tirs — Gençlerbirliği",
-          "pick": "Gençlerbirliği — Moins de 13.5 tirs",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "83 % : 9,72 tirs attendus, et il n'en produit que 7,8 par match à l'extérieur.",
-          "reasoning": "Son attaque tire peu hors de chez lui et plusieurs milieux manquent. Le seuil de 13,5 est loin.",
-          "probability": 83
-        },
-        {
-          "market": "Total tirs cadrés",
-          "pick": "Plus de 6.5 tirs cadrés",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "82 % : 9,6 tirs cadrés attendus (6,27 + 3,33), au-dessus de 6,5.",
-          "reasoning": "Ankaragücü en cadre 6 par match et Gençlerbirliği en concède 8,3 à l'extérieur. Le total dépasse nettement le seuil.",
-          "probability": 82
-        },
-        {
-          "market": "Tirs cadrés — Ankaragücü",
-          "pick": "Ankaragücü — Plus de 3.5 tirs cadrés",
-          "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "83 % : 6,27 tirs cadrés attendus, contre 6 de moyenne et 8,3 concédés par l'adversaire à l'extérieur.",
-          "reasoning": "Sa moyenne de 6 cadrés et la défense adverse perméable soutiennent ce chiffre. À domicile, il n'en cadre que 5, ce qui reste au-dessus du seuil.",
-          "probability": 83
-        },
-        {
-          "market": "Tirs cadrés — Gençlerbirliği",
-          "pick": "Gençlerbirliği — Plus de 1.5 tirs cadrés",
-          "verdict": "nuance",
-          "confidence": "faible",
-          "explanation": "83 % : 3,33 tirs cadrés attendus, mais il n'en cadre que 1,3 par match à l'extérieur.",
-          "reasoning": "Sa moyenne de 3,2 sur 10 matchs soutient le pronostic. Ses 1,3 cadré à l'extérieur sur 4 matchs le fragilisent, et l'absence de plusieurs titulaires aussi.",
-          "probability": 83
-        }
-      ]
-    },
-    "updatedAt": "2026-12-02T01:56:04.203Z",
-    "createdAt": "2026-12-02T01:56:04.203Z"
-  },
-  {
     "matchId": "cal-2026-12-03-coquimbo-unido-universidad-de-chile",
     "homeName": "Coquimbo Unido",
     "awayName": "Universidad de Chile",
@@ -43297,6 +42216,1461 @@
     },
     "updatedAt": "2026-12-02T01:55:13.570Z",
     "createdAt": "2026-12-02T01:55:13.570Z"
+  },
+  {
+    "matchId": "cal-2026-12-03-ankaragucu-genclerbirligi",
+    "homeName": "Ankaragücü",
+    "awayName": "Gençlerbirliği",
+    "league": "Türkiye Kupası",
+    "commenceTime": "2026-12-03T15:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Ankaragücü vs Gençlerbirliği",
+      "expectedGoals": {
+        "home": 0.592,
+        "away": 1.462,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 11.62,
+        "draw": 5.36,
+        "away": 1.37
+      },
+      "market": {
+        "odds1": 9,
+        "oddsDraw": 4.5,
+        "odds2": 1.33
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.5,
+          "away": 3.74,
+          "total": 9.23
+        },
+        "shots": {
+          "home": 16.56,
+          "away": 9.72,
+          "total": 26.28
+        },
+        "shotsOnTarget": {
+          "home": 6.27,
+          "away": 3.33,
+          "total": 9.6
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Gençlerbirliği gagne",
+          "predictedOdds": 1.37,
+          "probability": 73,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 2.5 buts",
+          "predictedOdds": 1.51,
+          "probability": 66,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.54,
+          "probability": 65,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 3.5,
+            "key": "awayUnder"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayUnder",
+          "predictedLabel": "Gençlerbirliği & Moins de 3.5 buts",
+          "predictedOdds": 1.71,
+          "probability": 58,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "under"
+          },
+          "market": "Buts — Ankaragücü",
+          "predictedOutcome": "under",
+          "predictedLabel": "Ankaragücü — Moins de 0.5 buts",
+          "predictedOdds": 1.81,
+          "probability": 55,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Gençlerbirliği",
+          "predictedOutcome": "under",
+          "predictedLabel": "Gençlerbirliği — Moins de 2.5 buts",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Ankaragücü",
+          "predictedOutcome": "under",
+          "predictedLabel": "Ankaragücü — Moins de 7.5 corners",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Gençlerbirliği",
+          "predictedOutcome": "under",
+          "predictedLabel": "Gençlerbirliği — Moins de 5.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 20.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 20.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 21.5,
+            "side": "under"
+          },
+          "market": "Tirs — Ankaragücü",
+          "predictedOutcome": "under",
+          "predictedLabel": "Ankaragücü — Moins de 21.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 13.5,
+            "side": "under"
+          },
+          "market": "Tirs — Gençlerbirliği",
+          "predictedOutcome": "under",
+          "predictedLabel": "Gençlerbirliği — Moins de 13.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 3.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Ankaragücü",
+          "predictedOutcome": "over",
+          "predictedLabel": "Ankaragücü — Plus de 3.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Gençlerbirliği",
+          "predictedOutcome": "over",
+          "predictedLabel": "Gençlerbirliği — Plus de 1.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9536,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2909,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9536,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2909,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 9536,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9536
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.06723799999999999,
+    "analysedAt": "2026-12-03T14:34:48.790Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 311,
+      "tokens": 1016,
+      "lecons": [],
+      "dossiersDu": "2026-12-03T00:04:11.748Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9742",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-7800",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Türkiye Kupası",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Ankaragücü",
+        "teamId": "fotmob-9742",
+        "formation": "4-3-2-1",
+        "coach": null,
+        "statsSince": "2026-02-06",
+        "teamMatches": 1,
+        "startXI": [
+          {
+            "id": "fotmob-1621791",
+            "name": "Fatih Demir",
+            "number": 98,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1202355",
+            "name": "Yusuf Göktas",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": null,
+            "name": "Daglar Çubukçu",
+            "number": 58,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Arda Bayram",
+            "number": 61,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Muhammed Hüseyi̇n Sevgi̇li̇",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mahmut Kaan Beskale",
+            "number": 84,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.79,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Sükrü Kara",
+            "number": 38,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.5,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mücahit Poyraz",
+            "number": 83,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.21,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Kadir Gürçocuk",
+            "number": 45,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.7,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Batuhan Gürsoy",
+            "number": 55,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.3,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Furkan Perker",
+            "number": 30,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": null
+          }
+        ],
+        "bench": [],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-10-27",
+          "league": "Türkiye Kupası",
+          "home": "Adana Adaletgucu SF",
+          "away": "Ankaragücü",
+          "homeGoals": 1,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Gençlerbirliği",
+        "teamId": "fotmob-7800",
+        "formation": "4-2-3-1",
+        "coach": "Bernd Storck",
+        "statsSince": "2026-07-01",
+        "teamMatches": 14,
+        "startXI": [
+          {
+            "id": "fotmob-547710",
+            "name": "Adama Traoré",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "MLI",
+            "countryName": "Mali",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 919,
+              "goals": 2,
+              "assists": 2,
+              "xg": 0.88,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-660010",
+            "name": "Pedro Pereira",
+            "number": 13,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 627,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-707777",
+            "name": "İrfan Eğribayat",
+            "number": 70,
+            "position": "Goalkeeper",
+            "age": 28,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-820089",
+            "name": "Oğulcan Ülgün",
+            "number": 35,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 989,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.41,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-863130",
+            "name": "Pedro Mendes",
+            "number": 9,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 922,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.31,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1011022",
+            "name": "Cheikh Niasse",
+            "number": 19,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "SEN",
+            "countryName": "Senegal",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 460,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1072317",
+            "name": "Tiago Gouveia",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 1026,
+              "goals": 2,
+              "assists": 1,
+              "xg": 2.14,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1388938",
+            "name": "Metehan Baltacı",
+            "number": 90,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 490,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.26
+            }
+          },
+          {
+            "id": "fotmob-1526822",
+            "name": "Rafael Luís",
+            "number": 83,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 5,
+              "minutes": 535,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.25,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1794424",
+            "name": "Arda Çelik",
+            "number": 15,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 5,
+              "starts": 5,
+              "minutes": 450,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-1801058",
+            "name": "Hamza Aydar",
+            "number": 3,
+            "position": "Defender",
+            "age": 18,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 472,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.38
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-239061",
+            "name": "Salih Uçan",
+            "number": 48,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 12,
+              "starts": 2,
+              "minutes": 358,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.88,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-690411",
+            "name": "Sékou Koïta",
+            "number": 20,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "MLI",
+            "countryName": "Mali",
+            "stats": {
+              "apps": 11,
+              "starts": 5,
+              "minutes": 413,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.4,
+              "rating": 6.52
+            }
+          },
+          {
+            "id": null,
+            "name": "Ramazan Önder",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": "fotmob-848349",
+            "name": "Firatcan Üzüm",
+            "number": 88,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 342,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 6.21
+            }
+          },
+          {
+            "id": "fotmob-1669931",
+            "name": "Victor Orakpo",
+            "number": 12,
+            "position": "Forward",
+            "age": 20,
+            "countryCode": "NGA",
+            "countryName": "Nigeria",
+            "stats": {
+              "apps": 7,
+              "starts": 0,
+              "minutes": 80,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6
+            }
+          },
+          {
+            "id": "fotmob-1747244",
+            "name": "Batın Sarsmaz",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1895450",
+            "name": "Prince Martor Jr.",
+            "number": 45,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "LBR",
+            "countryName": "Liberia",
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 30,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1984830",
+            "name": "Erk Aslan",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 2,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2089192",
+            "name": "Göktuğ Erdem",
+            "number": 52,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 10,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.89
+            }
+          },
+          {
+            "id": "fotmob-2356305",
+            "name": "Hasan Oğul",
+            "number": 32,
+            "position": "Goalkeeper",
+            "age": 19,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1051047",
+            "age": 24,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "name": "Franco Tongya",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 2,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1904467",
+            "age": 19,
+            "countryCode": "GUI",
+            "countryName": "Guinea",
+            "name": "Ousmane Diabate",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 1,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-282615",
+            "age": 32,
+            "countryCode": "GRE",
+            "countryName": "Greece",
+            "name": "Dimitrios Goutas",
+            "position": "Defender",
+            "starts": 9,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-815997",
+            "age": 28,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "name": "Thalisson Kelven",
+            "position": "Defender",
+            "starts": 8,
+            "goals": 1,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-851868",
+            "age": 28,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "name": "Abdurrahim Dursun",
+            "position": "Midfielder",
+            "starts": 7,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "Turkey Super League",
+          "home": "Samsunspor",
+          "away": "Gençlerbirliği",
+          "homeGoals": 3,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Ankaragücü (équipe de division inférieure, forme récente maigre : victoire 2-1 en coupe le 27/10 après des matchs de 2025) reçoit Gençlerbirliği, club de Super Lig en difficulté (14e, 3V-1N-6D sur 10, nouvel entraîneur Storck). Gençlerbirliği vient de perdre 3-1 à Samsunspor et reste sans victoire à l'extérieur (4 défaites, 0,25 but marqué pour 3 concédés). Le onze d'Ankaragücü est quasi inconnu du magasin ; celui de Gençlerbirliği est le dernier aligné, avec plusieurs titulaires habituels absents de la feuille.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Gençlerbirliği fragile en championnat mais a battu Karakopru 5-0 en coupe ; Ankaragücü a gagné son dernier match de coupe.",
+          "evidence": "Gençlerbirliği 10 derniers : DVDVVDDNDD, 4 déplacements perdus ; Ankaragücü : V 2-1 le 27/10."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Ankaragücü produit beaucoup de tirs ; Gençlerbirliği en produit peu à l'extérieur et en concède beaucoup.",
+          "evidence": "Ankaragücü 13,7 tirs / 6 cadrés ; Gençlerbirliği à l'extérieur 7,8 tirs / 1,3 cadré produits, 17 / 8,3 concédés."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onze probable seulement ; Gençlerbirliği privé de plusieurs titulaires habituels sur la dernière feuille.",
+          "evidence": "Absents de la feuille : Tongya (12 tit.), Diabate (10), Goutas (9, saison terminée)."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Pas d'edge ni de mise, trop peu de bookmakers.",
+          "evidence": "Gençlerbirliği 73 % ; staking PASS."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : Gençlerbirliği favori, match avec beaucoup de tirs côté Ankaragücü. La faiblesse extérieure de Gençlerbirliği et ses absences nuancent la victoire visiteuse.",
+      "caveats": "Classement indisponible (coupe). Compositions de source magasin, pas celles du match ; onze d'Ankaragücü largement inconnu du magasin et forme d'Ankaragücü sur très peu de matchs récents (échantillon réduit, anciens matchs de 2025). Marchés de buts non commentés (retirés). Bilan de l'expérience sur ce match limité.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Gençlerbirliği gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "73 % : Gençlerbirliği de Super Lig face à une équipe de niveau inférieur, mais 4 défaites en 4 déplacements et 0,25 but marqué à l'extérieur.",
+          "reasoning": "Le écart de niveau soutient le favori, mais la forme extérieure très pauvre et les titulaires absents tempèrent la confiance.",
+          "probability": 73
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 9,23 corners (5,5 + 3,74) et Ankaragücü en obtient 5,3 par match.",
+          "reasoning": "Gençlerbirliği concède 5,3 corners à l'extérieur, ce qui appuie un total supérieur à 6,5.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Ankaragücü",
+          "pick": "Ankaragücü — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : attendu 5,5 corners pour Ankaragücü, moyenne de 5,3 sur 10 matchs.",
+          "reasoning": "Bien en dessous de 7,5 en moyenne ; seul un match très déséquilibré pousserait au-dessus.",
+          "probability": 78
+        },
+        {
+          "market": "Corners — Gençlerbirliği",
+          "pick": "Gençlerbirliği — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : attendu 3,74 corners, 3 par match à l'extérieur et 4,3 sur 10 matchs.",
+          "reasoning": "Sa production de corners reste basse, surtout à l'extérieur.",
+          "probability": 80
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 20.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : attendu 26,28 tirs (16,56 + 9,72), Gençlerbirliği en concède 17 à l'extérieur.",
+          "reasoning": "Le volume d'Ankaragücü (13,7) et la défense poreuse visiteuse soutiennent largement ce total.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Ankaragücü",
+          "pick": "Ankaragücü — Moins de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : attendu 16,56 tirs, moyenne de 13,7 sur 10 matchs.",
+          "reasoning": "Même en hausse contre une défense perméable, 22 tirs resteraient exceptionnels.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Gençlerbirliği",
+          "pick": "Gençlerbirliği — Moins de 13.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : attendu 9,72 tirs, 7,8 à l'extérieur et 10,6 sur 10 matchs.",
+          "reasoning": "Production faible hors de ses bases, avec peu de possession (43 %).",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : attendu 9,6 tirs cadrés (6,27 + 3,33), Gençlerbirliği en concède 8,3 à l'extérieur.",
+          "reasoning": "La défense visiteuse concède beaucoup de tirs cadrés, ce qui rend le seuil atteignable.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Ankaragücü",
+          "pick": "Ankaragücü — Plus de 3.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : attendu 6,27 tirs cadrés, 6 par match sur 10 et 8,3 concédés par l'adversaire à l'extérieur.",
+          "reasoning": "Le onze mal connu ajoute une incertitude, mais le contexte reste favorable.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Gençlerbirliği",
+          "pick": "Gençlerbirliği — Plus de 1.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "83 % : attendu 3,33 tirs cadrés, mais seulement 1,3 par match produit à l'extérieur.",
+          "reasoning": "Sa moyenne extérieure est sous le seuil, alors que la moyenne globale de 3,2 et le niveau supérieur plaident pour ; confirmation partielle.",
+          "probability": 83
+        }
+      ],
+      "lineupImpact": "Source magasin : dernière composition alignée, pas celle du match. Ankaragücü (4-3-2-1) : onze presque entièrement inconnu du magasin (seuls Demir et Göktas ont des chiffres), donc impact difficile à mesurer. Gençlerbirliği (4-2-3-1, Storck) : onze avec Traoré, Gouveia, Mendes (3 buts, 2,31 xG), mais Tongya, Diabate, Goutas, Kelven et Dursun absents de la dernière feuille ; une rotation est possible en coupe, ce qui pèse surtout sur le résultat et la production offensive visiteuse."
+    },
+    "updatedAt": "2026-12-03T14:34:48.791Z",
+    "createdAt": "2026-12-02T01:56:04.203Z",
+    "kickoffRuns": 1,
+    "earlierAnalysis": {
+      "analysis": {
+        "summary": "Ankaragücü a peu de forme récente exploitable : une victoire 2-1 à Adana en coupe le 27/10, le reste date de 2024-25. Sur 10 matchs, il produit 13,7 tirs et 5,3 corners par match. Gençlerbirliği (14e de Super Lig) est en difficulté à l'extérieur (4 défaites, 0,25 but marqué et 3 encaissés par match), mais a battu Karaköprü 5-0 en coupe. Les compositions sont les dernières alignées, pas officielles.",
+        "keyFactors": [
+          {
+            "factor": "forme récente",
+            "observation": "La forme d'Ankaragücü est mince et ancienne. Gençlerbirliği est irrégulier, avec un nouvel entraîneur.",
+            "evidence": "Ankaragücü : V 2-1 à Adana le 27/10. Gençlerbirliği : 5-0 en coupe le 29/10, 3 V 1 N 6 D sur 10 matchs, Storck depuis le 17/10 (2 V, 4 D)."
+          },
+          {
+            "factor": "statistiques et moyennes",
+            "observation": "Ankaragücü l'emporte en volume de tirs. Gençlerbirliği produit peu à l'extérieur et concède beaucoup.",
+            "evidence": "Gençlerbirliği à l'extérieur : 7,8 tirs produits / 17 concédés, 1,3 / 8,3 cadrés. Ankaragücü sur 10 matchs : 13,7 / 11,7 tirs, 6 / 4 cadrés."
+          },
+          {
+            "factor": "absences",
+            "observation": "Plusieurs titulaires habituels de Gençlerbirliği étaient absents de la dernière feuille de match. Aucun absent n'est annoncé pour ce match.",
+            "evidence": "Tongya (12 tit.), Diabate (10), Goutas (9, saison terminée), Kelven (8), Dursun (7)."
+          }
+        ],
+        "lineupImpact": "Source magasin : ce sont les derniers onze alignés, pas ceux du match. Le onze d'Ankaragücü (4-3-2-1, match du 27/10) est presque entièrement inconnu du magasin, donc sans chiffres individuels. Gençlerbirliği (Storck, 4-2-3-1) aligne Mendes (3 buts, xG 2,31) et Gouveia (2+1), mais sans Tongya, Diabate, Goutas, Kelven ni Dursun, ce qui fragilise son milieu et sa défense.",
+        "alignmentWithModel": "Le contexte va dans le sens du moteur : Gençlerbirliği est favori mais fragile à l'extérieur. Les marchés de tirs et de corners sont cohérents avec les moyennes, mais Ankaragücü a peu de données récentes.",
+        "caveats": "Classement indisponible (coupe). La forme d'Ankaragücü ne compte qu'un match récent, les autres datent de 2024-25. Les compositions viennent du magasin, pas de FotMob pour ce match. L'historique d'entraîneur d'Ankaragücü est incertain (pas de coach dans le onze). Les marchés de buts sont retirés et ne sont pas commentés.",
+        "marketViews": [
+          {
+            "market": "Résultat",
+            "pick": "Gençlerbirliği gagne",
+            "verdict": "nuance",
+            "confidence": "faible",
+            "explanation": "45 % : Gençlerbirliği marque 1,5 but par match mais perd ses quatre sorties (0,25 / 3), et Ankaragücü n'a que 3 nuls à domicile.",
+            "reasoning": "Le moteur voit Gençlerbirliği devant, mais sa forme à l'extérieur est mauvaise et ses cadres manquent. Ankaragücü a peu de données récentes, donc l'avis reste prudent.",
+            "probability": 45
+          },
+          {
+            "market": "Total corners",
+            "pick": "Plus de 6.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "79 % : le moteur attend 9,23 corners (5,5 + 3,74), nettement au-dessus de 6,5.",
+            "reasoning": "Ankaragücü produit 5,3 corners par match et Gençlerbirliği en concède 5,3 à l'extérieur. La marge sur 6,5 est confortable.",
+            "probability": 79
+          },
+          {
+            "market": "Corners — Ankaragücü",
+            "pick": "Ankaragücü — Moins de 7.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "78 % : 5,5 corners attendus pour Ankaragücü, contre 5,3 de moyenne sur 10 matchs.",
+            "reasoning": "Sa moyenne reste sous 7,5 et Gençlerbirliği concède 5,3 corners à l'extérieur. Un match très déséquilibré reste possible.",
+            "probability": 78
+          },
+          {
+            "market": "Corners — Gençlerbirliği",
+            "pick": "Gençlerbirliği — Moins de 5.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "80 % : 3,74 corners attendus, et Gençlerbirliği n'en produit que 3 par match à l'extérieur.",
+            "reasoning": "Sa possession est faible (43 % à l'extérieur) et sa moyenne est de 4,3 corners sur 10 matchs. Le seuil de 5,5 est loin.",
+            "probability": 80
+          },
+          {
+            "market": "Total tirs",
+            "pick": "Plus de 20.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 26,28 tirs attendus (16,56 + 9,72), contre 13,7 + 10,6 sur 10 matchs.",
+            "reasoning": "Gençlerbirliği concède 17 tirs à l'extérieur, ce qui pousse le total. La marge sur 20,5 est correcte.",
+            "probability": 83
+          },
+          {
+            "market": "Tirs — Ankaragücü",
+            "pick": "Ankaragücü — Moins de 21.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "81 % : 16,56 tirs attendus, contre 13,7 de moyenne sur 10 matchs.",
+            "reasoning": "Même avec une défense adverse perméable, 21,5 tirs est un seuil très haut pour lui. Un pic reste possible.",
+            "probability": 81
+          },
+          {
+            "market": "Tirs — Gençlerbirliği",
+            "pick": "Gençlerbirliği — Moins de 13.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 9,72 tirs attendus, et il n'en produit que 7,8 par match à l'extérieur.",
+            "reasoning": "Son attaque tire peu hors de chez lui et plusieurs milieux manquent. Le seuil de 13,5 est loin.",
+            "probability": 83
+          },
+          {
+            "market": "Total tirs cadrés",
+            "pick": "Plus de 6.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "82 % : 9,6 tirs cadrés attendus (6,27 + 3,33), au-dessus de 6,5.",
+            "reasoning": "Ankaragücü en cadre 6 par match et Gençlerbirliği en concède 8,3 à l'extérieur. Le total dépasse nettement le seuil.",
+            "probability": 82
+          },
+          {
+            "market": "Tirs cadrés — Ankaragücü",
+            "pick": "Ankaragücü — Plus de 3.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 6,27 tirs cadrés attendus, contre 6 de moyenne et 8,3 concédés par l'adversaire à l'extérieur.",
+            "reasoning": "Sa moyenne de 6 cadrés et la défense adverse perméable soutiennent ce chiffre. À domicile, il n'en cadre que 5, ce qui reste au-dessus du seuil.",
+            "probability": 83
+          },
+          {
+            "market": "Tirs cadrés — Gençlerbirliği",
+            "pick": "Gençlerbirliği — Plus de 1.5 tirs cadrés",
+            "verdict": "nuance",
+            "confidence": "faible",
+            "explanation": "83 % : 3,33 tirs cadrés attendus, mais il n'en cadre que 1,3 par match à l'extérieur.",
+            "reasoning": "Sa moyenne de 3,2 sur 10 matchs soutient le pronostic. Ses 1,3 cadré à l'extérieur sur 4 matchs le fragilisent, et l'absence de plusieurs titulaires aussi.",
+            "probability": 83
+          }
+        ]
+      },
+      "engineSnapshot": {
+        "label": "Ankaragücü vs Gençlerbirliği",
+        "expectedGoals": {
+          "home": 0.592,
+          "away": 1.462,
+          "source": "fotmob"
+        },
+        "trueOdds": {
+          "home": 3.61,
+          "draw": 3.65,
+          "away": 2.23
+        },
+        "market": {
+          "odds1": null,
+          "oddsDraw": null,
+          "odds2": null
+        },
+        "edgePercent": null,
+        "staking": {
+          "action": "PASS",
+          "stake": null,
+          "reason": "no_market_odds",
+          "candidates": []
+        },
+        "statExpectations": {
+          "corners": {
+            "home": 5.5,
+            "away": 3.74,
+            "total": 9.23
+          },
+          "shots": {
+            "home": 16.56,
+            "away": 9.72,
+            "total": 26.28
+          },
+          "shotsOnTarget": {
+            "home": 6.27,
+            "away": 3.33,
+            "total": 9.6
+          }
+        },
+        "marketPredictions": [
+          {
+            "marketId": "result",
+            "params": {
+              "outcome": "away"
+            },
+            "market": "Résultat",
+            "predictedOutcome": "away",
+            "predictedLabel": "Gençlerbirliği gagne",
+            "predictedOdds": 2.23,
+            "probability": 45,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalGoals",
+            "params": {
+              "line": 2.5,
+              "side": "under"
+            },
+            "market": "Total buts",
+            "predictedOutcome": "under",
+            "predictedLabel": "Moins de 2.5 buts",
+            "predictedOdds": 1.51,
+            "probability": 66,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "bothTeamsScore",
+            "params": {
+              "outcome": "no"
+            },
+            "market": "Les 2 équipes marquent",
+            "predictedOutcome": "no",
+            "predictedLabel": "Non",
+            "predictedOdds": 1.54,
+            "probability": 65,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "resultAndTotal",
+            "params": {
+              "line": 3.5,
+              "key": "awayUnder"
+            },
+            "market": "Résultat + Total buts",
+            "predictedOutcome": "awayUnder",
+            "predictedLabel": "Gençlerbirliği & Moins de 3.5 buts",
+            "predictedOdds": 2.76,
+            "probability": 36,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "home",
+              "line": 0.5,
+              "side": "under"
+            },
+            "market": "Buts — Ankaragücü",
+            "predictedOutcome": "under",
+            "predictedLabel": "Ankaragücü — Moins de 0.5 buts",
+            "predictedOdds": 1.81,
+            "probability": 55,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "away",
+              "line": 2.5,
+              "side": "under"
+            },
+            "market": "Buts — Gençlerbirliği",
+            "predictedOutcome": "under",
+            "predictedLabel": "Gençlerbirliği — Moins de 2.5 buts",
+            "predictedOdds": 1.22,
+            "probability": 82,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalCorners",
+            "params": {
+              "line": 6.5,
+              "side": "over"
+            },
+            "market": "Total corners",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 6.5 corners",
+            "predictedOdds": 1.27,
+            "probability": 79,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamCorners",
+            "params": {
+              "team": "home",
+              "line": 7.5,
+              "side": "under"
+            },
+            "market": "Corners — Ankaragücü",
+            "predictedOutcome": "under",
+            "predictedLabel": "Ankaragücü — Moins de 7.5 corners",
+            "predictedOdds": 1.29,
+            "probability": 78,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamCorners",
+            "params": {
+              "team": "away",
+              "line": 5.5,
+              "side": "under"
+            },
+            "market": "Corners — Gençlerbirliği",
+            "predictedOutcome": "under",
+            "predictedLabel": "Gençlerbirliği — Moins de 5.5 corners",
+            "predictedOdds": 1.25,
+            "probability": 80,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalShots",
+            "params": {
+              "line": 20.5,
+              "side": "over"
+            },
+            "market": "Total tirs",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 20.5 tirs",
+            "predictedOdds": 1.2,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShots",
+            "params": {
+              "team": "home",
+              "line": 21.5,
+              "side": "under"
+            },
+            "market": "Tirs — Ankaragücü",
+            "predictedOutcome": "under",
+            "predictedLabel": "Ankaragücü — Moins de 21.5 tirs",
+            "predictedOdds": 1.23,
+            "probability": 81,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShots",
+            "params": {
+              "team": "away",
+              "line": 13.5,
+              "side": "under"
+            },
+            "market": "Tirs — Gençlerbirliği",
+            "predictedOutcome": "under",
+            "predictedLabel": "Gençlerbirliği — Moins de 13.5 tirs",
+            "predictedOdds": 1.2,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalShotsOnTarget",
+            "params": {
+              "line": 6.5,
+              "side": "over"
+            },
+            "market": "Total tirs cadrés",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 6.5 tirs cadrés",
+            "predictedOdds": 1.22,
+            "probability": 82,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShotsOnTarget",
+            "params": {
+              "team": "home",
+              "line": 3.5,
+              "side": "over"
+            },
+            "market": "Tirs cadrés — Ankaragücü",
+            "predictedOutcome": "over",
+            "predictedLabel": "Ankaragücü — Plus de 3.5 tirs cadrés",
+            "predictedOdds": 1.2,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShotsOnTarget",
+            "params": {
+              "team": "away",
+              "line": 1.5,
+              "side": "over"
+            },
+            "market": "Tirs cadrés — Gençlerbirliği",
+            "predictedOutcome": "over",
+            "predictedLabel": "Gençlerbirliği — Plus de 1.5 tirs cadrés",
+            "predictedOdds": 1.21,
+            "probability": 83,
+            "minOdds": 1.2
+          }
+        ],
+        "baseDuCalcul": {
+          "montant": 300.92,
+          "origine": "capital-regle"
+        },
+        "engineVersion": 6
+      },
+      "analysedAt": "2026-12-02T01:56:04.203Z"
+    }
   },
   {
     "matchId": "cal-2026-12-03-rijeka-dinamo-zagreb",
