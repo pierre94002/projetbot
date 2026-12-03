@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1190,
+    "minutesObservees": 1340,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 119,
-    "toursReussis": 119
+    "tours": 134,
+    "toursReussis": 134
   },
   "serveur": {
     "demarrages": [],
@@ -333,9 +333,14 @@
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
+      "enregistreurs",
+      "enregistreurs",
       "enregistreurs"
     ],
     "levees": [
+      "enregistreurs",
+      "enregistreurs",
+      "enregistreurs",
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
@@ -383,14 +388,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 45,
-    "ok": 45,
+    "appels": 55,
+    "ok": 55,
     "echecs": 0,
-    "tokens": 760013
+    "tokens": 957782
   },
   "direct": {
-    "suspensions": 5,
-    "minutesSuspendu": 710
+    "suspensions": 7,
+    "minutesSuspendu": 760
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1596,6 +1601,153 @@
       "cause": null,
       "raison": "contrôle Buteurs et score : un constat non reconnu",
       "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|19:04:39",
+      "le": "2026-12-03T19:04:39.534Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-repris|direct|19:04:39",
+      "le": "2026-12-03T19:04:39.534Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 3
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|19:14:39",
+      "le": "2026-12-03T19:14:39.551Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-suspendu|direct|19:14:39",
+      "le": "2026-12-03T19:14:39.551Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-03T19:36:04.042Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-03T19:36:04.042Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|19:44:46",
+      "le": "2026-12-03T19:44:46.967Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-repris|direct|19:44:46",
+      "le": "2026-12-03T19:44:46.967Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|20:44:48",
+      "le": "2026-12-03T20:44:48.457Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-suspendu|direct|20:44:48",
+      "le": "2026-12-03T20:44:48.457Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-03T21:09:06.027Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-03T21:09:06.027Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|21:14:50",
+      "le": "2026-12-03T21:14:50.587Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-repris|direct|21:14:50",
+      "le": "2026-12-03T21:14:50.587Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -1690,8 +1842,7 @@
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}",
-      "enregistreurs": "{\"releves\":[\"direct\"]}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1767,7 +1918,7 @@
     "fotmob": "en-panne",
     "sauvegarde": "2026-12-03T00:02:12.846Z",
     "restauration": "2026-12-01T19:22:52.628Z",
-    "direct": true,
+    "direct": false,
     "ia": {
       "2026-11-25": {
         "deSuite": true,
@@ -1872,7 +2023,7 @@
     },
     "fotmobPanne": {
       "depuis": "2026-12-02T05:33:57.551Z",
-      "observeMs": 133841954,
+      "observeMs": 142853036,
       "signale": true
     },
     "depassements": {}
