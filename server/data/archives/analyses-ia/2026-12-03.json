@@ -31620,6 +31620,1010 @@
     }
   },
   {
+    "matchId": "cal-2026-12-03-bitlis-1916-kas-mpasa",
+    "homeName": "Bitlis 1916",
+    "awayName": "Kasımpaşa",
+    "league": "Türkiye Kupası",
+    "commenceTime": "2026-12-03T10:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Bitlis 1916 vs Kasımpaşa",
+      "expectedGoals": {
+        "home": 2.8,
+        "away": 0.598,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.53,
+        "draw": 5.31,
+        "away": 6.25
+      },
+      "market": {
+        "odds1": null,
+        "oddsDraw": null,
+        "odds2": null
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "no_market_odds",
+        "candidates": []
+      },
+      "statExpectations": null,
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Bitlis 1916 gagne",
+          "predictedOdds": 1.53,
+          "probability": 65,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.52,
+          "probability": 66,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.75,
+          "probability": 57,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Bitlis 1916 & Plus de 1.5 buts",
+          "predictedOdds": 1.72,
+          "probability": 58,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Buts — Bitlis 1916",
+          "predictedOutcome": "over",
+          "predictedLabel": "Bitlis 1916 — Plus de 1.5 buts",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "under"
+          },
+          "market": "Buts — Kasımpaşa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kasımpaşa — Moins de 0.5 buts",
+          "predictedOdds": 1.82,
+          "probability": 55,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8830,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1658,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8830,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1658,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 8830,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8830
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.051904,
+    "analysedAt": "2026-12-03T09:44:39.418Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 304,
+      "tokens": 989,
+      "lecons": [],
+      "dossiersDu": "2026-12-03T00:04:11.748Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-2355231",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-4685",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Türkiye Kupası",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Bitlis 1916",
+        "teamId": "fotmob-2355231",
+        "formation": "4-2-3-1",
+        "coach": null,
+        "statsSince": "2026-02-06",
+        "teamMatches": 1,
+        "startXI": [
+          {
+            "id": null,
+            "name": "Eren Kaya",
+            "number": 96,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Ayaz Arslan",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Enes Bağdemir",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": null
+          },
+          {
+            "id": "fotmob-188623",
+            "name": "Alper Uludağ",
+            "number": 25,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": null,
+            "name": "Ali Kabahasanoğlu",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mehmet Emin Öztürk",
+            "number": 58,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Ali Akkuş",
+            "number": 15,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Halil Yılmaz",
+            "number": 28,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Efe Kemal Güler",
+            "number": 37,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Yusuf Efe Saydam",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": null
+          },
+          {
+            "id": "fotmob-1116340",
+            "name": "Muhammet Arslantaş",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "bench": [],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-10-29",
+          "league": "Türkiye Kupası",
+          "home": "Bitlis 1916",
+          "away": "Kayserispor",
+          "homeGoals": 4,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Kasımpaşa",
+        "teamId": "fotmob-4685",
+        "formation": "4-2-3-1",
+        "coach": "Alfred Schreuder",
+        "statsSince": "2026-07-01",
+        "teamMatches": 14,
+        "startXI": [
+          {
+            "id": "fotmob-267368",
+            "name": "Cláudio Winck",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1165,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.56,
+              "rating": 7.45
+            }
+          },
+          {
+            "id": "fotmob-331540",
+            "name": "Kerem Demirbay",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1002,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.75,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-380858",
+            "name": "Andreas Gianniotis",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-384343",
+            "name": "Haris Hajradinović",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 512,
+              "goals": 1,
+              "assists": 4,
+              "xg": 0.33,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-920861",
+            "name": "Adrian Benedyczak",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1131,
+              "goals": 9,
+              "assists": 2,
+              "xg": 6.69,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-997497",
+            "name": "Ali Kol",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 825,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.35,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-1197741",
+            "name": "Matei Cristian Ilie",
+            "number": 27,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1169,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1226789",
+            "name": "Jesurun Rak-Sakyi",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 565,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.68,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-1437464",
+            "name": "Jakob Vestergaard Jessen",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 483,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1595606",
+            "name": "Elson Mendes",
+            "number": 51,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 901,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.29,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1797902",
+            "name": "Adem Arous",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 877,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.02,
+              "rating": 7.14
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-178749",
+            "name": "Ömer Bayram",
+            "number": 18,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 14,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-820085",
+            "name": "Ali Yanar",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-937034",
+            "name": "Andri Fannar Baldursson",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 617,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-950417",
+            "name": "Güven Yalcin",
+            "number": 50,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 626,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.76,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-1540435",
+            "name": "Thiemoko Diarra",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 1,
+              "minutes": 240,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-1901439",
+            "name": "Ahmet Taha Dagbasi",
+            "number": 30,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 166,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.15
+            }
+          },
+          {
+            "id": "fotmob-2029203",
+            "name": "Emirhan Boz",
+            "number": 66,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 205,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-2075405",
+            "name": "Sercan Deniz",
+            "number": 35,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2130621",
+            "name": "Muhammed Emin Bektash",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2175248",
+            "name": "Ahmet Salih",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1403468",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Ayberk Karapo",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-950417",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Güven Yalcin",
+            "position": "Midfielder",
+            "starts": 7,
+            "goals": 2,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-937034",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Andri Fannar Baldursson",
+            "position": "Midfielder",
+            "starts": 7,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Turkey Super League",
+          "home": "Rizespor",
+          "away": "Kasımpaşa",
+          "homeGoals": 3,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Bitlis 1916 n'a qu'un match connu (4-1 à domicile contre Kayserispor en coupe, le 29/10), donc un échantillon quasi nul. Kasımpaşa (5e de Super Lig) a pris 6 V, 2 N et 2 D sur ses 10 derniers matchs (1,9 but marqué et 1,2 encaissé par match). Il vient de perdre 3-2 à Rizespor et a changé d'entraîneur (Schreuder). La composition de Kasımpaşa est celle du dernier match, pas celle du jour, et celle de Bitlis est presque inconnue du magasin.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Bitlis a très peu de données. Kasımpaşa est solide en forme mais sort d'une défaite.",
+          "evidence": "Bitlis : V 4-1 contre Kayserispor. Kasımpaşa : DVVNVVVDNV sur 10 matchs, défaite 3-2 à Rizespor le 27/11."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Kasımpaşa est moins efficace à l'extérieur et concède beaucoup de tirs. Bitlis n'a aucune statistique détaillée.",
+          "evidence": "Kasımpaşa à l'extérieur : 1,6 / 1,4 but, 11,8 / 17 tirs, DVVDV sur 5 matchs."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Kasımpaşa se présente avec un nouvel entraîneur et un onze probable remanié. Le onze de Bitlis est presque inconnu du magasin.",
+          "evidence": "Schreuder depuis le 22/11 (1 V, 1 D). Karapo absent de la feuille de match. Yalcin et Baldursson remplaçants."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur donne l'avantage net à Bitlis (xG 2,8 contre 0,6), sans cote de marché pour comparer.",
+          "evidence": "Bitlis gagne : 65 % (cote juste 1,53). Mise : PASS."
+        }
+      ],
+      "alignmentWithModel": "Le contexte nuance le moteur. Le favori à domicile est cohérent avec la coupe et le 4-1 récent de Bitlis. Mais Kasımpaşa est une équipe de Super Lig en forme, et les données de Bitlis sont trop minces pour confirmer un tel écart.",
+      "caveats": "Classement indisponible (coupe). Bitlis n'a qu'un match relevé, sans statistiques détaillées ni entraîneur connu, et la plupart de ses joueurs sont inconnus du magasin. Les compositions viennent du magasin (derniers onze alignés), pas de FotMob pour ce match. L'historique d'entraîneur est déduit des compositions importées. Kasımpaşa a changé d'entraîneur le 22/11 (Schreuder) et son onze du jour peut différer. Aucune cote de marché.",
+      "lineupImpact": "Ce sont les derniers onze alignés, pas ceux du match. Bitlis aligne en 4-2-3-1 un onze presque inconnu du magasin. Seuls Arslantaş (1 but) et Uludağ sont documentés, donc l'impact est impossible à mesurer. Kasımpaşa (Schreuder, 4-2-3-1) a Benedyczak (9 buts + 2 passes en 13 matchs) en pointe. Karapo, titulaire habituel (9 titularisations), n'était pas sur la feuille de match. Yalcin et Baldursson étaient remplaçants. Une rotation de coupe est possible, ce qui renforce un peu le favori à domicile.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Bitlis 1916 gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "65 % : le moteur retient 2,8 buts attendus pour Bitlis contre 0,6 pour Kasımpaşa, mais Bitlis n'a qu'un match connu (4-1 contre Kayserispor).",
+          "reasoning": "L'avantage du domicile et le 4-1 récent vont dans le sens du moteur. Mais Kasımpaşa est 5e de Super Lig avec 1,9 but marqué par match, et le changement d'entraîneur ajoute de l'incertitude. L'échantillon de Bitlis est trop mince pour une forte conviction.",
+          "probability": 65
+        }
+      ]
+    },
+    "updatedAt": "2026-12-03T09:44:39.418Z",
+    "createdAt": "2026-12-02T01:56:24.305Z",
+    "kickoffRuns": 1,
+    "earlierAnalysis": {
+      "analysis": {
+        "summary": "Bitlis 1916 n'a qu'un seul match connu (4-1 contre Kayserispor en coupe le 29/10), donc un échantillon quasi nul. Kasımpaşa est en bonne forme sur 10 matchs (6 V, 2 N, 2 D, 1,9 but marqué et 1,2 encaissé par match), 5e de Super Lig, mais vient de perdre 3-2 à Rizespor. Le club a un nouvel entraîneur, Alfred Schreuder, depuis le 22/11. Les compositions sont celles des derniers matchs, pas celles de cette rencontre.",
+        "keyFactors": [
+          {
+            "factor": "forme récente",
+            "observation": "Kasımpaşa est solide mais vient de s'incliner. Pour Bitlis 1916, un seul match est connu.",
+            "evidence": "Kasımpaşa : DVVNVVVDNV sur 10 matchs, 19 buts marqués et 12 encaissés. Bitlis 1916 : 4-1 contre Kayserispor le 29/10."
+          },
+          {
+            "factor": "statistiques et moyennes",
+            "observation": "Kasımpaşa est moins efficace à l'extérieur et concède davantage de tirs. Bitlis 1916 n'a aucune statistique exploitable.",
+            "evidence": "Kasımpaşa à l'extérieur : 1,6 but marqué et 1,4 encaissé par match, 11,8 tirs pour 17 concédés, 5 matchs (DVVDV)."
+          },
+          {
+            "factor": "compositions",
+            "observation": "Le onze de Bitlis 1916 est presque inconnu du magasin. Kasımpaşa est amené à changer de visage avec son nouvel entraîneur et ses absences.",
+            "evidence": "Absents de Kasımpaşa au 27/11 : Karapo (suspension, retour fin novembre), Çörekçi, Ben Ouanes et Frimpong (blessés, retour début décembre). Benedyczak : 9 buts et 2 passes décisives en 13 matchs."
+          },
+          {
+            "factor": "edge du modèle",
+            "observation": "Le moteur donne un net avantage à l'équipe de division inférieure, à domicile, sans cote de marché pour comparer.",
+            "evidence": "Buts attendus : 2,8 contre 0,598. Résultat : Bitlis 1916 gagne à 65 %, cote juste 1,53."
+          }
+        ],
+        "alignmentWithModel": "Le contexte nuance le chiffre du moteur. Le pourcentage repose sur des buts attendus très favorables à Bitlis 1916 (2,8), alors que ses données se limitent à un seul match. En face, Kasımpaşa est de niveau supérieur et en forme correcte, ce qui rend cet avantage fragile.",
+        "marketViews": [
+          {
+            "market": "Résultat",
+            "pick": "Bitlis 1916 gagne",
+            "verdict": "nuance",
+            "confidence": "faible",
+            "explanation": "65 % : le moteur attend 2,8 buts pour Bitlis 1916 contre 0,598 pour Kasımpaşa, mais Bitlis n'a qu'un match connu (4-1 contre Kayserispor), ce qui explique le niveau modéré.",
+            "reasoning": "Le pronostic repose sur un échantillon minuscule pour Bitlis 1916 et sur des buts attendus très favorables. Kasımpaşa, 5e de Super Lig avec 1,9 but marqué par match, peut y résister, surtout avec un nouvel entraîneur, des absences et peut-être de la rotation en coupe. Mon avis reste prudent, d'autant que mes avis sur le résultat tiennent à peine plus d'une fois sur deux (576/977).",
+            "probability": 65
+          }
+        ],
+        "lineupImpact": "Source magasin : ce sont les dernières compositions alignées, pas celles du match. Le onze de Bitlis 1916 (4-2-3-1) est presque inconnu du magasin. Seul Muhammet Arslantaş a un chiffre connu (1 but en 1 match), et aucun absent n'est annoncé. Kasımpaşa (4-2-3-1, Alfred Schreuder) alignait contre Rizespor Winck, Demirbay, Gianniotis et Benedyczak (9 buts, 2 passes décisives). Karapo, habituel titulaire, n'était pas sur la feuille de match. Güven Yalcin et Baldursson, titulaires habituels, étaient remplaçants. Une rotation est possible en coupe.",
+        "caveats": "Le classement est indisponible (coupe). Bitlis 1916 n'a qu'un match en base, donc ni statistiques ni forme fiables. Son entraîneur et la plupart de ses joueurs sont inconnus du magasin. Le dossier de Kasımpaşa date du 28/11, et la date du match (3 décembre) est postérieure à ses dernières données. Aucune cote de marché n'est disponible, et le moteur n'a pas assez de relevés pour les corners et les tirs. Les marchés de buts sont retirés, donc non commentés."
+      },
+      "engineSnapshot": {
+        "label": "Bitlis 1916 vs Kasımpaşa",
+        "expectedGoals": {
+          "home": 2.8,
+          "away": 0.598,
+          "source": "fotmob"
+        },
+        "trueOdds": {
+          "home": 1.53,
+          "draw": 5.31,
+          "away": 6.25
+        },
+        "market": {
+          "odds1": null,
+          "oddsDraw": null,
+          "odds2": null
+        },
+        "edgePercent": null,
+        "staking": {
+          "action": "PASS",
+          "stake": null,
+          "reason": "no_market_odds",
+          "candidates": []
+        },
+        "statExpectations": null,
+        "marketPredictions": [
+          {
+            "marketId": "result",
+            "params": {
+              "outcome": "home"
+            },
+            "market": "Résultat",
+            "predictedOutcome": "home",
+            "predictedLabel": "Bitlis 1916 gagne",
+            "predictedOdds": 1.53,
+            "probability": 65,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalGoals",
+            "params": {
+              "line": 2.5,
+              "side": "over"
+            },
+            "market": "Total buts",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 2.5 buts",
+            "predictedOdds": 1.52,
+            "probability": 66,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "bothTeamsScore",
+            "params": {
+              "outcome": "no"
+            },
+            "market": "Les 2 équipes marquent",
+            "predictedOutcome": "no",
+            "predictedLabel": "Non",
+            "predictedOdds": 1.75,
+            "probability": 57,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "resultAndTotal",
+            "params": {
+              "line": 1.5,
+              "key": "homeOver"
+            },
+            "market": "Résultat + Total buts",
+            "predictedOutcome": "homeOver",
+            "predictedLabel": "Bitlis 1916 & Plus de 1.5 buts",
+            "predictedOdds": 1.72,
+            "probability": 58,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "home",
+              "line": 1.5,
+              "side": "over"
+            },
+            "market": "Buts — Bitlis 1916",
+            "predictedOutcome": "over",
+            "predictedLabel": "Bitlis 1916 — Plus de 1.5 buts",
+            "predictedOdds": 1.3,
+            "probability": 77,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "away",
+              "line": 0.5,
+              "side": "under"
+            },
+            "market": "Buts — Kasımpaşa",
+            "predictedOutcome": "under",
+            "predictedLabel": "Kasımpaşa — Moins de 0.5 buts",
+            "predictedOdds": 1.82,
+            "probability": 55,
+            "minOdds": 1.2
+          }
+        ],
+        "baseDuCalcul": {
+          "montant": 300.92,
+          "origine": "capital-regle"
+        },
+        "engineVersion": 6
+      },
+      "analysedAt": "2026-12-02T01:56:24.305Z"
+    }
+  },
+  {
     "matchId": "cal-2026-12-03-ajax-fc-den-bosch",
     "homeName": "Ajax",
     "awayName": "FC Den Bosch",
@@ -34084,856 +35088,6 @@
     },
     "updatedAt": "2026-12-02T01:56:04.203Z",
     "createdAt": "2026-12-02T01:56:04.203Z"
-  },
-  {
-    "matchId": "cal-2026-12-03-bitlis-1916-kas-mpasa",
-    "homeName": "Bitlis 1916",
-    "awayName": "Kasımpaşa",
-    "league": "Türkiye Kupası",
-    "commenceTime": "2026-12-03T12:00:00Z",
-    "model": "claude-code:sonnet",
-    "engineSnapshot": {
-      "label": "Bitlis 1916 vs Kasımpaşa",
-      "expectedGoals": {
-        "home": 2.8,
-        "away": 0.598,
-        "source": "fotmob"
-      },
-      "trueOdds": {
-        "home": 1.53,
-        "draw": 5.31,
-        "away": 6.25
-      },
-      "market": {
-        "odds1": null,
-        "oddsDraw": null,
-        "odds2": null
-      },
-      "edgePercent": null,
-      "staking": {
-        "action": "PASS",
-        "stake": null,
-        "reason": "no_market_odds",
-        "candidates": []
-      },
-      "statExpectations": null,
-      "marketPredictions": [
-        {
-          "marketId": "result",
-          "params": {
-            "outcome": "home"
-          },
-          "market": "Résultat",
-          "predictedOutcome": "home",
-          "predictedLabel": "Bitlis 1916 gagne",
-          "predictedOdds": 1.53,
-          "probability": 65,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "totalGoals",
-          "params": {
-            "line": 2.5,
-            "side": "over"
-          },
-          "market": "Total buts",
-          "predictedOutcome": "over",
-          "predictedLabel": "Plus de 2.5 buts",
-          "predictedOdds": 1.52,
-          "probability": 66,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "bothTeamsScore",
-          "params": {
-            "outcome": "no"
-          },
-          "market": "Les 2 équipes marquent",
-          "predictedOutcome": "no",
-          "predictedLabel": "Non",
-          "predictedOdds": 1.75,
-          "probability": 57,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "resultAndTotal",
-          "params": {
-            "line": 1.5,
-            "key": "homeOver"
-          },
-          "market": "Résultat + Total buts",
-          "predictedOutcome": "homeOver",
-          "predictedLabel": "Bitlis 1916 & Plus de 1.5 buts",
-          "predictedOdds": 1.72,
-          "probability": 58,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamGoals",
-          "params": {
-            "team": "home",
-            "line": 1.5,
-            "side": "over"
-          },
-          "market": "Buts — Bitlis 1916",
-          "predictedOutcome": "over",
-          "predictedLabel": "Bitlis 1916 — Plus de 1.5 buts",
-          "predictedOdds": 1.3,
-          "probability": 77,
-          "minOdds": 1.2
-        },
-        {
-          "marketId": "teamGoals",
-          "params": {
-            "team": "away",
-            "line": 0.5,
-            "side": "under"
-          },
-          "market": "Buts — Kasımpaşa",
-          "predictedOutcome": "under",
-          "predictedLabel": "Kasımpaşa — Moins de 0.5 buts",
-          "predictedOdds": 1.82,
-          "probability": 55,
-          "minOdds": 1.2
-        }
-      ],
-      "baseDuCalcul": {
-        "montant": 300.92,
-        "origine": "capital-regle"
-      },
-      "engineVersion": 6
-    },
-    "usage": {
-      "input_tokens": 2,
-      "cache_creation_input_tokens": 4361,
-      "cache_read_input_tokens": 4470,
-      "output_tokens": 1846,
-      "output_tokens_details": {
-        "thinking_tokens": 0
-      },
-      "server_tool_use": {
-        "web_search_requests": 0,
-        "web_fetch_requests": 0
-      },
-      "service_tier": "standard",
-      "cache_creation": {
-        "ephemeral_1h_input_tokens": 4361,
-        "ephemeral_5m_input_tokens": 0
-      },
-      "inference_geo": "global",
-      "iterations": [
-        {
-          "input_tokens": 2,
-          "output_tokens": 1846,
-          "cache_read_input_tokens": 4470,
-          "cache_creation_input_tokens": 4361,
-          "cache_creation": {
-            "ephemeral_5m_input_tokens": 0,
-            "ephemeral_1h_input_tokens": 4361
-          },
-          "type": "message"
-        }
-      ],
-      "speed": "standard",
-      "fallback_credit": null
-    },
-    "costUsd": 0.036802,
-    "analysedAt": "2026-12-02T01:56:24.305Z",
-    "timing": "avance",
-    "fiche": "compacte",
-    "memoire": {
-      "mots": 304,
-      "tokens": 989,
-      "lecons": [],
-      "dossiersDu": "2026-12-01T19:25:30.360Z",
-      "equipes": {
-        "home": {
-          "id": "fotmob-2355231",
-          "dossier": true
-        },
-        "away": {
-          "id": "fotmob-4685",
-          "dossier": true
-        }
-      },
-      "championnat": {
-        "league": "Türkiye Kupası",
-        "dossier": true
-      }
-    },
-    "lineupSnapshot": {
-      "source": "magasin",
-      "home": {
-        "team": "Bitlis 1916",
-        "teamId": "fotmob-2355231",
-        "formation": "4-2-3-1",
-        "coach": null,
-        "statsSince": "2026-02-06",
-        "teamMatches": 1,
-        "startXI": [
-          {
-            "id": null,
-            "name": "Eren Kaya",
-            "number": 96,
-            "position": "Goalkeeper",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.1,
-            "y": 0.5,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Ayaz Arslan",
-            "number": 21,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.875,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Enes Bağdemir",
-            "number": 24,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.625,
-            "stats": null
-          },
-          {
-            "id": "fotmob-188623",
-            "name": "Alper Uludağ",
-            "number": 25,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.375,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": null,
-            "name": "Ali Kabahasanoğlu",
-            "number": 3,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.125,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Mehmet Emin Öztürk",
-            "number": 58,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.7,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Ali Akkuş",
-            "number": 15,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.3,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Halil Yılmaz",
-            "number": 28,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.837,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Efe Kemal Güler",
-            "number": 37,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.5,
-            "stats": null
-          },
-          {
-            "id": null,
-            "name": "Yusuf Efe Saydam",
-            "number": 19,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.163,
-            "stats": null
-          },
-          {
-            "id": "fotmob-1116340",
-            "name": "Muhammet Arslantaş",
-            "number": 9,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.87,
-            "y": 0.5,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 1,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          }
-        ],
-        "bench": [],
-        "unavailable": [],
-        "usualStartersMissing": [],
-        "lastMatch": {
-          "date": "2026-10-29",
-          "league": "Türkiye Kupası",
-          "home": "Bitlis 1916",
-          "away": "Kayserispor",
-          "homeGoals": 4,
-          "awayGoals": 1
-        }
-      },
-      "away": {
-        "team": "Kasımpaşa",
-        "teamId": "fotmob-4685",
-        "formation": "4-2-3-1",
-        "coach": "Alfred Schreuder",
-        "statsSince": "2026-07-01",
-        "teamMatches": 14,
-        "startXI": [
-          {
-            "id": "fotmob-267368",
-            "name": "Cláudio Winck",
-            "number": 2,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.875,
-            "stats": {
-              "apps": 13,
-              "starts": 13,
-              "minutes": 1165,
-              "goals": 3,
-              "assists": 2,
-              "xg": 1.56,
-              "rating": 7.45
-            }
-          },
-          {
-            "id": "fotmob-331540",
-            "name": "Kerem Demirbay",
-            "number": 26,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.7,
-            "stats": {
-              "apps": 12,
-              "starts": 12,
-              "minutes": 1002,
-              "goals": 0,
-              "assists": 2,
-              "xg": 0.75,
-              "rating": 7.25
-            }
-          },
-          {
-            "id": "fotmob-380858",
-            "name": "Andreas Gianniotis",
-            "number": 1,
-            "position": "Goalkeeper",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.1,
-            "y": 0.5,
-            "stats": {
-              "apps": 13,
-              "starts": 13,
-              "minutes": 1170,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 7.07
-            }
-          },
-          {
-            "id": "fotmob-384343",
-            "name": "Haris Hajradinović",
-            "number": 10,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.5,
-            "stats": {
-              "apps": 9,
-              "starts": 5,
-              "minutes": 512,
-              "goals": 1,
-              "assists": 4,
-              "xg": 0.33,
-              "rating": 7.26
-            }
-          },
-          {
-            "id": "fotmob-920861",
-            "name": "Adrian Benedyczak",
-            "number": 9,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.87,
-            "y": 0.5,
-            "stats": {
-              "apps": 13,
-              "starts": 13,
-              "minutes": 1131,
-              "goals": 9,
-              "assists": 2,
-              "xg": 6.69,
-              "rating": 7.32
-            }
-          },
-          {
-            "id": "fotmob-997497",
-            "name": "Ali Kol",
-            "number": 7,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.163,
-            "stats": {
-              "apps": 12,
-              "starts": 10,
-              "minutes": 825,
-              "goals": 0,
-              "assists": 1,
-              "xg": 1.35,
-              "rating": 7.13
-            }
-          },
-          {
-            "id": "fotmob-1197741",
-            "name": "Matei Cristian Ilie",
-            "number": 27,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.375,
-            "stats": {
-              "apps": 13,
-              "starts": 13,
-              "minutes": 1169,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.45,
-              "rating": 6.83
-            }
-          },
-          {
-            "id": "fotmob-1226789",
-            "name": "Jesurun Rak-Sakyi",
-            "number": 17,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.678,
-            "y": 0.837,
-            "stats": {
-              "apps": 9,
-              "starts": 7,
-              "minutes": 565,
-              "goals": 1,
-              "assists": 2,
-              "xg": 0.68,
-              "rating": 6.89
-            }
-          },
-          {
-            "id": "fotmob-1437464",
-            "name": "Jakob Vestergaard Jessen",
-            "number": 5,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.125,
-            "stats": {
-              "apps": 9,
-              "starts": 5,
-              "minutes": 483,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.67
-            }
-          },
-          {
-            "id": "fotmob-1595606",
-            "name": "Elson Mendes",
-            "number": 51,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.485,
-            "y": 0.3,
-            "stats": {
-              "apps": 12,
-              "starts": 10,
-              "minutes": 901,
-              "goals": 1,
-              "assists": 1,
-              "xg": 1.29,
-              "rating": 6.97
-            }
-          },
-          {
-            "id": "fotmob-1797902",
-            "name": "Adem Arous",
-            "number": 4,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "x": 0.292,
-            "y": 0.625,
-            "stats": {
-              "apps": 12,
-              "starts": 10,
-              "minutes": 877,
-              "goals": 2,
-              "assists": 1,
-              "xg": 1.02,
-              "rating": 7.14
-            }
-          }
-        ],
-        "bench": [
-          {
-            "id": "fotmob-178749",
-            "name": "Ömer Bayram",
-            "number": 18,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 2,
-              "starts": 0,
-              "minutes": 14,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.34
-            }
-          },
-          {
-            "id": "fotmob-820085",
-            "name": "Ali Yanar",
-            "number": 25,
-            "position": "Goalkeeper",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-937034",
-            "name": "Andri Fannar Baldursson",
-            "number": 16,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 9,
-              "starts": 7,
-              "minutes": 617,
-              "goals": 0,
-              "assists": 0,
-              "xg": 0.02,
-              "rating": 6.66
-            }
-          },
-          {
-            "id": "fotmob-950417",
-            "name": "Güven Yalcin",
-            "number": 50,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 14,
-              "starts": 7,
-              "minutes": 626,
-              "goals": 2,
-              "assists": 0,
-              "xg": 0.76,
-              "rating": 6.9
-            }
-          },
-          {
-            "id": "fotmob-1540435",
-            "name": "Thiemoko Diarra",
-            "number": 11,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 9,
-              "starts": 1,
-              "minutes": 240,
-              "goals": 1,
-              "assists": 0,
-              "xg": 0.17,
-              "rating": 6.45
-            }
-          },
-          {
-            "id": "fotmob-1901439",
-            "name": "Ahmet Taha Dagbasi",
-            "number": 30,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 5,
-              "starts": 2,
-              "minutes": 166,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.15
-            }
-          },
-          {
-            "id": "fotmob-2029203",
-            "name": "Emirhan Boz",
-            "number": 66,
-            "position": "Midfielder",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 7,
-              "starts": 2,
-              "minutes": 205,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": 6.34
-            }
-          },
-          {
-            "id": "fotmob-2075405",
-            "name": "Sercan Deniz",
-            "number": 35,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 1,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-2130621",
-            "name": "Muhammed Emin Bektash",
-            "number": 99,
-            "position": "Forward",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 0,
-              "starts": 0,
-              "minutes": 0,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          },
-          {
-            "id": "fotmob-2175248",
-            "name": "Ahmet Salih",
-            "number": 24,
-            "position": "Defender",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "stats": {
-              "apps": 1,
-              "starts": 1,
-              "minutes": 90,
-              "goals": 0,
-              "assists": 0,
-              "xg": null,
-              "rating": null
-            }
-          }
-        ],
-        "unavailable": [],
-        "usualStartersMissing": [
-          {
-            "id": "fotmob-1403468",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "name": "Ayberk Karapo",
-            "position": "Midfielder",
-            "starts": 9,
-            "goals": 0,
-            "assists": 0,
-            "status": "absent de la feuille de match"
-          },
-          {
-            "id": "fotmob-950417",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "name": "Güven Yalcin",
-            "position": "Midfielder",
-            "starts": 7,
-            "goals": 2,
-            "assists": 0,
-            "status": "remplaçant"
-          },
-          {
-            "id": "fotmob-937034",
-            "age": null,
-            "countryCode": null,
-            "countryName": null,
-            "name": "Andri Fannar Baldursson",
-            "position": "Midfielder",
-            "starts": 7,
-            "goals": 0,
-            "assists": 0,
-            "status": "remplaçant"
-          }
-        ],
-        "lastMatch": {
-          "date": "2026-11-27",
-          "league": "Turkey Super League",
-          "home": "Rizespor",
-          "away": "Kasımpaşa",
-          "homeGoals": 3,
-          "awayGoals": 2
-        }
-      },
-      "matchInfo": null
-    },
-    "analysis": {
-      "summary": "Bitlis 1916 n'a qu'un seul match connu (4-1 contre Kayserispor en coupe le 29/10), donc un échantillon quasi nul. Kasımpaşa est en bonne forme sur 10 matchs (6 V, 2 N, 2 D, 1,9 but marqué et 1,2 encaissé par match), 5e de Super Lig, mais vient de perdre 3-2 à Rizespor. Le club a un nouvel entraîneur, Alfred Schreuder, depuis le 22/11. Les compositions sont celles des derniers matchs, pas celles de cette rencontre.",
-      "keyFactors": [
-        {
-          "factor": "forme récente",
-          "observation": "Kasımpaşa est solide mais vient de s'incliner. Pour Bitlis 1916, un seul match est connu.",
-          "evidence": "Kasımpaşa : DVVNVVVDNV sur 10 matchs, 19 buts marqués et 12 encaissés. Bitlis 1916 : 4-1 contre Kayserispor le 29/10."
-        },
-        {
-          "factor": "statistiques et moyennes",
-          "observation": "Kasımpaşa est moins efficace à l'extérieur et concède davantage de tirs. Bitlis 1916 n'a aucune statistique exploitable.",
-          "evidence": "Kasımpaşa à l'extérieur : 1,6 but marqué et 1,4 encaissé par match, 11,8 tirs pour 17 concédés, 5 matchs (DVVDV)."
-        },
-        {
-          "factor": "compositions",
-          "observation": "Le onze de Bitlis 1916 est presque inconnu du magasin. Kasımpaşa est amené à changer de visage avec son nouvel entraîneur et ses absences.",
-          "evidence": "Absents de Kasımpaşa au 27/11 : Karapo (suspension, retour fin novembre), Çörekçi, Ben Ouanes et Frimpong (blessés, retour début décembre). Benedyczak : 9 buts et 2 passes décisives en 13 matchs."
-        },
-        {
-          "factor": "edge du modèle",
-          "observation": "Le moteur donne un net avantage à l'équipe de division inférieure, à domicile, sans cote de marché pour comparer.",
-          "evidence": "Buts attendus : 2,8 contre 0,598. Résultat : Bitlis 1916 gagne à 65 %, cote juste 1,53."
-        }
-      ],
-      "alignmentWithModel": "Le contexte nuance le chiffre du moteur. Le pourcentage repose sur des buts attendus très favorables à Bitlis 1916 (2,8), alors que ses données se limitent à un seul match. En face, Kasımpaşa est de niveau supérieur et en forme correcte, ce qui rend cet avantage fragile.",
-      "marketViews": [
-        {
-          "market": "Résultat",
-          "pick": "Bitlis 1916 gagne",
-          "verdict": "nuance",
-          "confidence": "faible",
-          "explanation": "65 % : le moteur attend 2,8 buts pour Bitlis 1916 contre 0,598 pour Kasımpaşa, mais Bitlis n'a qu'un match connu (4-1 contre Kayserispor), ce qui explique le niveau modéré.",
-          "reasoning": "Le pronostic repose sur un échantillon minuscule pour Bitlis 1916 et sur des buts attendus très favorables. Kasımpaşa, 5e de Super Lig avec 1,9 but marqué par match, peut y résister, surtout avec un nouvel entraîneur, des absences et peut-être de la rotation en coupe. Mon avis reste prudent, d'autant que mes avis sur le résultat tiennent à peine plus d'une fois sur deux (576/977).",
-          "probability": 65
-        }
-      ],
-      "lineupImpact": "Source magasin : ce sont les dernières compositions alignées, pas celles du match. Le onze de Bitlis 1916 (4-2-3-1) est presque inconnu du magasin. Seul Muhammet Arslantaş a un chiffre connu (1 but en 1 match), et aucun absent n'est annoncé. Kasımpaşa (4-2-3-1, Alfred Schreuder) alignait contre Rizespor Winck, Demirbay, Gianniotis et Benedyczak (9 buts, 2 passes décisives). Karapo, habituel titulaire, n'était pas sur la feuille de match. Güven Yalcin et Baldursson, titulaires habituels, étaient remplaçants. Une rotation est possible en coupe.",
-      "caveats": "Le classement est indisponible (coupe). Bitlis 1916 n'a qu'un match en base, donc ni statistiques ni forme fiables. Son entraîneur et la plupart de ses joueurs sont inconnus du magasin. Le dossier de Kasımpaşa date du 28/11, et la date du match (3 décembre) est postérieure à ses dernières données. Aucune cote de marché n'est disponible, et le moteur n'a pas assez de relevés pour les corners et les tirs. Les marchés de buts sont retirés, donc non commentés."
-    },
-    "updatedAt": "2026-12-02T01:56:24.305Z",
-    "createdAt": "2026-12-02T01:56:24.305Z"
   },
   {
     "matchId": "cal-2026-12-03-coquimbo-unido-universidad-de-chile",
