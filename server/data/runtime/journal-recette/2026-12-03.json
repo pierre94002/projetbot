@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 80,
+    "minutesObservees": 260,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 8,
-    "toursReussis": 8
+    "tours": 26,
+    "toursReussis": 26
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -82,18 +82,66 @@
             "resume": "Feu rouge : 35 contrôles en 3,1 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 294 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no"
           }
         ]
+      },
+      {
+        "id": "2026-12-03T03:08:35.892Z",
+        "raison": "périodique",
+        "debut": "2026-12-03T03:08:35.892Z",
+        "fin": "2026-12-03T03:11:44.936Z",
+        "dureeS": 189,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier",
+            "statut": "warn",
+            "resume": "Du 2026-11-20 à J+45 : 0 rencontre ajoutée, 5 modifiées au calendrier ; 5 résultats nouveaux. 58 journées FotMob en échec sur 59."
+          },
+          {
+            "cle": "classements",
+            "statut": "error",
+            "resume": "0 compétition, 0 table relevée ; 54 compétitions en échec."
+          },
+          {
+            "cle": "nouvelles",
+            "statut": "error",
+            "resume": "Depuis le 2026-11-18 : 0 rencontre nouvelle ; 16 journées en échec."
+          },
+          {
+            "cle": "omissions",
+            "statut": "error",
+            "resume": "67 compétitions relues : 0 rencontre manquante, 0 importée ; 67 compétitions en échec."
+          },
+          {
+            "cle": "feuilles",
+            "statut": "warn",
+            "resume": "2 rencontres à compléter : 0 feuille obtenue ; 2 introuvable(s) chez la source."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3,6 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 433 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no"
+          }
+        ]
       }
     ]
   },
   "alertes": {
     "posees": [
-      "sauvegarde"
+      "sauvegarde",
+      "enregistreurs"
     ],
-    "levees": [],
-    "changees": []
+    "levees": [
+      "enregistreurs"
+    ],
+    "changees": [
+      "enregistreurs",
+      "enregistreurs",
+      "enregistreurs",
+      "enregistreurs"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-03T00:08:32.539Z",
+    "releves": "2026-12-03T03:11:41.255Z",
     "pire": "rouge",
     "rouges": [
       "source-fotmob"
@@ -123,14 +171,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 12,
-    "ok": 12,
+    "appels": 16,
+    "ok": 16,
     "echecs": 0,
-    "tokens": 235405
+    "tokens": 288782
   },
   "direct": {
-    "suspensions": 0,
-    "minutesSuspendu": 80
+    "suspensions": 1,
+    "minutesSuspendu": 170
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -327,6 +375,230 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-changee|enregistreurs|00:44:21",
+      "le": "2026-12-03T00:44:21.257Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » : son contenu a changé.",
+      "details": {
+        "signature": "{\"releves\":[\"absents\",\"direct\"]}",
+        "avant": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un autre relevé que le direct dans l’alerte des enregistreurs",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-changee|enregistreurs|00:54:21",
+      "le": "2026-12-03T00:54:21.265Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » : son contenu a changé.",
+      "details": {
+        "signature": "{\"releves\":[\"absents\"]}",
+        "avant": "{\"releves\":[\"absents\",\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un autre relevé que le direct dans l’alerte des enregistreurs",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-repris|direct|00:54:21",
+      "le": "2026-12-03T00:54:21.265Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 2
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|01:14:21",
+      "le": "2026-12-03T01:14:21.508Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|01:44:21",
+      "le": "2026-12-03T01:44:21.546Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"absents\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un autre relevé que le direct dans l’alerte des enregistreurs",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-changee|enregistreurs|02:14:21",
+      "le": "2026-12-03T02:14:21.575Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » : son contenu a changé.",
+      "details": {
+        "signature": "{\"releves\":[\"absents\",\"direct\"]}",
+        "avant": "{\"releves\":[\"absents\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-suspendu|direct|02:14:21",
+      "le": "2026-12-03T02:14:21.575Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-03T02:35:56.103Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-03T02:35:56.103Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-changee|enregistreurs|02:44:21",
+      "le": "2026-12-03T02:44:21.594Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » : son contenu a changé.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "avant": "{\"releves\":[\"absents\",\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un autre relevé que le direct dans l’alerte des enregistreurs",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|calendrier|03:11:44",
+      "le": "2026-12-03T03:11:44.936Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "calendrier",
+      "texte": "calendrier : Du 2026-11-20 à J+45 : 0 rencontre ajoutée, 5 modifiées au calendrier ; 5 résultats nouveaux. 58 journées FotMob en échec sur 59.",
+      "details": {
+        "passe": "2026-12-03T03:08:35.892Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|classements|03:11:44",
+      "le": "2026-12-03T03:11:44.936Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "classements",
+      "texte": "classements : 0 compétition, 0 table relevée ; 54 compétitions en échec.",
+      "details": {
+        "passe": "2026-12-03T03:08:35.892Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|nouvelles|03:11:44",
+      "le": "2026-12-03T03:11:44.936Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "nouvelles",
+      "texte": "nouvelles : Depuis le 2026-11-18 : 0 rencontre nouvelle ; 16 journées en échec.",
+      "details": {
+        "passe": "2026-12-03T03:08:35.892Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|omissions|03:11:44",
+      "le": "2026-12-03T03:11:44.936Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "omissions",
+      "texte": "omissions : 67 compétitions relues : 0 rencontre manquante, 0 importée ; 67 compétitions en échec.",
+      "details": {
+        "passe": "2026-12-03T03:08:35.892Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|feuilles|03:11:44",
+      "le": "2026-12-03T03:11:44.936Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "feuilles",
+      "texte": "feuilles : 2 rencontres à compléter : 0 feuille obtenue ; 2 introuvable(s) chez la source.",
+      "details": {
+        "passe": "2026-12-03T03:08:35.892Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|controleQuotidien|03:11:44",
+      "le": "2026-12-03T03:11:44.936Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3,6 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 433 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no",
+      "details": {
+        "passe": "2026-12-03T03:08:35.892Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Buteurs et score : un constat non reconnu",
+      "rodage": true
     }
   ],
   "vus": {
@@ -410,13 +682,14 @@
       "2026-12-02T14:33:46.145Z",
       "2026-12-02T17:36:45.093Z",
       "2026-12-02T20:40:17.200Z",
-      "2026-12-02T23:46:49.773Z"
+      "2026-12-02T23:46:49.773Z",
+      "2026-12-03T03:08:35.892Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "enregistreurs": "{\"releves\":[\"direct\"]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}",
+      "enregistreurs": "{\"releves\":[\"direct\"]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -591,12 +864,13 @@
         "2026-12-02"
       ],
       "direct-suspendu-fotmob": [
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03"
       ]
     },
     "fotmobPanne": {
       "depuis": "2026-12-02T05:33:57.551Z",
-      "observeMs": 67216321,
+      "observeMs": 78024095,
       "signale": true
     },
     "depassements": {}
