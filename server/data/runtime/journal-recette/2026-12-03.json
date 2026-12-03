@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 260,
+    "minutesObservees": 410,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 26,
-    "toursReussis": 26
+    "tours": 41,
+    "toursReussis": 41
   },
   "serveur": {
     "demarrages": [],
@@ -128,9 +128,13 @@
   "alertes": {
     "posees": [
       "sauvegarde",
+      "enregistreurs",
+      "enregistreurs",
       "enregistreurs"
     ],
     "levees": [
+      "enregistreurs",
+      "enregistreurs",
       "enregistreurs"
     ],
     "changees": [
@@ -177,8 +181,8 @@
     "tokens": 288782
   },
   "direct": {
-    "suspensions": 1,
-    "minutesSuspendu": 170
+    "suspensions": 2,
+    "minutesSuspendu": 190
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -599,6 +603,95 @@
       "cause": null,
       "raison": "contrôle Buteurs et score : un constat non reconnu",
       "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|03:44:21",
+      "le": "2026-12-03T03:44:21.682Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-repris|direct|03:44:21",
+      "le": "2026-12-03T03:44:21.682Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|04:44:21",
+      "le": "2026-12-03T04:44:21.747Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"absents\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "un autre relevé que le direct dans l’alerte des enregistreurs",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-levee|enregistreurs|05:14:21",
+      "le": "2026-12-03T05:14:21.788Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|05:44:21",
+      "le": "2026-12-03T05:44:21.819Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-suspendu|direct|05:44:21",
+      "le": "2026-12-03T05:44:21.819Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-03T06:10:58.340Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-03T06:10:58.340Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
     }
   ],
   "vus": {
@@ -870,7 +963,7 @@
     },
     "fotmobPanne": {
       "depuis": "2026-12-02T05:33:57.551Z",
-      "observeMs": 78024095,
+      "observeMs": 87024268,
       "signale": true
     },
     "depassements": {}
