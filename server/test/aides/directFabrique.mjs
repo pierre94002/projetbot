@@ -37,6 +37,11 @@ export function baseDuDirect() {
     if (!m) continue;
     const cible = m[1] === 'TABLE' ? m[2] : m[3];
     if (TABLES_DU_DIRECT.includes(cible)) db.exec(s);
+    // [365, séance 1 : ajout pur, début]
+    // Les deux colonnes que migrateSchema ajoute au magasin (lot E1-a : source_ref, controle), avant l'index partiel
+    // idx_matches_source_ref du DDL, comme openDb (03/12/2026 : sans elles, « no such column: source_ref »).
+    if (m[1] === 'TABLE' && cible === 'matches') for (const c of ['source_ref', 'controle']) db.exec(`ALTER TABLE matches ADD COLUMN ${c} TEXT`);
+    // [365, séance 1 : ajout pur, fin]
   }
   const presentes = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
   for (const t of TABLES_DU_DIRECT) if (!presentes.includes(t)) throw new Error(`baseDuDirect : la table ${t} manque au DDL du serveur`);

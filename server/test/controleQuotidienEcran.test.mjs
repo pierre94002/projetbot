@@ -388,26 +388,29 @@ test('jamais contrôlé, serveur en erreur, serveur pas relancé, état illisibl
 
 // ======================================================== 2. la santé des sources
 
-test('la carte « Santé des sources » : six lignes (état, dernier relevé, limite, détail), Σ au pied, le jeton Claude ; dans le bac, les clés coupées le disent', options, async () => {
+test('la carte « Santé des sources » : huit lignes (état, dernier relevé, limite, détail), Σ au pied, le jeton Claude ; dans le bac, les clés coupées le disent', options, async () => {
   const bac = await contexte.rendre(contexte.composants.Sources, {}, { s: { sources: serveur.sourcesBac } });
   assert.deepEqual(bac.avertissements, []);
   const [t] = tableaux(bac.html);
   const lignes = corpsDe(t).map(texteDe);
-  assert.equal(lignes.length, 6);
-  assert.deepEqual(lignes.map((l) => l.split(' ')[0]), ['FotMob', 'football-data.co.uk', 'The', 'API-Football', 'Claude', 'Cotes']);
+  // Reprise 1 du lot C-6 : huit lignes, 365Scores et ESPN (contrôle) juste sous FotMob, gratuites.
+  assert.equal(lignes.length, 8);
+  assert.deepEqual(lignes.map((l) => l.split(' ')[0]), ['FotMob', '365Scores', 'ESPN', 'football-data.co.uk', 'The', 'API-Football', 'Claude', 'Cotes']);
   for (const [i, s] of serveur.sourcesBac.sources.entries()) {
     assert.ok(lignes[i].includes(U.ETATS_SOURCE[s.etat].libelle), `${s.cle} : ${lignes[i]}`);
-    assert.ok(lignes[i].includes(s.resume), s.cle);
-    assert.ok(lignes[i].includes(s.limite.texte), s.cle);
+    // Reprise 1 du lot C-6 : les lignes 365Scores et ESPN écrivent leurs milliers avec une espace insécable (« 1 200 ») ;
+    // la ligne lue passe par texteDe, le texte attendu aussi (même normalisation des deux côtés).
+    assert.ok(lignes[i].includes(texteDe(s.resume)), s.cle);
+    assert.ok(lignes[i].includes(texteDe(s.limite.texte)), s.cle);
     assert.ok(lignes[i].includes(s.dernierReleve.le ? U.quand(s.dernierReleve.le) : 'aucun relevé noté'), s.cle);
   }
-  assert.match(lignes[2], /payant/);
-  assert.match(lignes[3], /payant/);
-  assert.doesNotMatch(lignes[0], /payant/);
+  assert.match(lignes[4], /payant/);
+  assert.match(lignes[5], /payant/);
+  for (const i of [0, 1, 2]) assert.doesNotMatch(lignes[i], /payant/);
   assert.match(bac.texte, /Coupées ou inconnues \d+ le bac à sable coupe les clés, Claude et les boucles/);
   const pied = texteDe(piedDe(t)[0]);
   const n = (etat) => serveur.sourcesBac.sources.filter((s) => s.etat === etat).length;
-  assert.equal(pied, `Σ 6 sources ${n('ok')} en bon état · ${n('a-surveiller')} à surveiller · ${n('en-panne')} en panne · ${n('coupe')} coupée(s) · ${n('inconnu')} inconnue(s)`);
+  assert.equal(pied, `Σ 8 sources ${n('ok')} en bon état · ${n('a-surveiller')} à surveiller · ${n('en-panne')} en panne · ${n('coupe')} coupée(s) · ${n('inconnu')} inconnue(s)`);
   assert.match(bac.texte, /le plan de secours est dans docs\/plan-secours-fotmob\.md\. Rien ne bascule vers une autre source sans votre accord/);
   // Le jeton : la date du réglage dans le champ ; par défaut, « à confirmer ».
   const claude = serveur.sourcesBac.sources.find((s) => s.cle === 'claude');
@@ -418,25 +421,34 @@ test('la carte « Santé des sources » : six lignes (état, dernier relevé, li
   assert.deepEqual(interdits, []);
 });
 
-test('un serveur réel en difficulté : FotMob en panne (le plan de secours dit), crédits bas, jeton bientôt expiré ; serveur en erreur : six lignes « non lu »', options, async () => {
+test('un serveur réel en difficulté : FotMob en panne (le plan de secours dit), crédits bas, jeton bientôt expiré ; serveur en erreur : huit lignes « non lu »', options, async () => {
   const r = await contexte.rendre(contexte.composants.Sources, {}, { s: { sources: serveur.sourcesReelles } });
   assert.deepEqual(r.avertissements, []);
   const lignes = corpsDe(tableaux(r.html)[0]).map(texteDe);
-  assert.match(lignes[0], /^FotMob .* En panne FotMob ne répond plus : 6 réponses en échec de suite \(accès refusé \(401\/403\) : FotMob refuse l’appli\)\./);
-  assert.match(lignes[0], /plan de secours : docs\/plan-secours-fotmob\.md \(rien ne bascule sans votre accord\)/);
-  assert.match(lignes[2], /À surveiller 20 crédits restants \(480 consommés\) au relevé du 05\/10\/2026 à \d\d:00\. 20 crédits restants : moins qu’un relevé complet \(37\)\./);
-  assert.match(lignes[2], /20 crédits restants sur 500 par mois/);
-  assert.match(lignes[3], /4 appels aujourd’hui sur 100 \(plan gratuit : 100 par jour\)/);
-  assert.match(lignes[4], /À surveiller Jeton valable jusqu’au 20\/10\/2026 \(dans 15 jours\)/);
-  assert.ok(r.html.includes('value="2026-10-20"'));
-  assert.match(r.texte, /En panne 1 la source ne répond plus, ou le jeton a expiré/);
-  assert.equal(avecClasses(r.html, 'cm-chip', 'is-danger'), 1, 'une seule source en panne : FotMob');
+  // Reprise 1 du lot C-6 : interrupteur fermé (décision 75), FotMob est « Coupée » ; ses notes en panne ne rougissent plus la carte (H.2).
+  assert.ok(/^FotMob .* Coupée /.test(lignes[0]) && lignes[0].includes('Coupée Fermé aux programmes depuis le 01/12 (décision 75)'), lignes[0]);
+  assert.doesNotMatch(lignes[0], /En panne|ne répond plus|plan de secours/);
+  assert.equal(avecClasses(r.html, 'cm-chip', 'is-danger'), 0, 'aucune source en panne : FotMob est coupée, le jeton seulement à surveiller');
+  // La même carte avec FotMob ouvert : les anciennes attentes, lignes décalées de deux (365Scores et ESPN sous FotMob).
+  const o = await contexte.rendre(contexte.composants.Sources, {}, { s: { sources: serveur.sourcesReellesOuvert } });
+  assert.deepEqual(o.avertissements, []);
+  const lo = corpsDe(tableaux(o.html)[0]).map(texteDe);
+  assert.match(lo[0], /^FotMob .* En panne FotMob ne répond plus : 6 réponses en échec de suite \(accès refusé \(401\/403\) : FotMob refuse l’appli\)\./);
+  assert.match(lo[0], /plan de secours : docs\/plan-secours-fotmob\.md \(rien ne bascule sans votre accord\)/);
+  assert.match(lo[4], /À surveiller 20 crédits restants \(480 consommés\) au relevé du 05\/10\/2026 à \d\d:00\. 20 crédits restants : moins qu’un relevé complet \(37\)\./);
+  assert.match(lo[4], /20 crédits restants sur 500 par mois/);
+  assert.match(lignes[4], /20 crédits restants sur 500 par mois/, 'fermé : la même ligne, décalée de deux');
+  assert.match(lo[5], /4 appels aujourd’hui sur 100 \(plan gratuit : 100 par jour\)/);
+  assert.match(lo[6], /À surveiller Jeton valable jusqu’au 20\/10\/2026 \(dans 15 jours\)/);
+  assert.ok(o.html.includes('value="2026-10-20"') && r.html.includes('value="2026-10-20"'));
+  assert.match(o.texte, /En panne 1 la source ne répond plus, ou le jeton a expiré/);
+  assert.equal(avecClasses(o.html, 'cm-chip', 'is-danger'), 1, 'une seule source en panne : FotMob');
   const erreur = await contexte.rendre(contexte.composants.Sources, {}, { s: { sources: { statut: 500, corps: { error: 'Erreur interne du serveur.' } } } });
-  assert.match(erreur.texte, /Santé des sources illisible Erreur interne du serveur\. — le tableau ci-dessous garde ses six lignes, sans valeurs\./);
+  assert.match(erreur.texte, /Santé des sources illisible Erreur interne du serveur\. — le tableau ci-dessous garde ses huit lignes, sans valeurs\./);
   const vides = corpsDe(tableaux(erreur.html)[0]).map(texteDe);
-  assert.equal(vides.length, 6);
+  assert.equal(vides.length, 8);
   assert.ok(vides.every((l) => /non lu Non lu : le serveur ne répond pas\. aucun relevé noté non lue/.test(l)), vides.join('\n'));
-  assert.equal(texteDe(piedDe(tableaux(erreur.html)[0])[0]), 'Σ 6 sources 0 en bon état · 0 à surveiller · 0 en panne · 0 coupée(s) · 0 inconnue(s) · 6 non lue(s)');
+  assert.equal(texteDe(piedDe(tableaux(erreur.html)[0])[0]), 'Σ 8 sources 0 en bon état · 0 à surveiller · 0 en panne · 0 coupée(s) · 0 inconnue(s) · 8 non lue(s)');
   assert.match(erreur.html, /disabled/, 'pas de réglage à enregistrer sans serveur');
   assert.deepEqual(interdits, []);
 });

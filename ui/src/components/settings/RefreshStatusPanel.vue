@@ -15,6 +15,7 @@ import AppButton from '@/components/common/AppButton.vue';
 import AppIcon from '@/components/common/AppIcon.vue';
 import { formatDateTime } from '@/utils/format.js';
 import { controlesAntiFuiteDits } from '@/utils/controlesAntiFuite.js';
+import { texteAlerteSource365, texteAlerteControle365, exemplesControle365 } from '@/utils/controleQuotidien.js';
 import { nomsInconnusDits } from '@/utils/simulation.js';
 
 const props = defineProps({
@@ -86,6 +87,11 @@ const sauvegardesGraves = computed(() => sauvegardes.value.some((a) => a.niveau 
 // Enregistreurs (étape E du plan) : un relevé arrêté ou en erreur ; le détail
 // est dans la carte « Enregistreurs ».
 const enregistreurs = computed(() => props.overview?.alerts?.enregistreurs?.releves ?? []);
+// Lot C-6 (§ 8.3, E.2) : les deux alertes de 365Scores, dites AVANT celle des enregistreurs (qui ne les masque plus).
+const source365 = computed(() => texteAlerteSource365(props.overview?.alerts?.source365 ?? null));
+const controle365 = computed(() => texteAlerteControle365(props.overview?.alerts?.controle365 ?? null));
+const exemples365 = computed(() => exemplesControle365(props.overview?.alerts?.controle365 ?? null));
+const autres365 = computed(() => Math.max(0, (Number(props.overview?.alerts?.controle365?.count) || 0) - exemples365.value.length));
 const autreProcessus = computed(() => props.overview?.lockedByOther ?? null);
 // Étape 27 (vérification du branchement, constat 4) : les contrôles anti-fuite de la nuit — la table du jour J et les
 // forces de buts — gardent leurs écarts en alertes durables ; dits ici en mots simples (utils/controlesAntiFuite.js),
@@ -208,6 +214,24 @@ const ageCotes = computed(() => {
             <li v-for="a in sauvegardes" :key="a.code">{{ a.texte }}</li>
           </ul>
           <p class="cm-note__text refresh-panel__note-text">Le détail est dans la carte « Sauvegardes », juste en dessous.</p>
+        </div>
+      </div>
+      <div v-if="source365 && !running" class="cm-note is-danger" data-alerte-source365>
+        <span class="cm-icon-box is-danger"><AppIcon name="alert" :size="17" /></span>
+        <div class="refresh-panel__alert">
+          <p class="cm-note__title refresh-panel__note-title--danger">365Scores : ne répond plus</p>
+          <p class="cm-note__text refresh-panel__note-text">{{ source365 }}</p>
+        </div>
+      </div>
+      <div v-if="controle365 && !running" class="cm-note is-warning" data-alerte-controle365>
+        <span class="cm-icon-box is-warning"><AppIcon name="alert" :size="17" /></span>
+        <div class="refresh-panel__alert">
+          <p class="cm-note__title refresh-panel__note-title--warning">Résultats 365Scores : en attente de contrôle</p>
+          <p class="cm-note__text refresh-panel__note-text">{{ controle365 }}</p>
+          <ul v-if="exemples365.length" class="refresh-panel__list">
+            <li v-for="(s, i) in exemples365" :key="`${s.sorte ?? 'controle'}-${i}`">{{ s.texte }}</li>
+          </ul>
+          <p v-if="autres365 > 0 && exemples365.length" class="cm-note__text refresh-panel__note-text">… et {{ autres365.toLocaleString('fr-FR') }} autre{{ autres365 > 1 ? 's' : '' }}.</p>
         </div>
       </div>
       <div v-if="enregistreurs.length && !running" class="cm-note is-warning">

@@ -31,6 +31,7 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as bac from '../../src/config/bacASable.js';
+import { ouvreFotmob, PRECHARGE_FOTMOB_OUVERT, VARIABLE_INTERRUPTEUR, interrupteurDeLaCopie } from './fotmobOuvertPourEssai.mjs';
 
 export const SERVEUR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const FIXTURES = path.join(SERVEUR, 'test', 'fixtures');
@@ -133,9 +134,12 @@ function environnement(copie, maintenant, enPlus = {}) {
  * standard doit être du JSON. `env` : variables en plus (ex. CM_TEST_ONEDRIVE).
  */
 export function executer(copie, script, { args = [], maintenant = MAINTENANT_FIGE, timeout = 120_000, env = {} } = {}) {
-  const r = spawnSync(process.execPath, ['--import', GARDE, script, copie.serveur, ...args], {
+  // Lot C-0b (décision 75) : un essai qui simule FotMob ouvre FotMob, pour lui seul, dans sa copie
+  // (fotmobOuvertPourEssai.mjs) ; tout autre script tourne interrupteur fermé, comme avant.
+  const fotmob = ouvreFotmob(script, args);
+  const r = spawnSync(process.execPath, ['--import', GARDE, ...(fotmob ? ['--import', PRECHARGE_FOTMOB_OUVERT] : []), script, copie.serveur, ...args], {
     cwd: copie.dossier,
-    env: environnement(copie, maintenant, env),
+    env: environnement(copie, maintenant, fotmob ? { ...env, [VARIABLE_INTERRUPTEUR]: interrupteurDeLaCopie(copie.serveur) } : env),
     encoding: 'utf8',
     timeout,
     maxBuffer: 64 * 1024 * 1024

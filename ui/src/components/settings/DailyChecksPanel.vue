@@ -29,6 +29,7 @@ import {
   compter,
   enEchecDabord,
   etiquetteDuConstat,
+  noteDuControle365,
   quand,
   jourFr,
   duree,
@@ -200,6 +201,8 @@ const texteRegles = computed(() => {
           <!-- Un seul constat : la phrase du contrôle le dit déjà ; reste son âge (« nouveau », « connu depuis le … »). -->
           <small v-if="seul(c)" class="cq__petit">{{ etiquetteDuConstat(c.constats[0]) }}</small>
         </p>
+        <!-- Lot C-6 (§ 5.3) : un contrôle orange ATTENDU depuis la bascule vers 365Scores, dit comme tel (seulement quand il est orange). -->
+        <small v-if="noteDuControle365(c.cle) && c.statutLe === 'orange'" class="cq__petit" data-note-365>{{ noteDuControle365(c.cle) }}</small>
         <ul v-if="(c.constats ?? []).length && !seul(c)" class="cq__liste">
           <li v-for="x in montres(c)" :key="x.id" class="cq__item">
             <span class="cq__item-texte">{{ x.texte }}</span>
@@ -242,6 +245,7 @@ const texteRegles = computed(() => {
             <td class="is-left cq__nom">
               <strong>{{ c.libelle }}</strong>
               <small class="cq__petit">{{ c.quoi }}</small>
+              <small v-if="noteDuControle365(c.cle) && c.statutLe === 'orange'" class="cq__petit" data-note-365>{{ noteDuControle365(c.cle) }}</small>
             </td>
             <td class="is-left">
               <span class="cm-chip" :class="chipDuStatut(c.statutLe)">

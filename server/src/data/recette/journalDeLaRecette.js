@@ -51,6 +51,10 @@ import { borneDeLaRequete, lireJournalWindows, expliquerLeTrou, arretsEtDemarrag
 import { fichiersLus, cheminsParDefaut } from './cheminsDeLaRecette.js';
 import { CAUSES_CONNUES } from './causesConnues.js';
 import { NON_SURVEILLE, depassementDeLaPanneFotmob, classerSansListe, creerClasseur, estInfoPermise, nombresDeLAlerte, signatureDeLAlerte, etatFotmobLu, depassementDeLAlerte, empreinteDesTextes, FICHIERS_DE_L_EMPREINTE } from './classerLesEvenements.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-6 (03/12/2026, annexe G.2) : FotMob « coupé » par l'interrupteur (décision 75), vu dans la dernière passe.
+import { fotmobCoupeDansLaPasse, ETAPES_FOTMOB as ETAPES_FOTMOB_365 } from './classerLesEvenements.js';
+// [365, séance 1 : ajout pur, fin]
 
 // P3 (17/11) : les chemins sont sortis dans cheminsDeLaRecette.js (recette.mjs ne peut pas importer ce module, qui
 // importe liveWatch.js puis la base) ; les signatures, les nombres et l'état de FotMob dans classerLesEvenements.js
@@ -165,8 +169,20 @@ export function vusVides() {
  */
 export function creerLecteur({ fsp = fs.promises } = {}) {
   const caches = new Map();
+  // [365, séance 1 : ajout pur, début]
+  // Reprise 2 du lot C-6 (03/12) : la règle C17 du lot 1b (R1, « racy git », p-lot1b-47) reprise ici, même sens : une
+  // lecture faite moins de 2 s après la dernière modification du fichier n'est PAS crue au tour suivant (même date et même
+  // taille peuvent cacher une réécriture dans le même tic d'horloge) : le fichier est relu ; un texte identique rend encore
+  // « inchange ». Horloge RÉELLE (celle des dates des fichiers), jamais celle du journal. T-J12 en était instable (cache
+  // trompé par deux écritures de même taille dans le même tic). À la fusion avec le lot 1b, ce bloc cède la place à C17.
+  const MARGE_DU_CACHE_365_MS = 2000;
+  const douteux365 = new Map();
+  // [365, séance 1 : ajout pur, fin]
   return async function lire(fichier) {
     try {
+      // [365, séance 1 : ajout pur, début]
+      const lectureFaiteA365 = Date.now();
+      // [365, séance 1 : ajout pur, fin]
       let info;
       try {
         info = await fsp.stat(fichier);
@@ -178,11 +194,31 @@ export function creerLecteur({ fsp = fs.promises } = {}) {
         return { etat: 'illisible', valeur: null, probleme: `stat : ${e?.code ?? e?.message ?? e}` };
       }
       const c = caches.get(fichier);
+      // [365, séance 1 : ajout pur, début]
+      if (c && douteux365.has(fichier) && c.mtimeMs === info.mtimeMs && c.taille === info.size) {
+        const texteRelu = await fsp.readFile(fichier, 'utf8');
+        const digne = lectureFaiteA365 - info.mtimeMs >= MARGE_DU_CACHE_365_MS;
+        if (texteRelu === douteux365.get(fichier)) {
+          if (digne) douteux365.delete(fichier);
+          return { etat: 'inchange', valeur: c.valeur };
+        }
+        const valeurRelue = JSON.parse(texteRelu);
+        if (!valeurRelue || typeof valeurRelue !== 'object') return { etat: 'illisible', valeur: null, probleme: 'forme inattendue (pas un objet)' };
+        caches.set(fichier, { mtimeMs: info.mtimeMs, taille: info.size, valeur: valeurRelue });
+        if (digne) douteux365.delete(fichier);
+        else douteux365.set(fichier, texteRelu);
+        return { etat: 'lu', valeur: valeurRelue };
+      }
+      // [365, séance 1 : ajout pur, fin]
       if (c && c.mtimeMs === info.mtimeMs && c.taille === info.size) return { etat: 'inchange', valeur: c.valeur };
       const texte = await fsp.readFile(fichier, 'utf8');
       const valeur = JSON.parse(texte);
       if (!valeur || typeof valeur !== 'object') return { etat: 'illisible', valeur: null, probleme: 'forme inattendue (pas un objet)' };
       caches.set(fichier, { mtimeMs: info.mtimeMs, taille: info.size, valeur });
+      // [365, séance 1 : ajout pur, début]
+      if (lectureFaiteA365 - info.mtimeMs >= MARGE_DU_CACHE_365_MS) douteux365.delete(fichier);
+      else douteux365.set(fichier, texte);
+      // [365, séance 1 : ajout pur, fin]
       return { etat: 'lu', valeur };
     } catch (e) {
       return { etat: 'illisible', valeur: null, probleme: String(e?.message ?? e).slice(0, 200) };
@@ -721,6 +757,12 @@ export function creerJournal({
   /** S5 : chaque transition de FotMob, avec son heure (jamais le dernier état seul, B5). */
   function noterFotmob(sante, refresh, maintenant, phase, deltaMs = 0) {
     if (!sante && !refresh) return;
+    // [365, séance 1 : ajout pur, début]
+    // Lot C-6 (G.2) : la transition vers « coupe » est notée UNE fois ; on n'en sort que si une étape FotMob a VRAIMENT
+    // tourné à la dernière passe (jamais sur un refresh-status illisible ou une passe coupée avant les étapes FotMob, où
+    // sante-fotmob.json, plus écrit, garde sa vieille série d'échecs).
+    if (etat.vus.fotmob === 'coupe' && !fotmobCoupeDansLaPasse(refresh) && !(refresh?.history?.[0]?.steps ?? []).some((e) => ETAPES_FOTMOB_365.includes(e?.key) && e.status !== 'skipped')) return;
+    // [365, séance 1 : ajout pur, fin]
     const { etat: vers, raison, nature, detecteParLAppli } = etatFotmobLu({ sante, refresh, maintenant });
     const de = etat.vus.fotmob ?? null;
     // Décision 24 e (CR-24 point 2) : le temps OBSERVÉ de l'épisode « en panne » (un écart de tour au-delà du seuil du trou
@@ -744,6 +786,23 @@ export function creerJournal({
     etat.aEcrireEtat = true;
   }
 
+  // [365, séance 1 : ajout pur, début]
+  /** Lot C-6 (G.2) — S5-365 : chaque transition de 365Scores (sante-365.json, champ `etat` écrit par le client), avec son heure ; même forme que S5. */
+  function noter365(sante365, maintenant, phase) {
+    if (!sante365 || typeof sante365 !== 'object') return;
+    const vers = ['ok', 'a-surveiller', 'en-panne', 'inconnu'].includes(sante365.etat) ? sante365.etat : 'inconnu';
+    const raison = typeof sante365.raison === 'string' ? sante365.raison : null;
+    const de = etat.vus.s365 ?? null;
+    if (vers === de) return;
+    etat.resume.s365 ??= { transitions: [] };
+    etat.resume.s365.transitions.push({ le: iso(maintenant), de, vers, raison });
+    const nature = typeof sante365.derniereErreur?.nature === 'string' ? sante365.derniereErreur.nature : null;
+    noter({ type: '365scores', signal: 'S5-365', cle: vers, le: maintenant, texte: `365Scores : ${de ?? 'non vu'} → ${vers}${raison ? ` (${raison})` : ''}.`, classe: vers === 'ok' ? 'info' : undefined, details: { de, vers, raison, nature } }, phase);
+    etat.vus.s365 = vers;
+    etat.aEcrireEtat = true;
+  }
+
+  // [365, séance 1 : ajout pur, fin]
   /** S7 : la sauvegarde (nouvelle, en échec, ou absente depuis 36 h éveillées) et la restauration d'essai. */
   function noterSauvegardes(sauvegarde, restauration, maintenant, phase) {
     const s = sauvegarde?.derniere ?? null;
@@ -948,6 +1007,12 @@ export function creerJournal({
       if (refresh.valeur) noterLesAlertes(refresh.valeur, debut, phase);
       if (controle.valeur) noterLeControle(controle.valeur, debut, phase);
       if (sante.valeur || refresh.valeur) noterFotmob(sante.valeur, refresh.valeur, debut, phase, deltaMs);
+      // [365, séance 1 : ajout pur, début]
+      // Lot C-6 (G.2) : S5-365, la santé de 365Scores (sante-365.json, même dossier que sante-fotmob.json) ; illisible → noté comme les autres.
+      const sante365 = await lecteur(path.join(path.dirname(lus.sante), 'sante-365.json'));
+      if (sante365.etat === 'illisible') problemes.push(['sante-365.json', sante365]);
+      if (sante365.valeur) noter365(sante365.valeur, debut, phase);
+      // [365, séance 1 : ajout pur, fin]
       noterSauvegardes(sauvegarde.valeur, restauration.valeur, debut, phase);
       noterIa(ia.valeur, ia.etat, jour, debut, phase);
       if (lireDirect) {

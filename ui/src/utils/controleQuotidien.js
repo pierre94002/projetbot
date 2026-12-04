@@ -180,7 +180,8 @@ export function familleDuMarche(marche) {
  * d'un marché de joueurs.
  */
 export function raisonsPourMarche(aVerifier, marche = null) {
-  const raisons = Array.isArray(aVerifier?.raisons) ? aVerifier.raisons : [];
+  // Lot C-6 (03/12/2026) : la raison gelée « FotMob ne répond plus » dite avec les mots de 365Scores (raisonAffichee365).
+  const raisons = Array.isArray(aVerifier?.raisons) ? aVerifier.raisons.map(raisonAffichee365) : [];
   if (marche === null || marche === undefined) return raisons;
   const famille = familleDuMarche(marche);
   return raisons.filter((r) => (r.familles ?? ['tout']).includes('tout') || (r.familles ?? []).includes(famille));
@@ -199,3 +200,120 @@ export function phraseDuBadge(raisons) {
   if (!liste.length) return '';
   return `À vérifier : ${liste.map((r) => r.texte).join(' ; ')}. Le pronostic et son verdict ne changent pas : les données qu’il a lues sont à vérifier.`;
 }
+
+
+// ------------------------------------------------ séance 1 de 365Scores (lot C-6)
+
+/**
+ * Lot C-6 (03/12/2026, conception C-E1 H.2 et § 5.3) : ce que l'écran dit autrement, SANS toucher au serveur.
+ * Interrupteur fermé (décision 75), la raison « à vérifier » de la panne (dailyChecks.js, texte gelé « FotMob ne
+ * répond plus depuis le … ») vient de l'état de 365Scores (sourceHealth.js, etatFotmob, H.2) : l'écran la dit avec les
+ * mots de 365Scores. Le serveur garde son texte ; seul l'affichage change.
+ */
+// Reprise 1 du lot C-6 : la règle vit dans langageParis.js (la fiche du pronostic et le verdict par marché la lisent sans
+// élargir leurs imports, T-F1) ; ce module la ré-exporte, rien ne change pour ceux qui l'importent d'ici.
+import { texteAVerifier365 } from './langageParis.js';
+export { texteAVerifier365 };
+
+/** Une raison « à vérifier » telle que l'écran la dit (une copie seulement si son texte change). */
+export function raisonAffichee365(r) {
+  if (!r || typeof r.texte !== 'string') return r;
+  const texte = texteAVerifier365(r.texte);
+  return texte === r.texte ? r : { ...r, texte };
+}
+
+/**
+ * Le libellé que l'écran ajoute à un contrôle du jour (§ 5.3) : « rencontres-sans-identifiant » devient orange chaque
+ * jour (une rangée 365Scores par match fini, sans identifiant FotMob : environ 58 par jour), sans effet sur « à vérifier ».
+ */
+export const NOTES_DES_CONTROLES_365 = Object.freeze({
+  'rencontres-sans-identifiant':
+    'Attendu depuis la bascule vers 365Scores (décisions 75 et 76) : chaque match fini écrit par 365Scores arrive sans identifiant de rencontre FotMob (environ 58 par jour). Sans effet sur « à vérifier ».'
+});
+
+/** Le libellé ajouté à un contrôle (sa clé), ou null. */
+export const noteDuControle365 = (cle) => NOTES_DES_CONTROLES_365[cle] ?? null;
+
+/**
+ * Les deux alertes durables neuves (§ 8.3, E.2), dites en haut de l'écran et dans la carte « Actualisation » : leurs
+ * valeurs viennent de refresh-status.json (étapes 365, lot C-5) ; les textes sont ceux de sourceHealth.js
+ * (texteSource365) et de resultatsRetenus.js (« espn-muet »), à la lettre (essai santeSources365, S7).
+ */
+const NATURE_COURTE_365 = Object.freeze({
+  'acces-refuse': 'accès refusé',
+  limite: 'trop de demandes',
+  'pannes-de-suite': 'pannes de suite',
+  serveur: 'serveur en panne',
+  reseau: 'pas de réponse',
+  illisible: 'réponse illisible',
+  refus: 'requête refusée',
+  forme: 'réponse de forme inattendue',
+  vide: 'réponse vide',
+  ferme: 'client fermé',
+  autre: 'échec'
+});
+const TEXTE_ESPN_MUET_365 = 'ESPN illisible depuis 2 actualisations : les résultats passent en « non contrôlé ».';
+const compte365 = (n, un, plusieurs) => `${Number(n ?? 0).toLocaleString('fr-FR')} ${Math.abs(Number(n ?? 0)) > 1 ? plusieurs : un}`;
+
+/** Alerte `source365` : « 365Scores ne répond plus depuis 2 actualisations (accès refusé, 403). … », ou null. */
+export function texteAlerteSource365(valeur) {
+  if (!valeur || typeof valeur !== 'object') return null;
+  const passes = Number(valeur.passes) || 2;
+  const nature = NATURE_COURTE_365[valeur.nature] ?? valeur.nature ?? 'sans réponse';
+  return `365Scores ne répond plus depuis ${compte365(passes, 'actualisation', 'actualisations')} (${nature}${valeur.statut ? `, ${valeur.statut}` : ''}). Rien n’est écrit à sa place : les résultats attendent.`;
+}
+
+/** Le mot de chaque sorte de l'alerte `controle365` (au singulier, au pluriel) ; une sorte inconnue → « autre point ». */
+const SORTES_365 = Object.freeze({
+  divergent: ['désaccord avec ESPN', 'désaccords avec ESPN'],
+  'au-dela-90-sans-espn': ['prolongation non contrôlée', 'prolongations non contrôlées'],
+  'prolongation-en-championnat': ['prolongation en championnat', 'prolongations en championnat'],
+  incoherent: ['fin incohérente', 'fins incohérentes'],
+  'statut-inconnu': ['statut inconnu', 'statuts inconnus'],
+  attribue: ['match attribué', 'matchs attribués'],
+  annule: ['match annulé', 'matchs annulés'],
+  abandonne: ['match arrêté', 'matchs arrêtés'],
+  'espn-non-finie': ['match non terminé chez ESPN', 'matchs non terminés chez ESPN'],
+  'fin-espn-non-reconnue': ['fin ESPN non reconnue', 'fins ESPN non reconnues'],
+  'sens-inverse': ['clubs en sens inverse', 'clubs en sens inverse'],
+  'hors-perimetre': ['club inconnu', 'clubs inconnus'],
+  'competition-inconnue': ['compétition inconnue', 'compétitions inconnues'],
+  'desaccord-magasin': ['désaccord avec le magasin', 'désaccords avec le magasin'],
+  'collision-de-cle': ['clé déjà prise', 'clés déjà prises'],
+  'desaccord-trou': ['désaccord avec FotMob (trou)', 'désaccords avec FotMob (trou)'],
+  'ecriture-refusee': ['résultat non enregistré', 'résultats non enregistrés'],
+  'feuilles-muettes': ['feuilles de match illisibles', 'feuilles de match illisibles'],
+  'trou-prolongation': ['prolongation du trou', 'prolongations du trou'],
+  'absente-avant-365': ['rencontre absente avant 365Scores', 'rencontres absentes avant 365Scores'],
+  'absente-chez-365': ['rencontre absente chez 365Scores', 'rencontres absentes chez 365Scores'],
+  'phase-inconnue': ['phase inconnue', 'phases inconnues'],
+  'controle-en-baisse': ['contrôle en baisse', 'contrôles en baisse'],
+  'correction-a-revoir': ['correction à revoir', 'corrections à revoir'],
+  'correction-refusee': ['correction refusée', 'corrections refusées'],
+  'fin-differente-fotmob': ['fin différente de FotMob', 'fins différentes de FotMob']
+});
+
+/**
+ * Alerte `controle365` : « 3 résultats en attente de contrôle (1 désaccord avec ESPN, 2 prolongations non contrôlées). »
+ * (E.2) ; « ESPN muet » est dit avec son propre texte, en tête. null sans alerte.
+ */
+export function texteAlerteControle365(valeur) {
+  if (!valeur || typeof valeur !== 'object') return null;
+  const parSorte = valeur.parSorte && typeof valeur.parSorte === 'object' ? valeur.parSorte : {};
+  const muet = (parSorte['espn-muet'] ?? 0) > 0;
+  const reste = Object.entries(parSorte).filter(([s, n]) => s !== 'espn-muet' && n > 0);
+  const total = reste.reduce((t, [, n]) => t + n, 0) || (muet ? 0 : Number(valeur.count) || 0);
+  const autres = reste.filter(([s]) => !SORTES_365[s]).reduce((t, [, n]) => t + n, 0);
+  const parties = [...reste.filter(([s]) => SORTES_365[s]).map(([s, n]) => compte365(n, ...SORTES_365[s])), ...(autres ? [compte365(autres, 'autre point', 'autres points')] : [])];
+  const phrase = total ? `${compte365(total, 'résultat', 'résultats')} en attente de contrôle${parties.length ? ` (${parties.join(', ')})` : ''}.` : null;
+  return [muet ? TEXTE_ESPN_MUET_365 : null, phrase].filter(Boolean).join(' ') || null;
+}
+
+/** Les exemples de l'alerte `controle365` (au plus 5), tels que le serveur les a écrits. */
+export const exemplesControle365 = (valeur) => (Array.isArray(valeur?.samples) ? valeur.samples : []).filter((s) => typeof s?.texte === 'string').slice(0, 5);
+
+/** Les deux lignes neuves de la carte « Santé des sources » (§ 8.2), noms seuls tant que le serveur ne répond pas. */
+export const SOURCES_365_PAR_DEFAUT = Object.freeze([Object.freeze({ cle: '365scores', nom: '365Scores' }), Object.freeze({ cle: 'espn-controle', nom: 'ESPN (contrôle)' })]);
+
+/** Les huit lignes de la carte, dans l'ordre du serveur : les six d'avant, les deux de 365Scores juste après FotMob. */
+export const SOURCES_DE_LA_CARTE_365 = Object.freeze(SOURCES_PAR_DEFAUT.flatMap((s) => (s.cle === 'fotmob' ? [s, ...SOURCES_365_PAR_DEFAUT] : [s])));

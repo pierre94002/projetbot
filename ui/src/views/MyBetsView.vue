@@ -955,7 +955,7 @@ onMounted(() => {
                                 <MatchStatusBadge v-if="bet.status === 'pending'" :commence-time="matchKickoff(bet.legs[0])" class="status-badge" />
                               </p>
                               <!-- Correctif du règlement : réglé à la 90e, ou pourquoi ce pari attend (phrase du serveur). -->
-                              <ReglementDeLaSelection :reglement="bet.reglement?.[0]" />
+                              <ReglementDeLaSelection :reglement="bet.reglement?.[0]" :controle="bet.controle?.[0]" />
                             </template>
                             <template v-else>
                               <p class="bet-card__market">Combiné</p>
@@ -1031,7 +1031,7 @@ onMounted(() => {
                                 {{ probabiliteAuPari(leg) }}<template v-if="heureDeLaCotePrise(leg)"> · {{ heureDeLaCotePrise(leg) }}</template>
                               </p>
                               <!-- Correctif du règlement : la raison de CETTE sélection (même numéro que dans le carnet). -->
-                              <ReglementDeLaSelection :reglement="bet.reglement?.[i]" />
+                              <ReglementDeLaSelection :reglement="bet.reglement?.[i]" :controle="bet.controle?.[i]" />
                             </div>
                             <span class="bet-status is-sm" :class="`is-${legStatus(bet, i)}`">{{ STATUS_LABELS[legStatus(bet, i)] }}</span>
                             <div class="bet-leg__actions">

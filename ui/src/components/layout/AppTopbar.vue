@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useApiHealth } from '@/composables/useApiHealth.js';
 import { refreshApi } from '@/services/refreshApi.js';
 import AppIcon from '@/components/common/AppIcon.vue';
-import { etatDuFeu, titreDuFeu } from '@/utils/controleQuotidien.js';
+import { etatDuFeu, titreDuFeu, texteAlerteSource365, texteAlerteControle365 } from '@/utils/controleQuotidien.js';
 import { controlesAntiFuiteDits } from '@/utils/controlesAntiFuite.js';
 import { alerteDeLaBoucleDite } from '@/utils/corrections.js';
 
@@ -44,6 +44,24 @@ const alertesSauvegarde = computed(() => refresh.value?.alerts?.sauvegarde?.aler
 const sauvegardeGrave = computed(() => alertesSauvegarde.value.some((a) => a.niveau === 'danger'));
 /** Enregistreurs (étape E du plan) : un relevé arrêté ou en erreur, posé par le serveur. */
 const alertesEnregistreurs = computed(() => refresh.value?.alerts?.enregistreurs?.releves ?? []);
+/**
+ * Lot C-6 (§ 8.3, E.2) : les deux alertes de 365Scores, posées par les étapes 365 — `source365` (365Scores ne répond
+ * plus) et `controle365` (des résultats en attente de contrôle). Une puce à elles, AVANT le repère de l'actualisation :
+ * une alerte « enregistreurs » ne les masque plus.
+ */
+const alerteSource365 = computed(() => texteAlerteSource365(refresh.value?.alerts?.source365 ?? null));
+const alerteControle365 = computed(() => texteAlerteControle365(refresh.value?.alerts?.controle365 ?? null));
+const puce365 = computed(() => {
+  if (!alerteSource365.value && !alerteControle365.value) return null;
+  const c = refresh.value?.alerts?.controle365 ?? null;
+  const muet = Number(c?.parSorte?.['espn-muet']) || 0;
+  const n = Math.max(0, (Number(c?.count) || 0) - muet);
+  return {
+    grave: Boolean(alerteSource365.value),
+    libelle: alerteSource365.value ? '365Scores ne répond plus' : n > 0 ? `${n.toLocaleString('fr-FR')} à contrôler (365Scores)` : muet ? 'ESPN illisible' : 'Contrôle 365Scores',
+    titre: [alerteSource365.value, alerteControle365.value, '— Réglages › Actualisation'].filter(Boolean).join('\n')
+  };
+});
 /** Contrôles anti-fuite de la nuit (étape 27) : des écarts dans la table du jour J ou dans les forces de buts. */
 const alertesFuite = computed(() => controlesAntiFuiteDits(refresh.value?.alerts ?? null));
 /** Étape 26 : l'alerte durable de la boucle de correction (ses erreurs seulement), posée par l'étape « boucleCorrection ». */
@@ -57,12 +75,15 @@ const alertes = computed(() =>
       alerteBoucle.value ||
       alertesSauvegarde.value.length ||
       alertesFuite.value.length ||
-      alertesEnregistreurs.value.length
+      alertesEnregistreurs.value.length ||
+      puce365.value
   )
 );
 const titreRepere = computed(() =>
   [
     'Actualisation automatique — détails dans Réglages',
+    ...(alerteSource365.value ? [alerteSource365.value] : []),
+    ...(alerteControle365.value ? [alerteControle365.value] : []),
     ...(alerteBoucle.value ? [alerteBoucle.value] : []),
     ...alertesSauvegarde.value.map((a) => `Sauvegardes : ${a.texte}`),
     ...alertesFuite.value.map((f) => `Contrôle anti-fuite de la nuit — ${f.texte}`),
@@ -156,6 +177,19 @@ const statusLabel = computed(() => {
       >
         <AppIcon name="shield" :size="12" />
         {{ gardeFouGrave ? 'Garde-fou atteint' : 'Garde-fou : à regarder' }}
+      </button>
+      <button
+        v-if="puce365 && isOnline"
+        type="button"
+        class="topbar__garde"
+        :class="puce365.grave ? 'topbar__garde--danger' : 'topbar__garde--warn'"
+        :title="puce365.titre"
+        :aria-label="puce365.titre"
+        data-alerte-365
+        @click="router.push({ name: 'settings' }).catch(() => {})"
+      >
+        <AppIcon name="alert" :size="12" />
+        {{ puce365.libelle }}
       </button>
       <button
         v-if="refreshLabel && isOnline"

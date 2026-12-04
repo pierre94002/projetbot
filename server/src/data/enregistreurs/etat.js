@@ -30,6 +30,10 @@ import { etatCotesPayantes } from './cotesPayantes.js';
 import { etatDeLaFile } from './file.js';
 import { lireComptesEtEtats } from './depot.js';
 import { ENREGISTREURS, jourParis, veilleParis, minuitParis, jourUtc, iso, JOUR_MS, MINUTE_MS } from './communs.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-6 (03/12/2026, annexe G.2, décision 75) : la boucle du direct est « coupée » tant que FotMob est fermé aux programmes.
+import { fotmobOuvert } from '../sources365/interrupteur.js';
+// [365, séance 1 : ajout pur, fin]
 
 const HEURE_MS = 3_600_000;
 /** Seuils de l'alerte « arrêté ». */
@@ -206,6 +210,9 @@ export function etatEnregistreurs({ database = openDb(), maintenant = Date.now()
         ligne.raison = `${direct.erreur?.erreurs ?? direct.erreursConsecutives} erreurs FotMob d’affilée : arrêtée jusqu’à ${direct.suspenduJusqua} (${direct.erreur?.message ?? direct.derniereErreur?.message ?? 'erreur inconnue'})`;
         ligne.erreurDepuis = direct.erreur?.depuis ?? null;
       }
+      // [365, séance 1 : ajout pur, début]
+      ligneDirectCoupee365(ligne, { coupure });
+      // [365, séance 1 : ajout pur, fin]
     }
     if (e.cle === 'absents') {
       ligne.detail = absents?.at ? absents : null;
@@ -272,6 +279,29 @@ export function etatEnregistreurs({ database = openDb(), maintenant = Date.now()
   return etat;
 }
 
+// [365, séance 1 : ajout pur, début]
+// Lot C-6 (03/12/2026, annexe G.2, décision 75) : FotMob fermé aux programmes → la boucle du direct n'a plus rien à
+// relever. Sa ligne est « coupée » (jamais « en erreur ») et reste hors des problèmes de l'alerte « enregistreurs ».
+// Une coupure générale, ou le direct coupé par réglage (ENREGISTREURS_DIRECT=false), gardent leur propre raison.
+export const RAISON_DIRECT_COUPE_365 = "FotMob fermé aux programmes depuis le 01/12 (décision 75) : relevé arrêté jusqu'à l'étape F";
+/** La ligne « direct » coupée tant que FotMob est fermé (modifiée sur place et rendue). */
+export function ligneDirectCoupee365(ligne, { coupure = null, ouvert = fotmobOuvert() } = {}) {
+  if (!ligne || coupure || ouvert || ligne.etat === 'coupé') return ligne;
+  ligne.etat = 'coupé';
+  ligne.raison = RAISON_DIRECT_COUPE_365;
+  delete ligne.erreurDepuis;
+  return ligne;
+}
+/** Les problèmes sans le direct coupé par l'interrupteur (pure) : ni « en erreur », ni « ne tourne plus ». */
+export function sansLeDirectCoupe365(liste, etat) {
+  const direct = etat?.enregistreurs?.find((e) => e.cle === 'direct');
+  if (direct?.etat !== 'coupé' || direct.raison !== RAISON_DIRECT_COUPE_365) return liste;
+  return liste.filter((p) => p.cle !== 'direct');
+}
+/** Pour les essais : problemes() sur un état fabriqué, sans base ni lecture. */
+export const __problemesPourLesEssais365 = (etat, contexte) => problemes(etat, contexte);
+
+// [365, séance 1 : ajout pur, fin]
 /** Ce qui fait l'alerte durable : un relevé en erreur ou arrêté. Rien quand tout est coupé volontairement. */
 function problemes(etat, { maintenant, direct, absents, payantes, gel, instantanePayant, etats }) {
   if (etat.coupure) return [];
@@ -300,6 +330,10 @@ function problemes(etat, { maintenant, direct, absents, payantes, gel, instantan
   if (etat.file.attenteDepuis && maintenant - Date.parse(etat.file.attenteDepuis) > SEUILS.fileBloqueeMs) {
     liste.push({ cle: 'file', nom: 'Écritures des enregistreurs', probleme: `écritures en attente depuis ${etat.file.attenteDepuis} : le verrou d’actualisation est tenu (import ou passe en cours)`, depuis: etat.file.attenteDepuis });
   }
+  // [365, séance 1 : ajout pur, début]
+  const sansDirect365 = sansLeDirectCoupe365(liste, etat);
+  if (sansDirect365 !== liste) return sansDirect365;
+  // [365, séance 1 : ajout pur, fin]
   return liste;
 }
 

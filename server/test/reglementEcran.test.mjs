@@ -87,10 +87,11 @@ test('T-E1 la phrase du serveur sous la sélection : réglé à la 90e, la raiso
   assert.match(page, /import ReglementDeLaSelection from '@\/components\/betting\/ReglementDeLaSelection\.vue';/);
   const simple = page.indexOf('<template v-if="bet.legs.length === 1">');
   const finSimple = page.indexOf('</template>', simple);
-  assert.ok(simple > 0 && page.slice(simple, finSimple).includes('<ReglementDeLaSelection :reglement="bet.reglement?.[0]" />'), 'le pari simple : reglement[0]');
+  // Lot C-7 (03/12/2026) : la même balise passe aussi le contrôle 365Scores de la sélection (2e ligne).
+  assert.ok(simple > 0 && page.slice(simple, finSimple).includes('<ReglementDeLaSelection :reglement="bet.reglement?.[0]" :controle="bet.controle?.[0]" />'), 'le pari simple : reglement[0]');
   const boucle = page.indexOf('<div v-for="(leg, i) in bet.legs" :key="i" class="bet-leg"');
   const finBoucle = page.indexOf('<span class="bet-status is-sm"', boucle);
-  assert.ok(boucle > 0 && page.slice(boucle, finBoucle).includes('<ReglementDeLaSelection :reglement="bet.reglement?.[i]" />'), 'le combiné : reglement[i], dans la boucle de ses sélections');
+  assert.ok(boucle > 0 && page.slice(boucle, finBoucle).includes('<ReglementDeLaSelection :reglement="bet.reglement?.[i]" :controle="bet.controle?.[i]" />'), 'le combiné : reglement[i], dans la boucle de ses sélections');
   assert.equal(page.split('<ReglementDeLaSelection').length - 1, 2, 'deux emplacements, pas plus');
   // Les boutons d'avant restent (simple et combiné).
   for (const bouton of ["setLegStatus(bet, 0, 'won')", "setLegStatus(bet, 0, 'lost')", "setLegStatus(bet, 0, 'void')", "setLegStatus(bet, i, 'won')", "setLegStatus(bet, i, 'lost')", "setLegStatus(bet, i, 'void')"]) {

@@ -134,6 +134,14 @@ import { invalidateRegistryCaches } from '../data/db/identityRegistry.js';
 import { refreshCalendarFromFotMob } from '../data/providers/fotMobCalendar.js';
 import { fillFixtureGaps } from '../data/providers/fotMobFixtureGaps.js';
 import { refreshOfficialStandings } from '../data/providers/fotMobStandingsRefresh.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-0 (03/12/2026, décision 75) : l’interrupteur unique (le `due` des 6 étapes FotMob, juste après ETAPES).
+import { fotmobOuvert } from '../data/sources365/interrupteur.js';
+// [365, séance 1 : ajout pur, fin]
+// [365, séance 1 : ajout pur, début]
+// Lot C-5 (03/12/2026, décisions 75 et 76) : les deux étapes 365Scores (calendrier365, resultats365), branchées après ETAPES.
+import { ETAPES_365 } from '../data/sources365/etapes365.js';
+// [365, séance 1 : ajout pur, fin]
 import { refreshCurrentOdds } from '../data/providers/footballDataOdds.js';
 import { passeHistorique, historiqueAFaire, REQUETES_PAR_PASSE } from '../data/providers/footballDataHistory.js';
 import { collectUpcomingOdds, finalizeOdds } from '../data/providers/freeOdds.js';
@@ -2512,6 +2520,30 @@ const ETAPES = [
     run: (ctx) => passeControleQuotidien(ctx)
   }
 ];
+// [365, séance 1 : ajout pur, début]
+// Lot C-0 (03/12/2026, décision 75) : FotMob est fermé aux programmes depuis le 01/12. Tant que l’interrupteur
+// (data/sources365/interrupteur.js) est fermé, les 6 étapes FotMob ne tournent pas : aucune requête, et leur repère
+// n’avance pas (une étape sautée n’écrit pas stepsLastSuccess, refreshStatusRepository.js) : prêt pour un retour arrière.
+// Le `due` déjà là (feuillesTardives) est GARDÉ et enveloppé, jamais remplacé ; une raison d’avant aussi.
+// Les étapes 365Scores (ETAPES_365) entreront au lot C-5, dans leur propre bloc.
+const ETAPES_FOTMOB_COUPEES = Object.freeze(['calendrier', 'classements', 'nouvelles', 'omissions', 'feuillesTardives', 'feuilles']);
+const RAISON_FOTMOB_FERME = 'FotMob fermé aux programmes depuis le 01/12 (décision 75) : aucune requête.';
+for (const etape of ETAPES) {
+  if (!ETAPES_FOTMOB_COUPEES.includes(etape.key)) continue;
+  const dueDAvant = etape.due;
+  const raisonDAvant = etape.pourquoiPasDue;
+  etape.due = (ctx) => fotmobOuvert() && (!dueDAvant || dueDAvant(ctx));
+  etape.pourquoiPasDue = (ctx) => (fotmobOuvert() ? raisonDAvant?.(ctx) : RAISON_FOTMOB_FERME);
+}
+// [365, séance 1 : ajout pur, fin]
+// [365, séance 1 : ajout pur, début]
+// Lot C-5 (03/12/2026, décisions 75 et 76) : calendrier365 puis resultats365, juste avant `annuaires`. Leur propre `due`
+// les fait tourner seulement si l’interrupteur est fermé (FotMob fermé) : jamais en même temps que les étapes FotMob.
+ETAPES.splice(ETAPES.findIndex((e) => e.key === 'annuaires'), 0, ...ETAPES_365);
+// I1 (annexe F.2) : UNE passe ordinaire, comme celle du minuteur, pour l’essai d’intégration ; jamais refreshNow,
+// qui force aussi les étapes manuelles. Aucun appel dans le serveur.
+export const __passePourLesEssais365 = (raison = 'essai I1') => runOnce(raison);
+// [365, séance 1 : ajout pur, fin]
 
 export const REFRESH_STEPS = ETAPES.map((e) => ({ key: e.key, label: e.label }));
 

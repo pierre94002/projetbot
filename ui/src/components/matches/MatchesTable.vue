@@ -198,6 +198,10 @@ function versCarte(match) {
     awayGoals: match.result?.awayGoals ?? null,
     status: isLive(match) ? 'live' : isFinished(match) || match.settled ? 'finished' : 'scheduled',
     hasOdds: match.hasOdds !== false,
+    // [365, séance 1 : ajout pur, début]
+    // Lot C-7, reprise 1 (annexe E.4) : 'en-attente' → le badge « en attente de contrôle » de MatchCard.
+    controle365: match.controle365 ?? null,
+    // [365, séance 1 : ajout pur, fin]
     postponedFrom: match.postponedFrom ?? null
   };
 }

@@ -136,7 +136,18 @@ test('T-R14 la lecture du carnet : `reglement` seulement où il y a quelque chos
   // Rien à dire : réponse comme avant (pas de champ).
   for (const id of ['r7-portvale', 'r8d', 'r10-nul', 'tout-juste-fini', 'a-venir', 'ancien-main']) assert.equal(parId[id].reglement, undefined, `${id} : pas de champ reglement`);
   // La lecture de la route est celle de reglementPourLaLecture.
-  assert.deepEqual(Object.fromEntries(route.filter((b) => b.reglement).map((b) => [b.id, b.reglement])), P().lecture);
+  // [365, séance 1 : épingle mise à jour, début]
+  // Lot C-7 (E.5) : GET /api/bets récrit les textes gelés qui disent « FotMob ». Ici, aucun résultat de 365Scores et
+  // l'interrupteur fermé (décision 75) : seule `fin-inconnue` change, en ce texte exact (03/12/2026). L'ancienne
+  // épingle est gardée en commentaire.
+  // assert.deepEqual(Object.fromEntries(route.filter((b) => b.reglement).map((b) => [b.id, b.reglement])), P().lecture);
+  const FIN_INCONNUE_FERME = 'Réglez ce pari à la main : la page FotMob de ce match ne viendra plus.';
+  let recrits = 0;
+  const recrire = (lu) => (lu?.code === 'fin-inconnue' ? (recrits += 1, { ...lu, texte: FIN_INCONNUE_FERME }) : lu);
+  const lectureE5 = Object.fromEntries(Object.entries(P().lecture).map(([id, sel]) => [id, Array.isArray(sel) ? sel.map(recrire) : Object.fromEntries(Object.entries(sel).map(([n, lu]) => [n, recrire(lu)]))]));
+  assert.ok(recrits > 0, 'au moins une sélection « fin-inconnue » récrite (sinon cette épingle ne prouve rien)');
+  assert.deepEqual(Object.fromEntries(route.filter((b) => b.reglement).map((b) => [b.id, b.reglement])), lectureE5);
+  // [365, séance 1 : épingle mise à jour, fin]
 });
 
 test('T-R15 les pronostics : réglés comme avant (prolongé en attente, saisie à la main, corners retrouvés par les noms)', () => {

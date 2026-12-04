@@ -162,6 +162,11 @@ export function magasinDuBanc(fichier, { rencontres, nuit = '2026-10-05T03:00:00
     for (const s of BASE.DDL) {
       const m = String(s).match(/^\s*CREATE (?:UNIQUE )?(TABLE|INDEX) IF NOT EXISTS (\w+)(?:\s+ON\s+(\w+))?/);
       if (m && tables.includes(m[1] === 'TABLE' ? m[2] : m[3])) db.exec(s);
+      // [365, séance 1 : ajout pur, début]
+      // Les deux colonnes que migrateSchema ajoute au magasin (lot E1-a : source_ref, controle), avant l'index partiel
+      // idx_matches_source_ref du DDL, comme openDb (03/12/2026 : sans elles, « no such column: source_ref »).
+      if (m && m[1] === 'TABLE' && m[2] === 'matches') for (const c of ['source_ref', 'controle']) db.exec(`ALTER TABLE matches ADD COLUMN ${c} TEXT`);
+      // [365, séance 1 : ajout pur, fin]
     }
     const fiche = db.prepare('INSERT INTO matches (match_key, match_id, date, league, home_name, away_name, home_id, away_id, fotmob_id, home_goals, away_goals, updated_at, events, meta) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     const ligne = db.prepare(

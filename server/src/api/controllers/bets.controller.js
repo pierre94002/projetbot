@@ -7,6 +7,20 @@ import { lireComptes } from '../../data/repositories/comptesBookmakersRepository
 import { selectionReglable } from '../../data/simulation/simulationRead.js';
 import { MARCHES_DE_DEROULE } from '../../data/simulation/jambes.js';
 import { reglementPourLaLecture } from '../../data/providers/settlementService.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-7 (03/12/2026, conception C-E1 § 6.2 à § 6.4, annexes E.3 à E.5) : sous chaque sélection, le contrôle du résultat
+// 365Scores. Les lecteurs (base, résultats, resultats-365.json, panne H.2, interrupteur) viennent d'ici : le module
+// controleDesReglements.js n'importe que les mots de fin de resultatsRetenus.js.
+import { controlePourLaLecture, lecteursDuControle365, avecLesControles } from '../../data/sources365/controleDesReglements.js';
+import { creerLiensParis365 } from '../../data/sources365/liensParis365.js';
+import { CHEMINS_365 } from '../../data/sources365/etapes365.js';
+import { fotmobOuvert } from '../../data/sources365/interrupteur.js';
+import { etatFotmob } from '../../data/sourceHealth.js';
+import { openDb, DEBUT_365 } from '../../data/db/matchStatsDb.js';
+import { clubDuMagasin } from '../../data/db/oddsProfileRead.js';
+import { createResultLookup, listMatchResults } from '../../data/repositories/matchResultsRepository.js';
+import { readJsonFile } from '../../utils/atomicJson.js';
+// [365, séance 1 : ajout pur, fin]
 
 const VALID_STATUSES = new Set(['pending', 'won', 'lost', 'void']);
 
@@ -38,6 +52,23 @@ export function getAllBets(req, res) {
   } catch {
     reglements = {};
   }
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-7 (E.3 à E.5) : `controle` joint par sélection (réglée sur 365Scores : non contrôlé, contredit par ESPN, 90e) ;
+  // les textes d'attente récrits (« pas-de-resultat » → « controle-365 », panne de 365Scores ; « FotMob » → « 365Scores »
+  // quand le résultat vient de 365Scores), le code jamais. Tout est lu au premier besoin ; une erreur ne change rien.
+  let controles = {};
+  try {
+    const lecteurs = lecteursDuControle365({
+      bets, openDb, clubDuMagasin, createResultLookup, listMatchResults, readJsonFile, cheminRetenus: CHEMINS_365.resultats365,
+      etatFotmob, fotmobOuvert, creerLiensParis365, debut365: DEBUT_365
+    });
+    ({ reglements, controles } = controlePourLaLecture({ bets, reglements, ...lecteurs }));
+  } catch {
+    controles = {};
+  }
+  const reponse = res;
+  res = { json: (corps) => reponse.json(avecLesControles(corps, controles)) };
+  // [365, séance 1 : ajout pur, fin]
   res.json({
     bets: bets.map((bet) => {
       const lu = avecGainAttendu(bet);

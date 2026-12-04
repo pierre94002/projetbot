@@ -35,6 +35,11 @@ const MAINTENANT = Date.parse('2026-11-17T08:00:00.000Z');
 function baseNeuve() {
   const db = new DatabaseSync(':memory:');
   for (const sql of DB.DDL) if (sql.startsWith('CREATE TABLE')) db.exec(sql);
+  // [365, séance 1 : ajout pur, début]
+  // Les deux colonnes que migrateSchema ajoute au magasin (lot E1-a : source_ref, controle), avant l'index partiel
+  // idx_matches_source_ref du DDL, comme openDb (03/12/2026 : sans elles, « no such column: source_ref »).
+  for (const c of ['source_ref', 'controle']) db.exec(`ALTER TABLE matches ADD COLUMN ${c} TEXT`);
+  // [365, séance 1 : ajout pur, fin]
   for (const sql of DB.DDL) if (!sql.startsWith('CREATE TABLE')) db.exec(sql);
   return db;
 }

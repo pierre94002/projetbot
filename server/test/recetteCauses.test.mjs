@@ -128,7 +128,8 @@ test('T-C1 la forme de la liste : ids uniques, statuts, modes, dates, explicatio
 // --- décision 23 c ----------------------------------------------------------------------------------------------
 
 test('décision 23 c : un type inconnu ou une erreur n’est JAMAIS « info » (liste fermée), au classeur comme au journal', () => {
-  assert.deepEqual(Object.keys(K.TYPES_INFO).sort(), ['alerte-levee', 'controle-couleur', 'direct-repris', 'fotmob', 'restauration', 'sauvegarde']);
+  // Reprise 1 du lot C-6 (03/12) : « 365scores » entre dans la liste fermée, à la même condition que « fotmob » (vers « ok »).
+  assert.deepEqual(Object.keys(K.TYPES_INFO).sort(), ['365scores', 'alerte-levee', 'controle-couleur', 'direct-repris', 'fotmob', 'restauration', 'sauvegarde']);
   for (const ev of [
     { type: 'type-inconnu', classe: 'info' },
     { type: 'etape-en-echec', cle: 'feuilles', classe: 'info', texte: 'feuilles : x', details: { statut: 'error' } },

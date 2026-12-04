@@ -804,6 +804,11 @@ test('Réglages › Actualisation automatique : les contrôles anti-fuite de la 
   const barre = fs.readFileSync(path.join(UI, 'src', 'components', 'layout', 'AppTopbar.vue'), 'utf8');
   assert.match(barre, /const alertesFuite = computed\(\(\) => controlesAntiFuiteDits\(refresh\.value\?\.alerts \?\? null\)\);/);
   // (Les lignes d'avant gardées telles quelles : la nouvelle s'insère avant elles — rien de « disparu » au contrôle de l'interface.)
-  assert.match(barre, /alertesSauvegarde\.value\.length \|\|\n {6}alertesFuite\.value\.length \|\|\n {6}alertesEnregistreurs\.value\.length\n/);
+  // [365, séance 1 : épingle mise à jour, début]
+  // Lot C-6 (§ 8.3, E.2) : la puce 365 (puce365) compte aussi, ajoutée après la dernière ligne d'avant (03/12/2026 ;
+  // l'ancienne épingle, qui finissait sur alertesEnregistreurs, est gardée en commentaire).
+  // assert.match(barre, /alertesSauvegarde\.value\.length \|\|\n {6}alertesFuite\.value\.length \|\|\n {6}alertesEnregistreurs\.value\.length\n/);
+  assert.match(barre, /alertesSauvegarde\.value\.length \|\|\n {6}alertesFuite\.value\.length \|\|\n {6}alertesEnregistreurs\.value\.length \|\|\n {6}puce365\.value\n/);
+  // [365, séance 1 : épingle mise à jour, fin]
   assert.match(barre, /\.\.\.alertesFuite\.value\.map\(\(f\) => `Contrôle anti-fuite de la nuit — \$\{f\.texte\}`\),\n {4}\.\.\.alertesEnregistreurs\.value\.map/);
 });

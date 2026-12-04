@@ -43,6 +43,11 @@ export const TYPES_INFO = Object.freeze({
   restauration: () => true,
   'direct-repris': () => true,
   'controle-couleur': (ev) => ev?.details?.vers === 'vert',
+  // [365, séance 1 : ajout pur, début]
+  // Reprise 1 du lot C-6 (décision de l'orchestrateur, 03/12) : le retour de 365Scores à « ok » (S5-365, noter365 du
+  // journal) est une information, comme celui de FotMob ; une chute de 365Scores reste un signal.
+  '365scores': (ev) => ev?.details?.vers === 'ok',
+  // [365, séance 1 : ajout pur, fin]
   fotmob: (ev) => ev?.details?.vers === 'ok'
 });
 
@@ -201,7 +206,23 @@ export function depassementDeLaPanneFotmob({ etat, observeMs }) {
  * dernière passe en échec, l'appli ne disant rien : détection manquée, T-C8). `nature` : celle de la dernière erreur
  * (relevesDesSources.js:153-164 : acces-refuse, limite, serveur, introuvable, refus, illisible, reseau, autre).
  */
+// [365, séance 1 : ajout pur, début]
+// Lot C-6 (03/12/2026 ; conception C-E1 § 8.4 et annexe G.2 ; décision 75) : FotMob fermé aux programmes, l'interrupteur
+// saute les 6 étapes FotMob avec SA raison (matchStatsAutoRefresh.js, bloc du lot C-0 : même texte, module non importé
+// ici — le classeur reste pur). Vu dans la dernière passe, l'état est « coupe », jamais un « en-panne » éternel
+// (sante-fotmob.json n'est plus écrit et garde sa série d'échecs).
+export const RAISON_INTERRUPTEUR_FOTMOB = 'FotMob fermé aux programmes depuis le 01/12 (décision 75) : aucune requête.';
+/** Vrai si les étapes FotMob de la dernière passe sont TOUTES sautées par l'interrupteur (au moins une vue). Pur. */
+export function fotmobCoupeDansLaPasse(refresh) {
+  const passe = Array.isArray(refresh?.history) ? refresh.history[0] : null;
+  const etapes = (passe?.steps ?? []).filter((e) => ETAPES_FOTMOB.includes(e?.key));
+  return etapes.length > 0 && etapes.every((e) => e.status === 'skipped' && e.summary === RAISON_INTERRUPTEUR_FOTMOB);
+}
+// [365, séance 1 : ajout pur, fin]
 export function etatFotmobLu({ sante, refresh, maintenant }) {
+  // [365, séance 1 : ajout pur, début]
+  if (fotmobCoupeDansLaPasse(refresh)) return { etat: 'coupe', raison: 'interrupteur (décision 75)', nature: null, detecteParLAppli: true };
+  // [365, séance 1 : ajout pur, fin]
   const erreursDeSuite = Number.isFinite(sante?.erreursDeSuite) ? sante.erreursDeSuite : 0;
   const passe = Array.isArray(refresh?.history) ? refresh.history[0] : null;
   const etapes = (passe?.steps ?? []).filter((e) => ETAPES_FOTMOB.includes(e?.key) && e.status !== 'skipped');
@@ -410,6 +431,11 @@ export function causeReconnait(cause, ev, contexte = {}, causes = CAUSES_CONNUES
   }
   if (sorte === 'controles' && essayer(r.controles, (x) => controleCorrespond(cause, x, ev, contexte))) return { ok: true };
   if (sorte === 'fotmob' && essayer(r.fotmob, (x) => fotmobCorrespond(x, ev))) return { ok: true };
+  // [365, séance 1 : ajout pur, début]
+  // Reprise 1 du lot C-6 (décision de l'orchestrateur, 03/12) : FotMob « coupé » par l'interrupteur (décision 75) vaut
+  // une panne de FotMob pour le direct suspendu (liveWatch.js ignore l'interrupteur jusqu'à l'étape F et se suspend).
+  if (sorte === 'direct' && contexte?.fotmob === 'coupe' && (r.direct ?? []).some((x) => x.pendantFotmob)) return { ok: true };
+  // [365, séance 1 : ajout pur, fin]
   if (sorte === 'direct' && (r.direct ?? []).some((x) => x.pendantFotmob && ['a-surveiller', 'en-panne'].includes(contexte?.fotmob))) return { ok: true };
   if (sorte === 'ia' && essayer(r.ia, (x) => iaCorrespond(cause, x, ev, contexte))) return { ok: true };
   if (sorte === 'signaux' && (r.signaux ?? []).includes(ev.type)) return { ok: true };

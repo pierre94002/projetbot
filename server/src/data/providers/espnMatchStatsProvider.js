@@ -18,15 +18,23 @@
  * ni duels, ni touches dans la surface. Les champs correspondants du
  * référentiel (ui/src/constants/matchStatFields.js) restent vides plutôt
  * que d'être comblés par une estimation.
+ *
+ * Requêtes (lot A2 de la séance 365Scores, 03/12/2026 : règle R1) : par
+ * L'HÔTE ESPN partagé (hotePartageEspn(), hoteEspn.js), avec sa file (1 s),
+ * le seul en-tête `Accept: application/json` (plus de User-Agent qui nomme le
+ * projet), sa fermeture et son compteur (sante-espn.json, sortes « stats-… »)
+ * partagés avec espnOdds.js. Aucune redemande sur 401, 403 ou 429 (avant :
+ * trois, refus compris) ; une seule, après 5 s, sur 5xx, délai ou réseau. Une
+ * erreur levée est l'ErreurEspn de l'hôte : `nature` et `statut` (HTTP).
  * -----------------------------------------------------------------------
  */
 
 // Les zéros qui veulent dire « non publié » : UNE définition, dans columns.js,
 // lue ici à l'entrée et par le carnet de santé (étape 12 du plan) dans le magasin.
 import { ZERO_MEANS_ABSENT } from '../db/columns.js';
+import { hotePartageEspn } from '../sources365/hoteEspn.js';
 
 const BASE = 'https://cdn.espn.com/core/soccer';
-const USER_AGENT = 'Mozilla/5.0 (compatible; CoteMaster/1.0)';
 
 /**
  * Nom de ligue CôteMaster -> slug ESPN. Les dix premiers proviennent de
@@ -101,30 +109,14 @@ const PLAYER_STAT_MAP = {
   goalsConceded: 'goalsConceded'
 };
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** Récupère un JSON avec reprise sur erreur réseau ou 5xx. */
-async function fetchJson(url, { retries = 3, timeoutMs = 20000 } = {}) {
-  let lastError = null;
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    if (attempt > 0) await sleep(500 * attempt);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: controller.signal });
-      if (response.status >= 500) {
-        lastError = new Error(`HTTP ${response.status}`);
-        continue;
-      }
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.json();
-    } catch (error) {
-      lastError = error;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-  throw lastError ?? new Error('échec inconnu');
+/**
+ * Un JSON d'ESPN par l'hôte partagé (lot A2, règle R1) : `type` est la sorte
+ * comptée dans sante-espn.json. Lève l'ErreurEspn de l'hôte (`nature`,
+ * `statut`) sur toute réponse en erreur, 404 compris, comme avant.
+ */
+async function fetchJson(url, type, { timeoutMs = 20000 } = {}) {
+  const lu = await hotePartageEspn().lire(url, { type, delai: timeoutMs });
+  return lu.donnees;
 }
 
 /** `2026-09-20` -> `20260920`, format attendu par le paramètre `date`. */
@@ -145,7 +137,7 @@ function numberOrNull(raw) {
  */
 export async function fetchFinishedEvents(leagueSlug, isoDate) {
   const url = `${BASE}/scoreboard?xhr=1&league=${encodeURIComponent(leagueSlug)}&date=${toEspnDate(isoDate)}`;
-  const payload = await fetchJson(url);
+  const payload = await fetchJson(url, 'stats-tableau');
   const events = payload?.content?.sbData?.events ?? payload?.events ?? [];
   const finished = [];
   for (const event of events) {
@@ -176,7 +168,7 @@ export async function fetchFinishedEvents(leagueSlug, isoDate) {
  */
 export async function fetchEvents(leagueSlug, isoDate) {
   const url = `${BASE}/scoreboard?xhr=1&league=${encodeURIComponent(leagueSlug)}&date=${toEspnDate(isoDate)}`;
-  const payload = await fetchJson(url);
+  const payload = await fetchJson(url, 'stats-tableau');
   const events = payload?.content?.sbData?.events ?? payload?.events ?? [];
   const out = [];
   for (const event of events) {
@@ -210,7 +202,7 @@ export async function fetchEvents(leagueSlug, isoDate) {
  * depuis le matin. À ne pas prendre comme vérité instantanée.
  */
 export async function fetchStandings(leagueSlug) {
-  const payload = await fetchJson(`${BASE}/table?xhr=1&league=${encodeURIComponent(leagueSlug)}`);
+  const payload = await fetchJson(`${BASE}/table?xhr=1&league=${encodeURIComponent(leagueSlug)}`, 'stats-classement');
   const entries = payload?.content?.standings?.groups?.[0]?.standings?.entries;
   if (!Array.isArray(entries)) return null;
 
@@ -264,7 +256,7 @@ export async function fetchSeasonMatchDays(leagueSlug, seasonYear) {
   // Mi-octobre : à l'intérieur de toutes les saisons européennes comme des
   // calendriers russe et chinois, qui suivent l'année civile.
   const url = `${BASE}/scoreboard?xhr=1&league=${encodeURIComponent(leagueSlug)}&date=${seasonYear}1015`;
-  const payload = await fetchJson(url);
+  const payload = await fetchJson(url, 'stats-tableau');
   const league = payload?.content?.sbData?.leagues?.[0];
   if (!league || league.season?.year !== seasonYear) return null;
 
@@ -378,7 +370,7 @@ function mapRoster(rosterEntry) {
  */
 export async function fetchMatchStats(gameId) {
   const url = `${BASE}/match?gameId=${encodeURIComponent(gameId)}&xhr=1`;
-  const payload = await fetchJson(url);
+  const payload = await fetchJson(url, 'stats-match');
   const pack = payload?.gamepackageJSON;
   const teams = pack?.boxscore?.teams ?? [];
   if (teams.length !== 2) return null;

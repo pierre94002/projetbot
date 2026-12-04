@@ -53,6 +53,10 @@
 
 import zlib from 'node:zlib';
 import { noterReponseFotmob } from '../relevesDesSources.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-0 (03/12/2026, décision 75) : l’interrupteur unique. Fermé, lireCommentaire rend null sans requête.
+import { fotmobOuvert } from '../sources365/interrupteur.js';
+// [365, séance 1 : ajout pur, fin]
 
 export const BASE_COMMENTAIRE = 'https://data.fotmob.com/webcl/ltc/gsm';
 /** Les langues essayées quand le match ne dit pas lesquelles existent (matchs d'avant l'étape 43). */
@@ -109,6 +113,11 @@ async function corpsJson(reponse) {
 export async function lireCommentaire(matchId, { langues = null, fetchImpl = (...a) => globalThis.fetch(...a), delaiMs = DELAI_MS } = {}) {
   const id = String(matchId ?? '').trim();
   if (!/^\d{1,12}$/.test(id)) return null;
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-0 (décision 75) : FotMob fermé aux programmes. « Pas de texte » (le contrat : ne lève jamais), sans requête
+  // ni note de santé ; commentaireDuMatch rend alors [] et la revue d’après-match part sans le texte minute par minute.
+  if (!fotmobOuvert()) return null;
+  // [365, séance 1 : ajout pur, fin]
   const aEssayer = Array.isArray(langues) ? langues.slice(0, ESSAIS_MAX) : languesDuCommentaire(null);
   for (const langue of aEssayer) {
     const url = urlDuCommentaire(id, langue);

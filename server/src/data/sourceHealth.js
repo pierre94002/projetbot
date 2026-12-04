@@ -60,10 +60,24 @@ import { lireJetonClaude } from './repositories/jetonClaudeRepository.js';
 import { DOSSIER_JOURNAL, lireJour } from './repositories/claudeUsageLedger.js';
 import { TRACKED_SPORT_KEYS, CREDITS_PAR_MOIS } from './providers/oddsApiCompetitions.js';
 import { lireResume, REQUETES_PAR_PASSE, ECART_MS } from './providers/footballDataHistory.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-6 (03/12/2026 ; conception C-E1 § 8.2, annexes E.2, G.2 et H.2 ; décisions 75 et 76) : FotMob fermé par
+// l'interrupteur, sa ligne dit « Coupée » ; 365Scores (calendrier, résultats, heures) et ESPN (contrôle) ont la leur.
+// Trois modules feuilles, sans base ni réseau : l'interrupteur, le client 365Scores et l'hôte ESPN.
+import { fotmobOuvert, FOTMOB_FERME_DEPUIS } from './sources365/interrupteur.js';
+import { FICHIER_SANTE_365, etatDeLaSante365 } from './sources365/client365.js';
+import { FICHIER_SANTE_ESPN, etatDeLaSanteEspn } from './sources365/hoteEspn.js';
+// [365, séance 1 : ajout pur, fin]
 
 /** Les six lignes, dans l'ordre de la carte « Santé des sources ». */
 export const SOURCES = Object.freeze([
   Object.freeze({ cle: 'fotmob', nom: 'FotMob', role: 'Calendrier, résultats, statistiques, compositions et classements', payant: false }),
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-6 (§ 8.2) : deux lignes de plus, juste sous FotMob qu'elles remplacent (décisions 75 et 76) ; huit en tout.
+  // La date de bascule (bascule-365.json) s'ajoute au rôle de 365Scores dans sa ligne : « (depuis le …) ».
+  Object.freeze({ cle: '365scores', nom: '365Scores', role: 'Calendrier, résultats et heures de coup d’envoi', payant: false }),
+  Object.freeze({ cle: 'espn-controle', nom: 'ESPN (contrôle)', role: 'ESPN (contrôle des résultats) : second avis sur le score et la fin de match', payant: false }),
+  // [365, séance 1 : ajout pur, fin]
   Object.freeze({ cle: 'football-data', nom: 'football-data.co.uk', role: 'Cotes passées et historique depuis 2000 (fichiers CSV)', payant: false }),
   Object.freeze({ cle: 'odds-api', nom: 'The Odds API', role: 'Cotes de vos bookmakers (relevé fait à la main)', payant: true }),
   Object.freeze({ cle: 'api-football', nom: 'API-Football', role: 'Repli au clic seulement, quand le magasin ne connaît pas une équipe', payant: true }),
@@ -172,6 +186,13 @@ function derniereFoisQue(refresh, cle) {
  * parlent que du reste de FotMob, ce que l'étape 46 lit.
  */
 export function etatFotmob({ maintenant = Date.now(), refresh = null, config = null } = {}) {
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-6 (§ 8.2, H.2) : interrupteur fermé, l'état que lisent « à vérifier » (dailyChecks.js), le contrôle quotidien et
+  // l'étape 46 est celui de 365Scores : `enPanne` sur l'alerte source365, ou sur un refus (401, 403, 429) plus récent que
+  // la dernière réussite — JAMAIS sur erreursDeSuite brut ; `ferme: true`. Même forme qu'avant.
+  const ferme365 = etatFotmobFerme365({ maintenant, refresh, config });
+  if (ferme365) return ferme365;
+  // [365, séance 1 : ajout pur, fin]
   const c = configAvec(config);
   const memoire = suiviFotmobEnMemoire();
   const enregistre = lireSuiviFotmobEnregistre();
@@ -287,7 +308,267 @@ function detailCommentaire(t) {
   return `${debut} : ${pluriel(t.lus, 'fichier lu', 'fichiers lus')}, ${pluriel(t.absentes, 'langue absente', 'langues absentes')} (403 attendu : le fichier n’existe pas dans cette langue, jamais une panne), ${pluriel(t.echecs, 'échec', 'échecs')}${dernier}`;
 }
 
+// [365, séance 1 : ajout pur, début]
+// =============================================== 365Scores et ESPN (lot C-6)
+// Lot C-6 (03/12/2026) : les aides de la séance 1, interrupteur fermé. Lectures à une tentative, jamais un appel réseau.
+// Les essais passent leurs notes par `config` : fotmobOuvert, sante365, santeEspn, santeFotmob, bascule365 (null = aucun
+// fichier lu).
+
+/** bascule-365.json (D.4, écrit une fois par la première passe 365Scores) : même dossier que sante-365.json. */
+export const FICHIER_BASCULE_365 = path.join(path.dirname(FICHIER_SANTE_365), 'bascule-365.json');
+/** Le plafond du jour des lectures 365Scores (calendrier, résultats, feuilles) : PLAFOND_JOUR_365 (etapes365.js:62, non importé : graphe de la passe). */
+export const PLAFOND_JOUR_365_SANTE = 1200;
+/** Les sortes de requêtes que compte ce plafond : TYPES_C_E1_365 (etapes365.js:65). */
+const TYPES_DU_PLAFOND_365 = Object.freeze(['jour', 'calendrier', 'feuille']);
+/** Le budget ESPN : BUDGET_ESPN_PAR_PASSE et BUDGET_ESPN_PAR_JOUR (lectureEspn.js:44-45, non importé : il importe espnOdds.js). */
+export const BUDGET_ESPN_SANTE = Object.freeze({ passe: 20, jour: 80 });
+/** Les fermetures sur refus (401/403 et 429) du client 365Scores. */
+const REFUS_365 = new Set(['acces-refuse', 'limite']);
+/** La nature d'un échec 365Scores, en peu de mots (le texte long : NATURES_365, client365.js). */
+const NATURE_COURTE_365 = Object.freeze({
+  'acces-refuse': 'accès refusé',
+  limite: 'trop de demandes',
+  'pannes-de-suite': 'pannes de suite',
+  serveur: 'serveur en panne',
+  reseau: 'pas de réponse',
+  illisible: 'réponse illisible',
+  refus: 'requête refusée',
+  forme: 'réponse de forme inattendue',
+  vide: 'réponse vide',
+  ferme: 'client fermé',
+  autre: 'échec'
+});
+/** Le texte de la sorte « espn-muet » (resultatsRetenus.js, D.9), à la lettre. */
+const TEXTE_ESPN_MUET = 'ESPN illisible depuis 2 actualisations : les résultats passent en « non contrôlé ».';
+
+const lireNotes365 = (fichier) => {
+  try {
+    return JSON.parse(fs.readFileSync(fichier, 'utf8'));
+  } catch {
+    return null;
+  }
+};
+const notesDe365 = (c, cle, fichier) => (c && Object.hasOwn(c, cle) ? c[cle] : lireNotes365(fichier));
+/** FotMob ouvert ? `config.fotmobOuvert` (essais) s'il est donné, sinon l'interrupteur. */
+export const fotmobOuvertPour = (c) => (typeof c?.fotmobOuvert === 'boolean' ? c.fotmobOuvert : fotmobOuvert());
+const jourUtc365 = (t) => new Date(t).toISOString().slice(0, 10);
+/** « 03/12 à 20:40 » (heure de Paris), sans l'année. */
+const jourHeureCourt = (iso) => quand(iso).replace(/^(\d{2}\/\d{2})\/\d{4}/, '$1');
+/** « 01/12 » d'un jour AAAA-MM-JJ. */
+const jourCourt = (jour) => jourFr(jour).replace(/\/\d{4}$/, '');
+/** « à 21:41 » le jour même (Paris), sinon « le 02/12 à 21:41 ». */
+const quandCourt = (iso, maintenant) => {
+  const t = Date.parse(iso ?? '');
+  if (!Number.isFinite(t)) return 'jamais';
+  return jourParis(t) === jourParis(maintenant) ? `à ${jourHeureCourt(iso).replace(/^.* à /, '')}` : `le ${jourHeureCourt(iso)}`;
+};
+const natureCourte365 = (nature) => NATURE_COURTE_365[nature] ?? nature ?? 'sans réponse';
+
+/**
+ * H.2 : 365Scores est-il « en panne » pour l'appli (ce qui met « à vérifier » sur TOUS les pronostics) ? Deux cas
+ * seulement : l'alerte source365 est posée (2 passes de suite en refus ou sans réponse, levée après 2 passes réussies),
+ * ou le client s'est fermé sur un 401, 403 ou 429 plus récent que sa dernière réussite (sante-365.json). Jamais sur
+ * erreursDeSuite : 5 réponses « vide » de suite, ou un 5xx repris, ne suffisent pas. Pure.
+ */
+export function enPanne365({ sante365 = null, refresh = null } = {}) {
+  const alerte = refresh?.alerts?.source365 ?? null;
+  if (alerte) return { enPanne: true, pourquoi: 'alerte', alerte, ferme: null };
+  const f = sante365?.ferme ?? null;
+  const tf = Date.parse(f?.le ?? '');
+  const tr = Date.parse(sante365?.derniereReussite ?? '');
+  if (f && REFUS_365.has(f.raison) && Number.isFinite(tf) && (!Number.isFinite(tr) || tf > tr)) return { enPanne: true, pourquoi: 'refus', alerte: null, ferme: f };
+  return { enPanne: false, pourquoi: null, alerte: null, ferme: null };
+}
+
+/** « 365Scores ne répond plus depuis 2 actualisations (accès refusé, 403) » : le texte de l'alerte source365 (E.2). */
+export function texteSource365(valeur) {
+  if (!valeur) return null;
+  const passes = Number(valeur.passes) || 2;
+  return `365Scores ne répond plus depuis ${pluriel(passes, 'actualisation', 'actualisations')} (${natureCourte365(valeur.nature)}${valeur.statut ? `, ${valeur.statut}` : ''}). Rien n’est écrit à sa place : les résultats attendent.`;
+}
+
+/** etatFotmob(), interrupteur fermé : 365Scores, à la forme d'avant, avec `ferme: true`. null si FotMob est ouvert. */
+function etatFotmobFerme365({ maintenant, refresh, config }) {
+  const c = configAvec(config);
+  if (fotmobOuvertPour(c)) return null;
+  let r = refresh;
+  if (!r) {
+    try {
+      r = readRefreshStatus();
+    } catch {
+      r = null;
+    }
+  }
+  const s = notesDe365(c, 'sante365', FICHIER_SANTE_365);
+  const p = enPanne365({ sante365: s, refresh: r });
+  const carte = etatDeLaSante365(s, { maintenant });
+  const raison =
+    p.pourquoi === 'alerte'
+      ? `365Scores ne répond plus depuis ${pluriel(Number(p.alerte.passes) || 2, 'actualisation', 'actualisations')} (${natureCourte365(p.alerte.nature)}${p.alerte.statut ? `, ${p.alerte.statut}` : ''})`
+      : p.pourquoi === 'refus'
+        ? `365Scores a fermé l’accès le ${quand(p.ferme.le)} (${natureCourte365(p.ferme.raison)}${p.ferme.statut ? `, ${p.ferme.statut}` : ''}), sans réussite depuis`
+        : carte.raison;
+  return {
+    etat: carte.etat,
+    enPanne: p.enPanne,
+    raison,
+    derniereReussite: s?.derniereReussite ?? null,
+    derniereErreur: s?.derniereErreur ?? null,
+    erreursDeSuite: s?.erreursDeSuite ?? 0,
+    requetes: s?.requetes ?? 0,
+    reussites: s?.reussites ?? 0,
+    echecs: s?.echecs ?? 0,
+    depuis: s?.depuis ?? null,
+    formes: [],
+    commentaire: { lus: 0, absentes: 0, echecs: 0, erreursDeSuite: 0, derniereReussite: null, derniereAbsence: null, derniereErreur: null, notes: false },
+    source: s ? 'sante-365' : 'aucune',
+    enregistreLe: s?.enregistreLe ?? null,
+    ferme: true,
+    pourquoiEnPanne: p.pourquoi
+  };
+}
+
+/** La ligne FotMob, interrupteur fermé (E.2) : « Coupée — fermé aux programmes depuis le 01/12 (décision 75) ; … ». */
+function ligneFotmobFermee({ c }) {
+  const basculeLe = notesDe365(c, 'bascule365', FICHIER_BASCULE_365)?.basculeLe ?? null;
+  let avant = null;
+  if (c && Object.hasOwn(c, 'santeFotmob')) avant = c.santeFotmob;
+  else {
+    try {
+      avant = lireSuiviFotmobEnregistre();
+    } catch {
+      avant = null;
+    }
+  }
+  const depuis = `fermé aux programmes depuis le ${jourCourt(FOTMOB_FERME_DEPUIS)} (décision 75)`;
+  const plusRien = basculeLe ? `plus aucune requête depuis le ${jourHeureCourt(basculeLe)}` : 'plus aucune requête (interrupteur fermé ; la bascule vers 365Scores n’est pas encore notée)';
+  return ligne('fotmob', {
+    etat: 'coupe',
+    raison: `${depuis}, aucune requête depuis le ${basculeLe ? jourHeureCourt(basculeLe) : 'démarrage du serveur'}`,
+    resume: `${depuis.charAt(0).toUpperCase()}${depuis.slice(1)} ; ${plusRien}.`,
+    dernierReleve: { le: avant?.derniereReussite ?? null, quoi: 'dernière réponse réussie, avant la fermeture' },
+    limite: { texte: 'aucune requête : interrupteur fermé jusqu’à l’étape F', valeur: 0, max: null },
+    details: [
+      'interrupteur fermé (data/sources365/interrupteur.js, décision 75) : les 6 étapes FotMob et la boucle du direct ne demandent plus rien',
+      'calendrier, résultats et heures de coup d’envoi : 365Scores ; contrôle des résultats : ESPN (décision 76)',
+      avant?.derniereErreur ? `dernier échec noté avant la fermeture le ${quand(avant.derniereErreur.le)} : ${NATURES_ERREUR_FOTMOB[avant.derniereErreur.nature] ?? 'échec'}` : null
+    ],
+    provenance: { quoi: 'l’interrupteur du serveur (décision 75) et la date de bascule écrite par la première passe 365Scores', fichiers: [FICHIER_BASCULE_365, FICHIER_SANTE_FOTMOB] }
+  });
+}
+
+/** La ligne 365Scores (E.2) : « En bon état — 212 requêtes aujourd’hui (plafond 1 200) ; dernière réussite à 21:41. » */
+function ligne365({ maintenant, refresh, c }) {
+  const s = notesDe365(c, 'sante365', FICHIER_SANTE_365);
+  const basculeLe = notesDe365(c, 'bascule365', FICHIER_BASCULE_365)?.basculeLe ?? null;
+  const carte = etatDeLaSante365(s, { maintenant });
+  const p = enPanne365({ sante365: s, refresh });
+  const duJour = s?.parJour?.[jourUtc365(maintenant)] ?? null;
+  const lectures = TYPES_DU_PLAFOND_365.reduce((n, k) => n + (Number(duJour?.parType?.[k]) || 0), 0);
+  const toutes = Number(duJour?.requetes) || 0;
+  const ouvert = fotmobOuvertPour(c);
+  const coupure = ouvert ? 'FotMob ouvert : les étapes 365Scores ne tournent pas (décision 75).' : !c.actualisation ? `Actualisation automatique coupée ${c.bac ? 'dans le bac à sable' : '(MATCH_STATS_AUTO_REFRESH=false)'} : ce serveur n’interroge pas 365Scores.` : null;
+  const compte = `${pluriel(lectures, 'requête', 'requêtes')} aujourd’hui (plafond ${nombre(PLAFOND_JOUR_365_SANTE)})`;
+  const resume =
+    carte.etat === 'en-panne'
+      ? `365Scores ne répond plus : ${carte.raison}. Rien n’est écrit à sa place : les résultats attendent.`
+      : carte.etat === 'a-surveiller'
+        ? `À surveiller : ${carte.raison}. ${compte}.`
+        : carte.etat === 'ok'
+          ? `${compte} ; dernière réussite ${quandCourt(s?.derniereReussite, maintenant)}.`
+          : 'Aucune réponse notée : pas encore de passe 365Scores sur ce serveur.';
+  const l = ligne('365scores', {
+    etat: carte.etat === 'inconnu' && coupure ? 'coupe' : carte.etat,
+    raison: carte.raison,
+    resume,
+    coupure,
+    dernierReleve: { le: s?.derniereReussite ?? null, quoi: 'dernière réponse réussie' },
+    limite: { texte: `${compte} ; ${pluriel(toutes, 'requête', 'requêtes')} de toutes sortes (cotes comprises) sur ${nombre(s?.budgetParJour ?? 3000)} pour le client`, valeur: lectures, max: PLAFOND_JOUR_365_SANTE },
+    details: [
+      s ? `notes enregistrées à la fin de la passe du ${quand(s.enregistreLe)} : ${pluriel(s.requetes ?? 0, 'réponse', 'réponses')}, ${pluriel(s.echecs ?? 0, 'échec', 'échecs')} depuis le ${quand(s.depuis)}` : 'aucune note : sante-365.json pas encore écrit',
+      s?.derniereErreur ? `dernier échec le ${quand(s.derniereErreur.le)} : ${natureCourte365(s.derniereErreur.nature)}${s.derniereErreur.statut ? ` (${s.derniereErreur.statut})` : ''}` : 'aucun échec noté',
+      s?.ferme ? `client fermé le ${quand(s.ferme.le)} (${natureCourte365(s.ferme.raison)})${s.ferme.pasAvant ? ` ; pas de réouverture avant le ${quand(s.ferme.pasAvant)}` : ''}` : null,
+      p.alerte ? `${texteSource365(p.alerte)} Levée après 2 passes réussies de suite (${nombre(p.alerte.passesReussies ?? 0)}/2).` : null,
+      p.enPanne ? '« à vérifier » sur tous les pronostics tant que 365Scores ne répond plus' : '« à vérifier » : rien de 365Scores (une réponse vide ou un 5xx repris n’y suffisent pas)',
+      'gratuit, sans clé ; API interne non documentée : elle peut changer ou se fermer sans préavis'
+    ],
+    provenance: { quoi: 'chaque réponse que les étapes 365Scores reçoivent, notée par le client (aucune requête de plus)', fichiers: [FICHIER_SANTE_365, FICHIER_BASCULE_365, REFRESH_STATUS_FILE] }
+  });
+  if (basculeLe) l.role = `${l.role} (depuis le ${jourHeureCourt(basculeLe)})`;
+  return l;
+}
+
+/** La ligne ESPN (contrôle) (E.2) : « En bon état — 18 requêtes ; 41 résultats confirmés sur 43 aujourd’hui. » */
+function ligneEspnControle({ maintenant, refresh, c }) {
+  const s = notesDe365(c, 'santeEspn', FICHIER_SANTE_ESPN);
+  const carte = etatDeLaSanteEspn(s);
+  const requetes = Number(s?.parJour?.[jourUtc365(maintenant)]?.requetes) || 0;
+  // Les résultats écrits aujourd'hui (jour de Paris) par les passes du jour (étape resultats365, son compte).
+  const jour = jourParis(maintenant);
+  let controles = 0;
+  let nonControles = 0;
+  let confirmes = 0;
+  for (const passe of refresh?.history ?? []) {
+    const t = Date.parse(passe?.finishedAt ?? '');
+    if (!Number.isFinite(t) || jourParis(t) !== jour) continue;
+    const k = (passe.steps ?? []).find((e) => e?.key === 'resultats365' && e.status !== 'skipped')?.details?.compte;
+    if (!k) continue;
+    controles += Number(k.ecrits?.espn) || 0;
+    nonControles += Number(k.ecrits?.['non-controle']) || 0;
+    confirmes += Number(k.confirmes) || 0;
+  }
+  const muet = Number(refresh?.alerts?.controle365?.parSorte?.['espn-muet']) || 0;
+  const ouvert = fotmobOuvertPour(c);
+  const coupure = ouvert ? 'FotMob ouvert : le contrôle ESPN des résultats 365Scores ne tourne pas (décision 75).' : !c.actualisation ? `Actualisation automatique coupée ${c.bac ? 'dans le bac à sable' : '(MATCH_STATS_AUTO_REFRESH=false)'} : ce serveur n’interroge pas ESPN pour le contrôle.` : null;
+  let etat = carte.etat;
+  let raison = carte.raison;
+  if (muet && etat !== 'en-panne') {
+    etat = 'a-surveiller';
+    raison = TEXTE_ESPN_MUET;
+  }
+  const bilan = `${pluriel(requetes, 'requête', 'requêtes')} ; ${pluriel(controles, 'résultat confirmé', 'résultats confirmés')} sur ${nombre(controles + nonControles)} aujourd’hui`;
+  const resume =
+    etat === 'en-panne'
+      ? `ESPN ne répond plus : ${raison}. Les résultats s’écrivent « non contrôlés » (décision 78). ${bilan}.`
+      : etat === 'a-surveiller'
+        ? `À surveiller : ${raison.replace(/\.$/, '')}. ${bilan}.`
+        : etat === 'ok'
+          ? `${bilan}.`
+          : 'Aucune lecture notée : pas encore de contrôle ESPN sur ce serveur.';
+  return ligne('espn-controle', {
+    etat: etat === 'inconnu' && coupure ? 'coupe' : etat,
+    raison,
+    resume,
+    coupure,
+    dernierReleve: { le: s?.derniereReussite ?? null, quoi: 'dernière lecture réussie' },
+    limite: { texte: `${pluriel(requetes, 'requête', 'requêtes')} aujourd’hui sur ${nombre(BUDGET_ESPN_SANTE.jour)} (${nombre(BUDGET_ESPN_SANTE.passe)} par passe)`, valeur: requetes, max: BUDGET_ESPN_SANTE.jour },
+    details: [
+      `aujourd’hui : ${pluriel(controles, 'résultat contrôlé', 'résultats contrôlés')} par ESPN, ${pluriel(nonControles, 'non contrôlé', 'non contrôlés')}${confirmes ? `, et ${pluriel(confirmes, 'non contrôlé confirmé', 'non contrôlés confirmés')} ensuite` : ''}`,
+      s?.derniereErreur ? `dernier échec le ${quand(s.derniereErreur.le)} : ${s.derniereErreur.nature ?? 'échec'}${s.derniereErreur.statut ? ` (${s.derniereErreur.statut})` : ''}` : 'aucun échec noté',
+      muet ? `${TEXTE_ESPN_MUET} (alerte « contrôle des résultats »)` : null,
+      'gratuit, sans clé ; second avis seulement : ESPN n’écrit jamais un résultat à lui seul'
+    ],
+    provenance: { quoi: 'chaque lecture du contrôle ESPN, notée par l’hôte ESPN, et le compte de l’étape « résultats 365Scores » des passes du jour', fichiers: [FICHIER_SANTE_ESPN, REFRESH_STATUS_FILE] }
+  });
+}
+
+/** Les trois lignes de la séance 1 (FotMob coupée, 365Scores, ESPN), pour les essais : aucune autre source lue. */
+export function lignesDe365({ maintenant = Date.now(), refresh = null, config = null } = {}) {
+  const c = configAvec(config);
+  const t = typeof maintenant === 'number' ? maintenant : Date.parse(maintenant);
+  return {
+    fotmob: fotmobOuvertPour(c) ? null : ligneFotmob({ maintenant: t, refresh, c }),
+    s365: ligne365({ maintenant: t, refresh, c }),
+    espn: ligneEspnControle({ maintenant: t, refresh, c })
+  };
+}
+
+// [365, séance 1 : ajout pur, fin]
 function ligneFotmob({ maintenant, refresh, c }) {
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-6 (§ 8.2, E.2) : interrupteur fermé, la ligne FotMob dit « Coupée », avec la date de la bascule.
+  if (!fotmobOuvertPour(c)) return ligneFotmobFermee({ c });
+  // [365, séance 1 : ajout pur, fin]
   const f = etatFotmob({ maintenant, refresh, config: c });
   const notes =
     f.source === 'memoire'
@@ -636,6 +917,11 @@ export function etatDesSources({ database = null, maintenant = Date.now(), refre
     }
   };
   essayer('fotmob', () => ligneFotmob({ maintenant: t, refresh: r, c }));
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-6 (§ 8.2, E.2) : 365Scores et ESPN (contrôle), juste sous FotMob ; huit lignes en tout.
+  essayer('365scores', () => ligne365({ maintenant: t, refresh: r, c }));
+  essayer('espn-controle', () => ligneEspnControle({ maintenant: t, refresh: r, c }));
+  // [365, séance 1 : ajout pur, fin]
   essayer('football-data', () => ligneFootballData({ database: database ?? openDb(), refresh: r }));
   essayer('odds-api', () => ligneOddsApi({ maintenant: t, c }));
   essayer('api-football', () => ligneApiFootball({ maintenant: t, c }));

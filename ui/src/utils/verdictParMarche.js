@@ -27,7 +27,7 @@
  * -----------------------------------------------------------------------
  */
 
-import { etatVerdict, etatValue, fraicheurVivante, ilYA, pourcentSigne } from './langageParis.js';
+import { etatVerdict, etatValue, fraicheurVivante, ilYA, pourcentSigne, texteAVerifier365 } from './langageParis.js';
 import { campsDe } from './pronosticEquipe.js';
 
 /** Les trois issues du résultat, dans l'ordre où le moteur les range. */
@@ -411,7 +411,7 @@ export function phraseSansPari(staking) {
       return 'Les cotes de ce match sont à rafraîchir : elles ne sont pas une value tant qu\'elles ne sont pas relevées de nouveau.';
     case 'a_verifier': {
       // Étape 38 (lot 2a) : le contrôle quotidien marque ce match « à vérifier » — le serveur en donne la raison quand il l'a.
-      const raison = typeof staking.aVerifier?.texte === 'string' && staking.aVerifier.texte.trim() ? ` (${staking.aVerifier.texte.trim()})` : '';
+      const raison = typeof staking.aVerifier?.texte === 'string' && staking.aVerifier.texte.trim() ? ` (${texteAVerifier365(staking.aVerifier.texte.trim())})` : '';
       return `Ce match est marqué « à vérifier »${raison} : aucun pari n'est conseillé dessus tant que ses données ne sont pas vérifiées.`;
     }
     default:

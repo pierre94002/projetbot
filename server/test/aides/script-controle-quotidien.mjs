@@ -371,7 +371,14 @@ if (phase === 'scores') {
   ecrireRuntime('journal-claude/2026-10-05.json', { version: 1, jour: '2026-10-05', canal: 'claude-code', majLe: '2026-10-05T08:00:00.000Z', totaux: null, appels: [{ id: 'a1', at: '2026-10-05T08:00:00.000Z', jour: '2026-10-05', canal: 'claude-code', type: 'avance', statut: 'ok', tokens: { total: 15000 } }] });
   const { __testing: R } = await imp('data/relevesDesSources.js');
   R.viderSuiviFotmob();
+  // Reprise 1 du lot C-6 : les notes de 365Scores et d'ESPN (contrôle) d'un serveur en bonne santé ; interrupteur fermé
+  // (décision 75), la carte a huit lignes et FotMob y est « Coupée ». La version « FotMob ouvert » (bonOuvert, pannesOuvert,
+  // etatFotmobOuvert) garde les anciennes attentes : 365Scores et ESPN y sont « coupés ».
+  ecrireRuntime('sante-365.json', { version: 1, budgetParJour: 3000, erreursDeSuite: 0, derniereReussite: '2026-10-05T09:00:00.000Z', derniereErreur: null, ferme: null, parType: {}, parJour: { '2026-10-05': { requetes: 212, parType: { jour: 12, calendrier: 0, feuille: 200 } } } });
+  ecrireRuntime('sante-espn.json', { derniereReussite: '2026-10-05T09:00:00.000Z', erreursDeSuite: 0, derniereErreur: null, parJour: { '2026-10-05': { requetes: 18, echecs: 0 } } });
+  const OUVERT = { ...CONFIG_REELLE, fotmobOuvert: true };
   sortie.bon = await sourcesDe(CONFIG_REELLE);
+  sortie.bonOuvert = await sourcesDe(OUVERT);
   // --- les mêmes notes, ce serveur sans clé (le bac) : coupées, jamais « en panne »
   sortie.bac = await sourcesDe();
   // --- les notes d'un serveur en difficulté
@@ -382,9 +389,11 @@ if (phase === 'scores') {
   db.prepare("INSERT OR REPLACE INTO fd_fichiers (fichier, code, saison, statut, lu_le, erreur, essais, updated_at) VALUES ('mmz4281/2627/E1', 'E1', '2627', 'echec', NULL, 'HTTP 503', 2, '2026-10-05T03:00:00.000Z')").run();
   writeJsonAtomic(path.join(RUNTIME, 'refresh-status.json'), { ...refreshBon, alerts: { ...refreshBon.alerts, cotes: { sources: [{ source: 'kalshi', name: 'Kalshi', error: 'HTTP 500' }], updatedAt: '2026-10-05T09:00:00.000Z' } } });
   sortie.pannes = await sourcesDe(CONFIG_REELLE);
+  sortie.pannesOuvert = await sourcesDe(OUVERT);
   // --- l'étape 46 : l'état de FotMob, lu dans les notes enregistrées
   const { etatFotmob } = await imp('data/sourceHealth.js');
   sortie.etatFotmob = etatFotmob({ maintenant: MAINTENANT, config: CONFIG_REELLE });
+  sortie.etatFotmobOuvert = etatFotmob({ maintenant: MAINTENANT, config: OUVERT });
   // --- un relevé payant d'un mois précédent, un jeton illisible, des crédits épuisés ce mois-ci
   ecrireRuntime('releve-payant.json', { version: 1, at: '2026-09-20T08:00:00.000Z', clesDemandees: 37, clesRelevees: ['soccer_epl'], echecs: [], matchs: 40, quota: { restants: 10, utilises: 490 }, cout: 37, coutParCle: {}, matchsParCle: {} });
   ecrireRuntime('jeton-claude.json', '{ pas du json');
@@ -451,6 +460,8 @@ if (phase === 'scores') {
 } else if (phase === 'fotmob-relu') {
   const { etatFotmob } = await imp('data/sourceHealth.js');
   sortie.etat = etatFotmob({ maintenant: MAINTENANT + HEURE, config: CONFIG_REELLE });
+  // Reprise 1 du lot C-6 : interrupteur fermé, l'état relu est celui de 365Scores ; la version « FotMob ouvert » relit le fichier de FotMob.
+  sortie.etatOuvert = etatFotmob({ maintenant: MAINTENANT + HEURE, config: { ...CONFIG_REELLE, fotmobOuvert: true } });
 } else if (phase === 'apifootball') {
   const R = await imp('data/relevesDesSources.js');
   const entetes = new Map([['x-ratelimit-requests-limit', '100'], ['x-ratelimit-requests-remaining', '97']]);
@@ -743,6 +754,8 @@ if (phase === 'scores') {
     ecrireRuntime('jeton-claude.json', { version: 1, expireLe: '2026-10-20', majLe: '2026-10-01T10:00:00.000Z' });
     ecrireRuntime('sante-fotmob.json', { version: 1, enregistreLe: '2026-10-05T09:00:00.000Z', depuis: '2026-10-05T06:00:00.000Z', requetes: 40, reussites: 34, echecs: 6, erreursDeSuite: 6, derniereReussite: '2026-10-05T07:00:00.000Z', derniereErreur: { le: '2026-10-05T09:00:00.000Z', type: 'liste-du-jour', nature: 'acces-refuse', statut: 403, message: 'HTTP 403' }, parType: {} });
     sortie.sourcesReelles = etatDesSources({ maintenant: MAINTENANT, config: CONFIG_REELLE });
+    // Reprise 1 du lot C-6 : la même carte avec FotMob ouvert (les anciennes attentes de l'écran).
+    sortie.sourcesReellesOuvert = etatDesSources({ maintenant: MAINTENANT, config: { ...CONFIG_REELLE, fotmobOuvert: true } });
   }
 } else if (phase === 'buteurs-source') {
   // Correctif du 28/10/2026 (A) — « buteurs et score » au rouge depuis le 27/10 : les constats RÉELS du contrôle de Pierre du 28/10

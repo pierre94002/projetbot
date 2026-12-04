@@ -78,23 +78,26 @@
  * sourceMatching (nom ou « id:… » -> club FotMob) y entrent, comme prévu —
  * en mémoire seulement sous ODDS_MATCHING_READONLY=1. Une source muette rend
  * quotes: [] et errors: [...], jamais une exception.
+ *
+ * Requêtes (lot A2 de la séance 365Scores, 03/12/2026 : règle R1) : toutes
+ * passent par LE client partagé (clientPartage365(), client365.js) — sa file
+ * (1 s entre deux requêtes, toutes étapes confondues), le seul en-tête
+ * `Accept: application/json`, son budget du jour UTC et SA fermeture. Aucune
+ * redemande sur 401, 403 ou 429 : 365Scores est alors fermé pour toutes les
+ * étapes, et une fermeture posée ailleurs (une feuille en 403) arrête les
+ * cotes de la passe sans requête. Une seule redemande, après 5 s, sur 5xx,
+ * délai dépassé ou réseau coupé (piège 4 compris). Les requêtes sont comptées
+ * dans sante-365.json, sorte « cotes ».
  * -----------------------------------------------------------------------
  */
 
 import { openDb } from '../db/matchStatsDb.js';
 import { clubDuMagasin } from '../db/oddsProfileRead.js';
 import { aliasConnu, resolveTeamId, voteAttach } from './sourceMatching.js';
+import { clientPartage365 } from '../sources365/client365.js';
 
 export const SOURCE = '365scores';
 const BASE = 'https://webws.365scores.com/web';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
-const ENTETES = {
-  'User-Agent': UA,
-  Accept: 'application/json, text/plain, */*',
-  'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8',
-  Referer: 'https://www.365scores.com/',
-  Origin: 'https://www.365scores.com'
-};
 /** Bet365 chez 365Scores pour un utilisateur déclaré en France (userCountryId=5). */
 const ID_BET365 = 14;
 /** Type de ligne « Full Time Result » (1X2). */
@@ -243,76 +246,42 @@ export const COUVERTURE = {
 };
 
 // ---------------------------------------------------------------------------
-// Requêtes : une file, un espacement, des reprises
+// Requêtes : par le client 365Scores partagé (lot A2, règle R1)
 // ---------------------------------------------------------------------------
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-/** Au moins 400 ms entre deux requêtes de ce module (le contrat en demande 300). */
-const ESPACEMENT_MS = 400;
-/** Les journées passées pèsent 1 à 3 Mo : on les espace davantage. */
-const ESPACEMENT_HISTORIQUE_MS = 1_000;
 const DELAI_MS = 20_000;
 /** Journée passée hors cache : jusqu'à une minute (piège 4). */
 const DELAI_HISTORIQUE_MS = 75_000;
-
-let dernierDepart = 0;
-let file = Promise.resolve();
+/** Natures du client seules redemandées (une fois, après 5 s). */
+const REDEMANDABLES = new Set(['serveur', 'reseau']);
 /**
- * Attend son tour : la boucle du direct et l'actualisation complète peuvent
- * appeler ce module en même temps, et l'espacement vaut pour les deux.
+ * Natures où le JOUR lu n'y est pour rien : le budget du jour UTC du client,
+ * le client fermé, un refus de l'appli (401, 403, 429). Le rattrapage ne les
+ * compte pas comme un échec du jour.
  */
-function attendreSonTour(espacementMs) {
-  const tour = file.then(async () => {
-    const attente = dernierDepart + espacementMs - Date.now();
-    if (attente > 0) await sleep(attente);
-    dernierDepart = Date.now();
-  });
-  file = tour.catch(() => {});
-  return tour;
-}
-
-/** Le CDN garde un 504 (ou un 429) quelques secondes : revenir aussitôt ne sert à rien (piège 4). */
-function attenteAvantReprise(essai, erreur) {
-  const encombre = erreur?.status === 504 || erreur?.status === 503 || erreur?.status === 429;
-  if (encombre) return essai === 1 ? 12_000 : 30_000;
-  return essai === 1 ? 2_000 : 6_000;
-}
+const HORS_DE_CAUSE = new Set(['budget', 'ferme', 'acces-refuse', 'limite']);
 
 /**
- * Un JSON de la source, en au plus `essais` requêtes (chacune compte dans
- * `compteur.n`, c'est ce que le budget limite). Lève l'erreur de la
- * dernière tentative.
+ * Un JSON de la source par LE client partagé (clientPartage365) : sa file,
+ * `Accept` seul, son budget du jour et sa fermeture (lot A2). Au plus une
+ * redemande, après 5 s, sur 5xx, délai ou réseau — aucune si `redemande` est
+ * faux (l'appelant n'a plus qu'une requête permise). Chaque requête compte
+ * dans `compteur.n`. Lève l'Erreur365 du client (`nature`, `statut`), marquée
+ * `horsDeCause` quand le jour n'y est pour rien, `fauteDeBudget` quand la
+ * redemande a été retenue faute de requête.
  */
-async function lireJson(url, compteur, { essais = 3, delaiMs = DELAI_MS, espacementMs = ESPACEMENT_MS } = {}) {
-  let derniere = null;
-  for (let essai = 0; essai < essais; essai++) {
-    if (essai > 0) await sleep(attenteAvantReprise(essai, derniere));
-    await attendreSonTour(espacementMs);
-    compteur.n++;
-    const controle = new AbortController();
-    const minuterie = setTimeout(() => controle.abort(), delaiMs);
-    try {
-      const reponse = await fetch(url, { headers: ENTETES, signal: controle.signal });
-      if (!reponse.ok) {
-        derniere = new Error(`HTTP ${reponse.status}`);
-        derniere.status = reponse.status;
-        // Un refus (4xx hors 429) ne changera pas en insistant.
-        if (reponse.status < 500 && reponse.status !== 429) break;
-        continue;
-      }
-      const texte = await reponse.text();
-      try {
-        return JSON.parse(texte);
-      } catch {
-        derniere = new Error('réponse illisible (pas du JSON)');
-      }
-    } catch (error) {
-      derniere = error?.name === 'AbortError' ? new Error(`pas de réponse en ${Math.round(delaiMs / 1000)} s`) : error;
-    } finally {
-      clearTimeout(minuterie);
-    }
+async function lireJson(url, compteur, { delaiMs = DELAI_MS, redemande = true } = {}) {
+  try {
+    const lu = await clientPartage365().cotes(url, { delai: delaiMs, redemande });
+    compteur.n += lu.requetes;
+    return lu.donnees;
+  } catch (error) {
+    compteur.n += Number(error?.requetes) || 0;
+    const erreur = error instanceof Error ? error : new Error(String(error));
+    if (HORS_DE_CAUSE.has(erreur.nature)) erreur.horsDeCause = true;
+    if (!redemande && REDEMANDABLES.has(erreur.nature)) erreur.fauteDeBudget = true;
+    throw erreur;
   }
-  throw derniere ?? new Error('échec inconnu');
 }
 
 // ---------------------------------------------------------------------------
@@ -369,44 +338,62 @@ const FUSEAUX_DU_MATIN = [
 const fuseauDuMatin = (heure) => FUSEAUX_DU_MATIN.find((f) => heure <= f.jusqua) ?? null;
 
 /**
+ * La journée locale `date` dans le décalage « ±HH:MM » RENDU par la source,
+ * en UTC : { debut, fin } (ms, fin exclue), ou null si le décalage est
+ * illisible. Recopiée À L'IDENTIQUE de client365.js (reprise du 03/12/2026 ;
+ * client365.test.mjs, T13, compare les deux textes).
+ */
+function journeeLocaleEnUtc(date, decalage) {
+  const m = /^([+-])(\d{2}):(\d{2})$/.exec(String(decalage));
+  if (!m) return null;
+  const debut = Date.parse(`${date}T00:00:00Z`) - (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) * 60_000;
+  return { debut, fin: debut + JOUR_MS };
+}
+/**
  * Une journée UTC ENTIÈRE : la liste UTC, et si elle est coupée par le
  * début (piège 9), son matin relu dans un fuseau à l'est, fusionné par
  * identifiant de match. Rend { url, urls, jeux, coupe, erreurMatin } ; lève
  * si la liste principale ne vient pas — et aussi si le matin manque quand
  * `exigerMatin` (le rattrapage ne doit pas sauter une demi-journée).
- * `budget` : requêtes encore permises à l'appelant (reprises comprises).
+ * `budget` : requêtes encore permises à l'appelant (redemandes comprises).
+ * Une erreur levée porte `fauteDeBudget` ou `horsDeCause` quand ce n'est
+ * pas la journée qui a failli (lireJson).
  */
-async function lireJourComplet(jour, compteur, { delaiMs = DELAI_MS, espacementMs = ESPACEMENT_MS, budget = Infinity, exigerMatin = false } = {}) {
+async function lireJourComplet(jour, compteur, { delaiMs = DELAI_MS, budget = Infinity, exigerMatin = false } = {}) {
   const reste = () => budget - compteur.n;
   const url = urlListe(jour);
-  const essais = Math.max(1, Math.min(3, reste()));
-  let payload;
-  try {
-    payload = await lireJson(url, compteur, { essais, delaiMs, espacementMs });
-  } catch (error) {
-    // Moins de trois essais faute de budget : ce n'est pas la source qui a failli.
-    const erreur = error instanceof Error ? error : new Error(String(error));
-    if (essais < 3) erreur.fauteDeBudget = true;
-    throw erreur;
-  }
+  // Une redemande seulement s'il reste de quoi la payer.
+  const payload = await lireJson(url, compteur, { delaiMs, redemande: reste() >= 2 });
   const jeux = lireJeux(payload, { url, releveAt: new Date().toISOString() }).filter((j) => j.date === jour);
   const heure = heureDeCoupe(payload, jour);
   if (heure === null) return { url, urls: [url], jeux, coupe: false, erreurMatin: null };
 
   let erreurMatin = null;
+  let causeMatin = null;
   const choix = fuseauDuMatin(heure);
   const urlMatin = choix ? urlListe(jour, { fuseau: choix.fuseau }) : null;
   if (!choix) erreurMatin = `journée coupée avant ${heure} h UTC : aucun fuseau vérifié ne couvre ce matin`;
   else if (reste() < 1) erreurMatin = `journée coupée avant ${heure} h UTC, plus de requête permise pour relire le matin`;
   else {
     try {
-      const matin = await lireJson(urlMatin, compteur, { essais: Math.max(1, Math.min(3, reste())), delaiMs, espacementMs });
+      const matin = await lireJson(urlMatin, compteur, { delaiMs, redemande: reste() >= 2 });
       const games = Array.isArray(matin?.games) ? matin.games : [];
-      // Le fuseau a-t-il été compris ? La source en remplace un inconnu sans le dire.
+      // Le fuseau a-t-il été compris ? La source en remplace un inconnu sans le
+      // dire. Reprise du 03/12/2026, comme client365.js : le décalage RENDU est
+      // accepté s'il est unique et si sa journée locale couvre, en UTC, le trou
+      // [minuit UTC, premier match de la liste UTC) — Etc/GMT-12 revient en
+      // +13:00 en décembre. +00:00 n'est jamais accepté : la source a remplacé
+      // le fuseau par UTC, c'est la liste coupée.
       const decalages = new Set(games.map((g) => String(g?.startTime ?? '').slice(19)).filter(Boolean));
       const premier = Math.min(...games.map((g) => Date.parse(g?.startTime ?? '')).filter(Number.isFinite));
-      if (games.length && (decalages.size !== 1 || !decalages.has(choix.decalage))) {
-        erreurMatin = `fuseau ${choix.fuseau} mal compris par 365Scores (décalage rendu : ${[...decalages].join(', ')})`;
+      const minuit = Date.parse(`${jour}T00:00:00Z`);
+      const premierUtc = Math.min(...payload.games.map((g) => Date.parse(g?.startTime ?? '')).filter(Number.isFinite));
+      const rendu = [...decalages].join(', ');
+      const fenetre = decalages.size === 1 && !decalages.has('+00:00') ? journeeLocaleEnUtc(jour, rendu) : null;
+      const hm = (t) => new Date(t).toISOString().slice(0, 16).replace('T', ' ');
+      if (games.length && !(fenetre && fenetre.debut <= minuit && fenetre.fin >= premierUtc)) {
+        const pourquoi = fenetre ? ` : sa journée locale (${hm(fenetre.debut)} à ${hm(fenetre.fin)} UTC) ne couvre pas le trou (${hm(minuit)} à ${hm(premierUtc)} UTC)` : '';
+        erreurMatin = `fuseau ${choix.fuseau} mal compris par 365Scores (décalage rendu : ${rendu || 'aucun'} ; attendu ${choix.decalage})${pourquoi}`;
       } else if (games.length >= SEUIL_COUPE && premier >= Date.parse(`${jour}T01:00:00Z`)) {
         // La relecture elle-même coupée jusque dans la journée : il manquerait encore un bout du matin.
         erreurMatin = `matin encore coupé (rien avant ${new Date(premier).toISOString().slice(11, 16)} UTC)`;
@@ -419,12 +406,14 @@ async function lireJourComplet(jour, compteur, { delaiMs = DELAI_MS, espacementM
         }
       }
     } catch (error) {
+      causeMatin = error;
       erreurMatin = `matin (avant ${heure} h UTC) non relu : ${String(error?.message ?? error)}`;
     }
   }
   if (erreurMatin && exigerMatin) {
     const error = new Error(erreurMatin);
-    error.fauteDeBudget = reste() < 1;
+    error.fauteDeBudget = reste() < 1 || causeMatin?.fauteDeBudget === true;
+    if (causeMatin?.horsDeCause) error.horsDeCause = true;
     throw error;
   }
   return { url, urls: erreurMatin ? [url] : [url, urlMatin], jeux, coupe: true, erreurMatin };
@@ -963,14 +952,16 @@ export async function backfill({
       let lu;
       try {
         // La journée ENTIÈRE (piège 9), avec le long délai des journées hors cache (piège 4).
-        lu = await lireJourComplet(jour, compteur, { delaiMs: DELAI_HISTORIQUE_MS, espacementMs: ESPACEMENT_HISTORIQUE_MS, budget, exigerMatin: true });
+        lu = await lireJourComplet(jour, compteur, { delaiMs: DELAI_HISTORIQUE_MS, budget, exigerMatin: true });
       } catch (error) {
         const message = String(error?.message ?? error);
         bilan.joursEnEchec.push(jour);
         sortie.errors.push(`liste du ${jour} : ${message}`);
         log({ source: SOURCE, jour, erreur: message });
-        // Un échec faute de budget ne compte pas : la passe suivante reprendra ce jour.
-        if (!error?.fauteDeBudget) echecs++;
+        // Un échec faute de budget, ou dont le jour n'est pas la cause (client
+        // fermé, refus de l'appli, budget du jour UTC : lot A2), ne compte pas :
+        // la passe suivante reprendra ce jour.
+        if (!error?.fauteDeBudget && !error?.horsDeCause) echecs++;
         if (echecs >= PASSES_AVANT_ABANDON) {
           sortie.errors.push(`liste du ${jour} abandonnée après ${echecs} passes en échec`);
           jour = decaler(jour, -1);

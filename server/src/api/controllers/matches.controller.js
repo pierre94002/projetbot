@@ -3,6 +3,16 @@ import { createResultLookup } from '../../data/repositories/matchResultsReposito
 import { ApiError } from '../middlewares/errorHandler.js';
 import { capitalDuMomentLu, baseDeCalcul, vueDuCapital } from '../../data/mise/capitalDePierre.js';
 import { sansBase } from '../../data/mise/miseRead.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-7, reprise 1 (03/12/2026, annexe E.4) : le badge « en attente de contrôle » de la page Matchs, par le même lien
+// que Mes paris (les deux clubs par leurs identifiants, jamais par le nom seul).
+import { lecteursDuControle365, marquesDuControle365 } from '../../data/sources365/controleDesReglements.js';
+import { creerLiensParis365 } from '../../data/sources365/liensParis365.js';
+import { CHEMINS_365 } from '../../data/sources365/etapes365.js';
+import { openDb, DEBUT_365 } from '../../data/db/matchStatsDb.js';
+import { clubDuMagasin } from '../../data/db/oddsProfileRead.js';
+import { readJsonFile } from '../../utils/atomicJson.js';
+// [365, séance 1 : ajout pur, fin]
 
 /**
  * Marque les matchs dont le score est déjà connu. L'appariement ne peut pas se
@@ -48,6 +58,18 @@ export function listMatches(req, res) {
   const capital = capitalDuMomentLu();
   const bankroll = baseDeCalcul(capital);
   const matches = withSettledFlag(listAdaptedMatches(source, bankroll)).map(sansBase);
+  // [365, séance 1 : ajout pur, début]
+  // `controle365: 'en-attente'` sur les rencontres dont l'entrée de resultats-365.json est en attente, divergente ou
+  // refusée (E.4) ; rien n'est lu au-delà de ce fichier sans entrée en attente ; une erreur laisse la liste telle quelle.
+  try {
+    const { retenus, liens } = lecteursDuControle365({
+      bets: [], openDb, clubDuMagasin, readJsonFile, cheminRetenus: CHEMINS_365.resultats365, creerLiensParis365, debut365: DEBUT_365
+    });
+    for (const [i, marquee] of marquesDuControle365(matches, { retenus, liens })) matches[i] = marquee;
+  } catch {
+    // la liste reste telle quelle
+  }
+  // [365, séance 1 : ajout pur, fin]
   res.json({ source, count: matches.length, matches, capital: vueDuCapital(capital) });
 }
 

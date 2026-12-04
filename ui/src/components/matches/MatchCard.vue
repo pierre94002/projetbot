@@ -309,6 +309,9 @@ const enjeu = computed(() => {
         <span v-if="etiquette" class="mcard__tag" :class="etiquette.classe" :title="etiquette.titre">{{ etiquette.texte }}</span>
         <MatchResultBadge v-if="resultat" :result="resultat" />
       </slot>
+      <!-- [365, séance 1 : ajout pur, début] -->
+      <span v-if="match.controle365 === 'en-attente'" class="cm-chip is-warning" data-controle365>en attente de contrôle</span>
+      <!-- [365, séance 1 : ajout pur, fin] -->
       <span v-if="estCliquable" class="mcard__chevron">›</span>
     </div>
     </div>

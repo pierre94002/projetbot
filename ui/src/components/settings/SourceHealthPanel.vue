@@ -11,7 +11,8 @@
  * du jeton Claude, que Pierre saisit (PUT /api/health/jeton-claude, gardée
  * dans data/runtime/jeton-claude.json, jamais lue dans server/.env). Règles de
  * dessin (ui/DESIGN.md) : chiffres clés en .cm-kpis, tableau complet même en
- * erreur (six lignes), Σ au pied, vraie provenance.
+ * erreur (huit lignes depuis le lot C-6 : 365Scores et ESPN (contrôle) juste
+ * après FotMob, qui devient « Coupée »), Σ au pied, vraie provenance.
  */
 import { computed, onMounted, ref, watch } from 'vue';
 import AppButton from '@/components/common/AppButton.vue';
@@ -21,7 +22,7 @@ import HelpTip from '@/components/common/HelpTip.vue';
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import ProvenanceChip from '@/components/common/ProvenanceChip.vue';
 import { healthApi } from '@/services/healthApi.js';
-import { ETATS_SOURCE, SOURCES_PAR_DEFAUT, quand, jourFr, nombre } from '@/utils/controleQuotidien.js';
+import { ETATS_SOURCE, SOURCES_DE_LA_CARTE_365, quand, jourFr, nombre } from '@/utils/controleQuotidien.js';
 
 const props = defineProps({
   /** Fin de la dernière passe d'actualisation : la carte se relit quand elle change. */
@@ -50,10 +51,10 @@ watch(
 
 // ------------------------------------------------------------ présentation
 const d = computed(() => etat.value.data);
-/** Six lignes toujours : celles du serveur, sinon les noms seuls, « non lu ». */
+/** Huit lignes toujours (lot C-6 : 365Scores et ESPN (contrôle) après FotMob) : celles du serveur, sinon les noms seuls, « non lu ». */
 const lignes = computed(() => {
   const parCle = new Map((d.value?.sources ?? []).map((s) => [s.cle, s]));
-  return SOURCES_PAR_DEFAUT.map((s) => parCle.get(s.cle) ?? { ...s, etat: null, resume: etat.value.error ? 'Non lu : le serveur ne répond pas.' : 'Non lu.', details: [], limite: null, dernierReleve: null });
+  return SOURCES_DE_LA_CARTE_365.map((s) => parCle.get(s.cle) ?? { ...s, etat: null, resume: etat.value.error ? 'Non lu : le serveur ne répond pas.' : 'Non lu.', details: [], limite: null, dernierReleve: null });
 });
 const TONS_CHIP = { 'is-ok': 'is-accent', 'is-warn': 'is-warning', 'is-danger': 'is-danger', 'is-muted': '' };
 const chipDeLEtat = (e) => TONS_CHIP[ETATS_SOURCE[e]?.ton] ?? '';
@@ -98,7 +99,7 @@ const fichiers = (l) => (l?.provenance?.fichiers ?? []).filter(Boolean).join(' ;
       <span class="cm-icon-box is-danger"><AppIcon name="x" :size="16" /></span>
       <div>
         <p class="cm-note__title sh__titre--danger">Santé des sources illisible</p>
-        <p class="cm-note__text sh__texte">{{ etat.error }} — le tableau ci-dessous garde ses six lignes, sans valeurs.</p>
+        <p class="cm-note__text sh__texte">{{ etat.error }} — le tableau ci-dessous garde ses huit lignes, sans valeurs.</p>
       </div>
     </div>
 

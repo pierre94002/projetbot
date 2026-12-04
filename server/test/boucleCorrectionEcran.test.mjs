@@ -455,7 +455,12 @@ test('la puce du haut : l’alerte durable « boucleCorrection » (ses erreurs s
   assert.match(barre, /import \{ alerteDeLaBoucleDite \} from '@\/utils\/corrections\.js';/);
   assert.match(barre, /const alerteBoucle = computed\(\(\) => alerteDeLaBoucleDite\(refresh\.value\?\.alerts\?\.boucleCorrection \?\? null\)\);/);
   assert.match(barre, /alerteBoucle\.value \|\|\n {6}alertesSauvegarde\.value\.length \|\|/);
-  assert.match(barre, /'Actualisation automatique — détails dans Réglages',\n {4}\.\.\.\(alerteBoucle\.value \? \[alerteBoucle\.value\] : \[\]\),/);
+  // [365, séance 1 : épingle mise à jour, début]
+  // Lot C-6 (§ 8.3, E.2) : les deux alertes 365 (source365, controle365) sont dites entre le titre et l'alerte de la
+  // boucle ; l'épingle suit cet ordre exact (03/12/2026 ; l'ancienne ligne, sans elles, est gardée en commentaire).
+  // assert.match(barre, /'Actualisation automatique — détails dans Réglages',\n {4}\.\.\.\(alerteBoucle\.value \? \[alerteBoucle\.value\] : \[\]\),/);
+  assert.match(barre, /'Actualisation automatique — détails dans Réglages',\n {4}\.\.\.\(alerteSource365\.value \? \[alerteSource365\.value\] : \[\]\),\n {4}\.\.\.\(alerteControle365\.value \? \[alerteControle365\.value\] : \[\]\),\n {4}\.\.\.\(alerteBoucle\.value \? \[alerteBoucle\.value\] : \[\]\),/);
+  // [365, séance 1 : épingle mise à jour, fin]
 });
 
 // ============================================================ 7. Les corrections de la vérification finale (28/10/2026)

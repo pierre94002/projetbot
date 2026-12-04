@@ -65,22 +65,29 @@
  * garde-fou : le club doit avoir joué dans la compétition) pour les matchs
  * à venir, voteAttach (jour ± 1 + score) pour les matchs joués. Aucun
  * rapprochement souple des noms.
+ *
+ * Requêtes (lot A2 de la séance 365Scores, 03/12/2026 : règle R1) : toutes
+ * passent par L'HÔTE ESPN partagé (hotePartageEspn(), hoteEspn.js) — sa file
+ * (1 s entre deux requêtes, tous modules ESPN confondus), le seul en-tête
+ * `Accept: application/json`, SA fermeture et SON compteur (sante-espn.json,
+ * sorte « cotes »), partagés avec espnMatchStatsProvider.js et la future
+ * lectureEspn.js. Aucune redemande sur 401, 403 ou 429 : ESPN est alors fermé
+ * pour tous ces modules, et une fermeture posée par l'un arrête les cotes
+ * sans requête. Une seule redemande, après 5 s, sur 5xx, délai ou réseau. Les
+ * fetch… gardent leur forme ; `httpStatus` y garde le statut HTTP même en
+ * erreur (`status` reste null en erreur, comme avant).
  * -----------------------------------------------------------------------
  */
 
 import { openDb } from '../db/matchStatsDb.js';
 import { clubDuMagasin } from '../db/oddsProfileRead.js';
 import { aliasConnu, apprendreAlias, voteAttach } from './sourceMatching.js';
+import { hotePartageEspn } from '../sources365/hoteEspn.js';
 
 export const SOURCE = 'espn';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const CORE = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-/** Au moins 300 ms entre deux requêtes, quel que soit l'appelant. */
-const PAUSE_MS = 350;
-const DELAI_MS = 20_000;
-const TENTATIVES = 3;
 /** Le magasin commence en janvier 2023, l'historique d'ESPN aussi. */
 const DEPUIS = '2023-01-01';
 const HEURE_MS = 3_600_000;
@@ -502,22 +509,8 @@ const bookmakerLisible = (ev, { live = false } = {}) =>
   });
 
 // ---------------------------------------------------------------------------
-// HTTP : rythme lent, reprises, budget de requêtes
+// HTTP : par l'hôte ESPN partagé (lot A2, règle R1), budget de requêtes
 // ---------------------------------------------------------------------------
-
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-/** File d'attente commune au module : deux collectes simultanées ne se doublent pas. */
-let file = Promise.resolve();
-let dernierDepart = 0;
-function tour() {
-  const p = file.then(async () => {
-    const attente = dernierDepart + PAUSE_MS - Date.now();
-    if (attente > 0) await pause(attente);
-    dernierDepart = Date.now();
-  });
-  file = p.catch(() => {});
-  return p;
-}
 
 class BudgetEpuise extends Error {}
 
@@ -527,34 +520,31 @@ function nouveauClient(budget = Infinity) {
 }
 
 /**
- * GET JSON, 3 tentatives à attente croissante, délai 20 s. Rend
- * { status, data, releveAt } ; data = null sur 400/404 (ESPN répond 400 à
- * un slug ou un jour qu'il ne connaît pas : ce n'est pas une panne). Lève
- * sur panne persistante ou budget épuisé — chaque appelant rattrape.
+ * GET JSON par l'hôte ESPN partagé : sa file (1 s), `Accept` seul, aucune
+ * redemande sur 401, 403 ou 429 (l'hôte se ferme alors pour tous ses
+ * modules), une seule redemande après 5 s sur 5xx, délai ou réseau — aucune
+ * s'il ne reste qu'une requête au budget de l'appel. `type` : la sorte
+ * comptée dans sante-espn.json (« cotes » ici ; lectureEspn.js passera les
+ * siennes). Rend { status, data, releveAt } ; data = null sur 400/404 (ESPN
+ * répond 400 à un slug ou un jour qu'il ne connaît pas : ce n'est pas une
+ * panne). Lève l'ErreurEspn de l'hôte (`nature`, `statut` : le statut HTTP)
+ * sur panne ou hôte fermé, BudgetEpuise sur budget épuisé — chaque appelant
+ * rattrape.
  */
-async function getJson(url, client) {
-  let derniere = null;
-  for (let essai = 1; essai <= TENTATIVES; essai++) {
-    if (client.requests >= client.budget) throw new BudgetEpuise('budget de requêtes atteint');
-    if (essai > 1) await pause(1000 * 2 ** (essai - 2));
-    await tour();
-    client.requests++;
-    const controle = new AbortController();
-    const minuterie = setTimeout(() => controle.abort(), DELAI_MS);
-    try {
-      const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: controle.signal });
-      if (r.status === 400 || r.status === 404) return { status: r.status, data: null, releveAt: new Date().toISOString() };
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const data = await r.json();
-      return { status: r.status, data, releveAt: new Date().toISOString() };
-    } catch (error) {
-      derniere = error?.name === 'AbortError' ? new Error(`délai de ${DELAI_MS / 1000} s dépassé`) : error;
-    } finally {
-      clearTimeout(minuterie);
-    }
+async function getJson(url, client, type = 'cotes') {
+  if (client.requests >= client.budget) throw new BudgetEpuise('budget de requêtes atteint');
+  try {
+    const lu = await hotePartageEspn().lire(url, { type, sansDonnees: [400, 404], redemande: client.budget - client.requests >= 2 });
+    client.requests += lu.requetes;
+    return { status: lu.statut, data: lu.donnees, releveAt: lu.releveLe };
+  } catch (error) {
+    client.requests += Number(error?.requetes) || 0;
+    throw error;
   }
-  throw derniere ?? new Error('échec inconnu');
 }
+
+/** Le rendu d'un fetch… en erreur : jamais une exception ; `httpStatus` garde le statut HTTP (403, 429, 503…) ou null. */
+const enErreur = (url, error) => ({ url, status: null, data: null, releveAt: null, error: error?.message ?? String(error), httpStatus: Number.isInteger(error?.statut) ? error.statut : null });
 
 const AAAAMMJJ = (jour) => String(jour).replace(/-/g, '');
 const urlTableau = (slug, jour) => `${SITE}/${slug}/scoreboard?dates=${AAAAMMJJ(jour)}`;
@@ -563,24 +553,27 @@ const urlCotes = (slug, id) => `${CORE}/${slug}/events/${id}/competitions/${id}/
 
 /**
  * Tableau d'une compétition pour un JOUR ESPN (jour de New York,
- * « AAAA-MM-JJ »). Ne lève jamais : { url, status, data, releveAt, error }.
+ * « AAAA-MM-JJ »). Ne lève jamais : { url, status, data, releveAt, error,
+ * httpStatus }. `type` : la sorte comptée par l'hôte (« cotes » par défaut).
  */
-export async function fetchScoreboard(slug, isoDate, { client = nouveauClient() } = {}) {
+export async function fetchScoreboard(slug, isoDate, { client = nouveauClient(), type = 'cotes' } = {}) {
   const url = urlTableau(slug, isoDate);
   try {
-    return { url, ...(await getJson(url, client)), error: null };
+    const r = await getJson(url, client, type);
+    return { url, ...r, error: null, httpStatus: r.status };
   } catch (error) {
-    return { url, status: null, data: null, releveAt: null, error: error.message };
+    return enErreur(url, error);
   }
 }
 
-/** Tableau du jour ESPN (New York), toutes compétitions, sans la coupure à 100. */
-export async function fetchAllScoreboard(isoDate, { client = nouveauClient() } = {}) {
+/** Tableau du jour ESPN (New York), toutes compétitions, sans la coupure à 100. Même forme que fetchScoreboard. */
+export async function fetchAllScoreboard(isoDate, { client = nouveauClient(), type = 'cotes' } = {}) {
   const url = urlTableauTous(isoDate);
   try {
-    return { url, ...(await getJson(url, client)), error: null };
+    const r = await getJson(url, client, type);
+    return { url, ...r, error: null, httpStatus: r.status };
   } catch (error) {
-    return { url, status: null, data: null, releveAt: null, error: error.message };
+    return enErreur(url, error);
   }
 }
 
@@ -588,9 +581,10 @@ export async function fetchAllScoreboard(isoDate, { client = nouveauClient() } =
 export async function fetchEventOdds(slug, eventId, { client = nouveauClient() } = {}) {
   const url = urlCotes(slug, eventId);
   try {
-    return { url, ...(await cotesRencontre(url, client)), error: null };
+    const r = await cotesRencontre(url, client);
+    return { url, ...r, error: null, httpStatus: r.status };
   } catch (error) {
-    return { url, status: null, data: null, releveAt: null, error: error.message };
+    return enErreur(url, error);
   }
 }
 

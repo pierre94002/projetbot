@@ -2113,6 +2113,11 @@ const DDL = [
   // quatre minutes vingt recherches de doublons.
   'CREATE INDEX IF NOT EXISTS idx_matches_fotmob_id ON matches(fotmob_id) WHERE fotmob_id IS NOT NULL;',
   'CREATE INDEX IF NOT EXISTS idx_upcoming_lineups_date ON upcoming_lineups(date);',
+  // [365, séance 1 : ajout pur, début]
+  // La reprise et le report des rangées 365Scores (lot E1-a, § 5.5) : partiel, seules elles ont un source_ref. Pas
+  // un CREATE TABLE : openDb l'exécute APRÈS migrateSchema, donc une base ancienne a déjà reçu la colonne.
+  'CREATE INDEX IF NOT EXISTS idx_matches_source_ref ON matches(source_ref) WHERE source_ref IS NOT NULL;',
+  // [365, séance 1 : ajout pur, fin]
   'CREATE INDEX IF NOT EXISTS idx_upcoming_lineups_home ON upcoming_lineups(home_id, date);'
 ];
 
@@ -2153,6 +2158,13 @@ const ADDED_COLUMNS = [
   ['engine_picks', 'confiance', 'TEXT'],
   ['engine_picks', 'classe_seuil', 'TEXT'],
   ['engine_picks', 'seuil_applique', 'REAL'],
+  // [365, séance 1 : ajout pur, début]
+  // Branchement 365Scores (lot E1-a, 03/12/2026, conception C-E1 § 5.5) : la référence de la source (« 365:<gameId> »)
+  // et le contrôle du résultat (espn, non-controle, divergent, corrige) des rangées écrites par ecrireRangees365 ;
+  // NULL pour toutes les autres. Index partiel idx_matches_source_ref : avec les autres index, donc après la migration.
+  ['matches', 'source_ref', 'TEXT'],
+  ['matches', 'controle', 'TEXT'],
+  // [365, séance 1 : ajout pur, fin]
   ['engine_picks', 'palier', 'TEXT']
 ];
 
@@ -2907,4 +2919,230 @@ export function upsertMatches(entries, { database = openDb() } = {}) {
   return report;
 }
 
+// [365, séance 1 : ajout pur, début]
+/**
+ * -----------------------------------------------------------------------
+ * Les rangées 365Scores (lot E1-a du branchement, 03/12/2026 ; conception
+ * C-E1 § 5.5 et annexe H.1). FotMob est fermé aux programmes depuis le 01/12
+ * (décision 75) : une rencontre finie que le magasin n'a pas entre par
+ * ecrireRangees365, et par elle seule. Deux règles priment sur tout :
+ *   R7 — jamais d'UPDATE d'une rangée qui n'est pas à nous (une rangée à nous
+ *        porte un source_ref « 365:<gameId> » : les deux UPDATE l'exigent dans
+ *        leur WHERE même), jamais de suppression ;
+ *   R8 — rien n'est écrit sans un verdict `espn`, `non-controle` ou `corrige`,
+ *        ni pour un jour d'avant DEBUT_365.
+ * Une entrée : { verdict, rangee, idsDomicile?, idsExterieur? }. `rangee`
+ * porte les colonnes du § 5.1 (rangee365.js ; meta, events et sources en
+ * objets). Les identifiants de chaque club arrivent en LISTE (l'appelant y
+ * met le jumeau de Vicenza, fotmob-9877 et fotmob-145007) ; la colonne de la
+ * rangée y est toujours ajoutée. Ces fonctions ne connaissent aucun club.
+ * Rien n'est écrit dans team_stats ni dans players.
+ * -----------------------------------------------------------------------
+ */
+export const DEBUT_365 = '2026-11-30';
+/** R8 : les seuls verdicts qui écrivent une rangée. */
+export const VERDICTS_ECRITS_365 = Object.freeze(['espn', 'non-controle', 'corrige']);
+/** Les contrôles qu'une rangée à nous peut prendre après coup (§ 5.5, point 2) ; `divergent` n'écrit jamais de rangée. */
+export const CONTROLES_APRES_COUP_365 = Object.freeze(['espn', 'divergent', 'corrige']);
+/** Les motifs de refus : ceux de D.9, puis ceux de la garde d'appel. Un refus n'écrit rien et ne lève jamais. */
+export const MOTIFS_REFUS_365 = Object.freeze(['desaccord-magasin', 'sens-inverse', 'collision-de-cle', 'verdict-interdit', 'avant-debut-365', 'rangee-mal-formee', 'source-ref-autre-date']);
+const PROLONGATIONS_365 = new Set(['afterextra', 'afterpenalties']);
+
+/** La clé de repli de resolveMatchKey (le jour et les noms, sans identité) : la même fonction, jamais recopiée. */
+export const cleParLesNoms365 = (date, homeName, awayName) => resolveMatchKey(null, {}, date, homeName, awayName);
+
+const texte365 = (v) => typeof v === 'string' && v.trim() !== '';
+const buts365 = (v) => Number.isInteger(v) && v >= 0;
+const json365 = (v) => { try { return v == null ? null : JSON.parse(v); } catch { return null; } };
+const listeDIds365 = (liste, id) => [...new Set([id, ...(Array.isArray(liste) ? liste : [])].filter(texte365))];
+
+/** Le jour `date` (AAAA-MM-JJ) décalé de `n` jours, en UTC. */
+export function jourDecale365(date, n) {
+  return new Date(Date.parse(`${date}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** La forme d'une rangée E1 (§ 5.1, § 5.2) : null si elle est bonne, sinon le texte de la faute. */
+export function fauteDeRangee365(r, verdict) {
+  if (typeof r.source_ref !== 'string' || !/^365:[1-9]\d*$/.test(r.source_ref)) return `source_ref « ${r.source_ref} »`;
+  for (const c of ['league', 'home_name', 'away_name', 'home_id', 'away_id', 'updated_at']) if (!texte365(r[c])) return `${c} vide`;
+  if (r.match_key !== cleParLesNoms365(r.date, r.home_name, r.away_name)) return `match_key « ${r.match_key} » : la clé de repli est attendue`;
+  if (r.match_id !== `stats-${r.match_key}`) return `match_id « ${r.match_id} »`;
+  if (r.fotmob_id != null) return 'fotmob_id reste NULL (R5)';
+  if (!buts365(r.home_goals) || !buts365(r.away_goals)) return `score « ${r.home_goals}-${r.away_goals} »`;
+  if (r.events != null && !Array.isArray(r.events)) return 'events : une liste, ou NULL';
+  if (r.lineups != null || r.shotmap != null) return 'lineups et shotmap restent NULL (E2)';
+  if (!Array.isArray(r.sources) || !r.sources.length || !r.sources.every(texte365)) return 'sources : les adresses 365Scores';
+  if (!r.meta || typeof r.meta !== 'object' || Array.isArray(r.meta)) return 'meta : un objet';
+  if (Object.hasOwn(r.meta, 'rev')) return 'meta.rev est la marque FotMob : jamais écrite';
+  if (r.events != null && !PROLONGATIONS_365.has(r.meta.reason)) return 'events : les buts, seulement après une prolongation';
+  if (r.controle !== verdict || r.meta.controle !== verdict) return `controle « ${r.controle} », meta.controle « ${r.meta.controle} » : le verdict « ${verdict} » est attendu`;
+  return null;
+}
+
+/**
+ * La garde d'appel (§ 5.5, point 1 ; R8), puis la forme : null si l'entrée passe, sinon { motif, detail }. Jamais
+ * d'exception. `divergent` ne passe que pour le point 2 (une rangée à nous) : il n'écrit jamais de rangée.
+ */
+export function gardeDAppel365(entree) {
+  const v = entree?.verdict;
+  const r = entree?.rangee;
+  if (!VERDICTS_ECRITS_365.includes(v) && v !== 'divergent') return { motif: 'verdict-interdit', detail: `verdict « ${v ?? 'absent'} »` };
+  if (!r || typeof r !== 'object') return { motif: 'rangee-mal-formee', detail: 'rangée absente' };
+  const jourValide = typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number.isFinite(Date.parse(`${r.date}T00:00:00Z`)) && jourDecale365(r.date, 0) === r.date;
+  if (!jourValide) return { motif: 'rangee-mal-formee', detail: `date « ${r.date} »` };
+  if (r.date < DEBUT_365) return { motif: 'avant-debut-365', detail: `${r.date} précède ${DEBUT_365}` };
+  const faute = fauteDeRangee365(r, v);
+  return faute ? { motif: 'rangee-mal-formee', detail: faute } : null;
+}
+
+/** La clé du voisinage d'une entrée : la compétition, le jour, les deux listes d'identifiants, les noms, la référence. */
+export function cleDeVoisinage365(entree) {
+  const r = entree.rangee;
+  return { league: r.league, date: r.date, idsDomicile: listeDIds365(entree.idsDomicile, r.home_id), idsExterieur: listeDIds365(entree.idsExterieur, r.away_id), homeName: r.home_name, awayName: r.away_name, sourceRef: r.source_ref };
+}
+
+/**
+ * Les paramètres de SQL_365.voisinage (§ 5.5, point 3), dans l'ordre : la compétition, le jour ± 1, la référence à
+ * écarter (une rangée retrouvée par son propre source_ref n'est pas une voisine), les identifiants dans les deux sens,
+ * puis les noms exacts dans les deux sens (les vieilles rangées sans identifiant).
+ */
+export function parametresDuVoisinage365(cle) {
+  const dom = JSON.stringify(listeDIds365(cle.idsDomicile, cle.homeId));
+  const ext = JSON.stringify(listeDIds365(cle.idsExterieur, cle.awayId));
+  return [cle.league, jourDecale365(cle.date, -1), jourDecale365(cle.date, 1), cle.sourceRef ?? '', dom, ext, ext, dom, cle.homeName, cle.awayName, cle.awayName, cle.homeName];
+}
+
+/** Le sens d'une voisine : 'meme', 'inverse', ou null (par identifiants si elle a les deux, sinon par noms exacts). */
+export function sensDuVoisin365(v, cle) {
+  const dom = new Set(listeDIds365(cle.idsDomicile, cle.homeId));
+  const ext = new Set(listeDIds365(cle.idsExterieur, cle.awayId));
+  if (v.home_id && v.away_id) return dom.has(v.home_id) && ext.has(v.away_id) ? 'meme' : ext.has(v.home_id) && dom.has(v.away_id) ? 'inverse' : null;
+  if (v.home_name === cle.homeName && v.away_name === cle.awayName) return 'meme';
+  return v.home_name === cle.awayName && v.away_name === cle.homeName ? 'inverse' : null;
+}
+
+/**
+ * Ce que décident les voisines (§ 5.5, point 3 ; § 1.3, point 2) : null (aucune), { dejaConnue } (même sens, même
+ * score), ou un refus : `desaccord-magasin` (score différent, variante 'score' ; ou fin inconnue au magasin face à une
+ * prolongation chez 365Scores, variante 'fin-inconnue'), `sens-inverse`. Jamais rien d'écrit sur une voisine.
+ */
+export function issueDuVoisinage365(voisins, r) {
+  if (!voisins.length) return null;
+  const memes = voisins.filter((v) => v.sens === 'meme');
+  if (!memes.length) return { motif: 'sens-inverse', voisin: voisins[0].match_key };
+  const s365 = [r.home_goals, r.away_goals];
+  const autre = memes.find((v) => v.home_goals !== r.home_goals || v.away_goals !== r.away_goals);
+  if (autre) return { motif: 'desaccord-magasin', variante: 'score', voisin: autre.match_key, magasin: [autre.home_goals, autre.away_goals], s365 };
+  const sansFin = memes.find((v) => v.meta?.noSheet && v.meta.kickoff == null && v.meta.reason == null);
+  if (sansFin && PROLONGATIONS_365.has(r.meta?.reason)) return { motif: 'desaccord-magasin', variante: 'fin-inconnue', voisin: sansFin.match_key, magasin: s365, s365 };
+  return { dejaConnue: true, voisin: memes[0].match_key };
+}
+
+/**
+ * Une rangée à nous retrouvée par son source_ref (§ 5.5, point 2) : { motif } si le jour diffère (un match fini ne
+ * change pas de date), sinon { maj } — null (rien à changer), { controle } (vers espn ou divergent : controle et
+ * meta.controle seuls) ou { controle: 'corrige' } (le score et meta.reason aussi). Une correction de Pierre n'est
+ * changée que par une autre ; `non-controle` ne remplace jamais rien.
+ */
+export function suiteParSourceRef365(trouvee, entree) {
+  const r = entree.rangee;
+  if (trouvee.date !== r.date) return { motif: 'source-ref-autre-date', detail: `rangée du ${trouvee.date}, entrée du ${r.date}` };
+  const v = entree.verdict;
+  if (v === 'corrige') {
+    const meta = typeof trouvee.meta === 'string' ? json365(trouvee.meta) : trouvee.meta;
+    const pareil = trouvee.controle === 'corrige' && meta?.controle === 'corrige' && trouvee.home_goals === r.home_goals && trouvee.away_goals === r.away_goals && (meta?.reason ?? null) === (r.meta.reason ?? null);
+    return { maj: pareil ? null : { controle: 'corrige' } };
+  }
+  if (trouvee.controle === 'corrige' || !CONTROLES_APRES_COUP_365.includes(v) || trouvee.controle === v) return { maj: null };
+  return { maj: { controle: v } };
+}
+
+const COLONNES_LUES_365 = 'match_key, match_id, date, league, home_name, away_name, home_id, away_id, fotmob_id, home_goals, away_goals, updated_at, events, meta, sources, source_ref, controle';
+/** Les requêtes (préparées à chaque appel : une requête préparée appartient à une connexion). */
+export const SQL_365 = Object.freeze({
+  parSourceRef: `SELECT ${COLONNES_LUES_365} FROM matches WHERE source_ref = ?`,
+  voisinage: [
+    `SELECT ${COLONNES_LUES_365} FROM matches`,
+    'WHERE league = ? AND date BETWEEN ? AND ? AND (source_ref IS NULL OR source_ref <> ?)',
+    '  AND ((home_id IN (SELECT value FROM json_each(?)) AND away_id IN (SELECT value FROM json_each(?)))',
+    '    OR (home_id IN (SELECT value FROM json_each(?)) AND away_id IN (SELECT value FROM json_each(?)))',
+    '    OR ((home_id IS NULL OR away_id IS NULL) AND ((home_name = ? AND away_name = ?) OR (home_name = ? AND away_name = ?))))',
+    'ORDER BY date, match_key'
+  ].join('\n'),
+  parCle: 'SELECT match_key, league, source_ref FROM matches WHERE match_key = ?',
+  inserer: 'INSERT INTO matches (match_key, match_id, date, league, home_name, away_name, home_id, away_id, fotmob_id, home_goals, away_goals, updated_at, events, lineups, meta, shotmap, sources, source_ref, controle) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, NULL, ?, NULL, ?, ?, ?)',
+  controle: "UPDATE matches SET controle = ?, meta = json_set(COALESCE(meta, '{}'), '$.controle', ?) WHERE source_ref = ? AND match_key = ?",
+  corrige: "UPDATE matches SET controle = 'corrige', home_goals = ?, away_goals = ?, updated_at = ?, meta = json_set(COALESCE(meta, '{}'), '$.controle', 'corrige', '$.reason', ?) WHERE source_ref = ? AND match_key = ?",
+  deSource: `SELECT ${COLONNES_LUES_365} FROM matches WHERE source_ref LIKE '365:%' AND date >= ? ORDER BY date, match_key`
+});
+
+/**
+ * Les valeurs de SQL_365.inserer, dans l'ordre (fotmob_id, lineups et shotmap y sont NULL en dur). Une prolongation
+ * sans but garde « [] » : butsA90 (dayTable.js) en tire 0-0 à la 90e, là où NULL laisserait le pari en attente.
+ */
+export function valeursAInserer365(r) {
+  return [r.match_key, r.match_id, r.date, r.league, r.home_name, r.away_name, r.home_id, r.away_id, r.home_goals, r.away_goals, r.updated_at,
+    Array.isArray(r.events) ? JSON.stringify(r.events) : null, JSON.stringify(r.meta), JSON.stringify(r.sources), r.source_ref, r.controle];
+}
+
+const lue365 = (row) => (row ? { ...row, events: json365(row.events), meta: json365(row.meta), sources: json365(row.sources) } : null);
+
+/** En lecture seule : les voisines d'une rencontre (§ 5.5, point 3), chacune avec son `sens`, pour resultats365 avant feuille() (H.1). */
+export function voisinsAuMagasin(cle, { database = openDb() } = {}) {
+  return database.prepare(SQL_365.voisinage).all(...parametresDuVoisinage365(cle)).map((row) => ({ ...lue365(row), sens: sensDuVoisin365(row, cle) }));
+}
+
+/** Pour les témoins : les rangées `source_ref LIKE '365:%'` depuis le jour `depuis` (toutes par défaut). */
+export function rangeesDeSource365({ depuis = '0000-01-01', database = openDb() } = {}) {
+  return database.prepare(SQL_365.deSource).all(depuis).map(lue365);
+}
+
+/**
+ * Écrit les rangées 365Scores (§ 5.5, points 1 à 6), en BEGIN IMMEDIATE comme upsertMatches. Rend
+ * { crees, misAJour, dejaConnues, aNous, refus: [{ source_ref, motif, … }] } : chaque entrée compte une seule fois,
+ * dans crees, dejaConnues, aNous (retrouvée par son source_ref, changée ou non ; misAJour compte les changées) ou refus.
+ */
+export function ecrireRangees365(entrees, { database = openDb() } = {}) {
+  const bilan = { crees: 0, misAJour: 0, dejaConnues: 0, aNous: [], refus: [] };
+  const refuser = (entree, motif, plus = {}) => bilan.refus.push({ source_ref: typeof entree?.rangee?.source_ref === 'string' ? entree.rangee.source_ref : null, motif, ...plus });
+  const st = Object.fromEntries(Object.entries(SQL_365).map(([k, sql]) => [k, database.prepare(sql)]));
+  const maintenant = new Date().toISOString();
+  database.exec('BEGIN IMMEDIATE');
+  try {
+    for (const entree of Array.isArray(entrees) ? entrees : []) {
+      const garde = gardeDAppel365(entree);
+      if (garde) { refuser(entree, garde.motif, { detail: garde.detail }); continue; }
+      const r = entree.rangee;
+      const trouvee = st.parSourceRef.get(r.source_ref);
+      if (trouvee) {
+        const suite = suiteParSourceRef365(trouvee, entree);
+        if (suite.motif) { refuser(entree, suite.motif, { detail: suite.detail }); continue; }
+        let change = false;
+        if (suite.maj?.controle === 'corrige') change = st.corrige.run(r.home_goals, r.away_goals, maintenant, r.meta.reason ?? null, r.source_ref, trouvee.match_key).changes > 0;
+        else if (suite.maj) change = st.controle.run(suite.maj.controle, suite.maj.controle, r.source_ref, trouvee.match_key).changes > 0;
+        if (change) bilan.misAJour++;
+        const lue = lue365(st.parSourceRef.get(r.source_ref));
+        bilan.aNous.push({ source_ref: lue.source_ref, match_key: lue.match_key, date: lue.date, league: lue.league, home_name: lue.home_name, away_name: lue.away_name, home_goals: lue.home_goals, away_goals: lue.away_goals, reason: lue.meta?.reason ?? null, controle: lue.controle, misAJour: change });
+        continue;
+      }
+      if (entree.verdict === 'divergent') { refuser(entree, 'verdict-interdit', { detail: '« divergent » ne change que le contrôle d’une rangée à nous ; il n’en écrit jamais' }); continue; }
+      const cle = cleDeVoisinage365(entree);
+      const voisins = st.voisinage.all(...parametresDuVoisinage365(cle)).map((row) => ({ ...lue365(row), sens: sensDuVoisin365(row, cle) }));
+      const issue = issueDuVoisinage365(voisins, r);
+      if (issue?.dejaConnue) { bilan.dejaConnues++; continue; }
+      if (issue) { const { motif, ...plus } = issue; refuser(entree, motif, plus); continue; }
+      const prise = st.parCle.get(r.match_key);
+      if (prise) { refuser(entree, 'collision-de-cle', { detail: `« ${r.match_key} » déjà pris (${prise.league})`, voisin: prise.match_key }); continue; }
+      st.inserer.run(...valeursAInserer365(r));
+      bilan.crees++;
+    }
+    database.exec('COMMIT');
+  } catch (error) {
+    try { database.exec('ROLLBACK'); } catch { /* déjà annulée */ }
+    throw error;
+  }
+  return bilan;
+}
+
+// [365, séance 1 : ajout pur, fin]
 export const __testing = { resolvePlayerKey, unpercent, teamDdl, playerDdl, DDL };

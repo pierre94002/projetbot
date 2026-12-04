@@ -476,8 +476,16 @@ test('T-J5 FotMob : bon → à surveiller → en panne → bon, quatre transitio
   try {
     const j = b.creer();
     const sante = (erreursDeSuite) => ({ erreursDeSuite, derniereReussite: '2026-11-18T08:00:00Z', parType: {} });
+    // Reprise 1 du lot C-6. FotMob OUVERT : le journal ne lit pas l'interrupteur ; il ne voit FotMob « coupé » que dans une
+    // passe dont les étapes FotMob sont toutes sautées par lui (fotmobCoupeDansLaPasse) — ici aucune passe, donc les quatre
+    // transitions d'avant. Interrupteur fermé, la transition vers « coupe » notée UNE fois : recette365.test.mjs, R4.
+    // Le lecteur du journal garde un fichier tant que (mtimeMs, taille) ne bougent pas ; sante(0), sante(2) et sante(5) ont
+    // la même taille et s'écrivaient dans le même tic de l'horloge des fichiers : un tour pouvait relire l'ancien état
+    // (rouge 1 fois sur 3 avant le lot C-6, 3 sur 3 après). L'heure du fichier suit désormais celle du banc.
+    const fichierSante = path.join(b.dossier, 'runtime', 'sante-fotmob.json');
     for (const n of [0, 2, 5, 0]) {
       b.ecrire('runtime/sante-fotmob.json', sante(n));
+      fs.utimesSync(fichierSante, new Date(b.h.t), new Date(b.h.t));
       b.avancer(10);
       await j.tour();
     }
@@ -897,6 +905,10 @@ test('T-J16 la boucle ne lève jamais (JSON illisible, fichier absent, lecteur q
     // P4b-1 (RC-14) : le battement, réécrit par ce journal à chaque tour, est relu au début de chaque tour (hors du compte).
     const fsp = { stat: fs.promises.stat, readFile: async (...a) => { if (path.basename(String(a[0])) !== 'battement.json') lectures++; return fs.promises.readFile(...a); } };
     b.ecrire('runtime/refresh-status.json', refresh([]));
+    // Reprise 2 du lot C-6 (comme le lot 1b, C17 (R1)) : un fichier modifié moins de 2 s avant sa lecture est relu au tour
+    // suivant (règle « racy git ») ; celui-ci est daté d'une minute avant (comme en service, où il a ~10 min) : il doit être gardé.
+    const ilYaUneMinute = new Date(Date.now() - 60_000);
+    fs.utimesSync(path.join(b.dossier, 'runtime/refresh-status.json'), ilYaUneMinute, ilYaUneMinute);
     const j3 = b.creer({ lecteur: J.creerLecteur({ fsp }) });
     await j3.tour();
     const apresPremier = lectures;

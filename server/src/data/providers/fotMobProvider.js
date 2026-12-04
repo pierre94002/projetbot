@@ -26,6 +26,10 @@
 // Étape 14 du plan : la note de chaque réponse (santé des sources, plan de
 // secours) — un module feuille, sans autre import de l'appli.
 import { noterReponseFotmob } from '../relevesDesSources.js';
+// [365, séance 1 : ajout pur, début]
+// Lot C-0 (03/12/2026, décision 75) : l’interrupteur unique. Fermé, fetchJson lève FotmobFerme avant tout fetch.
+import { fotmobOuvert, FotmobFerme } from '../sources365/interrupteur.js';
+// [365, séance 1 : ajout pur, fin]
 
 /**
  * Revision de la lecture. A incrementer des que la table de correspondance
@@ -445,6 +449,11 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * le suivi à sa fin). La note ne change jamais ce que rend fetchJson.
  */
 async function fetchJson(url, { retries = 2, timeoutMs = 25000 } = {}) {
+  // [365, séance 1 : ajout pur, début]
+  // Lot C-0 (décision 75) : FotMob fermé aux programmes depuis le 01/12. Aucune requête, aucune note de santé
+  // (noterReponseFotmob), aucune redemande : l’erreur part avant la boucle ; chaque appelant la rattrape déjà.
+  if (!fotmobOuvert()) throw new FotmobFerme(url);
+  // [365, séance 1 : ajout pur, fin]
   let lastError = null;
   let dernierStatut = null;
   for (let attempt = 0; attempt <= retries; attempt++) {

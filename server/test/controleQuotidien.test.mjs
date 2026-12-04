@@ -440,16 +440,26 @@ test('la santé des sources se LIT dans les valeurs notées : un fetch simulé n
   assert.equal(s.checks, 200);
   const par = (liste) => Object.fromEntries(liste.map((x) => [x.cle, x]));
   // Un serveur en bonne santé (clés présentes).
+  // Reprise 1 du lot C-6 : huit lignes (365Scores et ESPN (contrôle) sous FotMob) ; interrupteur fermé (décision 75), FotMob
+  // est « Coupée » (gris, jamais « en panne ») et TOUTES les autres sont en bon état.
+  const HUIT = ['fotmob', '365scores', 'espn-controle', 'football-data', 'odds-api', 'api-football', 'claude', 'cotes-gratuites'];
   const bon = par(s.bon.sources);
-  assert.deepEqual(s.bon.sources.map((x) => x.cle), ['fotmob', 'football-data', 'odds-api', 'api-football', 'claude', 'cotes-gratuites']);
-  assert.ok(s.bon.sources.every((x) => x.etat === 'ok' && x.couleur === 'vert'), JSON.stringify(s.bon.sources.map((x) => [x.cle, x.etat])));
+  assert.deepEqual(s.bon.sources.map((x) => x.cle), HUIT);
+  assert.deepEqual([bon.fotmob.etat, bon.fotmob.couleur, bon.fotmob.libelleEtat], ['coupe', 'gris', 'Coupée']);
+  assert.ok(s.bon.sources.filter((x) => x.cle !== 'fotmob').every((x) => x.etat === 'ok' && x.couleur === 'vert'), JSON.stringify(s.bon.sources.map((x) => [x.cle, x.etat])));
+  // La même carte avec FotMob ouvert : l'ancienne attente, TOUTES en bon état, FotMob compris (365Scores et ESPN lus dans
+  // leurs notes ; sans note, ils seraient « coupés » : santeSources365 S4).
+  const bonOuvert = par(s.bonOuvert.sources);
+  assert.deepEqual(s.bonOuvert.sources.map((x) => x.cle), HUIT);
+  assert.ok(s.bonOuvert.sources.every((x) => x.etat === 'ok' && x.couleur === 'vert'), JSON.stringify(s.bonOuvert.sources.map((x) => [x.cle, x.etat])));
+  assert.equal(bonOuvert.fotmob.libelleEtat, bon['odds-api'].libelleEtat);
   assert.equal(bon['odds-api'].resume, '412 crédits restants (88 consommés) au relevé du 05/10/2026 à 10:00.');
   assert.deepEqual([bon['odds-api'].limite.valeur, bon['odds-api'].limite.max], [412, 500]);
   assert.equal(bon['api-football'].limite.texte, '3 appels aujourd’hui sur 100 (plan gratuit : 100 par jour)');
   assert.equal(bon['api-football'].limite.restant, 97);
   assert.equal(bon.claude.limite.expireLe, '2027-09-30');
   assert.equal(bon.claude.limite.aConfirmer, false);
-  assert.ok(bon['odds-api'].payant && bon['api-football'].payant && !bon.fotmob.payant);
+  assert.ok(bon['odds-api'].payant && bon['api-football'].payant && !bon.fotmob.payant && !bon['365scores'].payant && !bon['espn-controle'].payant);
   // Le même serveur sans clé (le bac à sable) : coupées, jamais « en panne ».
   const bac = par(s.bac.sources);
   assert.equal(s.bac.bac, true);
@@ -457,8 +467,12 @@ test('la santé des sources se LIT dans les valeurs notées : un fetch simulé n
   assert.match(bac['odds-api'].resume, /Clé vidée par le bac à sable : aucun relevé possible ici\.$/);
   // Un serveur en difficulté.
   const p = par(s.pannes.sources);
-  assert.deepEqual([p.fotmob.etat, p.fotmob.couleur], ['en-panne', 'rouge']);
-  assert.match(p.fotmob.resume, /^FotMob ne répond plus : 6 réponses en échec de suite \(accès refusé \(401\/403\) : FotMob refuse l’appli\)\. .*plan de secours : docs\/plan-secours-fotmob\.md \(rien ne bascule sans votre accord\)\.$/);
+  // Interrupteur fermé (reprise 1 du lot C-6) : les notes d'un FotMob en panne ne rougissent plus la carte, FotMob y reste « Coupée » (H.2).
+  assert.deepEqual([p.fotmob.etat, p.fotmob.couleur], ['coupe', 'gris']);
+  // FotMob ouvert : l'ancienne attente, mot pour mot.
+  const po = par(s.pannesOuvert.sources);
+  assert.deepEqual([po.fotmob.etat, po.fotmob.couleur], ['en-panne', 'rouge']);
+  assert.match(po.fotmob.resume, /^FotMob ne répond plus : 6 réponses en échec de suite \(accès refusé \(401\/403\) : FotMob refuse l’appli\)\. .*plan de secours : docs\/plan-secours-fotmob\.md \(rien ne bascule sans votre accord\)\.$/);
   assert.equal(p['football-data'].etat, 'a-surveiller');
   assert.equal(p['odds-api'].resume, '20 crédits restants (480 consommés) au relevé du 04/10/2026 à 10:00. 20 crédits restants : moins qu’un relevé complet (37).');
   assert.equal(p['api-football'].etat, 'a-surveiller');
@@ -474,7 +488,10 @@ test('la santé des sources se LIT dans les valeurs notées : un fetch simulé n
   assert.equal(s.epuise.etat, 'a-surveiller');
   assert.match(s.epuise.resume, /Crédits épuisés\.$/);
   // L'étape 46 : l'état de FotMob, en une fonction.
-  assert.deepEqual([s.etatFotmob.etat, s.etatFotmob.enPanne, s.etatFotmob.erreursDeSuite], ['en-panne', true, 6]);
+  // Interrupteur fermé (reprise 1 du lot C-6) : l'état que lit l'étape 46 est celui de 365Scores (H.2, `ferme: true`), en bon état ici.
+  assert.deepEqual([s.etatFotmob.etat, s.etatFotmob.enPanne, s.etatFotmob.ferme], ['ok', false, true]);
+  // FotMob ouvert : l'ancienne attente.
+  assert.deepEqual([s.etatFotmobOuvert.etat, s.etatFotmobOuvert.enPanne, s.etatFotmobOuvert.erreursDeSuite], ['en-panne', true, 6]);
   // Aucune clé dans ce qui est rendu.
   assert.doesNotMatch(JSON.stringify(s), /apiKey|x-apisports-key|sk-ant|ODDS_API_KEY=|CLAUDE_CODE_OAUTH_TOKEN=/);
 });
@@ -504,9 +521,12 @@ test('FotMob surveillé dans les réponses que l’actualisation reçoit DÉJÀ 
   // Le suivi est enregistré (fichier de data/runtime), un autre processus le relit tel quel.
   assert.equal(f.fichier.requetes, 8);
   assert.equal(f.fichier.erreursDeSuite, 6);
-  assert.equal(relu.etat.etat, 'en-panne');
-  assert.equal(relu.etat.source, 'fichier');
-  assert.equal(relu.etat.requetes, 8);
+  // Reprise 1 du lot C-6 : un autre processus, interrupteur fermé (décision 75), lit l'état de 365Scores (H.2), jamais ces
+  // notes de FotMob ; FotMob ouvert, il relit le fichier tel quel (l'ancienne attente).
+  assert.deepEqual([relu.etat.etat, relu.etat.ferme, relu.etat.enPanne], ['inconnu', true, false]);
+  assert.equal(relu.etatOuvert.etat, 'en-panne');
+  assert.equal(relu.etatOuvert.source, 'fichier');
+  assert.equal(relu.etatOuvert.requetes, 8);
 });
 
 test('API-Football : chaque VRAI appel est noté (jour UTC, en-têtes de limite, chemin sans paramètres), jamais la clé ; un appel sans clé n’en est pas un ; 14 jours gardés', () => {
@@ -711,7 +731,7 @@ test('les routes : GET /api/health/checks (jamais, prêt), /sources, la puce de 
   assert.equal(r.jamais.corps.familles.length, 7);
   assert.equal(r.jamais.corps.regles.nouveauHeures, 24);
   assert.equal(r.sourcesJamais.code, 200);
-  assert.equal(r.sourcesJamais.corps.sources.length, 6);
+  assert.equal(r.sourcesJamais.corps.sources.length, 8, 'huit lignes depuis le lot C-6 (365Scores, ESPN (contrôle))');
   assert.equal(r.refreshJamais.etat, 'jamais');
   assert.equal(r.sante.corps.status, 'ok', 'GET /api/health, la route d’avant, inchangée');
   assert.equal(r.baseIntacteJamais, true);
@@ -771,10 +791,17 @@ test('le code : le contrôle n’écrit jamais dans la base ni ailleurs, n’app
   // Le badge par les noms : jamais le résolveur des logos (il a un secours « tous les mots de l'un dans l'autre »).
   const service = sansCommentaires(lireSrc('data', 'controleQuotidien.js'));
   assert.doesNotMatch(service, /resolveTeamIds|clubDuMagasin|teamNamesLikelyMatch|nameMatches/);
-  // ESPN hors de la boucle : aucun module ESPN n'est importé par l'étape.
+  // ESPN hors de la boucle : aucun module ESPN n'est importé par l'étape. Reprise 1 du lot C-6 (décision 76) : la carte de
+  // santé lit la NOTE d'ESPN (contrôle) — une seule ligne permise, dans sourceHealth.js, ces deux noms et rien d'autre.
+  const LIGNE_ESPN_PERMISE = "import { FICHIER_SANTE_ESPN, etatDeLaSanteEspn } from './sources365/hoteEspn.js';";
   for (const f of [['data', 'db', 'dailyChecks.js'], ['data', 'sourceHealth.js'], ['data', 'controleQuotidien.js'], ['data', 'relevesDesSources.js']]) {
-    assert.doesNotMatch(lireSrc(...f), /from '[^']*espn[^']*'/i, f.join('/'));
-    assert.doesNotMatch(lireSrc(...f), /schtasks|ScheduledTask/i, `${f.join('/')} : rien de planifié dans Windows`);
+    let code = lireSrc(...f);
+    if (f.join('/') === 'data/sourceHealth.js') {
+      assert.equal(code.split(LIGNE_ESPN_PERMISE).length, 2, 'sourceHealth.js : la ligne de la note ESPN, une fois');
+      code = code.replace(LIGNE_ESPN_PERMISE, '');
+    }
+    assert.doesNotMatch(code, /from '[^']*espn[^']*'/i, f.join('/'));
+    assert.doesNotMatch(code, /schtasks|ScheduledTask/i, `${f.join('/')} : rien de planifié dans Windows`);
   }
 });
 

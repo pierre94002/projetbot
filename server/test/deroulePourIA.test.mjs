@@ -36,6 +36,7 @@ import * as D from '../src/core/ai/derouleDuMatch.js';
 import * as C from '../src/core/ai/compactContext.js';
 import * as P from '../src/core/ai/matchAiAnalysisPrompt.js';
 import * as T from '../src/data/providers/fotMobCommentaire.js';
+import { __essais as interrupteurPourEssai } from '../src/data/sources365/interrupteur.js';
 
 const lire = (nom) => JSON.parse(fs.readFileSync(path.join(FIXTURES, nom), 'utf8'));
 const PAGES = lire('evenements-fotmob-etape-43.json');
@@ -502,7 +503,11 @@ function fauxFetch(reponses) {
 const gz = (objet) => ({ arrayBuffer: async () => { const b = zlib.gzipSync(Buffer.from(JSON.stringify(objet))); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } });
 const brut = (objet) => ({ arrayBuffer: async () => { const b = Buffer.from(JSON.stringify(objet)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } });
 
-test('texte minute par minute — la lecture : « en » absent (403) puis « en_gen » ; gzip ou JSON brut ; jamais plus de trois requêtes ; jamais d’exception', async () => {
+test('texte minute par minute — la lecture : « en » absent (403) puis « en_gen » ; gzip ou JSON brut ; jamais plus de trois requêtes ; jamais d’exception', async (t) => {
+  // Lot C-0b (décision 75) : FotMob est fermé dans le code (interrupteur.js, lireCommentaire rend null) ; cet essai
+  // simule FotMob (fetchImpl) pour éprouver le lecteur gardé pour un retour arrière : il l'ouvre pour lui seul.
+  interrupteurPourEssai.forcer('fotmob');
+  t.after(() => interrupteurPourEssai.remettre());
   const fichier = { Events: TEXTES.fil_de_faits.Events };
   let f = fauxFetch({ '5071387_en_gen.json.gz': gz(fichier) });
   const lu = await T.lireCommentaire('5071387', { fetchImpl: f.fetchImpl });

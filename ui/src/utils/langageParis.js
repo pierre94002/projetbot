@@ -21,6 +21,16 @@
 
 import { computeMatchStatus, LIVE_WINDOW_MS } from './matchStatus.js';
 
+// Lot C-6 (03/12/2026), reprise 1 : la raison « à vérifier » gelée de FotMob (dailyChecks.js) dite avec les mots de
+// 365Scores — interrupteur fermé (décision 75), elle vient de l'état de 365Scores (H.2). Déplacée ici depuis
+// controleQuotidien.js, qui la ré-exporte ; le serveur garde son texte, seul l'affichage change.
+const PANNE_FOTMOB_GELEE = /FotMob ne répond plus( depuis le [0-9]{2}[/][0-9]{2}[/][0-9]{4})? : résultats et compositions récents peut-être manquants/g;
+
+/** « 365Scores ne répond plus depuis le … : résultats récents peut-être manquants » à la place du texte gelé de FotMob. */
+export function texteAVerifier365(texte) {
+  return typeof texte === 'string' ? texte.replace(PANNE_FOTMOB_GELEE, '365Scores ne répond plus$1 : résultats récents peut-être manquants') : texte;
+}
+
 const MINUTE_MS = 60_000;
 const HEURE_MS = 3_600_000;
 const JOUR_MS = 86_400_000;
@@ -392,7 +402,7 @@ export function etatValue({ pourcent = null, jouable = false, reference = false,
     return dit('sous-seuil', 'sous le seuil', `Avantage de ${pourcentSigne(pourcent)}, sous le seuil de ${decimales(regleLue.min, 0)} % du moteur : pas assez pour parler de value.`);
   }
   if (aVerifier) {
-    const raison = typeof aVerifier.texte === 'string' && aVerifier.texte.trim() ? aVerifier.texte.trim() : 'les données de ce match';
+    const raison = typeof aVerifier.texte === 'string' && aVerifier.texte.trim() ? texteAVerifier365(aVerifier.texte.trim()) : 'les données de ce match';
     return dit('value-secondaire', 'à vérifier', `Avantage de ${pourcentSigne(pourcent)} chez l'un de vos bookmakers, au-dessus du seuil de ${decimales(regleLue.min, 0)} % du moteur, mais à vérifier : ${raison}. Aucun pari n'est conseillé sur ce marché tant que ses données ne sont pas vérifiées.`);
   }
   return dit('value', '', `Value : avantage de ${pourcentSigne(pourcent)} chez l'un de vos bookmakers, au-dessus du seuil de ${decimales(regleLue.min, 0)} % du moteur.`);
