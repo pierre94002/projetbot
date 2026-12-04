@@ -3555,6 +3555,5720 @@
     }
   },
   {
+    "matchId": "cal-2026-12-04-pardubice-slavia-prague",
+    "homeName": "Pardubice",
+    "awayName": "Slavia Prague",
+    "league": "First League - Czechia",
+    "commenceTime": "2026-12-04T16:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Pardubice vs Slavia Prague",
+      "expectedGoals": {
+        "home": 0.5,
+        "away": 2.476,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 6.04,
+        "draw": 4.71,
+        "away": 1.61
+      },
+      "market": {
+        "odds1": 5,
+        "oddsDraw": 4,
+        "odds2": 1.53
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 3.85,
+          "away": 5.9,
+          "total": 9.75
+        },
+        "shots": {
+          "home": 13.14,
+          "away": 15.97,
+          "total": 29.12
+        },
+        "shotsOnTarget": {
+          "home": 4.79,
+          "away": 4.59,
+          "total": 9.38
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Slavia Prague gagne",
+          "predictedOdds": 1.61,
+          "probability": 62,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.58,
+          "probability": 63,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "Slavia Prague & Plus de 1.5 buts",
+          "predictedOdds": 1.9,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "under"
+          },
+          "market": "Buts — Pardubice",
+          "predictedOutcome": "under",
+          "predictedLabel": "Pardubice — Moins de 0.5 buts",
+          "predictedOdds": 1.65,
+          "probability": 61,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Buts — Slavia Prague",
+          "predictedOutcome": "under",
+          "predictedLabel": "Slavia Prague — Moins de 3.5 buts",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Pardubice",
+          "predictedOutcome": "under",
+          "predictedLabel": "Pardubice — Moins de 5.5 corners",
+          "predictedOdds": 1.28,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — Slavia Prague",
+          "predictedOutcome": "under",
+          "predictedLabel": "Slavia Prague — Moins de 8.5 corners",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 23.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 23.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Pardubice",
+          "predictedOutcome": "over",
+          "predictedLabel": "Pardubice — Plus de 8.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 20.5,
+            "side": "under"
+          },
+          "market": "Tirs — Slavia Prague",
+          "predictedOutcome": "under",
+          "predictedLabel": "Slavia Prague — Moins de 20.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Pardubice",
+          "predictedOutcome": "over",
+          "predictedLabel": "Pardubice — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Slavia Prague",
+          "predictedOutcome": "over",
+          "predictedLabel": "Slavia Prague — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10593,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2699,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10593,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2699,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10593,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10593
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.069366,
+    "analysedAt": "2026-12-04T15:35:23.364Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 499,
+      "tokens": 1575,
+      "lecons": [
+        "cal-2026-10-20-fenerbahce-slavia-prague|teamGoals:away",
+        "cal-2026-11-04-artis-brno-bohemians-1905|teamShots:away"
+      ],
+      "dossiersDu": "2026-12-04T01:04:43.855Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-2406",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-7787",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "First League - Czechia",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Pardubice",
+        "teamId": "fotmob-2406",
+        "formation": "4-2-3-1",
+        "coach": "Jan Trousil",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-740676",
+            "name": "Michal Hlavatý",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 16,
+              "starts": 15,
+              "minutes": 1348,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-924667",
+            "name": "Václav Drchal",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 988,
+              "goals": 3,
+              "assists": 3,
+              "xg": null,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-957556",
+            "name": "Giannis-Fivos Botos",
+            "number": 90,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 5,
+              "minutes": 511,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-1100027",
+            "name": "Vladimír Neuman",
+            "number": 46,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1243503",
+            "name": "Ryan Mahuta",
+            "number": 25,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 657,
+              "goals": 2,
+              "assists": 3,
+              "xg": null,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-1280245",
+            "name": "Dávid Krcík",
+            "number": 37,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 1041,
+              "goals": 3,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1326862",
+            "name": "Marek Icha",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 963,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.49
+            }
+          },
+          {
+            "id": "fotmob-1342781",
+            "name": "Denis Halinský",
+            "number": 33,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 894,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-1509967",
+            "name": "Emmanuel Godwin",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1390,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-1553489",
+            "name": "Tomás Jelínek",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 823,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1791353",
+            "name": "Tobias Boledovič",
+            "number": 40,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 14,
+              "starts": 10,
+              "minutes": 1012,
+              "goals": 2,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.71
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1031305",
+            "name": "Tomás Solil",
+            "number": 24,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 114,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1079839",
+            "name": "Abdoullahi Tanko",
+            "number": 20,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 935,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1291375",
+            "name": "Daniel Smékal",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 3,
+              "minutes": 477,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.13
+            }
+          },
+          {
+            "id": "fotmob-1292111",
+            "name": "Jáchym Serák",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-1354447",
+            "name": "Jan Trédl",
+            "number": 12,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 5,
+              "minutes": 412,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.02
+            }
+          },
+          {
+            "id": "fotmob-1379398",
+            "name": "Jason Noslin",
+            "number": 43,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 595,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1748917",
+            "name": "Arouna Ouattara",
+            "number": 66,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 145,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1809715",
+            "name": "Mouhamed Tidjane Traore",
+            "number": null,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 4,
+              "minutes": 372,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1844313",
+            "name": "Victor Samuel",
+            "number": 35,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 9,
+              "minutes": 684,
+              "goals": 2,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1975569",
+            "name": "Jiri Zima",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 25,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.82
+            }
+          },
+          {
+            "id": "fotmob-2130813",
+            "name": "Martin Reil",
+            "number": 27,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 26,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.14
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1079839",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Abdoullahi Tanko",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1844313",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Victor Samuel",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 2,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "First League - Czechia",
+          "home": "Jablonec",
+          "away": "Pardubice",
+          "homeGoals": 1,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Slavia Prague",
+        "teamId": "fotmob-7787",
+        "formation": "3-4-3",
+        "coach": "Jindřich Trpišovský",
+        "statsSince": "2026-07-01",
+        "teamMatches": 21,
+        "startXI": [
+          {
+            "id": "fotmob-306168",
+            "name": "Tomás Holeš",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.79,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1297,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.15,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-806551",
+            "name": "Michal Sadílek",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 20,
+              "starts": 18,
+              "minutes": 1582,
+              "goals": 1,
+              "assists": 5,
+              "xg": 0.16,
+              "rating": 7.45
+            }
+          },
+          {
+            "id": "fotmob-1085401",
+            "name": "David Zima",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1396,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-1085744",
+            "name": "Jakub Markovič",
+            "number": 35,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1620,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-1327747",
+            "name": "Emmanuel Ayaosi",
+            "number": 20,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 20,
+              "starts": 15,
+              "minutes": 1411,
+              "goals": 6,
+              "assists": 4,
+              "xg": 0.79,
+              "rating": 7.43
+            }
+          },
+          {
+            "id": "fotmob-1395322",
+            "name": "Wiktor Nowak",
+            "number": 30,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 17,
+              "minutes": 1492,
+              "goals": 6,
+              "assists": 1,
+              "xg": 1.37,
+              "rating": 7.16
+            }
+          },
+          {
+            "id": "fotmob-1421040",
+            "name": "Ange N'Guessan",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.21,
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 929,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.29,
+              "rating": 7.15
+            }
+          },
+          {
+            "id": "fotmob-1585595",
+            "name": "Pavel Kačor",
+            "number": 32,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 2,
+              "minutes": 355,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.44,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-1744791",
+            "name": "Samuel Isife",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 758,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.1,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-1840847",
+            "name": "Mubarak Suleiman",
+            "number": 15,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 1048,
+              "goals": 3,
+              "assists": 6,
+              "xg": 0.14,
+              "rating": 7.48
+            }
+          },
+          {
+            "id": "fotmob-1176587",
+            "name": "Dominik Javorček",
+            "number": 39,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 939,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.95
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-308841",
+            "name": "Ivan Schranz",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 0,
+              "minutes": 176,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.25
+            }
+          },
+          {
+            "id": "fotmob-395426",
+            "name": "Ondřej Kolár",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-979540",
+            "name": "Tomás Vlček",
+            "number": 27,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 1028,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1247323",
+            "name": "David Jurásek",
+            "number": null,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 5,
+              "minutes": 594,
+              "goals": 2,
+              "assists": 2,
+              "xg": 0.08,
+              "rating": 7.23
+            }
+          },
+          {
+            "id": "fotmob-1405567",
+            "name": "Mikulás Konečný",
+            "number": 42,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 5,
+              "minutes": 535,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1553486",
+            "name": "Eliás Piták",
+            "number": 43,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 196,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1666193",
+            "name": "Nazar Domchak",
+            "number": 29,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 270,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.57
+            }
+          },
+          {
+            "id": "fotmob-1782189",
+            "name": "Oskar Kubiak",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 8,
+              "minutes": 711,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.41,
+              "rating": 6.8
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1270718",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Danijel Šturm",
+            "position": "Midfielder",
+            "starts": 13,
+            "goals": 4,
+            "assists": 3,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-988769",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Mojmír Chytil",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 7,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-979540",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Tomás Vlček",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "First League - Czechia",
+          "home": "Slavia Prague",
+          "away": "Baník Ostrava",
+          "homeGoals": 3,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Slavia Prague, leader invaincu (12V-4N, 41-10), reçoit... en fait se déplace à Pardubice, 11e (5-3-8), en petite baisse (D, N, V, D, V). Slavia vient de gagner 4 de ses 5 derniers matchs, avec 19,9 tirs et 8,4 corners par match sur 10 matchs. Compositions du magasin (dernier onze, pas celui du match) : Pardubice en 4-2-3-1 avec Tanko et Samuel remplaçants lors du dernier match ; Slavia sans Šturm ni Chytil, absents de la dernière feuille de match.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Écart énorme entre le leader et le 11e.",
+          "evidence": "Slavia 1er, 40 pts, 41-10 ; Pardubice 11e, 18 pts, 20-22. Slavia 6V-1N-0D à l'extérieur."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Slavia en hausse, Pardubice irrégulier.",
+          "evidence": "Slavia V V V V N sur ses 5 derniers ; Pardubice D N V D V."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Slavia domine en tirs et corners, Pardubice concède beaucoup de tirs.",
+          "evidence": "Slavia 19,9 tirs / 9,3 concédés, 8,4 corners ; Pardubice 14,6 / 15,6 tirs, 4,7 corners."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Slavia sans deux titulaires habituels offensifs.",
+          "evidence": "Šturm (13 tit., 4+3) et Chytil (12 tit., 7+1) absents de la feuille de match."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Slavia favori net. Les marchés de corners et tirs sont globalement cohérents, avec quelques nuances sur les seuils par équipe. Aucun edge chiffré n'est signalé et la mise est PASS.",
+      "lineupImpact": "Source magasin : dernier onze aligné, pas celui du match. Slavia sans Šturm (4+3) ni Chytil (7+1), mais Ayaosi (6+4), Nowak (6+1, 1,37 xG) et Suleiman (3+6) restent des menaces. Pardubice avait mis Tanko et Samuel sur le banc contre Jablonec ; leur retour est possible. Aucun absent annoncé par FotMob.",
+      "caveats": "Compositions issues du magasin (dernière feuille de match), pas officielles. Marchés de buts non commentés (retirés). Les stats de Pardubice à domicile reposent sur 4 matchs seulement.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Slavia Prague gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "62 % : Slavia invaincu (12V-4N-0D, 6V-1N à l'extérieur, 2,5 buts attendus) face à un Pardubice qui n'en attend que 0,5 ; le nul reste possible.",
+          "reasoning": "Le classement, la forme et la différence de buts (+31 contre -2) soutiennent le favori, malgré l'absence de Šturm et Chytil.",
+          "probability": 62
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 9,75 corners au total (Slavia 5,9, Pardubice 3,85) et Slavia en génère 8,4 par match.",
+          "reasoning": "La domination de Slavia sur les corners rend le seuil bas très accessible ; le championnat tourne à 10,1 corners par match.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Pardubice",
+          "pick": "Pardubice — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : 3,85 corners attendus pour Pardubice, qui en fait 4,7 par match contre une équipe qui en concède 2,3.",
+          "reasoning": "Slavia concède très peu de corners (2,3), ce qui confirme le pronostic.",
+          "probability": 78
+        },
+        {
+          "market": "Corners — Slavia Prague",
+          "pick": "Slavia Prague — Moins de 8.5 corners",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "81 % : 5,9 corners attendus pour Slavia, bien sous 8,5, même si sa moyenne sur 10 matchs est de 8,4.",
+          "reasoning": "Sa moyenne de 8,4 est proche du seuil, mais 6,3 en moyenne à l'extérieur soutient le pronostic.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 23.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : 29,1 tirs attendus au total, Slavia à 19,9 tirs et Pardubice à 14,6 par match.",
+          "reasoning": "Les deux équipes produisent assez pour dépasser le seuil, d'autant que Pardubice concède 15,6 tirs.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Pardubice",
+          "pick": "Pardubice — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 13,1 tirs attendus pour Pardubice, qui en tente 14,6 par match (15,8 à domicile).",
+          "reasoning": "Même dominé, Pardubice tire largement au-dessus du seuil ; Slavia à l'extérieur concède 11 tirs.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Slavia Prague",
+          "pick": "Slavia Prague — Moins de 20.5 tirs",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "80 % : 15,97 tirs attendus pour Slavia, dont 15,5 par match à l'extérieur, contre 19,9 sur 10 matchs.",
+          "reasoning": "Sa moyenne globale de 19,9 est proche du seuil, et une équipe très dominante peut dépasser ; l'extérieur rassure.",
+          "probability": 80
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 9,38 tirs cadrés attendus au total (4,79 + 4,59).",
+          "reasoning": "Les moyennes cumulées (6 et 5,8 par match) restent sous le seuil, il faudrait un match très ouvert.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Pardubice",
+          "pick": "Pardubice — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 4,79 tirs cadrés attendus pour Pardubice, 5,8 par match (6 à domicile).",
+          "reasoning": "Régularité dans la production, même si Slavia n'en concède que 2,9 par match.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Slavia Prague",
+          "pick": "Slavia Prague — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : 4,59 tirs cadrés attendus, Slavia en cadre 6 par match (6,5 à l'extérieur).",
+          "reasoning": "Le volume offensif de Slavia dépasse le seuil, malgré l'absence de Chytil et Šturm.",
+          "probability": 81
+        }
+      ]
+    },
+    "kickoffRuns": 1,
+    "updatedAt": "2026-12-04T15:35:23.364Z",
+    "createdAt": "2026-12-04T15:35:23.364Z"
+  },
+  {
+    "matchId": "cal-2026-12-04-fc-dynamo-makhachkala-kryliya-sovetov",
+    "homeName": "FC Dynamo Makhachkala",
+    "awayName": "Kryliya Sovetov",
+    "league": "Premier League - Russia",
+    "commenceTime": "2026-12-04T16:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "FC Dynamo Makhachkala vs Kryliya Sovetov",
+      "expectedGoals": {
+        "home": 0.839,
+        "away": 1.596,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 3.31,
+        "draw": 3.76,
+        "away": 2.32
+      },
+      "market": {
+        "odds1": null,
+        "oddsDraw": null,
+        "odds2": null
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "no_market_odds",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.51,
+          "away": 4.5,
+          "total": 9.01
+        },
+        "shots": {
+          "home": 14.25,
+          "away": 12.69,
+          "total": 26.94
+        },
+        "shotsOnTarget": {
+          "home": 4.35,
+          "away": 4.19,
+          "total": 8.53
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Kryliya Sovetov gagne",
+          "predictedOdds": 2.32,
+          "probability": 43,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.86,
+          "probability": 54,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "Kryliya Sovetov & Plus de 1.5 buts",
+          "predictedOdds": 3.05,
+          "probability": 33,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — FC Dynamo Makhachkala",
+          "predictedOutcome": "under",
+          "predictedLabel": "FC Dynamo Makhachkala — Moins de 1.5 buts",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Kryliya Sovetov",
+          "predictedOutcome": "over",
+          "predictedLabel": "Kryliya Sovetov — Plus de 0.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — FC Dynamo Makhachkala",
+          "predictedOutcome": "under",
+          "predictedLabel": "FC Dynamo Makhachkala — Moins de 6.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Kryliya Sovetov",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kryliya Sovetov — Moins de 6.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 32.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 32.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "over"
+          },
+          "market": "Tirs — FC Dynamo Makhachkala",
+          "predictedOutcome": "over",
+          "predictedLabel": "FC Dynamo Makhachkala — Plus de 9.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Kryliya Sovetov",
+          "predictedOutcome": "over",
+          "predictedLabel": "Kryliya Sovetov — Plus de 8.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — FC Dynamo Makhachkala",
+          "predictedOutcome": "under",
+          "predictedLabel": "FC Dynamo Makhachkala — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Kryliya Sovetov",
+          "predictedOutcome": "over",
+          "predictedLabel": "Kryliya Sovetov — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5965,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 3000,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5965,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3000,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 5965,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5965
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.054758,
+    "analysedAt": "2026-12-04T16:05:22.370Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 376,
+      "tokens": 1164,
+      "lecons": [],
+      "dossiersDu": "2026-12-04T01:04:43.855Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-1068353",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8709",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Premier League - Russia",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "FC Dynamo Makhachkala",
+        "teamId": "fotmob-1068353",
+        "formation": "5-3-2",
+        "coach": "Vadim Evseev",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-524423",
+            "name": "Daler Kuzyaev",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 6,
+              "starts": 7,
+              "minutes": 459,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.22,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-880036",
+            "name": "Mutalip Alibekov",
+            "number": 99,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.305,
+            "stats": {
+              "apps": 14,
+              "starts": 15,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.42,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-952032",
+            "name": "Gamid Agalarov",
+            "number": 25,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 14,
+              "starts": 10,
+              "minutes": 764,
+              "goals": 5,
+              "assists": 0,
+              "xg": 3.08,
+              "rating": 6.56
+            }
+          },
+          {
+            "id": "fotmob-970498",
+            "name": "Nikita Glushkov",
+            "number": 47,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 15,
+              "starts": 16,
+              "minutes": 1316,
+              "goals": 2,
+              "assists": 2,
+              "xg": 2.35,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-1109173",
+            "name": "Temirkan Sundukov",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.371,
+            "y": 0.89,
+            "stats": {
+              "apps": 14,
+              "starts": 15,
+              "minutes": 1257,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.12,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1145499",
+            "name": "Kirill Zinovich",
+            "number": 19,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 421,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.4,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1189174",
+            "name": "Marat Apshatsev",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 960,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.33,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-1388244",
+            "name": "Timur Magomedov",
+            "number": 39,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1012,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-1470839",
+            "name": "Andrés Alarcón",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.695,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1305,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.77,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1477508",
+            "name": "Makhmud Makhamadzhonov",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.371,
+            "y": 0.11,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 598,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.55,
+              "rating": 6.27
+            }
+          },
+          {
+            "id": "fotmob-1554116",
+            "name": "Mohammadjavad Hosseinnejad",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 423,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.29,
+              "rating": 7.09
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-832745",
+            "name": "Daniil Lesovoy",
+            "number": 88,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 8,
+              "minutes": 780,
+              "goals": 2,
+              "assists": 3,
+              "xg": 2.1,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-843793",
+            "name": "Soslan Kagermazov",
+            "number": 13,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 184,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.99
+            }
+          },
+          {
+            "id": "fotmob-1091146",
+            "name": "Razhab Magomedov",
+            "number": 9,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 22,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.22,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1180707",
+            "name": "Vladimir Khubulov",
+            "number": 8,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 0,
+              "minutes": 53,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.77,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-1230615",
+            "name": "Houssem Mrezigue",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 13,
+              "minutes": 1035,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.5,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-1407775",
+            "name": "Egor Smelov",
+            "number": 52,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 422,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.07,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-1510788",
+            "name": "Nikita Karabashev",
+            "number": 33,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 4,
+              "minutes": 270,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-1525445",
+            "name": "Miro",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 9,
+              "minutes": 825,
+              "goals": 2,
+              "assists": 0,
+              "xg": 4.27,
+              "rating": 6.47
+            }
+          },
+          {
+            "id": "fotmob-1541791",
+            "name": "Abdulpasha Dzhabrailov",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 1,
+              "minutes": 259,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.5
+            }
+          },
+          {
+            "id": "fotmob-1657071",
+            "name": "Dmitriy Aleksandrov",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 54,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.33,
+              "rating": 6.15
+            }
+          },
+          {
+            "id": "fotmob-1723776",
+            "name": "Ilyas Akhmedov",
+            "number": 43,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 308,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.26
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1230615",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Houssem Mrezigue",
+            "position": "Midfielder",
+            "starts": 13,
+            "goals": 1,
+            "assists": 1,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1525445",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Miro",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 2,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-832745",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Daniil Lesovoy",
+            "position": "Midfielder",
+            "starts": 8,
+            "goals": 2,
+            "assists": 3,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Premier League - Russia",
+          "home": "Lokomotiv Moscow",
+          "away": "Dynamo Makhachkala",
+          "homeGoals": 2,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Kryliya Sovetov",
+        "teamId": "fotmob-8709",
+        "formation": "4-2-3-1",
+        "coach": "Sergey Bulatov",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-79598",
+            "name": "Sergey Pesyakov",
+            "number": 30,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 720,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.16
+            }
+          },
+          {
+            "id": "fotmob-291043",
+            "name": "Amar Rahmanović",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 926,
+              "goals": 5,
+              "assists": 0,
+              "xg": 3.37,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-308694",
+            "name": "Sergei Bozhin",
+            "number": 47,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1440,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-560506",
+            "name": "Nikita Chernov",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.31,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-806235",
+            "name": "Maksim Vityugov",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1094,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.49,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-846803",
+            "name": "Fernando Costanza",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1291,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.38,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-861181",
+            "name": "Kiril Pechenin",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1416,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.78,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-880237",
+            "name": "Denis Makarov",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 349,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.84,
+              "rating": 6.22
+            }
+          },
+          {
+            "id": "fotmob-938218",
+            "name": "Yuri Gorshkov",
+            "number": 4,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 1103,
+              "goals": 0,
+              "assists": 3,
+              "xg": 1.87,
+              "rating": 7.51
+            }
+          },
+          {
+            "id": "fotmob-1308373",
+            "name": "Kirill Stolbov",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 3,
+              "minutes": 278,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.39,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1369913",
+            "name": "Nikita Saltykov",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 14,
+              "starts": 6,
+              "minutes": 626,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.65,
+              "rating": 6.58
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-78871",
+            "name": "Evgeni Frolov",
+            "number": 39,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-583418",
+            "name": "Ilzat Akhmetov",
+            "number": 97,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 109,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.27,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-687808",
+            "name": "Dani Fernández",
+            "number": 72,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 336,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-932604",
+            "name": "Dominik Oroz",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 3,
+              "minutes": 346,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.68,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1134097",
+            "name": "Mihajlo Banjac",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 5,
+              "minutes": 401,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.67,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1178136",
+            "name": "Nikita Kokarev",
+            "number": 80,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 720,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1178273",
+            "name": "Vladislav Shitov",
+            "number": 73,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 3,
+              "minutes": 349,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.36,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-1368012",
+            "name": "Islam Chesnokov",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 649,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 6.13
+            }
+          },
+          {
+            "id": "fotmob-1390297",
+            "name": "Ivan Lepskiy",
+            "number": 18,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2488884",
+            "name": "Arseniy Abzalilov",
+            "number": 35,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2488885",
+            "name": "Shodibek Sharipov",
+            "number": 70,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2488886",
+            "name": "Petr Salasin",
+            "number": 76,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-833993",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Nikolay Rasskazov",
+            "position": "Midfielder",
+            "starts": 13,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-529335",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Martin Kramarič",
+            "position": "Midfielder",
+            "starts": 8,
+            "goals": 3,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1178136",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Nikita Kokarev",
+            "position": "Goalkeeper",
+            "starts": 8,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Premier League - Russia",
+          "home": "Krylya Sovetov Samara",
+          "away": "Dynamo Moscow",
+          "homeGoals": 0,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Dynamo Makhachkala (13e, 17 pts) est en méforme : 2 V, 2 N, 6 D sur 10 matchs, 0,9 but marqué et 1,9 encaissé par match. Krylya Sovetov (9e, 19 pts) est plus régulier (3 V, 4 N, 3 D, 1,1 / 1,3) et vient d'un 0-0 contre le Dynamo Moscou. Les compositions sont celles du dernier match (onze probable). Chez Krylya, Rasskazov et Kramarič étaient absents de la feuille de match.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Krylya devant, mais l'écart est mince.",
+          "evidence": "9e avec 19 pts contre 13e avec 17 pts ; Dynamo 2-2-3 à domicile, Krylya 2-4-1 à l'extérieur."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Dynamo en difficulté, Krylya alterne.",
+          "evidence": "Dynamo : D, N, V, D, D sur les 5 derniers. Krylya : N, D, V, D, V."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Krylya produit plus de tirs et de corners sur 10 matchs.",
+          "evidence": "Tirs 15,3 contre 12,5 ; corners 4,6 contre 3,8 ; xG 1,57 contre 1,45."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Krylya sans deux titulaires habituels, Dynamo avec trois titulaires habituels sur le banc au dernier match.",
+          "evidence": "Rasskazov (13 tit.) et Kramarič (8 tit., 3+1) absents de la feuille ; Mrezigue, Miro et Lesovoy remplaçants."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Pas de cote de marché, donc pas d'edge calculable.",
+          "evidence": "Mise PASS (no_market_odds) ; buts attendus 0,839 contre 1,596."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Krylya est un peu mieux classé et plus productif, et le Dynamo est en méforme. Le nul reste crédible vu les profils fermés et les 7 nuls de Krylya, d'où une confiance modérée sur le résultat.",
+      "caveats": "Compositions issues du magasin (dernier match), pas officielles. Pas de cotes de marché. Échantillon à l'extérieur de Krylya réduit (3 matchs). Marchés de buts volontairement non commentés.",
+      "lineupImpact": "Ce sont les onzes du 29/11, donc probables. Le Dynamo avait gardé Mrezigue (13 tit.), Miro (9 tit., xG 4,27) et Lesovoy (2+3) sur le banc ; leur retour dans le onze renforcerait l'attaque. Krylya s'appuie sur Rahmanović (5 buts, xG 3,37) et Gorshkov (3 passes) ; l'absence de Kramarič et Rasskazov retire de l'épaisseur au milieu.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Kryliya Sovetov gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "43 % : Krylya a un xG attendu de 1,596 contre 0,839, et le Dynamo a perdu 6 de ses 10 derniers matchs.",
+          "reasoning": "Krylya est favori logique, mais il n'a marqué qu'1,1 but par match et compte 7 nuls ; le résultat reste incertain. Mes avis sur ce marché sont peu fiables (576/977).",
+          "probability": 43
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 11.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 9,01 corners au total, et le championnat tourne à 8,8 par match.",
+          "reasoning": "Les deux équipes sont à 3,8 et 4,6 corners produits, bien loin du seuil. Ce marché est celui où mes avis tiennent le mieux.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — FC Dynamo Makhachkala",
+          "pick": "FC Dynamo Makhachkala — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "80 % : le moteur attend 4,51 corners pour le Dynamo, qui en produit 3,8 par match sur 10 matchs.",
+          "reasoning": "Le Dynamo a peu la possession (45,8 %) et dépasse rarement ce niveau. La marge avec le seuil est confortable.",
+          "probability": 80
+        },
+        {
+          "market": "Corners — Kryliya Sovetov",
+          "pick": "Kryliya Sovetov — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "80 % : le moteur attend 4,5 corners pour Krylya, qui en produit 4,6 par match (3 à l'extérieur).",
+          "reasoning": "Même à l'extérieur, Krylya reste bien sous le seuil. Le Dynamo en concède 5,4, ce qui laisse une petite marge de hausse.",
+          "probability": 80
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 32.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 26,94 tirs au total ; les 10 derniers matchs donnent 12,5 + 15,3 produits.",
+          "reasoning": "La somme des moyennes tourne autour de 28, sous le seuil. Une rencontre très ouverte serait nécessaire pour le franchir.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — FC Dynamo Makhachkala",
+          "pick": "FC Dynamo Makhachkala — Plus de 9.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 14,25 tirs pour le Dynamo (12,5 sur 10 matchs, 15,2 à domicile).",
+          "reasoning": "Le Dynamo tire bien à domicile (15,2) et Krylya en concède 13,4. Le seuil est nettement sous les moyennes.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Kryliya Sovetov",
+          "pick": "Kryliya Sovetov — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 12,69 tirs pour Krylya, qui en produit 15,3 par match (13 à l'extérieur).",
+          "reasoning": "Même sur ses 3 matchs à l'extérieur, Krylya reste à 13 tirs. Le seuil est assez bas.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 8,53 tirs cadrés au total ; Dynamo 3,5 et Krylya 4,3 en produisent par match.",
+          "reasoning": "Les moyennes cumulées approchent 8, au-dessus du seuil. Les concédés (5 et 4,4) vont dans le même sens.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — FC Dynamo Makhachkala",
+          "pick": "FC Dynamo Makhachkala — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 4,35 tirs cadrés pour le Dynamo, qui en produit 3,5 par match.",
+          "reasoning": "Atteindre 7 tirs cadrés serait exceptionnel pour une équipe à 3,5 de moyenne. Même à domicile, elle est à 4.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Kryliya Sovetov",
+          "pick": "Kryliya Sovetov — Plus de 2.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "76 % : le moteur attend 4,19 tirs cadrés pour Krylya, qui en produit 4,3 par match (4,3 à l'extérieur).",
+          "reasoning": "La moyenne est bien au-dessus du seuil, mais Krylya n'a pas marqué lors de 2 matchs et ce marché a un taux d'erreur plus élevé (27/38 en championnat).",
+          "probability": 76
+        }
+      ]
+    },
+    "kickoffRuns": 1,
+    "updatedAt": "2026-12-04T16:05:22.370Z",
+    "createdAt": "2026-12-04T16:05:22.370Z"
+  },
+  {
+    "matchId": "cal-2026-12-04-galatasaray-rizespor",
+    "homeName": "Galatasaray",
+    "awayName": "Rizespor",
+    "league": "Turkey Super League",
+    "commenceTime": "2026-12-04T17:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Galatasaray vs Rizespor",
+      "expectedGoals": {
+        "home": 1.041,
+        "away": 1.505,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.44,
+        "draw": 5.67,
+        "away": 7.88
+      },
+      "market": {
+        "odds1": 1.4,
+        "oddsDraw": 4.9,
+        "odds2": 6.52
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.56,
+          "away": 4.28,
+          "total": 9.83
+        },
+        "shots": {
+          "home": 15.51,
+          "away": 12.74,
+          "total": 28.25
+        },
+        "shotsOnTarget": {
+          "home": 5.56,
+          "away": 4.41,
+          "total": 9.97
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Galatasaray gagne",
+          "predictedOdds": 1.44,
+          "probability": 69,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.34,
+          "probability": 75,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.95,
+          "probability": 51,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 3.5,
+            "key": "homeUnder"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeUnder",
+          "predictedLabel": "Galatasaray & Moins de 3.5 buts",
+          "predictedOdds": 1.87,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Galatasaray",
+          "predictedOutcome": "under",
+          "predictedLabel": "Galatasaray — Moins de 1.5 buts",
+          "predictedOdds": 1.39,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Rizespor",
+          "predictedOutcome": "under",
+          "predictedLabel": "Rizespor — Moins de 2.5 buts",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Galatasaray",
+          "predictedOutcome": "under",
+          "predictedLabel": "Galatasaray — Moins de 7.5 corners",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Rizespor",
+          "predictedOutcome": "under",
+          "predictedLabel": "Rizespor — Moins de 6.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 22.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 22.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 20.5,
+            "side": "under"
+          },
+          "market": "Tirs — Galatasaray",
+          "predictedOutcome": "under",
+          "predictedLabel": "Galatasaray — Moins de 20.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Rizespor",
+          "predictedOutcome": "over",
+          "predictedLabel": "Rizespor — Plus de 8.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.28,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Galatasaray",
+          "predictedOutcome": "under",
+          "predictedLabel": "Galatasaray — Moins de 7.5 tirs cadrés",
+          "predictedOdds": 1.28,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Rizespor",
+          "predictedOutcome": "under",
+          "predictedLabel": "Rizespor — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5948,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 3062,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5948,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3062,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 5948,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5948
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.055310000000000005,
+    "analysedAt": "2026-12-04T16:35:22.499Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 390,
+      "tokens": 1208,
+      "lecons": [],
+      "dossiersDu": "2026-12-04T01:04:43.855Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8637",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-2166",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Turkey Super League",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "FotMob",
+      "fotmobMatchId": "5904827",
+      "fetchedAt": "2026-12-04T16:34:56.696Z",
+      "minutesBeforeKickoff": 25,
+      "home": {
+        "team": "Galatasaray",
+        "teamId": "fotmob-8637",
+        "formation": "4-2-3-1",
+        "coach": "Okan Buruk",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-603669",
+            "name": "Uğurcan Çakır",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 30,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1530,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.99
+            }
+          },
+          {
+            "id": "fotmob-1027472",
+            "name": "Wilfried Singo",
+            "number": 90,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "CIV",
+            "countryName": "Côte d'Ivoire",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 432,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.05,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-643533",
+            "name": "Davinson Sánchez",
+            "number": 6,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1490,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.45,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-291399",
+            "name": "Abdülkerim Bardakci",
+            "number": 42,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1119,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.22,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-906945",
+            "name": "Ismail Jakobs",
+            "number": 4,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "SEN",
+            "countryName": "Senegal",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1189,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.6,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-592909",
+            "name": "Lucas Torreira",
+            "number": 34,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "URU",
+            "countryName": "Uruguay",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1370,
+              "goals": 2,
+              "assists": 3,
+              "xg": 2.33,
+              "rating": 7.31
+            }
+          },
+          {
+            "id": "fotmob-902710",
+            "name": "Gabriel Sara",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 18,
+              "starts": 12,
+              "minutes": 1023,
+              "goals": 2,
+              "assists": 6,
+              "xg": 1.88,
+              "rating": 7.45
+            }
+          },
+          {
+            "id": "fotmob-845991",
+            "name": "Yunus Akgün",
+            "number": 11,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 18,
+              "starts": 17,
+              "minutes": 1391,
+              "goals": 4,
+              "assists": 0,
+              "xg": 2.85,
+              "rating": 7.48
+            }
+          },
+          {
+            "id": "fotmob-1504343",
+            "name": "Aleksey Batrakov",
+            "number": 83,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "RUS",
+            "countryName": "Russia",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 17,
+              "minutes": 1411,
+              "goals": 7,
+              "assists": 4,
+              "xg": 3.01,
+              "rating": 7.48
+            }
+          },
+          {
+            "id": "fotmob-890232",
+            "name": "Barış Alper Yılmaz",
+            "number": 53,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1296,
+              "goals": 3,
+              "assists": 2,
+              "xg": 2.09,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1406300",
+            "name": "Deniz Gül",
+            "number": 21,
+            "position": "Forward",
+            "age": 22,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 5,
+              "minutes": 562,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.79,
+              "rating": 6.46
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-335429",
+            "name": "Günay Güvenç",
+            "number": 19,
+            "position": "Goalkeeper",
+            "age": 35,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1108328",
+            "name": "Kazımcan Karataş",
+            "number": 88,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 38,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.2
+            }
+          },
+          {
+            "id": "fotmob-1041660",
+            "name": "Eren Elmalı",
+            "number": 17,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 18,
+              "starts": 9,
+              "minutes": 850,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.29,
+              "rating": 6.61
+            }
+          },
+          {
+            "id": "fotmob-1173788",
+            "name": "El Chadaille Bitshiabu",
+            "number": 3,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 21,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-1200631",
+            "name": "Lesley Ugochukwu",
+            "number": 18,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 10,
+              "starts": 0,
+              "minutes": 172,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 6.07
+            }
+          },
+          {
+            "id": "fotmob-421786",
+            "name": "Mario Lemina",
+            "number": 99,
+            "position": "Midfielder",
+            "age": 33,
+            "countryCode": "GAB",
+            "countryName": "Gabon",
+            "stats": {
+              "apps": 14,
+              "starts": 10,
+              "minutes": 870,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.3,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1741323",
+            "name": "Renato Nhaga",
+            "number": 74,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "GNB",
+            "countryName": "Guinea-Bissau",
+            "stats": {
+              "apps": 7,
+              "starts": 0,
+              "minutes": 72,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.26
+            }
+          },
+          {
+            "id": "fotmob-178818",
+            "name": "İlkay Gündoğan",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 36,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "stats": {
+              "apps": 7,
+              "starts": 0,
+              "minutes": 86,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-530859",
+            "name": "Leroy Sané",
+            "number": 10,
+            "position": "Forward",
+            "age": 30,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "stats": {
+              "apps": 17,
+              "starts": 5,
+              "minutes": 601,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.94,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-583601",
+            "name": "Roland Sallai",
+            "number": 7,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "HUN",
+            "countryName": "Hungary",
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1130,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.96,
+              "rating": 7.25
+            }
+          }
+        ],
+        "unavailable": [
+          {
+            "id": "fotmob-848844",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Rafael Leão",
+            "reason": "blessé",
+            "expectedReturn": "Late December 2026",
+            "position": "Midfielder",
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 591,
+              "goals": 2,
+              "assists": 1,
+              "xg": 3.54,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-687681",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Victor Osimhen",
+            "reason": "blessé",
+            "expectedReturn": "Back in training",
+            "position": "Forward",
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 819,
+              "goals": 10,
+              "assists": 3,
+              "xg": 8.1,
+              "rating": 7.88
+            }
+          }
+        ],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-583601",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Roland Sallai",
+            "position": "Defender",
+            "starts": 13,
+            "goals": 1,
+            "assists": 2,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-687681",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Victor Osimhen",
+            "position": "Forward",
+            "starts": 10,
+            "goals": 10,
+            "assists": 3,
+            "status": "blessé"
+          },
+          {
+            "id": "fotmob-421786",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Mario Lemina",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1041660",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Eren Elmalı",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ]
+      },
+      "away": {
+        "team": "Rizespor",
+        "teamId": "fotmob-2166",
+        "formation": "4-1-4-1",
+        "coach": "Recep Uçar",
+        "statsSince": "2026-07-01",
+        "teamMatches": 13,
+        "startXI": [
+          {
+            "id": "fotmob-932744",
+            "name": "Zafer Görgen",
+            "number": 30,
+            "position": "Goalkeeper",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 4,
+              "starts": 4,
+              "minutes": 360,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.5
+            }
+          },
+          {
+            "id": "fotmob-1183742",
+            "name": "Mithat Pala",
+            "number": 54,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.48,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-863118",
+            "name": "Attila Mocsi",
+            "number": 4,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "HUN",
+            "countryName": "Hungary",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 893,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 7.09
+            }
+          },
+          {
+            "id": "fotmob-1603757",
+            "name": "Siaka Bakayoko",
+            "number": 21,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 558,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-1559202",
+            "name": "Zakaria Ariss",
+            "number": 17,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "MAR",
+            "countryName": "Morocco",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 983,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.9,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-449999",
+            "name": "Taylan Antalyalı",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.485,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 952,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.53,
+              "rating": 7.01
+            }
+          },
+          {
+            "id": "fotmob-1211804",
+            "name": "Adedire Awokoya Mebude",
+            "number": 11,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "SCO",
+            "countryName": "Scotland",
+            "x": 0.678,
+            "y": 0.875,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 622,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.36,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-1042086",
+            "name": "Ibrahim Olawoyin",
+            "number": 10,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "NGA",
+            "countryName": "Nigeria",
+            "x": 0.678,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 1009,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.9,
+              "rating": 7.33
+            }
+          },
+          {
+            "id": "fotmob-613262",
+            "name": "Qazim Laçi",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ALB",
+            "countryName": "Albania",
+            "x": 0.678,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1052,
+              "goals": 4,
+              "assists": 1,
+              "xg": 3.01,
+              "rating": 7.65
+            }
+          },
+          {
+            "id": "fotmob-887139",
+            "name": "Ahmed Kutucu",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "x": 0.678,
+            "y": 0.125,
+            "stats": {
+              "apps": 11,
+              "starts": 8,
+              "minutes": 756,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.69,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-447367",
+            "name": "Ali Sowe",
+            "number": 9,
+            "position": "Forward",
+            "age": 32,
+            "countryCode": "GAM",
+            "countryName": "Gambia",
+            "x": 0.89,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 1022,
+              "goals": 6,
+              "assists": 0,
+              "xg": 5,
+              "rating": 7.03
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1714279",
+            "name": "Efe Doğan",
+            "number": 97,
+            "position": "Goalkeeper",
+            "age": 22,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1417111",
+            "name": "Umut Erdem",
+            "number": 19,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 23,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.23
+            }
+          },
+          {
+            "id": "fotmob-820537",
+            "name": "Tayyip Talha Sanuç",
+            "number": 5,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 82,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.21
+            }
+          },
+          {
+            "id": "fotmob-1135987",
+            "name": "Khusniddin Alikulov",
+            "number": 2,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "UZB",
+            "countryName": "Uzbekistan",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-884272",
+            "name": "Modibo Sagnan",
+            "number": 93,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "MLI",
+            "countryName": "Mali",
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 908,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.27,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-1415502",
+            "name": "Moussa Diakité",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "MLI",
+            "countryName": "Mali",
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 225,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.35,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1078853",
+            "name": "Dal Varešanović",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "BIH",
+            "countryName": "Bosnia and Herzegovina",
+            "stats": {
+              "apps": 8,
+              "starts": 1,
+              "minutes": 127,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-1030646",
+            "name": "Gennaro Borrelli",
+            "number": 29,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 233,
+              "goals": 3,
+              "assists": 0,
+              "xg": 1.96,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1410083",
+            "name": "Emrecan Bulut",
+            "number": 99,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "TUR",
+            "countryName": "Türkiye",
+            "stats": {
+              "apps": 13,
+              "starts": 5,
+              "minutes": 503,
+              "goals": 3,
+              "assists": 1,
+              "xg": 1.17,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1506578",
+            "name": "Iustin Doicaru",
+            "number": 79,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "ROU",
+            "countryName": "Romania",
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 687,
+              "goals": 4,
+              "assists": 2,
+              "xg": 0.62,
+              "rating": 6.96
+            }
+          }
+        ],
+        "unavailable": [
+          {
+            "id": "fotmob-1339581",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Taha Şahin",
+            "reason": "blessé",
+            "expectedReturn": "Doubtful",
+            "position": "Midfielder",
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 148,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-873566",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Yahia Fofana",
+            "reason": "blessé",
+            "expectedReturn": "Mid December 2026",
+            "position": "Goalkeeper",
+            "stats": {
+              "apps": 9,
+              "starts": 9,
+              "minutes": 810,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-890266",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Valentin Mihăilă",
+            "reason": "blessé",
+            "expectedReturn": "Doubtful",
+            "position": "Midfielder",
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 211,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.76,
+              "rating": 6.21
+            }
+          },
+          {
+            "id": "fotmob-940086",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Can Bozdoğan",
+            "reason": "blessé",
+            "expectedReturn": "Mid December 2026",
+            "position": "Midfielder",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 51,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.65
+            }
+          }
+        ],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-884272",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Modibo Sagnan",
+            "position": "Defender",
+            "starts": 10,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-873566",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Yahia Fofana",
+            "position": "Goalkeeper",
+            "starts": 9,
+            "goals": 0,
+            "assists": 1,
+            "status": "blessé"
+          }
+        ]
+      },
+      "matchInfo": {
+        "round": "14",
+        "stadium": "RAMS Park",
+        "city": "İstanbul",
+        "capacity": 53798,
+        "surface": "grass",
+        "weather": "Light Rain",
+        "temperature": 6,
+        "windSpeed": 14,
+        "precipitation": 0.41,
+        "referee": {
+          "name": "Ozan Ergün",
+          "country": "Türkiye",
+          "league": "Süper Lig",
+          "matches": 37,
+          "yellowCardsPerMatch": 5.27,
+          "yellowCardsLeagueAverage": 4.59,
+          "redCards": 5,
+          "penalties": 8,
+          "foulsPerMatch": 25.11,
+          "foulsLeagueAverage": 26.22
+        }
+      }
+    },
+    "analysis": {
+      "summary": "Galatasaray (1er, 28 pts, invaincu depuis 9 matchs) reçoit Rizespor (11e, 14 pts, 3 victoires de suite). Les stats de tirs sont assez équilibrées : Galatasaray 13,3 tirs par match, Rizespor 15,3. Osimhen et Leão sont absents côté Galatasaray. Rizespor a ses cadres offensifs (Sowe, Laçi) et seul le gardien Fofana manque.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Large écart au classement, Galatasaray invaincu à domicile en championnat depuis 19 matchs.",
+          "evidence": "1er, 28 pts (9V-1N-1D) contre 11e, 14 pts (4V-2N-5D) ; Rizespor 1V-0N-4D à l'extérieur du classement domicile : 1-0-4 à domicile, 3-2-1 dehors."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Galatasaray solide mais vient d'un nul à Beşiktaş ; Rizespor en hausse.",
+          "evidence": "Galatasaray : N V V V V ; Rizespor : V V V N D, 2 pts/match sur les 5 derniers contre 0,8 avant."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Rizespor tire autant voire plus que Galatasaray en moyenne ; en déplacement il tire peu (12,6) mais en concède 18,2.",
+          "evidence": "Galatasaray 13,3 / 13 tirs ; Rizespor 15,3 / 14,9 ; Rizespor ext. 12,6 / 18,2 ; attendus moteur 15,51 et 12,74 tirs."
+        },
+        {
+          "factor": "absences",
+          "observation": "Osimhen (10 buts) et Leão absents côté Galatasaray, ce qui pèse sur la finition ; Fofana absent côté Rizespor.",
+          "evidence": "Osimhen 10+3 en 10 titularisations ; Leão 2+1 ; Fofana 9 titularisations."
+        },
+        {
+          "factor": "cadre du match",
+          "observation": "Pluie légère, 6 °C, vent faible : effet limité.",
+          "evidence": "Light Rain, vent 14 km/h ; arbitre 5,27 jaunes contre 4,59 en moyenne."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : Galatasaray favori net à domicile. Le moteur ne relève aucun edge et aucune mise (trop peu de bookmakers). Les marchés de tirs et corners sont plus nuancés, car les moyennes des deux équipes sont proches.",
+      "caveats": "Le dossier mentionne un nouvel entraîneur (Irfan Saraloglu, depuis le 30/11, 1 match) alors que la composition affiche Okan Buruk : il s'agit d'une déduction approximative des compositions importées, donc à prendre avec prudence. Échantillons de 5 à 6 matchs pour les splits domicile et extérieur. Marchés de buts volontairement non commentés.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Galatasaray gagne",
+          "verdict": "confirme",
+          "confidence": "faible",
+          "explanation": "69 % : Galatasaray est invaincu depuis 9 matchs et 5-1-0 à domicile, face à un Rizespor 1-0-4 à l'extérieur du classement domicile (ici : 3-2-1 dehors).",
+          "reasoning": "Le classement et la forme confirment le favori, mais Osimhen et Leão manquent et Rizespor est sur 3 victoires. Mon bilan sur le résultat est modeste (576/977).",
+          "probability": 69
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 9,83 corners au total (5,56 et 4,28), et la moyenne du championnat est de 9,3.",
+          "reasoning": "Les deux équipes tournent autour de 5 corners par match, le total attendu dépasse nettement le seuil. Mes avis forts sur ce marché tiennent bien (958/1182).",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Galatasaray",
+          "pick": "Galatasaray — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "77 % : Galatasaray produit 5,3 corners par match (5 à domicile) et le moteur en attend 5,56.",
+          "reasoning": "La moyenne reste bien sous 7,5, même si la possession peut gonfler le total.",
+          "probability": 77
+        },
+        {
+          "market": "Corners — Rizespor",
+          "pick": "Rizespor — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Rizespor produit 4,8 corners par match (4,2 dehors) et le moteur en attend 4,28.",
+          "reasoning": "La moyenne dehors est nettement sous le seuil, ce qui soutient le pronostic.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 22.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 28,25 tirs au total (15,51 et 12,74), les deux équipes en produisant et concédant environ 13 à 15.",
+          "reasoning": "Les moyennes cumulées (13,3 + 15,3) dépassent largement le seuil. Rizespor concède 18,2 tirs dehors.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Galatasaray",
+          "pick": "Galatasaray — Moins de 20.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Galatasaray tire 13,3 fois par match (13 à domicile), contre 15,51 attendus par le moteur.",
+          "reasoning": "Le seuil est très au-dessus de sa moyenne, mais Rizespor concède beaucoup dehors.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Rizespor",
+          "pick": "Rizespor — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Rizespor tire 15,3 fois par match (12,6 dehors) et le moteur en attend 12,74.",
+          "reasoning": "Même sa moyenne dehors dépasse nettement le seuil.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : le moteur attend 9,97 tirs cadrés au total (5,56 et 4,41), contre 4,7 et 5 de moyenne.",
+          "reasoning": "Les moyennes des deux équipes laissent une marge sous 12,5, aidée par l'absence d'Osimhen.",
+          "probability": 78
+        },
+        {
+          "market": "Tirs cadrés — Galatasaray",
+          "pick": "Galatasaray — Moins de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : Galatasaray cadre 4,7 tirs par match (4,7 à domicile) et le moteur en attend 5,56.",
+          "reasoning": "La moyenne est bien sous le seuil, d'autant qu'Osimhen est absent.",
+          "probability": 78
+        },
+        {
+          "market": "Tirs cadrés — Rizespor",
+          "pick": "Rizespor — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Rizespor cadre 5 tirs par match (4,2 dehors) et le moteur en attend 4,41.",
+          "reasoning": "La moyenne dehors est nettement sous le seuil, même si Galatasaray concède 4,8 cadrés.",
+          "probability": 83
+        }
+      ],
+      "lineupImpact": "Composition FotMob relue 25 min avant le coup d'envoi, donc quasi officielle. Galatasaray (4-2-3-1) sans Osimhen (10+3, blessé) ni Leão (blessé, retour fin décembre) ; Deniz Gül (1+0) mène l'attaque, avec Batrakov (7+4) et Sara (2+6) en soutien. Sallai, Lemina et Elmalı sont sur le banc. Rizespor (4-1-4-1) aligne Sowe (6 buts, xG 5) et Laçi (4+1), mais sans le gardien habituel Fofana (Görgen en place) ; Sagnan est remplaçant. Cela pèse surtout sur les marchés de tirs cadrés de Galatasaray."
+    },
+    "kickoffRuns": 1,
+    "updatedAt": "2026-12-04T16:35:22.499Z",
+    "createdAt": "2026-12-04T16:35:22.499Z"
+  },
+  {
+    "matchId": "cal-2026-12-04-wieczysta-krakow-korona-kielce",
+    "homeName": "Wieczysta Kraków",
+    "awayName": "Korona Kielce",
+    "league": "Ekstraklasa - Poland",
+    "commenceTime": "2026-12-04T17:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Wieczysta Kraków vs Korona Kielce",
+      "expectedGoals": {
+        "home": 1.606,
+        "away": 1.03,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.43,
+        "draw": 3.95,
+        "away": 2.97
+      },
+      "market": {
+        "odds1": 2.25,
+        "oddsDraw": 3.5,
+        "odds2": 2.7
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.06,
+          "away": 6.12,
+          "total": 11.18
+        },
+        "shots": {
+          "home": 14.63,
+          "away": 16.2,
+          "total": 30.83
+        },
+        "shotsOnTarget": {
+          "home": 4.51,
+          "away": 5.49,
+          "total": 10
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Wieczysta Kraków gagne",
+          "predictedOdds": 2.43,
+          "probability": 41,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.34,
+          "probability": 75,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.91,
+          "probability": 52,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Wieczysta Kraków & Plus de 1.5 buts",
+          "predictedOdds": 3.09,
+          "probability": 32,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Wieczysta Kraków",
+          "predictedOutcome": "over",
+          "predictedLabel": "Wieczysta Kraków — Plus de 0.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Korona Kielce",
+          "predictedOutcome": "under",
+          "predictedLabel": "Korona Kielce — Moins de 1.5 buts",
+          "predictedOdds": 1.38,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 14.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Wieczysta Kraków",
+          "predictedOutcome": "over",
+          "predictedLabel": "Wieczysta Kraków — Plus de 2.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — Korona Kielce",
+          "predictedOutcome": "under",
+          "predictedLabel": "Korona Kielce — Moins de 8.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 24.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 24.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 19.5,
+            "side": "under"
+          },
+          "market": "Tirs — Wieczysta Kraków",
+          "predictedOutcome": "under",
+          "predictedLabel": "Wieczysta Kraków — Moins de 19.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 21.5,
+            "side": "under"
+          },
+          "market": "Tirs — Korona Kielce",
+          "predictedOutcome": "under",
+          "predictedLabel": "Korona Kielce — Moins de 21.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Wieczysta Kraków",
+          "predictedOutcome": "under",
+          "predictedLabel": "Wieczysta Kraków — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Korona Kielce",
+          "predictedOutcome": "under",
+          "predictedLabel": "Korona Kielce — Moins de 7.5 tirs cadrés",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 6310,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 2861,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6310,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2861,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 6310,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6310
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.05474799999999999,
+    "analysedAt": "2026-12-04T16:35:48.516Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 489,
+      "tokens": 1566,
+      "lecons": [
+        "cal-2026-11-07-korona-kielce-radomiak-radom|totalCorners",
+        "cal-2026-10-12-gks-katowice-wieczysta-krakow|totalGoals"
+      ],
+      "dossiersDu": "2026-12-04T01:04:43.855Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-1286895",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8245",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Ekstraklasa - Poland",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "FotMob",
+      "fotmobMatchId": "5804064",
+      "fetchedAt": "2026-12-04T16:35:24.107Z",
+      "minutesBeforeKickoff": 25,
+      "home": {
+        "team": "Wieczysta Kraków",
+        "teamId": "fotmob-1286895",
+        "formation": "3-4-3",
+        "coach": "Jacek Zieliński",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-1154332",
+            "name": "Mateusz Kochalski",
+            "number": 77,
+            "position": "Goalkeeper",
+            "age": 26,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1380,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.23
+            }
+          },
+          {
+            "id": "fotmob-555646",
+            "name": "Mateusz Wieteska",
+            "number": 24,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.357,
+            "y": 0.79,
+            "stats": {
+              "apps": 6,
+              "starts": 6,
+              "minutes": 514,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.37,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-823122",
+            "name": "Karol Fila",
+            "number": 4,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1129,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.55,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-1748450",
+            "name": "Aleksandar Đermanović",
+            "number": 15,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "SRB",
+            "countryName": "Serbia",
+            "x": 0.357,
+            "y": 0.21,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 926,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.27,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1203605",
+            "name": "Miki Villar",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 12,
+              "starts": 5,
+              "minutes": 466,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.85,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-1139809",
+            "name": "Ben Lederman",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 438,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.77,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-485911",
+            "name": "Mikkel Maigaard",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1440,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.99,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-862143",
+            "name": "Matús Vojtko",
+            "number": 27,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "SVK",
+            "countryName": "Slovakia",
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 669,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.9,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-633093",
+            "name": "Tobias Christensen",
+            "number": 10,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "NOR",
+            "countryName": "Norway",
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1169,
+              "goals": 3,
+              "assists": 1,
+              "xg": 2.72,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-521905",
+            "name": "Efthimios Koulouris",
+            "number": 9,
+            "position": "Forward",
+            "age": 30,
+            "countryCode": "GRE",
+            "countryName": "Greece",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 894,
+              "goals": 0,
+              "assists": 2,
+              "xg": 4.91,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-805472",
+            "name": "Lisandro Semedo",
+            "number": 7,
+            "position": "Forward",
+            "age": 30,
+            "countryCode": "CPV",
+            "countryName": "Cape Verde",
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 1068,
+              "goals": 4,
+              "assists": 1,
+              "xg": 4.44,
+              "rating": 6.98
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1232072",
+            "name": "Antoni Mikułko",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 21,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 4,
+              "starts": 4,
+              "minutes": 360,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.31
+            }
+          },
+          {
+            "id": "fotmob-1781451",
+            "name": "Patryk Stechnij",
+            "number": 28,
+            "position": "Goalkeeper",
+            "age": 19,
+            "countryCode": "USA",
+            "countryName": "USA",
+            "stats": null
+          },
+          {
+            "id": "fotmob-298941",
+            "name": "Antonio Milić",
+            "number": 16,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1140,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.49,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-1383973",
+            "name": "Duje Dujmović",
+            "number": 55,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "stats": {
+              "apps": 10,
+              "starts": 7,
+              "minutes": 588,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.62,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-2090902",
+            "name": "Kacper Zagrodzki",
+            "number": 13,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-429914",
+            "name": "Kamil Dankowski",
+            "number": 17,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 367,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-770992",
+            "name": "Kamil Pestka",
+            "number": 33,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 808,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.34,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-1418119",
+            "name": "José Antonio de la Rosa",
+            "number": 19,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 513,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.75,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-267380",
+            "name": "Lucas Piazón",
+            "number": 12,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1237,
+              "goals": 4,
+              "assists": 2,
+              "xg": 3.36,
+              "rating": 7.35
+            }
+          },
+          {
+            "id": "fotmob-814716",
+            "name": "Petar Pušić",
+            "number": 70,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "SUI",
+            "countryName": "Switzerland",
+            "stats": {
+              "apps": 13,
+              "starts": 4,
+              "minutes": 389,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.17,
+              "rating": 6.49
+            }
+          },
+          {
+            "id": "fotmob-1110703",
+            "name": "Bartosz Białek",
+            "number": 21,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 11,
+              "starts": 0,
+              "minutes": 126,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.27
+            }
+          },
+          {
+            "id": "fotmob-1475606",
+            "name": "Nikola Knežević",
+            "number": 11,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "SRB",
+            "countryName": "Serbia",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 58,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.08
+            }
+          }
+        ],
+        "unavailable": [
+          {
+            "id": "fotmob-1073576",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Stefan Feiertag",
+            "reason": "blessé",
+            "expectedReturn": "Late December 2026",
+            "position": "Forward",
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 79,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.98,
+              "rating": 7.98
+            }
+          }
+        ],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-267380",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Lucas Piazón",
+            "position": "Midfielder",
+            "starts": 14,
+            "goals": 4,
+            "assists": 2,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-298941",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Antonio Milić",
+            "position": "Defender",
+            "starts": 13,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-770992",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Kamil Pestka",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 0,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ]
+      },
+      "away": {
+        "team": "Korona Kielce",
+        "teamId": "fotmob-8245",
+        "formation": "4-2-3-1",
+        "coach": "Robert Kolendowicz",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-1161563",
+            "name": "Xavier Dziekoński",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 23,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1440,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1575218",
+            "name": "Norbert Barczak",
+            "number": 67,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 357,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.64,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1067291",
+            "name": "Slobodan Rubežić",
+            "number": 23,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "MNE",
+            "countryName": "Montenegro",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.57,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1116781",
+            "name": "Ariel Mosór",
+            "number": 2,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1232,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.6,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-1229535",
+            "name": "Marcel Pięczek",
+            "number": 6,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1177,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.16,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-848346",
+            "name": "Patrik Hellebrand",
+            "number": 18,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "CZE",
+            "countryName": "Czechia",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1417,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.68,
+              "rating": 7.52
+            }
+          },
+          {
+            "id": "fotmob-1179340",
+            "name": "Morgan Faßbender",
+            "number": 22,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 15,
+              "starts": 6,
+              "minutes": 669,
+              "goals": 3,
+              "assists": 0,
+              "xg": 3.4,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1251671",
+            "name": "Camilo Mena",
+            "number": 30,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 10,
+              "starts": 7,
+              "minutes": 714,
+              "goals": 3,
+              "assists": 0,
+              "xg": 0.73,
+              "rating": 7.37
+            }
+          },
+          {
+            "id": "fotmob-712814",
+            "name": "Martin Remacle",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 896,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.34,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-686332",
+            "name": "Dawid Błanik",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 284,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.5,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1572734",
+            "name": "Daniel Bąk",
+            "number": 99,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 2,
+              "minutes": 312,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.93,
+              "rating": 6.08
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1404054",
+            "name": "Rafał Mamla",
+            "number": 87,
+            "position": "Goalkeeper",
+            "age": 22,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1396352",
+            "name": "Bartłomiej Smolarczyk",
+            "number": 24,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 187,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.99
+            }
+          },
+          {
+            "id": "fotmob-1714694",
+            "name": "Konrad Ciszek",
+            "number": 21,
+            "position": "Defender",
+            "age": 19,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 69,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.42
+            }
+          },
+          {
+            "id": "fotmob-872748",
+            "name": "Konstantinos Soteriou",
+            "number": 44,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "CYP",
+            "countryName": "Cyprus",
+            "stats": {
+              "apps": 5,
+              "starts": 3,
+              "minutes": 275,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-1639792",
+            "name": "Hubert Zwoźny",
+            "number": 37,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 146,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-1782184",
+            "name": "Kamil Jakubczyk",
+            "number": 35,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1178,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.84,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1276661",
+            "name": "Konrad Matuszewski",
+            "number": 11,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 193,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.19
+            }
+          },
+          {
+            "id": "fotmob-438572",
+            "name": "Simon Gustafson",
+            "number": 86,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "SWE",
+            "countryName": "Sweden",
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 335,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.97,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-1782156",
+            "name": "Kacper Minuczyc",
+            "number": 20,
+            "position": "Forward",
+            "age": 18,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-294490",
+            "name": "Mariusz Stępiński",
+            "number": 14,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1117,
+              "goals": 6,
+              "assists": 0,
+              "xg": 7.17,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-364212",
+            "name": "Nono",
+            "number": 10,
+            "position": "Forward",
+            "age": 35,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 8,
+              "starts": 1,
+              "minutes": 205,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.06,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1668321",
+            "name": "Stjepan Davidović",
+            "number": 9,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 192,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.11
+            }
+          }
+        ],
+        "unavailable": [
+          {
+            "id": "fotmob-637755",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Ondřej Lingr",
+            "reason": "blessé",
+            "expectedReturn": "Mid December 2026",
+            "position": "Midfielder",
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 423,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.77,
+              "rating": 6.53
+            }
+          }
+        ],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-940789",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Wiktor Długosz",
+            "position": "Midfielder",
+            "starts": 14,
+            "goals": 0,
+            "assists": 7,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-294490",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Mariusz Stępiński",
+            "position": "Forward",
+            "starts": 14,
+            "goals": 6,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1782184",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Kamil Jakubczyk",
+            "position": "Midfielder",
+            "starts": 14,
+            "goals": 0,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ]
+      },
+      "matchInfo": {
+        "round": "17",
+        "stadium": "Synerise Arena - Stadion Miejski im. Henryka Reymana",
+        "city": "Kraków",
+        "capacity": 33268,
+        "surface": "grass",
+        "weather": "Cloudy",
+        "temperature": -1,
+        "windSpeed": 11,
+        "precipitation": 0,
+        "referee": {
+          "name": "Mateusz Jenda",
+          "country": "Poland"
+        }
+      }
+    },
+    "analysis": {
+      "summary": "Wieczysta (18e, 11 pts, 1 victoire sur ses 5 derniers) reçoit Korona (12e, 4 défaites de suite, aucun but marqué sur ses 4 derniers). Les deux équipes sont en difficulté ; Wieczysta a un nouvel entraîneur (Zieliński, 3-4-3) et aligne Christensen, Koulouris et Semedo devant, avec Piazón sur le banc. Korona se présente sans Długosz, avec Stępiński (6 buts) remplaçant et Lingr blessé.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Les deux équipes sont en mauvaise forme, Korona la plus offensivement stérile.",
+          "evidence": "Wieczysta : 1 V sur 5 derniers ; Korona : 4 défaites de suite, 0 but marqué sur 4 matchs."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Korona tire plus et obtient plus de corners que Wieczysta, mais concède peu de tirs.",
+          "evidence": "Korona 17,6 tirs / 8,7 corners par match sur 10 ; Wieczysta 14,6 tirs / 5,7 corners, 18,4 tirs concédés."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Korona sans Długosz (0+7) et avec Stępiński sur le banc ; Wieczysta sans Piazón ni Milić titulaires.",
+          "evidence": "Stępiński 6 buts, xG 7,17 ; Piazón 4+2."
+        },
+        {
+          "factor": "classement",
+          "observation": "Wieczysta est relégable, Korona dans le ventre mou.",
+          "evidence": "18e, 11 pts contre 12e, 18 pts."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur, avec une légère préférence pour Wieczysta à domicile, mais le favori est fragile vu sa forme. Les marchés de volume se confirment, avec une prudence sur les corners de Korona.",
+      "caveats": "Les marchés de buts sont retirés, donc aucun avis dessus. Le classement et les stats viennent du magasin. Les deux entraîneurs sont récents, l'échantillon sous leur direction est très court. Le bilan de mes avis sur ces équipes porte sur peu de matchs.",
+      "lineupImpact": "Composition FotMob relue 25 minutes avant le coup d'envoi, donc quasi officielle. Wieczysta passe en 3-4-3 sans Piazón (14 tit., 4+2), Milić ni Pestka, mais avec Christensen (3+1), Semedo (4+1) et Koulouris. Korona perd Długosz (0+7), Stępiński (6 buts) et Jakubczyk débutent sur le banc, ce qui pourrait baisser un peu le volume offensif de Korona. Cadre : -1 °C, vent faible, pas d'effet notable.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Wieczysta Kraków gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "41 % : Wieczysta joue à domicile (1,75 but marqué par match) mais n'a gagné que 2 de ses 10 derniers matchs, tandis que Korona perd sur 4 matchs d'affilée.",
+          "reasoning": "L'avantage du terrain et la stérilité de Korona (0 but sur 4 matchs) soutiennent le choix, mais Wieczysta est 18e avec 7 défaites sur 10 : un favori très fragile.",
+          "probability": 41
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 14.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 11,18 corners au total, Wieczysta 5,7 et Korona 8,7 par match sur 10, loin de 14,5.",
+          "reasoning": "Le seuil est haut, mais ma leçon du 07/11 à Korona rappelle que les corners explosent quand une équipe domine ; ici aucun déséquilibre net.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Wieczysta Kraków",
+          "pick": "Wieczysta Kraków — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : Wieczysta obtient 5,7 corners par match (6,8 à domicile) et le moteur en attend 5,06.",
+          "reasoning": "Seuil très bas par rapport à la moyenne ; même sans Piazón, l'équipe domine la possession à domicile.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Korona Kielce",
+          "pick": "Korona Kielce — Moins de 8.5 corners",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 6,12 corners pour Korona, dont la moyenne est de 8,7 sur 10 matchs mais 6,8 à l'extérieur.",
+          "reasoning": "La moyenne globale de 8,7 est proche du seuil ; seul le chiffre à l'extérieur (6,8) soutient clairement le pronostic.",
+          "probability": 79
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 24.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 30,83 tirs, Korona en tire 17,6 et Wieczysta 14,6 par match.",
+          "reasoning": "La somme des moyennes (32,2) dépasse nettement 24,5 ; les deux équipes concèdent aussi 18,4 et 12 tirs.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Wieczysta Kraków",
+          "pick": "Wieczysta Kraków — Moins de 19.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Wieczysta tire 14,6 par match (17 à domicile) et le moteur en attend 14,63.",
+          "reasoning": "Même sa meilleure moyenne à domicile reste sous 19,5, donc le seuil est confortable.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Korona Kielce",
+          "pick": "Korona Kielce — Moins de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Korona tire 17,6 par match (17 à l'extérieur), le moteur en attend 16,2.",
+          "reasoning": "Le seuil dépasse ses moyennes, avec en plus Stępiński remplaçant.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : le moteur attend 10 tirs cadrés, avec 4,2 pour Wieczysta et 5,7 pour Korona en moyenne.",
+          "reasoning": "Les moyennes cumulées (environ 10) laissent de la marge sous 12,5, même si les défenses concèdent 6,5 et 4.",
+          "probability": 78
+        },
+        {
+          "market": "Tirs cadrés — Wieczysta Kraków",
+          "pick": "Wieczysta Kraków — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Wieczysta cadre 4,2 tirs par match (5,3 à domicile), le moteur en attend 4,51.",
+          "reasoning": "Même à domicile la moyenne reste bien sous 6,5 ; Korona concède 4 tirs cadrés par match.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs cadrés — Korona Kielce",
+          "pick": "Korona Kielce — Moins de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : Korona cadre 5,7 tirs par match (5,4 à l'extérieur), le moteur en attend 5,49.",
+          "reasoning": "Moyenne nettement sous 7,5, mais Wieczysta concède 6,5 tirs cadrés, ce qui laisse un risque.",
+          "probability": 79
+        }
+      ]
+    },
+    "kickoffRuns": 1,
+    "updatedAt": "2026-12-04T16:35:48.516Z",
+    "createdAt": "2026-12-04T16:35:48.516Z"
+  },
+  {
     "matchId": "cal-2026-12-04-bayern-munich-sc-paderborn",
     "homeName": "Bayern Munich",
     "awayName": "SC Paderborn",
