@@ -2,20 +2,20 @@
   "version": 1,
   "jour": "2026-12-04",
   "canal": "claude-code",
-  "majLe": "2026-12-04T07:16:51.441Z",
+  "majLe": "2026-12-04T13:24:51.510Z",
   "totaux": {
-    "appels": 3,
-    "ok": 3,
+    "appels": 5,
+    "ok": 5,
     "echecs": 0,
     "sansTokens": 0,
     "tokens": {
-      "entree": 10,
-      "ecritureCache": 26341,
-      "lectureCache": 13481,
-      "sortie": 12466,
-      "total": 52298
+      "entree": 16,
+      "ecritureCache": 45918,
+      "lectureCache": 28580,
+      "sortie": 20626,
+      "total": 95140
     },
-    "equivalentApiUsd": 0.23274,
+    "equivalentApiUsd": 0.39568,
     "parType": {
       "coup-d-envoi": {
         "appels": 2,
@@ -44,6 +44,20 @@
           "total": 9559
         },
         "equivalentApiUsd": 0.036364
+      },
+      "avance": {
+        "appels": 2,
+        "ok": 2,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 6,
+          "ecritureCache": 19577,
+          "lectureCache": 15099,
+          "sortie": 8160,
+          "total": 42842
+        },
+        "equivalentApiUsd": 0.16294
       }
     }
   },
@@ -141,6 +155,72 @@
         "total": 9559
       },
       "equivalentApiUsd": 0.036364
+    },
+    {
+      "id": "2026-12-04T13:24:13.431Z-16644-987-9203ca",
+      "at": "2026-12-04T13:24:13.431Z",
+      "jour": "2026-12-04",
+      "debut": "2026-12-04T13:23:53.469Z",
+      "dureeMs": 19962,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-06-genoa-torino",
+        "home": "Genoa",
+        "away": "Torino",
+        "league": "Serie A - Italy"
+      },
+      "mode": "econome",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9447
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 10384,
+        "lectureCache": 0,
+        "sortie": 2844,
+        "total": 13230
+      },
+      "equivalentApiUsd": 0.06998
+    },
+    {
+      "id": "2026-12-04T13:24:51.508Z-16644-988-880596",
+      "at": "2026-12-04T13:24:51.508Z",
+      "jour": "2026-12-04",
+      "debut": "2026-12-04T13:24:21.622Z",
+      "dureeMs": 29886,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-06-osasuna-elche",
+        "home": "Osasuna",
+        "away": "Elche",
+        "league": "La Liga - Spain"
+      },
+      "mode": "econome",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9868
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 9193,
+        "lectureCache": 15099,
+        "sortie": 5316,
+        "total": 29612
+      },
+      "equivalentApiUsd": 0.09296
     }
   ]
 }
