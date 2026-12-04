@@ -1840,14 +1840,14 @@
         "source": "fotmob"
       },
       "trueOdds": {
-        "home": 2.42,
-        "draw": 3.55,
-        "away": 3.27
+        "home": 3.03,
+        "draw": 3.54,
+        "away": 2.58
       },
       "market": {
-        "odds1": 2.27,
-        "oddsDraw": 3.3,
-        "odds2": 3.08
+        "odds1": 2.86,
+        "oddsDraw": 3.25,
+        "odds2": 2.5
       },
       "edgePercent": null,
       "staking": {
@@ -1877,13 +1877,13 @@
         {
           "marketId": "result",
           "params": {
-            "outcome": "home"
+            "outcome": "away"
           },
           "market": "Résultat",
-          "predictedOutcome": "home",
-          "predictedLabel": "Monterrey gagne",
-          "predictedOdds": 2.42,
-          "probability": 41,
+          "predictedOutcome": "away",
+          "predictedLabel": "Chivas gagne",
+          "predictedOdds": 2.58,
+          "probability": 39,
           "minOdds": 1.2
         },
         {
@@ -1915,13 +1915,13 @@
           "marketId": "resultAndTotal",
           "params": {
             "line": 3.5,
-            "key": "homeUnder"
+            "key": "awayUnder"
           },
           "market": "Résultat + Total buts",
-          "predictedOutcome": "homeUnder",
-          "predictedLabel": "Monterrey & Moins de 3.5 buts",
-          "predictedOdds": 2.96,
-          "probability": 34,
+          "predictedOutcome": "awayUnder",
+          "predictedLabel": "Chivas & Moins de 3.5 buts",
+          "predictedOdds": 3.2,
+          "probability": 31,
           "minOdds": 1.2
         },
         {
@@ -2084,9 +2084,9 @@
     },
     "usage": {
       "input_tokens": 4,
-      "cache_creation_input_tokens": 11583,
-      "cache_read_input_tokens": 10173,
-      "output_tokens": 7023,
+      "cache_creation_input_tokens": 11644,
+      "cache_read_input_tokens": 10169,
+      "output_tokens": 7599,
       "output_tokens_details": {
         "thinking_tokens": 0
       },
@@ -2096,19 +2096,19 @@
       },
       "service_tier": "standard",
       "cache_creation": {
-        "ephemeral_1h_input_tokens": 11583,
+        "ephemeral_1h_input_tokens": 11644,
         "ephemeral_5m_input_tokens": 0
       },
       "inference_geo": "global",
       "iterations": [
         {
           "input_tokens": 2,
-          "output_tokens": 2706,
-          "cache_read_input_tokens": 10173,
-          "cache_creation_input_tokens": 1410,
+          "output_tokens": 3039,
+          "cache_read_input_tokens": 10169,
+          "cache_creation_input_tokens": 1475,
           "cache_creation": {
             "ephemeral_5m_input_tokens": 0,
-            "ephemeral_1h_input_tokens": 1410
+            "ephemeral_1h_input_tokens": 1475
           },
           "type": "message"
         }
@@ -2116,15 +2116,15 @@
       "speed": "standard",
       "fallback_credit": null
     },
-    "costUsd": 0.1186046,
-    "analysedAt": "2026-12-02T05:23:25.888Z",
-    "timing": "avance",
+    "costUsd": 0.12460779999999999,
+    "analysedAt": "2026-12-04T02:35:56.075Z",
+    "timing": "coup-d-envoi",
     "fiche": "compacte",
     "memoire": {
       "mots": 392,
       "tokens": 1183,
       "lecons": [],
-      "dossiersDu": "2026-12-02T02:16:41.469Z",
+      "dossiersDu": "2026-12-04T01:04:43.855Z",
       "equipes": {
         "home": {
           "id": "fotmob-7849",
@@ -3063,44 +3063,49 @@
       "matchInfo": null
     },
     "analysis": {
-      "summary": "Monterrey (9e, Almeyda depuis le 08/11) est invaincu sur 4 matchs et n'a pas encaissé sur cette série, dont un 2-0 chez América. Chivas (6e, Milito) vient de battre Pachuca 4-1 et a marqué lors de ses 9 derniers matchs. Chivas produit plus de tirs (15,4 contre 12,1) et a plus la balle (58 %). Les compositions sont des onzes probables tirés des derniers matchs. Monterrey y est privé de Rossi, Cuypers, Chávez et Andrada, absents de la dernière feuille de match.",
+      "summary": "Monterrey (9e) est invaincu depuis 4 matchs avec Almeyda (2-0 à l'América le 29/11) et tourne à 1,5 but marqué / 1,1 encaissé sur 10 matchs. Chivas (6e) a marqué lors de ses 9 derniers matchs, vient de battre Pachuca 4-1 et domine la possession (58 %, 15,4 tirs par match). Les compositions sont les dernières alignées (onze probable) : Monterrey sans Rossi, Cuypers ni Andrada sur la dernière feuille, Chivas quasi complet.",
       "keyFactors": [
         {
           "factor": "forme récente",
-          "observation": "Les deux équipes sont en bonne dynamique.",
-          "evidence": "Monterrey : V N V V D sur ses 5 derniers matchs. Chivas : V D V N V."
+          "observation": "Les deux équipes sont en bonne dynamique, Chivas un peu plus offensive.",
+          "evidence": "Monterrey : V N V V D sur les 5 derniers. Chivas : V D V N V, dont 4-1 contre Pachuca le 30/11."
         },
         {
           "factor": "statistiques et moyennes",
-          "observation": "Chivas produit plus de tirs ; Monterrey est plus équilibré.",
-          "evidence": "Tirs sur 10 matchs : Chivas 15,4 / 10,8, Monterrey 12,1 / 12. Tirs cadrés : Chivas 5,5, Monterrey 4,4."
+          "observation": "Chivas produit plus de tirs que Monterrey ; les deux équipes sont proches sur les corners.",
+          "evidence": "Tirs sur 10 matchs : Chivas 15,4 contre Monterrey 12,1. Corners : Monterrey 5,7 et Chivas 6 par match."
         },
         {
-          "factor": "absences",
-          "observation": "Plusieurs cadres de Monterrey manquaient à la dernière feuille de match, Chivas est quasi complet.",
-          "evidence": "Absents de la dernière feuille de Monterrey : Cuypers (9+1), Rossi (8+4), Andrada (G, 13 titularisations)."
+          "factor": "compositions",
+          "observation": "Des cadres de Monterrey manquaient au dernier match, ce qui laisse une incertitude sur le onze.",
+          "evidence": "Rossi (8+4) et Cuypers (9+1) absents de la feuille du 29/11. Chivas : seul Ledezma, remplaçant, manque au onze."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Aucun edge identifié, mise en PASS.",
+          "evidence": "Cote juste de Chivas 2,58 contre 2,5 au marché ; trop peu de bookmakers."
         }
       ],
-      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur sur les corners et les tirs. Sur le résultat, il nuance : l'avantage de Monterrey est mince, car Chivas produit davantage et le classement est vide.",
-      "caveats": "Le classement affiche 0 match joué pour toutes les équipes, il n'est donc pas exploitable. Les compositions viennent du magasin (derniers onzes alignés), pas de ce match. Le moteur ne propose pas de mise (PASS, trop peu de bookmakers). Les marchés de buts sont retirés, je ne les commente pas. Historique d'entraîneur limité pour Monterrey (5 matchs avec Almeyda).",
-      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Monterrey (4-2-3-1) s'appuie sur Ocampos (8+6) mais sans Cuypers ni Rossi, ses deux principaux buteurs, absents de la dernière feuille, ce qui pèse sur les tirs cadrés. Chivas (3-4-1-2) aligne Marín (7+2), Alvarado (6+1) et Sandoval (6+3), un onze offensif cohérent avec ses 15,4 tirs par match.",
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Chivas est légèrement favori grâce à sa forme et à sa production offensive, mais l'écart est mince. Monterrey est invaincu depuis 4 matchs et garde de vraies chances. Les marchés de tirs et de corners cadrent avec les moyennes, sous réserve des compositions.",
+      "caveats": "Classement à 0 match joué (début de phase), peu utile. Compositions issues du magasin (dernier match), pas celles de ce match. L'historique de changements d'entraîneur est déduit des compositions importées. Les marchés de buts sont exclus du commentaire.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Monterrey (4-2-3-1, Almeyda) alignait Ocampos (8+6) et Corona sans Rossi (8+4), Cuypers (9+1) ni le gardien habituel Andrada, ce qui pèse sur le volume offensif si ces joueurs ne reviennent pas. Chivas (3-4-1-2, Milito) a son onze type avec Alvarado (6+1), Marín (7+2), Sandoval (6+3) et Rangel dans les buts. Aucun absent annoncé par FotMob des deux côtés.",
       "marketViews": [
         {
           "market": "Résultat",
-          "pick": "Monterrey gagne",
+          "pick": "Chivas gagne",
           "verdict": "nuance",
           "confidence": "faible",
-          "explanation": "41 % : Monterrey est invaincu sur 4 matchs sans encaisser, mais les buts attendus sont proches (1,02 contre 1,14) et Chivas a marqué 9 matchs de suite.",
-          "reasoning": "L'avantage du domicile et la série de Monterrey plaident pour lui, mais Chivas produit plus et son onze est quasi complet. L'issue reste très ouverte.",
-          "probability": 41
+          "explanation": "39 % : Chivas marque 1,5 but et encaisse 1 par match, Monterrey 1,5 / 1,1, avec des buts attendus de 1,14 contre 1,02, donc un léger avantage seulement.",
+          "reasoning": "Chivas a l'avantage en forme et en tirs, mais Monterrey est invaincu depuis 4 matchs et joue à domicile. Le résultat reste très ouvert, et mon bilan sur ce marché est faible (576/977).",
+          "probability": 39
         },
         {
           "market": "Total corners",
           "pick": "Moins de 14.5 corners",
           "verdict": "confirme",
           "confidence": "forte",
-          "explanation": "81 % : le moteur attend 11,25 corners au total, et les deux équipes en produisent 5,7 et 6 par match.",
-          "reasoning": "Le seuil est bien au-dessus des moyennes des deux équipes (autour de 11 en cumulé), ce qui confirme le pronostic.",
+          "explanation": "81 % : le total attendu est de 11,25 corners (6,16 + 5,09), bien sous 14,5, et la moyenne de la Liga MX est de 11 par match.",
+          "reasoning": "Les moyennes des deux équipes (5,7 et 6 corners produits) restent loin du seuil. Ce marché est le plus fiable de mon bilan (1543/1910).",
           "probability": 81
         },
         {
@@ -3108,8 +3113,8 @@
           "pick": "Monterrey — Plus de 3.5 corners",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "79 % : Monterrey attendu à 6,16 corners, pour 5,7 produits en moyenne et 5,8 à domicile.",
-          "reasoning": "Sa moyenne, y compris à domicile, est nettement au-dessus de 3,5, et Chivas en concède 5,5.",
+          "explanation": "79 % : Monterrey est attendu à 6,16 corners, avec 5,7 produits sur 10 matchs et 5,8 à domicile.",
+          "reasoning": "Le seuil est nettement sous sa moyenne, même à domicile, et Chivas en concède 5,5. Le risque vient surtout d'un match où Monterrey subit.",
           "probability": 79
         },
         {
@@ -3117,8 +3122,8 @@
           "pick": "Chivas — Plus de 2.5 corners",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "83 % : Chivas attendu à 5,09 corners, avec 6 produits en moyenne et 4,3 à l'extérieur.",
-          "reasoning": "Même sa moyenne à l'extérieur reste bien au-dessus du seuil, avec la possession à 58 %.",
+          "explanation": "83 % : Chivas est attendu à 5,09 corners, avec 6 de moyenne sur 10 matchs et 4,3 à l'extérieur.",
+          "reasoning": "Même sa moyenne à l'extérieur est bien au-dessus du seuil de 2,5, et sa possession (58 %) l'aide.",
           "probability": 83
         },
         {
@@ -3126,8 +3131,8 @@
           "pick": "Moins de 30.5 tirs",
           "verdict": "confirme",
           "confidence": "forte",
-          "explanation": "83 % : 24,93 tirs attendus au total, et les moyennes cumulées tournent autour de 25 à 27.",
-          "reasoning": "Il faudrait un match très ouvert pour dépasser 30 tirs. Les moyennes des deux équipes sont loin de ce niveau.",
+          "explanation": "83 % : le total attendu est de 24,93 tirs (12,6 + 12,33), loin de 30,5.",
+          "reasoning": "Monterrey (12,1 + 12 concédés) et Chivas (15,4 + 10,8) restent sous ce total en moyenne. Un total supérieur à 30 demanderait un match inhabituel.",
           "probability": 83
         },
         {
@@ -3135,17 +3140,17 @@
           "pick": "Monterrey — Plus de 8.5 tirs",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "81 % : Monterrey attendu à 12,6 tirs, pour 12,1 de moyenne sur 10 matchs et 12,3 à domicile.",
-          "reasoning": "La marge est confortable par rapport au seuil, même sans Cuypers et Rossi.",
+          "explanation": "81 % : Monterrey est attendu à 12,6 tirs, avec 12,1 de moyenne et 12,3 à domicile.",
+          "reasoning": "La marge est confortable. Les absences possibles de Rossi et Cuypers pourraient baisser un peu le volume, mais pas jusqu'au seuil.",
           "probability": 81
         },
         {
           "market": "Tirs — Chivas",
           "pick": "Chivas — Moins de 16.5 tirs",
-          "verdict": "confirme",
+          "verdict": "nuance",
           "confidence": "moyenne",
-          "explanation": "82 % : Chivas attendu à 12,33 tirs, avec 15,4 de moyenne sur 10 matchs mais seulement 12 à l'extérieur.",
-          "reasoning": "Sa moyenne globale est proche du seuil, mais à l'extérieur elle descend à 12, ce qui soutient le pronostic.",
+          "explanation": "82 % : Chivas est attendu à 12,33 tirs, alors que sa moyenne sur 10 matchs est de 15,4 et de 12 à l'extérieur.",
+          "reasoning": "Sa moyenne globale de 15,4 se rapproche du seuil. À l'extérieur elle descend à 12, ce qui soutient le pronostic, mais un match de forte possession reste possible.",
           "probability": 82
         },
         {
@@ -3153,8 +3158,8 @@
           "pick": "Plus de 6.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "83 % : 9,62 tirs cadrés attendus au total, avec 4,4 et 5,5 de moyenne pour les deux équipes.",
-          "reasoning": "Les moyennes cumulées approchent 10, soit nettement au-dessus du seuil.",
+          "explanation": "83 % : le total attendu est de 9,62 tirs cadrés (4,9 + 4,73), avec 4,4 et 5,5 de moyenne.",
+          "reasoning": "La somme des moyennes produites dépasse nettement 6,5. Les concédés (5 et 4,5) vont dans le même sens.",
           "probability": 83
         },
         {
@@ -3162,8 +3167,8 @@
           "pick": "Monterrey — Moins de 6.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "76 % : Monterrey attendu à 4,9 tirs cadrés, pour 4,4 de moyenne et 4,3 à domicile.",
-          "reasoning": "Il faudrait un pic offensif pour dépasser 6, ce que l'absence de Cuypers rend moins probable.",
+          "explanation": "76 % : Monterrey est attendu à 4,9 tirs cadrés, avec 4,4 de moyenne et 4,3 à domicile, assez loin de 6,5.",
+          "reasoning": "Le pourcentage est plus bas que sur les autres marchés, car les tirs cadrés varient beaucoup d'un match à l'autre. Les moyennes soutiennent tout de même le pronostic.",
           "probability": 76
         },
         {
@@ -3171,14 +3176,383 @@
           "pick": "Chivas — Plus de 2.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "82 % : Chivas attendu à 4,73 tirs cadrés, pour 5,5 de moyenne et 5 à l'extérieur.",
-          "reasoning": "Même à l'extérieur, sa moyenne est à deux fois le seuil.",
+          "explanation": "82 % : Chivas est attendu à 4,73 tirs cadrés, avec 5,5 de moyenne et 5 à l'extérieur.",
+          "reasoning": "Même sa moyenne à l'extérieur est très au-dessus du seuil, et la défense de Monterrey en concède 5 par match.",
           "probability": 82
         }
       ]
     },
-    "updatedAt": "2026-12-02T05:23:25.888Z",
-    "createdAt": "2026-12-02T05:23:25.888Z"
+    "updatedAt": "2026-12-04T02:35:56.075Z",
+    "createdAt": "2026-12-02T05:23:25.888Z",
+    "kickoffRuns": 1,
+    "earlierAnalysis": {
+      "analysis": {
+        "summary": "Monterrey (9e, Almeyda depuis le 08/11) est invaincu sur 4 matchs et n'a pas encaissé sur cette série, dont un 2-0 chez América. Chivas (6e, Milito) vient de battre Pachuca 4-1 et a marqué lors de ses 9 derniers matchs. Chivas produit plus de tirs (15,4 contre 12,1) et a plus la balle (58 %). Les compositions sont des onzes probables tirés des derniers matchs. Monterrey y est privé de Rossi, Cuypers, Chávez et Andrada, absents de la dernière feuille de match.",
+        "keyFactors": [
+          {
+            "factor": "forme récente",
+            "observation": "Les deux équipes sont en bonne dynamique.",
+            "evidence": "Monterrey : V N V V D sur ses 5 derniers matchs. Chivas : V D V N V."
+          },
+          {
+            "factor": "statistiques et moyennes",
+            "observation": "Chivas produit plus de tirs ; Monterrey est plus équilibré.",
+            "evidence": "Tirs sur 10 matchs : Chivas 15,4 / 10,8, Monterrey 12,1 / 12. Tirs cadrés : Chivas 5,5, Monterrey 4,4."
+          },
+          {
+            "factor": "absences",
+            "observation": "Plusieurs cadres de Monterrey manquaient à la dernière feuille de match, Chivas est quasi complet.",
+            "evidence": "Absents de la dernière feuille de Monterrey : Cuypers (9+1), Rossi (8+4), Andrada (G, 13 titularisations)."
+          }
+        ],
+        "alignmentWithModel": "Le contexte va globalement dans le sens du moteur sur les corners et les tirs. Sur le résultat, il nuance : l'avantage de Monterrey est mince, car Chivas produit davantage et le classement est vide.",
+        "caveats": "Le classement affiche 0 match joué pour toutes les équipes, il n'est donc pas exploitable. Les compositions viennent du magasin (derniers onzes alignés), pas de ce match. Le moteur ne propose pas de mise (PASS, trop peu de bookmakers). Les marchés de buts sont retirés, je ne les commente pas. Historique d'entraîneur limité pour Monterrey (5 matchs avec Almeyda).",
+        "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Monterrey (4-2-3-1) s'appuie sur Ocampos (8+6) mais sans Cuypers ni Rossi, ses deux principaux buteurs, absents de la dernière feuille, ce qui pèse sur les tirs cadrés. Chivas (3-4-1-2) aligne Marín (7+2), Alvarado (6+1) et Sandoval (6+3), un onze offensif cohérent avec ses 15,4 tirs par match.",
+        "marketViews": [
+          {
+            "market": "Résultat",
+            "pick": "Monterrey gagne",
+            "verdict": "nuance",
+            "confidence": "faible",
+            "explanation": "41 % : Monterrey est invaincu sur 4 matchs sans encaisser, mais les buts attendus sont proches (1,02 contre 1,14) et Chivas a marqué 9 matchs de suite.",
+            "reasoning": "L'avantage du domicile et la série de Monterrey plaident pour lui, mais Chivas produit plus et son onze est quasi complet. L'issue reste très ouverte.",
+            "probability": 41
+          },
+          {
+            "market": "Total corners",
+            "pick": "Moins de 14.5 corners",
+            "verdict": "confirme",
+            "confidence": "forte",
+            "explanation": "81 % : le moteur attend 11,25 corners au total, et les deux équipes en produisent 5,7 et 6 par match.",
+            "reasoning": "Le seuil est bien au-dessus des moyennes des deux équipes (autour de 11 en cumulé), ce qui confirme le pronostic.",
+            "probability": 81
+          },
+          {
+            "market": "Corners — Monterrey",
+            "pick": "Monterrey — Plus de 3.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "79 % : Monterrey attendu à 6,16 corners, pour 5,7 produits en moyenne et 5,8 à domicile.",
+            "reasoning": "Sa moyenne, y compris à domicile, est nettement au-dessus de 3,5, et Chivas en concède 5,5.",
+            "probability": 79
+          },
+          {
+            "market": "Corners — Chivas",
+            "pick": "Chivas — Plus de 2.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : Chivas attendu à 5,09 corners, avec 6 produits en moyenne et 4,3 à l'extérieur.",
+            "reasoning": "Même sa moyenne à l'extérieur reste bien au-dessus du seuil, avec la possession à 58 %.",
+            "probability": 83
+          },
+          {
+            "market": "Total tirs",
+            "pick": "Moins de 30.5 tirs",
+            "verdict": "confirme",
+            "confidence": "forte",
+            "explanation": "83 % : 24,93 tirs attendus au total, et les moyennes cumulées tournent autour de 25 à 27.",
+            "reasoning": "Il faudrait un match très ouvert pour dépasser 30 tirs. Les moyennes des deux équipes sont loin de ce niveau.",
+            "probability": 83
+          },
+          {
+            "market": "Tirs — Monterrey",
+            "pick": "Monterrey — Plus de 8.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "81 % : Monterrey attendu à 12,6 tirs, pour 12,1 de moyenne sur 10 matchs et 12,3 à domicile.",
+            "reasoning": "La marge est confortable par rapport au seuil, même sans Cuypers et Rossi.",
+            "probability": 81
+          },
+          {
+            "market": "Tirs — Chivas",
+            "pick": "Chivas — Moins de 16.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "82 % : Chivas attendu à 12,33 tirs, avec 15,4 de moyenne sur 10 matchs mais seulement 12 à l'extérieur.",
+            "reasoning": "Sa moyenne globale est proche du seuil, mais à l'extérieur elle descend à 12, ce qui soutient le pronostic.",
+            "probability": 82
+          },
+          {
+            "market": "Total tirs cadrés",
+            "pick": "Plus de 6.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 9,62 tirs cadrés attendus au total, avec 4,4 et 5,5 de moyenne pour les deux équipes.",
+            "reasoning": "Les moyennes cumulées approchent 10, soit nettement au-dessus du seuil.",
+            "probability": 83
+          },
+          {
+            "market": "Tirs cadrés — Monterrey",
+            "pick": "Monterrey — Moins de 6.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "76 % : Monterrey attendu à 4,9 tirs cadrés, pour 4,4 de moyenne et 4,3 à domicile.",
+            "reasoning": "Il faudrait un pic offensif pour dépasser 6, ce que l'absence de Cuypers rend moins probable.",
+            "probability": 76
+          },
+          {
+            "market": "Tirs cadrés — Chivas",
+            "pick": "Chivas — Plus de 2.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "82 % : Chivas attendu à 4,73 tirs cadrés, pour 5,5 de moyenne et 5 à l'extérieur.",
+            "reasoning": "Même à l'extérieur, sa moyenne est à deux fois le seuil.",
+            "probability": 82
+          }
+        ]
+      },
+      "engineSnapshot": {
+        "label": "Monterrey vs Chivas",
+        "expectedGoals": {
+          "home": 1.023,
+          "away": 1.139,
+          "source": "fotmob"
+        },
+        "trueOdds": {
+          "home": 2.42,
+          "draw": 3.55,
+          "away": 3.27
+        },
+        "market": {
+          "odds1": 2.27,
+          "oddsDraw": 3.3,
+          "odds2": 3.08
+        },
+        "edgePercent": null,
+        "staking": {
+          "action": "PASS",
+          "stake": null,
+          "reason": "trop_peu_de_bookmakers",
+          "candidates": []
+        },
+        "statExpectations": {
+          "corners": {
+            "home": 6.16,
+            "away": 5.09,
+            "total": 11.25
+          },
+          "shots": {
+            "home": 12.6,
+            "away": 12.33,
+            "total": 24.93
+          },
+          "shotsOnTarget": {
+            "home": 4.9,
+            "away": 4.73,
+            "total": 9.62
+          }
+        },
+        "marketPredictions": [
+          {
+            "marketId": "result",
+            "params": {
+              "outcome": "home"
+            },
+            "market": "Résultat",
+            "predictedOutcome": "home",
+            "predictedLabel": "Monterrey gagne",
+            "predictedOdds": 2.42,
+            "probability": 41,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalGoals",
+            "params": {
+              "line": 3.5,
+              "side": "under"
+            },
+            "market": "Total buts",
+            "predictedOutcome": "under",
+            "predictedLabel": "Moins de 3.5 buts",
+            "predictedOdds": 1.21,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "bothTeamsScore",
+            "params": {
+              "outcome": "no"
+            },
+            "market": "Les 2 équipes marquent",
+            "predictedOutcome": "no",
+            "predictedLabel": "Non",
+            "predictedOdds": 1.8,
+            "probability": 56,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "resultAndTotal",
+            "params": {
+              "line": 3.5,
+              "key": "homeUnder"
+            },
+            "market": "Résultat + Total buts",
+            "predictedOutcome": "homeUnder",
+            "predictedLabel": "Monterrey & Moins de 3.5 buts",
+            "predictedOdds": 2.96,
+            "probability": 34,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "home",
+              "line": 1.5,
+              "side": "under"
+            },
+            "market": "Buts — Monterrey",
+            "predictedOutcome": "under",
+            "predictedLabel": "Monterrey — Moins de 1.5 buts",
+            "predictedOdds": 1.37,
+            "probability": 73,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "away",
+              "line": 1.5,
+              "side": "under"
+            },
+            "market": "Buts — Chivas",
+            "predictedOutcome": "under",
+            "predictedLabel": "Chivas — Moins de 1.5 buts",
+            "predictedOdds": 1.46,
+            "probability": 68,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalCorners",
+            "params": {
+              "line": 14.5,
+              "side": "under"
+            },
+            "market": "Total corners",
+            "predictedOutcome": "under",
+            "predictedLabel": "Moins de 14.5 corners",
+            "predictedOdds": 1.23,
+            "probability": 81,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamCorners",
+            "params": {
+              "team": "home",
+              "line": 3.5,
+              "side": "over"
+            },
+            "market": "Corners — Monterrey",
+            "predictedOutcome": "over",
+            "predictedLabel": "Monterrey — Plus de 3.5 corners",
+            "predictedOdds": 1.26,
+            "probability": 79,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamCorners",
+            "params": {
+              "team": "away",
+              "line": 2.5,
+              "side": "over"
+            },
+            "market": "Corners — Chivas",
+            "predictedOutcome": "over",
+            "predictedLabel": "Chivas — Plus de 2.5 corners",
+            "predictedOdds": 1.21,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalShots",
+            "params": {
+              "line": 30.5,
+              "side": "under"
+            },
+            "market": "Total tirs",
+            "predictedOutcome": "under",
+            "predictedLabel": "Moins de 30.5 tirs",
+            "predictedOdds": 1.2,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShots",
+            "params": {
+              "team": "home",
+              "line": 8.5,
+              "side": "over"
+            },
+            "market": "Tirs — Monterrey",
+            "predictedOutcome": "over",
+            "predictedLabel": "Monterrey — Plus de 8.5 tirs",
+            "predictedOdds": 1.24,
+            "probability": 81,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShots",
+            "params": {
+              "team": "away",
+              "line": 16.5,
+              "side": "under"
+            },
+            "market": "Tirs — Chivas",
+            "predictedOutcome": "under",
+            "predictedLabel": "Chivas — Moins de 16.5 tirs",
+            "predictedOdds": 1.22,
+            "probability": 82,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalShotsOnTarget",
+            "params": {
+              "line": 6.5,
+              "side": "over"
+            },
+            "market": "Total tirs cadrés",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 6.5 tirs cadrés",
+            "predictedOdds": 1.21,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShotsOnTarget",
+            "params": {
+              "team": "home",
+              "line": 6.5,
+              "side": "under"
+            },
+            "market": "Tirs cadrés — Monterrey",
+            "predictedOutcome": "under",
+            "predictedLabel": "Monterrey — Moins de 6.5 tirs cadrés",
+            "predictedOdds": 1.31,
+            "probability": 76,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShotsOnTarget",
+            "params": {
+              "team": "away",
+              "line": 2.5,
+              "side": "over"
+            },
+            "market": "Tirs cadrés — Chivas",
+            "predictedOutcome": "over",
+            "predictedLabel": "Chivas — Plus de 2.5 tirs cadrés",
+            "predictedOdds": 1.22,
+            "probability": 82,
+            "minOdds": 1.2
+          }
+        ],
+        "baseDuCalcul": {
+          "montant": 300.92,
+          "origine": "capital-regle"
+        },
+        "engineVersion": 6
+      },
+      "analysedAt": "2026-12-02T05:23:25.888Z"
+    }
   },
   {
     "matchId": "cal-2026-12-04-bayern-munich-sc-paderborn",
