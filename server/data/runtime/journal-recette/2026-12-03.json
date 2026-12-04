@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1340,
+    "minutesObservees": 1440,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 134,
-    "toursReussis": 134
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -322,12 +323,48 @@
             "resume": "Feu rouge : 35 contrôles en 4,8 s sur 1 462 rencontres des 30 derniers jours (le serveur jamais tenu plus de 569 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no"
           }
         ]
+      },
+      {
+        "id": "2026-12-03T21:40:49.419Z",
+        "raison": "périodique",
+        "debut": "2026-12-03T21:40:49.419Z",
+        "fin": "2026-12-03T21:48:23.000Z",
+        "dureeS": 454,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier",
+            "statut": "warn",
+            "resume": "Du 2026-11-17 à J+45 : 0 rencontre ajoutée, 9 modifiées au calendrier ; 9 résultats nouveaux. 59 journées FotMob en échec sur 62."
+          },
+          {
+            "cle": "classements",
+            "statut": "error",
+            "resume": "0 compétition, 0 table relevée ; 54 compétitions en échec."
+          },
+          {
+            "cle": "nouvelles",
+            "statut": "warn",
+            "resume": "Depuis le 2026-11-16 : 0 rencontre nouvelle ; 17 journées en échec, 27 rencontres en échec."
+          },
+          {
+            "cle": "omissions",
+            "statut": "error",
+            "resume": "67 compétitions relues : 0 rencontre manquante, 0 importée ; 67 compétitions en échec."
+          },
+          {
+            "cle": "feuilles",
+            "statut": "warn",
+            "resume": "2 rencontres à compléter : 0 feuille obtenue ; 2 introuvable(s) chez la source."
+          }
+        ]
       }
     ]
   },
   "alertes": {
     "posees": [
       "sauvegarde",
+      "enregistreurs",
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
@@ -358,11 +395,9 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-03T18:40:44.373Z",
-    "pire": "rouge",
-    "rouges": [
-      "source-fotmob"
-    ],
+    "releves": "2026-12-03T21:48:18.580Z",
+    "pire": "orange",
+    "rouges": [],
     "oranges": [
       "buteurs-score",
       "score-calendrier",
@@ -372,12 +407,20 @@
       "zeros-non-releves",
       "magasin-a-jour",
       "hors-reperes-buts",
-      "hors-reperes-statistiques"
+      "hors-reperes-statistiques",
+      "source-fotmob"
     ],
     "presentsAuDepart": 31
   },
   "fotmob": {
-    "transitions": []
+    "transitions": [
+      {
+        "le": "2026-12-03T21:54:50.642Z",
+        "de": "en-panne",
+        "vers": "a-surveiller",
+        "raison": "accès refusé"
+      }
+    ]
   },
   "sauvegarde": {
     "le": "2026-12-03T00:02:12.846Z",
@@ -388,14 +431,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 55,
-    "ok": 55,
+    "appels": 63,
+    "ok": 63,
     "echecs": 0,
-    "tokens": 957782
+    "tokens": 1079229
   },
   "direct": {
-    "suspensions": 7,
-    "minutesSuspendu": 760
+    "suspensions": 8,
+    "minutesSuspendu": 810
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1748,6 +1791,151 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|calendrier|21:48:23",
+      "le": "2026-12-03T21:48:23.000Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "calendrier",
+      "texte": "calendrier : Du 2026-11-17 à J+45 : 0 rencontre ajoutée, 9 modifiées au calendrier ; 9 résultats nouveaux. 59 journées FotMob en échec sur 62.",
+      "details": {
+        "passe": "2026-12-03T21:40:49.419Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|classements|21:48:23",
+      "le": "2026-12-03T21:48:23.000Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "classements",
+      "texte": "classements : 0 compétition, 0 table relevée ; 54 compétitions en échec.",
+      "details": {
+        "passe": "2026-12-03T21:40:49.419Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|nouvelles|21:48:23",
+      "le": "2026-12-03T21:48:23.000Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "nouvelles",
+      "texte": "nouvelles : Depuis le 2026-11-16 : 0 rencontre nouvelle ; 17 journées en échec, 27 rencontres en échec.",
+      "details": {
+        "passe": "2026-12-03T21:40:49.419Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-echec|omissions|21:48:23",
+      "le": "2026-12-03T21:48:23.000Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "omissions",
+      "texte": "omissions : 67 compétitions relues : 0 rencontre manquante, 0 importée ; 67 compétitions en échec.",
+      "details": {
+        "passe": "2026-12-03T21:40:49.419Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|etape-en-alerte|feuilles|21:48:23",
+      "le": "2026-12-03T21:48:23.000Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "feuilles",
+      "texte": "feuilles : 2 rencontres à compléter : 0 feuille obtenue ; 2 introuvable(s) chez la source.",
+      "details": {
+        "passe": "2026-12-03T21:40:49.419Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|controle-couleur|source-fotmob|21:54:50",
+      "le": "2026-12-03T21:54:50.642Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "source-fotmob",
+      "texte": "Contrôle « FotMob » : rouge → orange.",
+      "details": {
+        "de": "rouge",
+        "vers": "orange",
+        "constat": "À surveiller — À surveiller : accès refusé le 03/12/2026 à 22:47 (401)."
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|fotmob|a-surveiller|21:54:50",
+      "le": "2026-12-03T21:54:50.642Z",
+      "type": "fotmob",
+      "signal": "S5",
+      "cle": "a-surveiller",
+      "texte": "FotMob : en-panne → a-surveiller (accès refusé).",
+      "details": {
+        "de": "en-panne",
+        "vers": "a-surveiller",
+        "raison": "accès refusé",
+        "nature": "acces-refuse",
+        "detecteParLAppli": true
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "erreur de FotMob : accès refusé",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|alerte-posee|enregistreurs|22:04:50",
+      "le": "2026-12-03T22:04:50.655Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-03|direct-suspendu|direct|22:04:50",
+      "le": "2026-12-03T22:04:50.655Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-03T22:30:19.415Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-03T22:30:19.415Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
     }
   ],
   "vus": {
@@ -1837,12 +2025,14 @@
       "2026-12-03T09:16:13.626Z",
       "2026-12-03T12:20:00.104Z",
       "2026-12-03T15:23:12.644Z",
-      "2026-12-03T18:34:22.492Z"
+      "2026-12-03T18:34:22.492Z",
+      "2026-12-03T21:40:49.419Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}",
+      "enregistreurs": "{\"releves\":[\"direct\"]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1872,7 +2062,7 @@
       "hors-reperes-statistiques": "orange",
       "hors-reperes-cartons": "vert",
       "match-aberrant": "vert",
-      "source-fotmob": "rouge",
+      "source-fotmob": "orange",
       "source-football-data": "vert",
       "source-odds-api": "vert",
       "source-api-football": "vert",
@@ -1915,10 +2105,10 @@
       "classement-officiel:impossible:classement-bilan:Ligat ha'Al - Israel|2026|fotmob-1832",
       "magasin-a-jour:magasin"
     ],
-    "fotmob": "en-panne",
+    "fotmob": "a-surveiller",
     "sauvegarde": "2026-12-03T00:02:12.846Z",
     "restauration": "2026-12-01T19:22:52.628Z",
-    "direct": false,
+    "direct": true,
     "ia": {
       "2026-11-25": {
         "deSuite": true,
@@ -2021,11 +2211,7 @@
         "2026-12-03"
       ]
     },
-    "fotmobPanne": {
-      "depuis": "2026-12-02T05:33:57.551Z",
-      "observeMs": 142853036,
-      "signale": true
-    },
+    "fotmobPanne": null,
     "depassements": {}
   }
 }
