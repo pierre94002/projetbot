@@ -4,21 +4,30 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1060,
+    "minutesObservees": 1144,
     "minutesDeVeille": 0,
-    "minutesArret": 0,
+    "minutesArret": 145,
     "minutesEnErreur": 0,
-    "tours": 106,
-    "toursReussis": 106
+    "tours": 115,
+    "toursReussis": 115
   },
   "serveur": {
-    "demarrages": [],
+    "demarrages": [
+      {
+        "le": "2026-12-04T19:19:27.788Z",
+        "pid": 8492,
+        "commit": "98fd043ca7e8bb14a8a1943632fcbc10f84af4c5",
+        "type": "arret-du-serveur",
+        "id": "2026-12-04|arret-du-serveur|8492|19:19:27",
+        "empreinteDesCauses": "e63436e62cc37f4729eeaa77ad4e6cf73958ed4d"
+      }
+    ],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -277,6 +286,21 @@
             "resume": "Feu rouge : 35 contrôles en 3,6 s sur 1 428 rencontres des 30 derniers jours (le serveur jamais tenu plus de 388 ms d'affilée) — rouge : fotmob — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre mal rangée, classement officiel, autres zéros « no"
           }
         ]
+      },
+      {
+        "id": "2026-12-04T19:20:27.839Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-04T19:20:27.839Z",
+        "fin": "2026-12-04T20:21:56.113Z",
+        "dureeS": 3688,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "153 résultats écrits (121 contrôlés par ESPN, 32 non contrôlés), 3 en attente de contrôle, 19 déjà connus ; 158 feuilles lues. 149 rangées écrites seules (résultat déjà enregistré au même score : gardé tel quel) ; lointain : J+4 à J+45 lus ; complétude faite (15 appel(s))."
+          }
+        ]
       }
     ]
   },
@@ -285,11 +309,14 @@
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
-      "enregistreurs"
+      "enregistreurs",
+      "enregistreurs",
+      "controle365"
     ],
     "levees": [
       "enregistreurs",
       "sauvegarde",
+      "enregistreurs",
       "enregistreurs",
       "enregistreurs",
       "enregistreurs",
@@ -303,23 +330,21 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-04T16:32:42.646Z",
-    "pire": "rouge",
-    "rouges": [
-      "source-fotmob"
-    ],
+    "releves": "2026-12-04T20:21:51.680Z",
+    "pire": "orange",
+    "rouges": [],
     "oranges": [
       "buteurs-score",
       "score-calendrier",
       "club-deux-fois",
       "mauvaise-competition",
+      "rencontres-sans-identifiant",
       "classement-officiel",
       "zeros-non-releves",
-      "magasin-a-jour",
       "hors-reperes-buts",
       "hors-reperes-statistiques"
     ],
-    "presentsAuDepart": 29
+    "presentsAuDepart": 20
   },
   "fotmob": {
     "transitions": [
@@ -328,6 +353,12 @@
         "de": "a-surveiller",
         "vers": "en-panne",
         "raison": "187 réponses en échec de suite"
+      },
+      {
+        "le": "2026-12-04T20:23:27.890Z",
+        "de": "en-panne",
+        "vers": "coupe",
+        "raison": "interrupteur (décision 75)"
       }
     ]
   },
@@ -340,14 +371,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 14,
-    "ok": 14,
+    "appels": 150,
+    "ok": 150,
     "echecs": 0,
-    "tokens": 214509
+    "tokens": 1897939
   },
   "direct": {
-    "suspensions": 4,
-    "minutesSuspendu": 390
+    "suspensions": 5,
+    "minutesSuspendu": 460
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1385,8 +1416,1588 @@
       "classe": "connue",
       "cause": "direct-suspendu-fotmob",
       "rodage": true
+    },
+    {
+      "id": "2026-12-04|alerte-posee|enregistreurs|16:44:53",
+      "le": "2026-12-04T16:44:53.634Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|arret-du-serveur|8492|19:19:27",
+      "le": "2026-12-04T19:19:27.788Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "8492",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 16644,
+        "commitAvant": "ff3fcb6c31ed10b699f1ee111cee790ca359f7ba",
+        "commit": "98fd043ca7e8bb14a8a1943632fcbc10f84af4c5",
+        "code": "change",
+        "ecartMin": 145,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|alerte-levee|enregistreurs|19:23:27",
+      "le": "2026-12-04T19:23:27.806Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|365scores|ok|19:23:27",
+      "le": "2026-12-04T19:23:27.806Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "ok",
+      "texte": "365Scores : non vu → ok.",
+      "details": {
+        "de": null,
+        "vers": "ok",
+        "raison": null,
+        "nature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|direct-repris|direct|19:23:27",
+      "le": "2026-12-04T19:23:27.806Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 2
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|direct-suspendu|direct|19:33:27",
+      "le": "2026-12-04T19:33:27.823Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-04T19:55:42.996Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-04T19:55:42.996Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|etape-en-alerte|resultats365|20:21:56",
+      "le": "2026-12-04T20:21:56.113Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 153 résultats écrits (121 contrôlés par ESPN, 32 non contrôlés), 3 en attente de contrôle, 19 déjà connus ; 158 feuilles lues. 149 rangées écrites seules (résultat déjà enregistré au même score : gardé tel quel) ; lointain : J+4 à J+45 lus ; complétude faite (15 appel(s)).",
+      "details": {
+        "passe": "2026-12-04T19:20:27.839Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|alerte-posee|controle365|20:23:27",
+      "le": "2026-12-04T20:23:27.890Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » posée.",
+      "details": {
+        "signature": "{\"autres\":12,\"count\":22,\"parSorte\":{\"absente-avant-365\":1,\"absente-chez-365\":6,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|controle-couleur|rencontres-sans-identifiant|20:23:27",
+      "le": "2026-12-04T20:23:27.890Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant",
+      "texte": "Contrôle « Rencontre sans identifiant FotMob » : vert → orange.",
+      "details": {
+        "de": "vert",
+        "vers": "orange",
+        "constat": "153 constats, dont : Aurora – Independiente Petrolero du 04/12/2026 : pas d’identifiant de rencontre FotMob."
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|controle-couleur|rencontres-manquantes|20:23:27",
+      "le": "2026-12-04T20:23:27.890Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "rencontres-manquantes",
+      "texte": "Contrôle « Match joué absent du magasin » : vert → non-fait.",
+      "details": {
+        "de": "vert",
+        "vers": "non-fait",
+        "constat": "Pas fait : pas de rapport de l’étape « omissions » à cette passe."
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|controle-couleur|magasin-a-jour|20:23:27",
+      "le": "2026-12-04T20:23:27.890Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "magasin-a-jour",
+      "texte": "Contrôle « Magasin à jour » : orange → vert.",
+      "details": {
+        "de": "orange",
+        "vers": "vert",
+        "constat": "Le magasin a reçu des rencontres dans les dernières heures."
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|controle-couleur|source-fotmob|20:23:27",
+      "le": "2026-12-04T20:23:27.890Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "source-fotmob",
+      "texte": "Contrôle « FotMob » : rouge → vert.",
+      "details": {
+        "de": "rouge",
+        "vers": "vert",
+        "constat": "Coupée — Fermé aux programmes depuis le 01/12 (décision 75) ; plus aucune requête depuis le 04/12 à 20:20."
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-04-aurora-independiente-petrolero|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-04-aurora-independiente-petrolero",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Aurora – Independiente Petrolero du 04/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-04-dynamo-makhachkala-krylya-sovetov-samara|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-04-dynamo-makhachkala-krylya-sovetov-samara",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Dynamo Makhachkala – Krylya Sovetov Samara du 04/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Premier League - Russia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-04-galatasaray-rizespor|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-04-galatasaray-rizespor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Galatasaray – Rizespor du 04/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-04-monterrey-chivas|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-04-monterrey-chivas",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Monterrey – Chivas du 04/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Liga MX"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-04-pardubice-slavia-prague|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-04-pardubice-slavia-prague",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Pardubice – Slavia Prague du 04/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "First League - Czechia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-04-wieczysta-krakow-korona-kielce|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-04-wieczysta-krakow-korona-kielce",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wieczysta Kraków – Korona Kielce du 04/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-ajax-fc-den-bosch|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-ajax-fc-den-bosch",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ajax – FC Den Bosch du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "KNVB Cup - Netherlands"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-ankaragucu-genclerbirligi|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-ankaragucu-genclerbirligi",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ankaragücü – Gençlerbirliği du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-athletico-paranaense-sao-paulo|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-athletico-paranaense-sao-paulo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Athletico Paranaense – São Paulo du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-atletico-nacional-santa-fe|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-atletico-nacional-santa-fe",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Atlético Nacional – Santa Fe du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-bahia-atletico-mg|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-bahia-atletico-mg",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bahia – Atlético-MG du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-bitlis-1916-kas-mpasa|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-bitlis-1916-kas-mpasa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bitlis 1916 – Kasımpaşa du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-cd-atletico-paso-sevilla|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-cd-atletico-paso-sevilla",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : CD Atlético Paso – Sevilla du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-cd-coria-malaga|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-cd-coria-malaga",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : CD Coria – Málaga du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-coquimbo-unido-universidad-de-chile|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-coquimbo-unido-universidad-de-chile",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Coquimbo Unido – Universidad de Chile du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa Chile"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-cruzeiro-internacional|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-cruzeiro-internacional",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cruzeiro – Internacional du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-eyupspor-mus-spor|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-eyupspor-mus-spor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Eyüpspor – Muş Spor du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-fc-emmen-fc-utrecht|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-fc-emmen-fc-utrecht",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Emmen – FC Utrecht du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "KNVB Cup - Netherlands"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-flamengo-chapecoense|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-flamengo-chapecoense",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Flamengo – Chapecoense du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-goztepe-erciyes-38|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-goztepe-erciyes-38",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Göztepe – Erciyes 38 du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-gremio-mirassol|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-gremio-mirassol",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Grêmio – Mirassol du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-hapoel-beer-sheva-bnei-sakhnin|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-hapoel-beer-sheva-bnei-sakhnin",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Beer Sheva – Bnei Sakhnin du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-hapoel-tel-aviv-maccabi-netanya|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-hapoel-tel-aviv-maccabi-netanya",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Tel Aviv – Maccabi Netanya du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-juventus-sassuolo|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-juventus-sassuolo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Juventus – Sassuolo du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Coppa Italia - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-new-england-revolution-philadelphia-union|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-new-england-revolution-philadelphia-union",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : New England Revolution – Philadelphia Union du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "MLS"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-oriente-petrolero-bolivar|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-oriente-petrolero-bolivar",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Oriente Petrolero – Bolívar du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-palmeiras-coritiba|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-palmeiras-coritiba",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Palmeiras – Coritiba du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-rb-bragantino-fluminense|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-rb-bragantino-fluminense",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : RB Bragantino – Fluminense du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-real-avila-getafe|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-real-avila-getafe",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Real Ávila – Getafe du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-real-jaen-valencia|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-real-jaen-valencia",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Real Jaén – Valencia du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-real-zaragoza-burgos-cf|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-real-zaragoza-burgos-cf",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Real Zaragoza – Burgos CF du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-remo-corinthians|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-remo-corinthians",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Remo – Corinthians du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-rijeka-dinamo-zagreb|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-rijeka-dinamo-zagreb",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rijeka – Dinamo Zagreb du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "HNL - Croatia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-rubio-nu-cerro-porteno|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-rubio-nu-cerro-porteno",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rubio Ñú – Cerro Porteño du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "División Profesional - Paraguay"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-san-antonio-bulo-bulo-gv-san-jose|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-san-antonio-bulo-bulo-gv-san-jose",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : San Antonio Bulo Bulo – GV San José du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-san-jose-earthquakes-houston-dynamo-fc|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-san-jose-earthquakes-houston-dynamo-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : San Jose Earthquakes – Houston Dynamo FC du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "MLS"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-santos-botafogo|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-santos-botafogo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Santos – Botafogo du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-sd-amorebieta-osasuna|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-sd-amorebieta-osasuna",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : SD Amorebieta – Osasuna du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-st-louis-city-los-angeles-fc|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-st-louis-city-los-angeles-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : St. Louis City – Los Angeles FC du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "MLS"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|rencontres-sans-identifiant:2026-12-03-toluca-cruz-azul|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-03-toluca-cruz-azul",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Toluca – Cruz Azul du 03/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Liga MX"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9770|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9770",
+      "texte": "Constat nouveau (classement-officiel) : Flamengo · classement officiel — Flamengo : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10283|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10283",
+      "texte": "Constat nouveau (classement-officiel) : Palmeiras · classement officiel — Palmeiras : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9781|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9781",
+      "texte": "Constat nouveau (classement-officiel) : Cruzeiro · classement officiel — Cruzeiro : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9863|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9863",
+      "texte": "Constat nouveau (classement-officiel) : Fluminense · classement officiel — Fluminense : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10273|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10273",
+      "texte": "Constat nouveau (classement-officiel) : Athletico Paranaense · classement officiel — Athletico Paranaense : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-7877|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-7877",
+      "texte": "Constat nouveau (classement-officiel) : Bahia · classement officiel — Bahia : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8514|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8514",
+      "texte": "Constat nouveau (classement-officiel) : Santos · classement officiel — Santos : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10272|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10272",
+      "texte": "Constat nouveau (classement-officiel) : Atlético-MG · classement officiel — Atlético-MG : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-109705|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-109705",
+      "texte": "Constat nouveau (classement-officiel) : RB Bragantino · classement officiel — RB Bragantino : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10276|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10276",
+      "texte": "Constat nouveau (classement-officiel) : Vasco da Gama · classement officiel — Vasco da Gama : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10277|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10277",
+      "texte": "Constat nouveau (classement-officiel) : São Paulo · classement officiel — São Paulo : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9767|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9767",
+      "texte": "Constat nouveau (classement-officiel) : Coritiba · classement officiel — Coritiba : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-7733|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-7733",
+      "texte": "Constat nouveau (classement-officiel) : Vitória · classement officiel — Vitória : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9808|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9808",
+      "texte": "Constat nouveau (classement-officiel) : Corinthians · classement officiel — Corinthians : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-163782|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-163782",
+      "texte": "Constat nouveau (classement-officiel) : Mirassol · classement officiel — Mirassol : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8517|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8517",
+      "texte": "Constat nouveau (classement-officiel) : Botafogo · classement officiel — Botafogo : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8702|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8702",
+      "texte": "Constat nouveau (classement-officiel) : Internacional · classement officiel — Internacional : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9769|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9769",
+      "texte": "Constat nouveau (classement-officiel) : Grêmio · classement officiel — Grêmio : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-1626|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-1626",
+      "texte": "Constat nouveau (classement-officiel) : Remo · classement officiel — Remo : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-197693|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-197693",
+      "texte": "Constat nouveau (classement-officiel) : Chapecoense · classement officiel — Chapecoense : 38 matchs au magasin pour 37 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Brazil Série A"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-6295|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-6295",
+      "texte": "Constat nouveau (classement-officiel) : Cerro Porteño · classement officiel — Cerro Porteño : 44 matchs au magasin pour 43 ou 22 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "División Profesional - Paraguay"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-49687|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-49687",
+      "texte": "Constat nouveau (classement-officiel) : Luqueño · classement officiel — Luqueño : 44 matchs au magasin pour 43 ou 22 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "División Profesional - Paraguay"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-1427854|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-1427854",
+      "texte": "Constat nouveau (classement-officiel) : Recoleta · classement officiel — Recoleta : 44 matchs au magasin pour 43 ou 22 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "División Profesional - Paraguay"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-162557|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-162557",
+      "texte": "Constat nouveau (classement-officiel) : Rubio Ñú · classement officiel — Rubio Ñú : 44 matchs au magasin pour 43 ou 22 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "División Profesional - Paraguay"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Ekstraklasa - Poland|2026|fotmob-8245|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Ekstraklasa - Poland|2026|fotmob-8245",
+      "texte": "Constat nouveau (classement-officiel) : Korona Kielce · classement officiel — Korona Kielce : 17 matchs au magasin pour 16 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Ekstraklasa - Poland|2026|fotmob-1286895|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Ekstraklasa - Poland|2026|fotmob-1286895",
+      "texte": "Constat nouveau (classement-officiel) : Wieczysta Kraków · classement officiel — Wieczysta Kraków : 17 matchs au magasin pour 16 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9825|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9825",
+      "texte": "Constat nouveau (classement-officiel) : Arsenal · classement officiel — Arsenal : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8456|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8456",
+      "texte": "Constat nouveau (classement-officiel) : Manchester City · classement officiel — Manchester City : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10204|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10204",
+      "texte": "Constat nouveau (classement-officiel) : Brighton & Hove Albion · classement officiel — Brighton & Hove Albion : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8650|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8650",
+      "texte": "Constat nouveau (classement-officiel) : Liverpool · classement officiel — Liverpool : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8678|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8678",
+      "texte": "Constat nouveau (classement-officiel) : AFC Bournemouth · classement officiel — AFC Bournemouth : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9937|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9937",
+      "texte": "Constat nouveau (classement-officiel) : Brentford · classement officiel — Brentford : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8463|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8463",
+      "texte": "Constat nouveau (classement-officiel) : Leeds United · classement officiel — Leeds United : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8586|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8586",
+      "texte": "Constat nouveau (classement-officiel) : Tottenham Hotspur · classement officiel — Tottenham Hotspur : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8667|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8667",
+      "texte": "Constat nouveau (classement-officiel) : Hull City · classement officiel — Hull City : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8668|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8668",
+      "texte": "Constat nouveau (classement-officiel) : Everton · classement officiel — Everton : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8455|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8455",
+      "texte": "Constat nouveau (classement-officiel) : Chelsea · classement officiel — Chelsea : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10261|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10261",
+      "texte": "Constat nouveau (classement-officiel) : Newcastle United · classement officiel — Newcastle United : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10252|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10252",
+      "texte": "Constat nouveau (classement-officiel) : Aston Villa · classement officiel — Aston Villa : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10203|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10203",
+      "texte": "Constat nouveau (classement-officiel) : Nottingham Forest · classement officiel — Nottingham Forest : 13 matchs au magasin pour 12 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|fotmob|coupe|20:23:27",
+      "le": "2026-12-04T20:23:27.890Z",
+      "type": "fotmob",
+      "signal": "S5",
+      "cle": "coupe",
+      "texte": "FotMob : en-panne → coupe (interrupteur (décision 75)).",
+      "details": {
+        "de": "en-panne",
+        "vers": "coupe",
+        "raison": "interrupteur (décision 75)",
+        "nature": null,
+        "detecteParLAppli": true
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
+  "s365": {
+    "transitions": [
+      {
+        "le": "2026-12-04T19:23:27.806Z",
+        "de": null,
+        "vers": "ok",
+        "raison": null
+      }
+    ]
+  },
   "vus": {
     "passes": [
       "2026-11-15T21:02:28.565Z",
@@ -1481,11 +3092,13 @@
       "2026-12-04T07:12:11.051Z",
       "2026-12-04T10:16:54.719Z",
       "2026-12-04T13:21:30.581Z",
-      "2026-12-04T16:26:15.458Z"
+      "2026-12-04T16:26:15.458Z",
+      "2026-12-04T19:20:27.839Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
-      "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}"
+      "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Allsvenskan - Sweden\\\",\\\"noms\\\":[\\\"Varbergs BoIS FC\\\"]}\",\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
+      "controle365": "{\"autres\":12,\"count\":22,\"parSorte\":{\"absente-avant-365\":1,\"absente-chez-365\":6,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1500,7 +3113,7 @@
       "club-deux-fois": "orange",
       "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
-      "rencontres-sans-identifiant": "vert",
+      "rencontres-sans-identifiant": "orange",
       "chiffres-equipe": "vert",
       "chiffres-joueurs": "vert",
       "classement-officiel": "orange",
@@ -1508,14 +3121,14 @@
       "corners-non-releves": "vert",
       "tirs-non-releves": "vert",
       "zeros-non-releves": "orange",
-      "rencontres-manquantes": "vert",
+      "rencontres-manquantes": "non-fait",
       "feuilles-en-retard": "vert",
-      "magasin-a-jour": "orange",
+      "magasin-a-jour": "vert",
       "hors-reperes-buts": "orange",
       "hors-reperes-statistiques": "orange",
       "hors-reperes-cartons": "vert",
       "match-aberrant": "vert",
-      "source-fotmob": "rouge",
+      "source-fotmob": "vert",
       "source-football-data": "vert",
       "source-odds-api": "vert",
       "source-api-football": "vert",
@@ -1556,9 +3169,89 @@
       "buteurs-score:impossible:buteurs:2026-11-29-brann-kristiansund:home",
       "zeros-non-releves:zero:zeros:2026-11-29-deportivo-tachira-carabobo-fc",
       "classement-officiel:impossible:classement-bilan:Ligat ha'Al - Israel|2026|fotmob-1832",
-      "magasin-a-jour:magasin"
+      "magasin-a-jour:magasin",
+      "rencontres-sans-identifiant:2026-12-04-aurora-independiente-petrolero",
+      "rencontres-sans-identifiant:2026-12-04-dynamo-makhachkala-krylya-sovetov-samara",
+      "rencontres-sans-identifiant:2026-12-04-galatasaray-rizespor",
+      "rencontres-sans-identifiant:2026-12-04-monterrey-chivas",
+      "rencontres-sans-identifiant:2026-12-04-pardubice-slavia-prague",
+      "rencontres-sans-identifiant:2026-12-04-wieczysta-krakow-korona-kielce",
+      "rencontres-sans-identifiant:2026-12-03-ajax-fc-den-bosch",
+      "rencontres-sans-identifiant:2026-12-03-ankaragucu-genclerbirligi",
+      "rencontres-sans-identifiant:2026-12-03-athletico-paranaense-sao-paulo",
+      "rencontres-sans-identifiant:2026-12-03-atletico-nacional-santa-fe",
+      "rencontres-sans-identifiant:2026-12-03-bahia-atletico-mg",
+      "rencontres-sans-identifiant:2026-12-03-bitlis-1916-kas-mpasa",
+      "rencontres-sans-identifiant:2026-12-03-cd-atletico-paso-sevilla",
+      "rencontres-sans-identifiant:2026-12-03-cd-coria-malaga",
+      "rencontres-sans-identifiant:2026-12-03-coquimbo-unido-universidad-de-chile",
+      "rencontres-sans-identifiant:2026-12-03-cruzeiro-internacional",
+      "rencontres-sans-identifiant:2026-12-03-eyupspor-mus-spor",
+      "rencontres-sans-identifiant:2026-12-03-fc-emmen-fc-utrecht",
+      "rencontres-sans-identifiant:2026-12-03-flamengo-chapecoense",
+      "rencontres-sans-identifiant:2026-12-03-goztepe-erciyes-38",
+      "rencontres-sans-identifiant:2026-12-03-gremio-mirassol",
+      "rencontres-sans-identifiant:2026-12-03-hapoel-beer-sheva-bnei-sakhnin",
+      "rencontres-sans-identifiant:2026-12-03-hapoel-tel-aviv-maccabi-netanya",
+      "rencontres-sans-identifiant:2026-12-03-juventus-sassuolo",
+      "rencontres-sans-identifiant:2026-12-03-new-england-revolution-philadelphia-union",
+      "rencontres-sans-identifiant:2026-12-03-oriente-petrolero-bolivar",
+      "rencontres-sans-identifiant:2026-12-03-palmeiras-coritiba",
+      "rencontres-sans-identifiant:2026-12-03-rb-bragantino-fluminense",
+      "rencontres-sans-identifiant:2026-12-03-real-avila-getafe",
+      "rencontres-sans-identifiant:2026-12-03-real-jaen-valencia",
+      "rencontres-sans-identifiant:2026-12-03-real-zaragoza-burgos-cf",
+      "rencontres-sans-identifiant:2026-12-03-remo-corinthians",
+      "rencontres-sans-identifiant:2026-12-03-rijeka-dinamo-zagreb",
+      "rencontres-sans-identifiant:2026-12-03-rubio-nu-cerro-porteno",
+      "rencontres-sans-identifiant:2026-12-03-san-antonio-bulo-bulo-gv-san-jose",
+      "rencontres-sans-identifiant:2026-12-03-san-jose-earthquakes-houston-dynamo-fc",
+      "rencontres-sans-identifiant:2026-12-03-santos-botafogo",
+      "rencontres-sans-identifiant:2026-12-03-sd-amorebieta-osasuna",
+      "rencontres-sans-identifiant:2026-12-03-st-louis-city-los-angeles-fc",
+      "rencontres-sans-identifiant:2026-12-03-toluca-cruz-azul",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9770",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10283",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9781",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9863",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10273",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-7877",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8514",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10272",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-109705",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10276",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-10277",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9767",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-7733",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9808",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-163782",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8517",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-8702",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-9769",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-1626",
+      "classement-officiel:doublon:classement-en-trop:Brazil Série A|2026|fotmob-197693",
+      "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-6295",
+      "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-49687",
+      "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-1427854",
+      "classement-officiel:doublon:classement-en-trop:División Profesional - Paraguay|2026|fotmob-162557",
+      "classement-officiel:doublon:classement-en-trop:Ekstraklasa - Poland|2026|fotmob-8245",
+      "classement-officiel:doublon:classement-en-trop:Ekstraklasa - Poland|2026|fotmob-1286895",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9825",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8456",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10204",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8650",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8678",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9937",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8463",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8586",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8667",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8668",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8455",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10261",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10252",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10203"
     ],
-    "fotmob": "en-panne",
+    "fotmob": "coupe",
     "sauvegarde": "2026-12-04T01:02:08.084Z",
     "restauration": "2026-12-01T19:22:52.628Z",
     "direct": true,
@@ -1634,7 +3327,8 @@
         "2026-11-24",
         "2026-11-27",
         "2026-11-29",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-04"
       ],
       "chiffres-non-publies": [
         "2026-11-20",
@@ -1666,11 +3360,8 @@
         "2026-12-04"
       ]
     },
-    "fotmobPanne": {
-      "depuis": "2026-12-04T01:14:50.896Z",
-      "observeMs": 55202730,
-      "signale": true
-    },
-    "depassements": {}
+    "fotmobPanne": null,
+    "depassements": {},
+    "s365": "ok"
   }
 }
