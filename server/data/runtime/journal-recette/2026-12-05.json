@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 440,
+    "minutesObservees": 800,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 44,
-    "toursReussis": 44
+    "tours": 80,
+    "toursReussis": 80
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 3,
+    "total": 5,
     "ok": 0,
-    "partielles": 3,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -87,6 +87,36 @@
             "resume": "Feu rouge : 35 contrôles en 3,1 s sur 1 584 rencontres des 30 derniers jours (le serveur jamais tenu plus de 285 ms d'affilée) — rouge : rencontre mal rangée — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre sans identifiant fotmob, classement "
           }
         ]
+      },
+      {
+        "id": "2026-12-05T09:05:46.165Z",
+        "raison": "périodique",
+        "debut": "2026-12-05T09:05:46.165Z",
+        "fin": "2026-12-05T09:07:37.803Z",
+        "dureeS": 112,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3,9 s sur 1 584 rencontres des 30 derniers jours (le serveur jamais tenu plus de 363 ms d'affilée) — rouge : rencontre mal rangée — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre sans identifiant fotmob, classement "
+          }
+        ]
+      },
+      {
+        "id": "2026-12-05T12:07:38.012Z",
+        "raison": "périodique",
+        "debut": "2026-12-05T12:07:38.012Z",
+        "fin": "2026-12-05T12:10:07.046Z",
+        "dureeS": 149,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3,3 s sur 1 584 rencontres des 30 derniers jours (le serveur jamais tenu plus de 402 ms d'affilée) — rouge : rencontre mal rangée — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre sans identifiant fotmob, classement "
+          }
+        ]
       }
     ]
   },
@@ -101,7 +131,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-05T06:05:42.819Z",
+    "releves": "2026-12-05T12:10:03.675Z",
     "pire": "rouge",
     "rouges": [
       "mauvaise-competition"
@@ -137,7 +167,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 440
+    "minutesSuspendu": 800
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1120,6 +1150,40 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-05|etape-en-alerte|controleQuotidien|09:07:37",
+      "le": "2026-12-05T09:07:37.803Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3,9 s sur 1 584 rencontres des 30 derniers jours (le serveur jamais tenu plus de 363 ms d'affilée) — rouge : rencontre mal rangée — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre sans identifiant fotmob, classement ",
+      "details": {
+        "passe": "2026-12-05T09:05:46.165Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|etape-en-alerte|controleQuotidien|12:10:07",
+      "le": "2026-12-05T12:10:07.046Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3,3 s sur 1 584 rencontres des 30 derniers jours (le serveur jamais tenu plus de 402 ms d'affilée) — rouge : rencontre mal rangée — orange : buteurs et score, score du calendrier et des résultats, club deux fois le même jour, rencontre sans identifiant fotmob, classement ",
+      "details": {
+        "passe": "2026-12-05T12:07:38.012Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
     }
   ],
   "vus": {
@@ -1220,7 +1284,9 @@
       "2026-12-04T19:20:27.839Z",
       "2026-12-04T23:21:56.318Z",
       "2026-12-05T03:00:18.280Z",
-      "2026-12-05T06:02:07.497Z"
+      "2026-12-05T06:02:07.497Z",
+      "2026-12-05T09:05:46.165Z",
+      "2026-12-05T12:07:38.012Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
