@@ -32752,7 +32752,7 @@
       "lineupImpact": "Composition FotMob relue 9 min avant le coup d'envoi, donc quasi officielle. Almere (4-2-3-1) s'appuie sur Speel, Lawrence, Ritmeester van de Kamp (4+0), Dors (3+3) et Druijf (3+0), mais Poku, el Dahri et van de Blaak, titulaires habituels, sont remplaçants, et Reith, Kuijsten et Takahashi ne sont pas sur la feuille. VVSB (4-3-3) aligne surtout des joueurs inconnus du magasin ; Timmermans (1+1) et Owobowale (1+0) ont brillé contre EVV.",
       "caveats": "Aucun pronostic du moteur ni statExpectations. VVSB n'a qu'un match relevé (contre EVV), sans match à l'extérieur, et la plupart de ses joueurs sont inconnus du magasin. Les entraîneurs ne sont pas renseignés dans les compositions. Les marchés de buts sont retirés : aucun avis dessus. Le dossier d'Almere date du 03/11 et son entraîneur est indiqué selon un historique partiel."
     },
-    "updatedAt": "2026-12-01T18:51:21.465Z",
+    "updatedAt": "2026-12-04T23:28:40.961Z",
     "createdAt": "2026-11-30T18:12:22.153Z",
     "kickoffRuns": 1,
     "earlierAnalysis": {
@@ -32902,6 +32902,118 @@
         "engineVersion": 6
       },
       "analysedAt": "2026-11-30T18:12:22.152Z"
+    },
+    "postMatchReview": {
+      "summary": "Almere City a gagné 3-0 contre VVSB. Ma lecture d'avant-match était prudente et sans pronostic. Elle voyait Almere en large favori malgré un onze remanié et un échantillon trop mince sur VVSB. Le score va dans le sens de ce favori. Aucun détail du match (buts, minutes, statistiques) n'est disponible.",
+      "whatWasRight": "Le favori du marché (1,05) l'a emporté nettement. Mon analyse notait que l'échantillon sur VVSB (un seul match) ne permettait pas de conclure à une surprise. Le remaniement d'Almere (Poku, el Dahri et van de Blaak sur le banc) n'a pas empêché la victoire.",
+      "whatWasMissed": "Je n'ai pas relativisé assez l'écart de niveau entre les deux équipes. Le 4-0 de VVSB contre EVV venait d'un adversaire probablement plus faible. Les buts attendus FotMob (Almere 1, VVSB 2,5) étaient incohérents avec les cotes et le score, et je ne les ai pas signalés assez clairement comme une anomalie. Je ne peux pas dire si le 3-0 tient à un événement précis, car le déroulé est inconnu.",
+      "outcomeVsEngine": "Le moteur n'avait aucun pronostic ni edge, donc rien à confirmer ou à contredire. Sa cote juste pour Almere (1,07) allait dans le sens du résultat. Les buts attendus FotMob, qui donnaient l'avantage à VVSB, sont contredits par le score.",
+      "marketReviews": [
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Almere City FC & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Almere City FC",
+          "marketId": "teamGoals",
+          "pick": "Almere City FC — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — VVSB",
+          "marketId": "teamGoals",
+          "pick": "VVSB — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "caveats": "Un seul match. Aucun marché n'a été joué, donc il n'y a rien à noter marché par marché. FotMob n'a publié ni buts, ni cartons, ni statistiques. Impossible de dire si Almere a dominé ou si le score tient à un événement précis (penalty, carton rouge).",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3474,
+        "cache_read_input_tokens": 6331,
+        "output_tokens": 1666,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3474,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 796,
+            "cache_read_input_tokens": 4243,
+            "cache_creation_input_tokens": 1319,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1319
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0318302,
+      "createdAt": "2026-12-04T23:28:40.960Z"
     }
   },
   {
@@ -37767,7 +37879,7 @@
       "alignmentWithModel": "Le contexte va dans le sens du moteur, qui voit NAC favori. La forme irrégulière de NAC et la rotation possible nuancent un peu cette lecture.",
       "marketViews": []
     },
-    "updatedAt": "2026-12-01T18:51:43.943Z",
+    "updatedAt": "2026-12-04T23:28:51.761Z",
     "createdAt": "2026-11-30T18:12:58.065Z",
     "kickoffRuns": 1,
     "earlierAnalysis": {
@@ -37921,6 +38033,118 @@
         "engineVersion": 6
       },
       "analysedAt": "2026-11-30T18:12:58.065Z"
+    },
+    "postMatchReview": {
+      "summary": "NAC Breda a gagné 5-1 contre Genemuiden. Ma lecture d'avant-match voyait NAC favori, et le résultat va dans ce sens. L'ampleur du score est bien supérieure à ce que laissaient attendre les buts attendus (1,18 contre 0,5). Aucun marché n'était joué et le déroulé du match n'est pas publié, donc l'analyse reste limitée.",
+      "whatWasRight": "J'avais vu NAC comme favori, avec plus de tirs produits et moins de tirs concédés que Genemuiden. Le 5-1 le confirme. J'avais aussi noté la fragilité défensive de Genemuiden (21,3 tirs concédés par match sur 4 matchs), et quatre buts encaissés de plus que ce que son profil laissait attendre vont dans ce sens. J'avais enfin signalé que le onze de NAC pouvait être plus fort que celui du 28/10, ce qui est cohérent avec une victoire large.",
+      "whatWasMissed": "J'ai sous-estimé l'ampleur de la supériorité de NAC. Les 1,18 but attendu pour NAC et les 0,5 pour Genemuiden sont très en dessous du 5-1 final. J'ai donné trop de poids à la forme moyenne de NAC (2 V, 4 N, 4 D) et à la rotation possible. Genemuiden, un adversaire de niveau inférieur en coupe, a pu être surévalué à cause de sa victoire 3-2 contre Dordrecht. Je ne peux pas dire comment le match s'est déroulé, car aucun but ni aucune minute n'est connu.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait NAC nettement favori (cote juste 1,15). Il dépasse largement son chiffrage de buts attendus. Le moteur n'avait aucun edge et la mise était PASS, donc rien n'est à valider ni à invalider côté valeur.",
+      "marketReviews": [
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "NAC Breda & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — NAC Breda",
+          "marketId": "teamGoals",
+          "pick": "NAC Breda — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Genemuiden",
+          "marketId": "teamGoals",
+          "pick": "Genemuiden — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "caveats": "Un seul match. Aucun marché n'était joué. Le déroulé (buts, minutes, cartons) et les statistiques ne sont pas publiés, donc je ne peux pas expliquer le score. Le 5-1 peut venir d'un facteur non identifiable (carton rouge, penalty, effondrement tardif), que je ne peux pas vérifier.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2078,
+        "cache_read_input_tokens": 2088,
+        "output_tokens": 951,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2078,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 951,
+            "cache_read_input_tokens": 2088,
+            "cache_creation_input_tokens": 2078,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2078
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.018243600000000002,
+      "createdAt": "2026-12-04T23:28:51.761Z"
     }
   },
   {
