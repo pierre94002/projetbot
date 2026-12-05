@@ -1,0 +1,1510 @@
+[
+  {
+    "matchId": "cal-2026-12-07-venezia-sassuolo",
+    "homeName": "Venezia",
+    "awayName": "Sassuolo",
+    "league": "Serie A - Italy",
+    "commenceTime": "2026-12-07T17:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Venezia vs Sassuolo",
+      "expectedGoals": {
+        "home": 1.065,
+        "away": 1.126,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.28,
+        "draw": 3.66,
+        "away": 3.47
+      },
+      "market": {
+        "odds1": 2.19,
+        "oddsDraw": 3.43,
+        "odds2": 3.26
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.5,
+          "away": 4.19,
+          "total": 9.69
+        },
+        "shots": {
+          "home": 16.83,
+          "away": 12.65,
+          "total": 29.48
+        },
+        "shotsOnTarget": {
+          "home": 6,
+          "away": 4.41,
+          "total": 10.41
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Venezia gagne",
+          "predictedOdds": 2.28,
+          "probability": 44,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.83,
+          "probability": 55,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 3.5,
+            "key": "homeUnder"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeUnder",
+          "predictedLabel": "Venezia & Moins de 3.5 buts",
+          "predictedOdds": 2.82,
+          "probability": 35,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Venezia",
+          "predictedOutcome": "under",
+          "predictedLabel": "Venezia — Moins de 1.5 buts",
+          "predictedOdds": 1.4,
+          "probability": 71,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Sassuolo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Sassuolo — Moins de 1.5 buts",
+          "predictedOdds": 1.45,
+          "probability": 69,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Venezia",
+          "predictedOutcome": "under",
+          "predictedLabel": "Venezia — Moins de 7.5 corners",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Sassuolo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Sassuolo — Moins de 6.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 35.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 35.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 11.5,
+            "side": "over"
+          },
+          "market": "Tirs — Venezia",
+          "predictedOutcome": "over",
+          "predictedLabel": "Venezia — Plus de 11.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Sassuolo",
+          "predictedOutcome": "over",
+          "predictedLabel": "Sassuolo — Plus de 8.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 13.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 13.5 tirs cadrés",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Venezia",
+          "predictedOutcome": "under",
+          "predictedLabel": "Venezia — Moins de 8.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Sassuolo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Sassuolo — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10593,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2938,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10593,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2938,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10593,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10593
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.071756,
+    "analysedAt": "2026-12-05T18:15:08.023Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 494,
+      "tokens": 1589,
+      "lecons": [
+        "cal-2026-10-28-venezia-inter|bothTeamsScore",
+        "cal-2026-10-27-sassuolo-lazio|bothTeamsScore",
+        "cal-2026-10-27-sassuolo-lazio|teamShotsOnTarget:home",
+        "cal-2026-10-24-cagliari-bologna|resultAndTotal"
+      ],
+      "dossiersDu": "2026-12-04T23:55:46.309Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-7881",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-7943",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Serie A - Italy",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Venezia",
+        "teamId": "fotmob-7881",
+        "formation": "3-5-2",
+        "coach": "Davide Nicola",
+        "statsSince": "2026-07-01",
+        "teamMatches": 15,
+        "startXI": [
+          {
+            "id": "fotmob-197352",
+            "name": "Juan Jesus",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.21,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 831,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.34,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-414232",
+            "name": "Ridgeciano Haps",
+            "number": 5,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.11,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 689,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.47,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-845368",
+            "name": "John Yeboah",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 14,
+              "starts": 10,
+              "minutes": 948,
+              "goals": 2,
+              "assists": 0,
+              "xg": 4.44,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-888167",
+            "name": "Kike Pérez",
+            "number": 71,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.695,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1110,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.87,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-924431",
+            "name": "Gianluca Busio",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.305,
+            "stats": {
+              "apps": 9,
+              "starts": 8,
+              "minutes": 636,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.41,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-958640",
+            "name": "Akor Adams",
+            "number": 45,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1201,
+              "goals": 4,
+              "assists": 1,
+              "xg": 4.23,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-975242",
+            "name": "Simon Sohm",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1043,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.35,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-1130600",
+            "name": "Filip Stanković",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-1290968",
+            "name": "Antoine Hainaut",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.89,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1194,
+              "goals": 2,
+              "assists": 2,
+              "xg": 2.26,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-1298186",
+            "name": "Redouane Halhal",
+            "number": 25,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.79,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 1036,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.48,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1605748",
+            "name": "Matías Moreno",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 855,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.55,
+              "rating": 6.43
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-491784",
+            "name": "Lorenzo Montipò",
+            "number": 96,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-651435",
+            "name": "Toma Bašić",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 510,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.67,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-675327",
+            "name": "Pasquale Mazzocchi",
+            "number": 70,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 3,
+              "minutes": 274,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.04,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-866165",
+            "name": "Lion Lauberbach",
+            "number": 29,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 348,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.16,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-939593",
+            "name": "Thórir Helgason",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 399,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.27
+            }
+          },
+          {
+            "id": "fotmob-951765",
+            "name": "Armel Bella-Kotchap",
+            "number": 17,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 390,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.36,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1024432",
+            "name": "Andrea Adorante",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1352744",
+            "name": "Joël Schingtienne",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 565,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.59,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-1379468",
+            "name": "Albion Rrahmani",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 2,
+              "minutes": 243,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.05,
+              "rating": 6.24
+            }
+          },
+          {
+            "id": "fotmob-1388039",
+            "name": "Richie Sagrado",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 384,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.58,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1460862",
+            "name": "Lamine Fanne",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 51,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0,
+              "rating": 5.93
+            }
+          },
+          {
+            "id": "fotmob-1529483",
+            "name": "Kornel Lisman",
+            "number": 56,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 16,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.92
+            }
+          },
+          {
+            "id": "fotmob-1592168",
+            "name": "Matteo Dagasso",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 158,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.42
+            }
+          },
+          {
+            "id": "fotmob-1665438",
+            "name": "Toni Fernández",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 58,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.03
+            }
+          },
+          {
+            "id": "fotmob-1842921",
+            "name": "Ale Gomes",
+            "number": 95,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 72,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.68
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Serie A - Italy",
+          "home": "Venezia",
+          "away": "Bologna",
+          "homeGoals": 0,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Sassuolo",
+        "teamId": "fotmob-7943",
+        "formation": "4-3-3",
+        "coach": "Roberto D'Aversa",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-115067",
+            "name": "Nemanja Matić",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 976,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.13,
+              "rating": 7.19
+            }
+          },
+          {
+            "id": "fotmob-364520",
+            "name": "Domenico Berardi",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 835,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.2,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-557799",
+            "name": "Duje Ćaleta-Car",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 630,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 6.4
+            }
+          },
+          {
+            "id": "fotmob-760752",
+            "name": "Arijanet Murić",
+            "number": 49,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 990,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.19
+            }
+          },
+          {
+            "id": "fotmob-860592",
+            "name": "Sebastian Walukiewicz",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 5,
+              "starts": 4,
+              "minutes": 355,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 6.02
+            }
+          },
+          {
+            "id": "fotmob-921921",
+            "name": "Kristian Thorstvedt",
+            "number": 42,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 679,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.24,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-935769",
+            "name": "Armand Laurienté",
+            "number": 45,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1193,
+              "goals": 2,
+              "assists": 1,
+              "xg": 3.41,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-937412",
+            "name": "Jay Idzes",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 7,
+              "starts": 7,
+              "minutes": 621,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-982617",
+            "name": "Kieron Bowie",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 7,
+              "minutes": 805,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.78,
+              "rating": 6.42
+            }
+          },
+          {
+            "id": "fotmob-1130330",
+            "name": "Josh Doig",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 1014,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.57,
+              "rating": 6.5
+            }
+          },
+          {
+            "id": "fotmob-1396375",
+            "name": "Ibrahim Sulemana",
+            "number": 55,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 6,
+              "starts": 3,
+              "minutes": 325,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.37
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-720649",
+            "name": "Nicholas Pierini",
+            "number": 77,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-727654",
+            "name": "Giacomo Satalino",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-869054",
+            "name": "Stefano Turati",
+            "number": 80,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 4,
+              "minutes": 360,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1030212",
+            "name": "Sebastiano Esposito",
+            "number": 94,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 8,
+              "minutes": 590,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.89,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1041522",
+            "name": "Fali Candé",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 3,
+              "minutes": 253,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 5.66
+            }
+          },
+          {
+            "id": "fotmob-1055183",
+            "name": "Andrea Ghion",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 1,
+              "minutes": 144,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-1079501",
+            "name": "Cas Odenthal",
+            "number": 26,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 514,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.96,
+              "rating": 6.47
+            }
+          },
+          {
+            "id": "fotmob-1082597",
+            "name": "Ignace Van Der Brempt",
+            "number": 20,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 4,
+              "minutes": 418,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.01,
+              "rating": 6.25
+            }
+          },
+          {
+            "id": "fotmob-1167529",
+            "name": "Rafael Obrador",
+            "number": 33,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 301,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-1308909",
+            "name": "Cristian Volpato",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 354,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.38,
+              "rating": 7.36
+            }
+          },
+          {
+            "id": "fotmob-1316088",
+            "name": "Benja Domínguez",
+            "number": 25,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 2,
+              "minutes": 272,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.79,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-1329405",
+            "name": "Edoardo Pieragnolo",
+            "number": 70,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1369279",
+            "name": "Luca Lipani",
+            "number": 35,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 397,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.4,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-1641041",
+            "name": "Darryl Bakola",
+            "number": 50,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 777,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.65,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-1735847",
+            "name": "Simone Cinquegrano",
+            "number": 46,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 792,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.08,
+              "rating": 6.5
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1735847",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Simone Cinquegrano",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 0,
+            "assists": 2,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1641041",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Darryl Bakola",
+            "position": "Midfielder",
+            "starts": 8,
+            "goals": 0,
+            "assists": 3,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1030212",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Sebastiano Esposito",
+            "position": "Forward",
+            "starts": 8,
+            "goals": 2,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Serie A - Italy",
+          "home": "Sassuolo",
+          "away": "Napoli",
+          "homeGoals": 0,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Duel de relégables : Venezia (20e, 7 pts) reçoit Sassuolo (18e, 9 pts). Venezia a 2 buts marqués en 5 matchs récents (N, D, V, D, D) et son nouvel entraîneur Nicola n'a que 2 victoires en 7 matchs. Sassuolo, sans victoire depuis 10 matchs, a encaissé 2,6 buts par match sur ses 10 derniers, mais il revient d'un 0-0 contre Napoli sous D'Aversa. Les compositions sont celles du dernier match aligné (onze probable) : Venezia en 3-5-2 sans absent annoncé, Sassuolo en 4-3-3 avec Cinquegrano, Bakola et Esposito sur le banc.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Deux équipes de bas de tableau, Venezia dernier.",
+          "evidence": "Venezia 20e, 7 pts, diff -17 ; Sassuolo 18e, 9 pts, diff -15."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Les deux sont en difficulté, avec un nul récent chacun.",
+          "evidence": "Venezia : N D V D D ; Sassuolo : N D D D D."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Venezia tire peu et en concède plus ; Sassuolo est très friable à l'extérieur.",
+          "evidence": "Venezia 13,5 tirs / 16,2 concédés sur 10 matchs ; Sassuolo à l'extérieur 11,8 / 19,5 tirs, 3,5 / 7,5 corners."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Pas d'edge chiffré, mise PASS.",
+          "evidence": "Venezia gagne 44 % ; trop peu de bookmakers."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : Venezia est légèrement favori à domicile face à un Sassuolo très faible à l'extérieur. Mais la forme de Venezia (0,6 but par match) incite à la prudence sur le résultat.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Venezia reconduirait Stanković, Adams (4+1) et Yeboah (2 buts), sans absent annoncé. Sassuolo aligne Berardi et Laurienté en attaque, mais Cinquegrano, Bakola (0+3) et Esposito (2+1), habituels titulaires, étaient remplaçants lors du dernier match. Cela peut peser sur la création offensive de Sassuolo et soutient les lignes basses sur ses tirs cadrés.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Venezia gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "44 % : Venezia joue à domicile et Sassuolo n'a pas gagné à l'extérieur (0 sur 6), mais Venezia ne marque que 0,6 but par match.",
+          "reasoning": "L'avantage du terrain et la faiblesse de Sassuolo à l'extérieur (2,6 buts encaissés) soutiennent le choix. L'attaque de Venezia, muette depuis 2 matchs, et le nul de Sassuolo contre Napoli imposent de la prudence.",
+          "probability": 44
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 9,69 corners au total (5,5 pour Venezia, 4,19 pour Sassuolo), bien au-dessus de 6,5.",
+          "reasoning": "Sassuolo concède 7,5 corners à l'extérieur et Venezia 6 par match, ce qui rend cette ligne basse confortable. La moyenne de la Serie A est de 9,8 corners.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Venezia",
+          "pick": "Venezia — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : Venezia produit 3,8 corners par match (3 à domicile) et le moteur en attend 5,5.",
+          "reasoning": "Même face à une défense qui en concède 7,5 à l'extérieur, atteindre 8 corners paraît exigeant pour une équipe à 3 par match chez elle.",
+          "probability": 78
+        },
+        {
+          "market": "Corners — Sassuolo",
+          "pick": "Sassuolo — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Sassuolo fait 3,3 corners par match (3,5 à l'extérieur) et le moteur en attend 4,19.",
+          "reasoning": "Venezia en concède 6 par match, mais la production de Sassuolo reste très éloignée de 7.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 35.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 29,48 tirs (16,83 + 12,65), sous 35,5.",
+          "reasoning": "Les deux équipes tirent peu : 13,5 pour Venezia et 12,1 pour Sassuolo. Seul un match très ouvert dépasserait le seuil.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Venezia",
+          "pick": "Venezia — Plus de 11.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : Venezia tire 13,5 fois par match (12,8 à domicile) et Sassuolo en concède 19,5 à l'extérieur ; le moteur en attend 16,83.",
+          "reasoning": "La marge est nette face à une défense qui concède beaucoup de tirs à l'extérieur. Venezia a peu de réussite, mais le volume suffit.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Sassuolo",
+          "pick": "Sassuolo — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Sassuolo tire 12,1 fois par match (11,8 à l'extérieur) et le moteur en attend 12,65.",
+          "reasoning": "Venezia concède 16,2 tirs par match, donc 9 tirs sont atteignables même sous pression, malgré des remplaçants offensifs sur le banc.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 13.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 10,41 tirs cadrés (6 + 4,41), sous 13,5.",
+          "reasoning": "Venezia cadre 3,7 fois par match et Sassuolo 3,3. Il faudrait un match très ouvert pour atteindre 14.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs cadrés — Venezia",
+          "pick": "Venezia — Moins de 8.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : Venezia cadre 3,7 fois par match (4,3 à domicile) et le moteur en attend 6.",
+          "reasoning": "Même contre une défense qui en concède 7,8 à l'extérieur, 9 tirs cadrés dépasseraient largement son niveau habituel.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Sassuolo",
+          "pick": "Sassuolo — Moins de 6.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "83 % : Sassuolo cadre 3,3 fois par match et le moteur en attend 4,41, loin de 7.",
+          "reasoning": "La production est faible, mais Venezia concède 6,2 tirs cadrés par match. Les erreurs passées du moteur sur les tirs cadrés de Sassuolo incitent à rester prudent.",
+          "probability": 83
+        }
+      ],
+      "caveats": "Composition issue du magasin (dernier onze aligné), pas officielle. Les deux entraîneurs sont récents (Nicola depuis le 17/10, D'Aversa depuis le 22/11) : l'échantillon sous leur direction est très court. Les marchés de buts ne sont pas commentés, conformément à la consigne."
+    },
+    "updatedAt": "2026-12-05T18:15:08.024Z",
+    "createdAt": "2026-12-05T18:15:08.024Z"
+  }
+]
