@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1040,
+    "minutesObservees": 1410,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 104,
-    "toursReussis": 104
+    "tours": 141,
+    "toursReussis": 141
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 8,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -127,6 +127,36 @@
             "resume": "27 résultats écrits (20 contrôlés par ESPN, 7 non contrôlés), 3 en attente de contrôle, 0 déjà connu ; 40 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-06T19:07:01.051Z",
+        "raison": "périodique",
+        "debut": "2026-12-06T19:07:01.051Z",
+        "fin": "2026-12-06T19:14:27.499Z",
+        "dureeS": 446,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "41 résultats écrits (29 contrôlés par ESPN, 12 non contrôlés), 3 en attente de contrôle, 0 déjà connu ; 46 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-06T22:14:27.670Z",
+        "raison": "périodique",
+        "debut": "2026-12-06T22:14:27.670Z",
+        "fin": "2026-12-06T22:21:35.800Z",
+        "dureeS": 428,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "23 résultats écrits (18 contrôlés par ESPN, 5 non contrôlés), 3 en attente de contrôle, 0 déjà connu ; 24 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -137,11 +167,13 @@
       "sauvegarde",
       "controle365",
       "controle365",
+      "controle365",
+      "controle365",
       "controle365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-06T16:06:57.268Z",
+    "releves": "2026-12-06T22:21:32.261Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -169,14 +201,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 10,
-    "ok": 10,
+    "appels": 32,
+    "ok": 32,
     "echecs": 0,
-    "tokens": 144182
+    "tokens": 535424
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1040
+    "minutesSuspendu": 1410
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1203,6 +1235,682 @@
       "classe": "connue",
       "cause": "classement-officiel",
       "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|resultats365|19:14:27",
+      "le": "2026-12-06T19:14:27.499Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 41 résultats écrits (29 contrôlés par ESPN, 12 non contrôlés), 3 en attente de contrôle, 0 déjà connu ; 46 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-06T19:07:01.051Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|alerte-changee|controle365|19:23:41",
+      "le": "2026-12-06T19:23:41.043Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":19,\"count\":29,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":18,\"count\":28,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-asteras-tripolis-kifisia-fc|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-asteras-tripolis-kifisia-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Asteras Tripolis – Kifisia FC du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Super League - Greece"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-athletic-club-real-madrid|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-athletic-club-real-madrid",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Athletic Club – Real Madrid du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-avellino-sudtirol|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-avellino-sudtirol",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Avellino – Südtirol du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-botosani-universitatea-cluj|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-botosani-universitatea-cluj",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Botoșani – Universitatea Cluj du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-br-ndby-if-ob|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-br-ndby-if-ob",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Brøndby IF – OB du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Denmark Superliga"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-castellon-almeria|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-castellon-almeria",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Castellón – Almería du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-cremonese-catanzaro|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-cremonese-catanzaro",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cremonese – Catanzaro du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-crewe-alexandra-plymouth-argyle|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-crewe-alexandra-plymouth-argyle",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Crewe Alexandra – Plymouth Argyle du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "FA Cup - England"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-dac-1904-dunajska-streda-skalica|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-dac-1904-dunajska-streda-skalica",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : DAC 1904 Dunajska Streda – Skalica du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Nike Liga - Slovakia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-elversberg-vfb-stuttgart|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-elversberg-vfb-stuttgart",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Elversberg – VfB Stuttgart du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-estrela-da-amadora-gil-vicente|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-estrela-da-amadora-gil-vicente",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Estrela da Amadora – Gil Vicente du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-everton-fulham|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-everton-fulham",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Everton – Fulham du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-fc-kosice-zeleziarne-podbrezova|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-fc-kosice-zeleziarne-podbrezova",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Košice – Zeleziarne Podbrezová du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Nike Liga - Slovakia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-fc-krasnodar-rubin-kazan|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-fc-krasnodar-rubin-kazan",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Krasnodar – Rubin Kazan du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Premier League - Russia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-hellas-verona-palermo|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-hellas-verona-palermo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hellas Verona – Palermo du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-juventus-udinese|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-juventus-udinese",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Juventus – Udinese du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-kfum-fredrikstad|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-kfum-fredrikstad",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : KFUM – Fredrikstad du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Eliteserien - Norway"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-kristiansund-lillestr-m|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-kristiansund-lillestr-m",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kristiansund – Lillestrøm du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Eliteserien - Norway"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-lausanne-sion|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-lausanne-sion",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lausanne – Sion du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Swiss Superleague"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-lazio-atalanta|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-lazio-atalanta",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lazio – Atalanta du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-macva-sabac-fk-radnik-surdulica|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-macva-sabac-fk-radnik-surdulica",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Mačva Šabac – FK Radnik Surdulica du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Super Liga - Serbia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-mladost-lucani-fk-zemun|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-mladost-lucani-fk-zemun",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Mladost Lučani – FK Zemun du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Super Liga - Serbia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10014|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10014",
+      "texte": "Constat nouveau (classement-officiel) : Sturm Graz · classement officiel — Sturm Graz : 15 matchs au magasin pour 14 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Austrian Football Bundesliga"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10011|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10011",
+      "texte": "Constat nouveau (classement-officiel) : Austria Wien · classement officiel — Austria Wien : 15 matchs au magasin pour 14 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Austrian Football Bundesliga"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-9789|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-9789",
+      "texte": "Constat nouveau (classement-officiel) : Borussia Dortmund · classement officiel — Borussia Dortmund : 12 matchs au magasin pour 11 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|resultats365|22:21:35",
+      "le": "2026-12-06T22:21:35.800Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 23 résultats écrits (18 contrôlés par ESPN, 5 non contrôlés), 3 en attente de contrôle, 0 déjà connu ; 24 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-06T22:14:27.670Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|alerte-changee|controle365|22:23:41",
+      "le": "2026-12-06T22:23:41.284Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":20,\"count\":30,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":19,\"count\":29,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-ac-horsens-fc-k-benhavn|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-ac-horsens-fc-k-benhavn",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : AC Horsens – FC København du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "Denmark Superliga"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-ad-ceuta-fc-albacete|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-ad-ceuta-fc-albacete",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : AD Ceuta FC – Albacete du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-always-ready-gv-san-jose|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-always-ready-gv-san-jose",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Always Ready – GV San José du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-banik-ostrava-hradec-kralove|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-banik-ostrava-hradec-kralove",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Baník Ostrava – Hradec Králové du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "First League - Czechia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-beitar-jerusalem-hapoel-beer-sheva|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-beitar-jerusalem-hapoel-beer-sheva",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Beitar Jerusalem – Hapoel Beer Sheva du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-bolivar-aurora|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-bolivar-aurora",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bolívar – Aurora du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-charlotte-fc-fc-cincinnati|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-charlotte-fc-fc-cincinnati",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Charlotte FC – FC Cincinnati du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "MLS"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-deportivo-cuenca-delfin|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-deportivo-cuenca-delfin",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Deportivo Cuenca – Delfín du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "Serie A - Ecuador"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-dinamo-zagreb-osijek|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-dinamo-zagreb-osijek",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Dinamo Zagreb – Osijek du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "HNL - Croatia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-estoril-vitoria-de-guimaraes|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-estoril-vitoria-de-guimaraes",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Estoril – Vitória de Guimarães du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-getafe-valencia|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-getafe-valencia",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Getafe – Valencia du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -1314,12 +2022,14 @@
       "2026-12-06T06:56:59.272Z",
       "2026-12-06T09:59:51.519Z",
       "2026-12-06T13:01:28.900Z",
-      "2026-12-06T16:03:42.145Z"
+      "2026-12-06T16:03:42.145Z",
+      "2026-12-06T19:07:01.051Z",
+      "2026-12-06T22:14:27.670Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "controle365": "{\"autres\":18,\"count\":28,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+      "controle365": "{\"autres\":20,\"count\":30,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
       "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,2 Go libres ; la sauvegarde devient impossible sous 9 Go.\"}]}"
     },
     "controles": {
@@ -1641,7 +2351,43 @@
       "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10017",
       "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-1583",
       "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-9982",
-      "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-1954"
+      "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-1954",
+      "rencontres-sans-identifiant:2026-12-06-asteras-tripolis-kifisia-fc",
+      "rencontres-sans-identifiant:2026-12-06-athletic-club-real-madrid",
+      "rencontres-sans-identifiant:2026-12-06-avellino-sudtirol",
+      "rencontres-sans-identifiant:2026-12-06-botosani-universitatea-cluj",
+      "rencontres-sans-identifiant:2026-12-06-br-ndby-if-ob",
+      "rencontres-sans-identifiant:2026-12-06-castellon-almeria",
+      "rencontres-sans-identifiant:2026-12-06-cremonese-catanzaro",
+      "rencontres-sans-identifiant:2026-12-06-crewe-alexandra-plymouth-argyle",
+      "rencontres-sans-identifiant:2026-12-06-dac-1904-dunajska-streda-skalica",
+      "rencontres-sans-identifiant:2026-12-06-elversberg-vfb-stuttgart",
+      "rencontres-sans-identifiant:2026-12-06-estrela-da-amadora-gil-vicente",
+      "rencontres-sans-identifiant:2026-12-06-everton-fulham",
+      "rencontres-sans-identifiant:2026-12-06-fc-kosice-zeleziarne-podbrezova",
+      "rencontres-sans-identifiant:2026-12-06-fc-krasnodar-rubin-kazan",
+      "rencontres-sans-identifiant:2026-12-06-hellas-verona-palermo",
+      "rencontres-sans-identifiant:2026-12-06-juventus-udinese",
+      "rencontres-sans-identifiant:2026-12-06-kfum-fredrikstad",
+      "rencontres-sans-identifiant:2026-12-06-kristiansund-lillestr-m",
+      "rencontres-sans-identifiant:2026-12-06-lausanne-sion",
+      "rencontres-sans-identifiant:2026-12-06-lazio-atalanta",
+      "rencontres-sans-identifiant:2026-12-06-macva-sabac-fk-radnik-surdulica",
+      "rencontres-sans-identifiant:2026-12-06-mladost-lucani-fk-zemun",
+      "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10014",
+      "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10011",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-9789",
+      "rencontres-sans-identifiant:2026-12-06-ac-horsens-fc-k-benhavn",
+      "rencontres-sans-identifiant:2026-12-06-ad-ceuta-fc-albacete",
+      "rencontres-sans-identifiant:2026-12-06-always-ready-gv-san-jose",
+      "rencontres-sans-identifiant:2026-12-06-banik-ostrava-hradec-kralove",
+      "rencontres-sans-identifiant:2026-12-06-beitar-jerusalem-hapoel-beer-sheva",
+      "rencontres-sans-identifiant:2026-12-06-bolivar-aurora",
+      "rencontres-sans-identifiant:2026-12-06-charlotte-fc-fc-cincinnati",
+      "rencontres-sans-identifiant:2026-12-06-deportivo-cuenca-delfin",
+      "rencontres-sans-identifiant:2026-12-06-dinamo-zagreb-osijek",
+      "rencontres-sans-identifiant:2026-12-06-estoril-vitoria-de-guimaraes",
+      "rencontres-sans-identifiant:2026-12-06-getafe-valencia"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-06T00:48:26.695Z",
