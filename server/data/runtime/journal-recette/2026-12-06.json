@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 130,
+    "minutesObservees": 490,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 13,
-    "toursReussis": 13
+    "tours": 49,
+    "toursReussis": 49
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 3,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 3,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -52,6 +52,36 @@
             "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 13), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 19), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-06T03:55:10.083Z",
+        "raison": "périodique",
+        "debut": "2026-12-06T03:55:10.083Z",
+        "fin": "2026-12-06T03:56:59.083Z",
+        "dureeS": 109,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-06T06:56:59.272Z",
+        "raison": "périodique",
+        "debut": "2026-12-06T06:56:59.272Z",
+        "fin": "2026-12-06T06:59:51.201Z",
+        "dureeS": 172,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -60,11 +90,12 @@
     "levees": [],
     "changees": [
       "sauvegarde",
+      "controle365",
       "controle365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-06T00:55:06.889Z",
+    "releves": "2026-12-06T06:59:47.749Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -92,14 +123,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 7,
-    "ok": 7,
+    "appels": 8,
+    "ok": 8,
     "echecs": 0,
-    "tokens": 99328
+    "tokens": 109038
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 130
+    "minutesSuspendu": 490
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -402,6 +433,122 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|resultats365|03:56:59",
+      "le": "2026-12-06T03:56:59.083Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-06T03:55:10.083Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|alerte-changee|controle365|04:03:39",
+      "le": "2026-12-06T04:03:39.906Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":17,\"count\":27,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":2,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":15,\"count\":25,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":1,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-bucaramanga-millonarios|03:56:54",
+      "le": "2026-12-06T03:56:54.944Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-bucaramanga-millonarios",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bucaramanga – Millonarios du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T03:56:54.944Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-deportivo-cali-america-de-cali|03:56:54",
+      "le": "2026-12-06T03:56:54.944Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-deportivo-cali-america-de-cali",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Deportivo Cali – América de Cali du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T03:56:54.944Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-new-england-revolution-columbus-crew|03:56:54",
+      "le": "2026-12-06T03:56:54.944Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-new-england-revolution-columbus-crew",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : New England Revolution – Columbus Crew du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T03:56:54.944Z",
+        "league": "MLS"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|resultats365|06:59:51",
+      "le": "2026-12-06T06:59:51.201Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-06T06:56:59.272Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-cruz-azul-toluca|06:59:47",
+      "le": "2026-12-06T06:59:47.749Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-cruz-azul-toluca",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cruz Azul – Toluca du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T06:59:47.749Z",
+        "league": "Liga MX"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -508,12 +655,14 @@
       "2026-12-05T15:10:07.235Z",
       "2026-12-05T18:13:00.093Z",
       "2026-12-05T21:20:42.855Z",
-      "2026-12-06T00:26:58.262Z"
+      "2026-12-06T00:26:58.262Z",
+      "2026-12-06T03:55:10.083Z",
+      "2026-12-06T06:56:59.272Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "controle365": "{\"autres\":15,\"count\":25,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":1,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
+      "controle365": "{\"autres\":17,\"count\":27,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":2,\"trou-prolongation\":9},\"paris\":[]}",
       "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,2 Go libres ; la sauvegarde devient impossible sous 9 Go.\"}]}"
     },
     "controles": {
@@ -799,7 +948,11 @@
       "rencontres-sans-identifiant:2026-12-05-brentford-manchester-city",
       "rencontres-sans-identifiant:2026-12-05-cdt-real-oruro-real-tomayapo",
       "rencontres-sans-identifiant:2026-12-05-deportes-limache-deportes-concepcion",
-      "rencontres-sans-identifiant:2026-12-05-deportivo-tachira-carabobo-fc"
+      "rencontres-sans-identifiant:2026-12-05-deportivo-tachira-carabobo-fc",
+      "rencontres-sans-identifiant:2026-12-06-bucaramanga-millonarios",
+      "rencontres-sans-identifiant:2026-12-06-deportivo-cali-america-de-cali",
+      "rencontres-sans-identifiant:2026-12-06-new-england-revolution-columbus-crew",
+      "rencontres-sans-identifiant:2026-12-06-cruz-azul-toluca"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-06T00:48:26.695Z",
