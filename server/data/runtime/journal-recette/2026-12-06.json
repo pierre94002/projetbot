@@ -4,41 +4,74 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 120,
+    "minutesObservees": 130,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 12,
-    "toursReussis": 12
+    "tours": 13,
+    "toursReussis": 13
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 0,
+    "total": 1,
     "ok": 0,
-    "partielles": 0,
+    "partielles": 1,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
-    "liste": []
+    "liste": [
+      {
+        "id": "2026-12-06T00:26:58.262Z",
+        "raison": "périodique",
+        "debut": "2026-12-06T00:26:58.262Z",
+        "fin": "2026-12-06T00:55:09.863Z",
+        "dureeS": 1692,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "27 résultats écrits (24 contrôlés par ESPN, 3 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 29 feuilles lues. lointain : J+4 à J+45 lus ; complétude faite (20 appel(s))."
+          },
+          {
+            "cle": "controle",
+            "statut": "warn",
+            "resume": "Depuis le 2026-11-06 : 1 218 rencontres contrôlées, 5 anomalies (fichiers : 1, buteurs : 4). Rien n'est corrigé automatiquement."
+          },
+          {
+            "cle": "sauvegarde",
+            "statut": "warn",
+            "resume": "Base de 3,20 Go copiée et compressée à 0,56 Go en 5 min 16 s (cotemaster-2026-12-06.db.gz, données de l'appli 30,6 Mo) ; gardées : 7 quotidiennes, 4 hebdomadaires, 4 mensuelles (12 copies en tout) ; restauration d'essai pas due cette nuit ; hors disque : pas due cette nuit ; 10,25 Go libres sur le d"
+          },
+          {
+            "cle": "simulationSaisons",
+            "statut": "warn",
+            "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 13), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 19), Wolverhampton Wander ; League 1 : table et mag"
+          }
+        ]
+      }
+    ]
   },
   "alertes": {
     "posees": [],
     "levees": [],
-    "changees": []
+    "changees": [
+      "sauvegarde",
+      "controle365"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-05T21:26:54.135Z",
-    "pire": "rouge",
-    "rouges": [
-      "mauvaise-competition"
-    ],
+    "releves": "2026-12-06T00:55:06.889Z",
+    "pire": "orange",
+    "rouges": [],
     "oranges": [
       "buteurs-score",
       "score-calendrier",
       "club-deux-fois",
+      "mauvaise-competition",
       "rencontres-sans-identifiant",
       "classement-officiel",
       "zeros-non-releves",
@@ -66,7 +99,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 120
+    "minutesSuspendu": 130
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -85,6 +118,288 @@
         "octets": 599585122
       },
       "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|resultats365|00:55:09",
+      "le": "2026-12-06T00:55:09.863Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 27 résultats écrits (24 contrôlés par ESPN, 3 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 29 feuilles lues. lointain : J+4 à J+45 lus ; complétude faite (20 appel(s)).",
+      "details": {
+        "passe": "2026-12-06T00:26:58.262Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|controle|00:55:09",
+      "le": "2026-12-06T00:55:09.863Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controle",
+      "texte": "controle : Depuis le 2026-11-06 : 1 218 rencontres contrôlées, 5 anomalies (fichiers : 1, buteurs : 4). Rien n'est corrigé automatiquement.",
+      "details": {
+        "passe": "2026-12-06T00:26:58.262Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|sauvegarde|00:55:09",
+      "le": "2026-12-06T00:55:09.863Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "sauvegarde",
+      "texte": "sauvegarde : Base de 3,20 Go copiée et compressée à 0,56 Go en 5 min 16 s (cotemaster-2026-12-06.db.gz, données de l'appli 30,6 Mo) ; gardées : 7 quotidiennes, 4 hebdomadaires, 4 mensuelles (12 copies en tout) ; restauration d'essai pas due cette nuit ; hors disque : pas due cette nuit ; 10,25 Go libres sur le d",
+      "details": {
+        "passe": "2026-12-06T00:26:58.262Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|simulationSaisons|00:55:09",
+      "le": "2026-12-06T00:55:09.863Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "simulationSaisons",
+      "texte": "simulationSaisons : Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 13), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 19), Wolverhampton Wander ; League 1 : table et mag",
+      "details": {
+        "passe": "2026-12-06T00:26:58.262Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "calendriers-incomplets",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|alerte-changee|sauvegarde|01:03:39",
+      "le": "2026-12-06T01:03:39.716Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "sauvegarde",
+      "texte": "Alerte « sauvegarde » : son contenu a changé.",
+      "details": {
+        "signature": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,2 Go libres ; la sauvegarde devient impossible sous 9 Go.\"}]}",
+        "avant": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,5 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|alerte-changee|controle365|01:03:39",
+      "le": "2026-12-06T01:03:39.716Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":15,\"count\":25,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":1,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":13,\"count\":23,\"parSorte\":{\"absente-avant-365\":1,\"absente-chez-365\":6,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|controle-couleur|mauvaise-competition|01:03:39",
+      "le": "2026-12-06T01:03:39.716Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "mauvaise-competition",
+      "texte": "Contrôle « Rencontre mal rangée » : rouge → orange.",
+      "details": {
+        "de": "rouge",
+        "vers": "orange",
+        "constat": "2 constats, dont : Varbergs BoIS FC · classement officiel — Varbergs BoIS FC a 1 rencontre comptée au classement calculé mais n'est pas au classement officiel : rencontres rangées dans la mauvaise compétition, ou club mal identifié."
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-2-de-mayo-nacional|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-2-de-mayo-nacional",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : 2 de Mayo – Nacional du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "División Profesional - Paraguay"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-aucas-universidad-catolica|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-aucas-universidad-catolica",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Aucas – Universidad Católica du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Serie A - Ecuador"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-az-alkmaar-psv-eindhoven|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-az-alkmaar-psv-eindhoven",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : AZ Alkmaar – PSV Eindhoven du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Dutch Eredivisie"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-barcelona-celta-vigo|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-barcelona-celta-vigo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Barcelona – Celta Vigo du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-beerschot-genk|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-beerschot-genk",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Beerschot – Genk du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Coupe de Belgique"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-braga-arouca|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-braga-arouca",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Braga – Arouca du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-brentford-manchester-city|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-brentford-manchester-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Brentford – Manchester City du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-cdt-real-oruro-real-tomayapo|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-cdt-real-oruro-real-tomayapo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : CDT Real Oruro – Real Tomayapo du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-deportes-limache-deportes-concepcion|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-deportes-limache-deportes-concepcion",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Deportes Limache – Deportes Concepción du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Primera División - Chile"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-05-deportivo-tachira-carabobo-fc|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-05-deportivo-tachira-carabobo-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Deportivo Táchira – Carabobo FC du 05/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "Primera División - Venezuela"
+      },
+      "classe": "a-expliquer",
       "cause": null,
       "rodage": true
     }
@@ -192,13 +507,14 @@
       "2026-12-05T12:07:38.012Z",
       "2026-12-05T15:10:07.235Z",
       "2026-12-05T18:13:00.093Z",
-      "2026-12-05T21:20:42.855Z"
+      "2026-12-05T21:20:42.855Z",
+      "2026-12-06T00:26:58.262Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "controle365": "{\"autres\":13,\"count\":23,\"parSorte\":{\"absente-avant-365\":1,\"absente-chez-365\":6,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,5 Go libres ; la sauvegarde devient impossible sous 8,9 Go.\"}]}"
+      "controle365": "{\"autres\":15,\"count\":25,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":1,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":1,\"trou-prolongation\":9},\"paris\":[]}",
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,2 Go libres ; la sauvegarde devient impossible sous 9 Go.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -211,7 +527,7 @@
       "doublon-sens-inverse": "vert",
       "doublon-meme-identifiant": "vert",
       "club-deux-fois": "orange",
-      "mauvaise-competition": "rouge",
+      "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
       "rencontres-sans-identifiant": "orange",
       "chiffres-equipe": "vert",
@@ -473,7 +789,17 @@
       "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-10015",
       "classement-officiel:doublon:classement-en-trop:Austrian Football Bundesliga|2026|fotmob-9977",
       "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-8697",
-      "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-9810"
+      "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-9810",
+      "rencontres-sans-identifiant:2026-12-05-2-de-mayo-nacional",
+      "rencontres-sans-identifiant:2026-12-05-aucas-universidad-catolica",
+      "rencontres-sans-identifiant:2026-12-05-az-alkmaar-psv-eindhoven",
+      "rencontres-sans-identifiant:2026-12-05-barcelona-celta-vigo",
+      "rencontres-sans-identifiant:2026-12-05-beerschot-genk",
+      "rencontres-sans-identifiant:2026-12-05-braga-arouca",
+      "rencontres-sans-identifiant:2026-12-05-brentford-manchester-city",
+      "rencontres-sans-identifiant:2026-12-05-cdt-real-oruro-real-tomayapo",
+      "rencontres-sans-identifiant:2026-12-05-deportes-limache-deportes-concepcion",
+      "rencontres-sans-identifiant:2026-12-05-deportivo-tachira-carabobo-fc"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-06T00:48:26.695Z",
@@ -533,7 +859,8 @@
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ],
       "controle-du-jour": [
         "2026-11-16",
