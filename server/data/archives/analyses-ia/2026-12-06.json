@@ -1503,8 +1503,240 @@
       ],
       "caveats": "Compositions issues du magasin (dernier match aligné), pas officielles. Aucun marché de buts n'est commenté, conformément à la consigne. L'échantillon à l'extérieur de Torino est réduit (4 matchs). Le dossier de Torino date du 28/11."
     },
-    "updatedAt": "2026-12-04T13:24:13.438Z",
-    "createdAt": "2026-12-04T13:24:13.438Z"
+    "updatedAt": "2026-12-06T16:05:23.645Z",
+    "createdAt": "2026-12-04T13:24:13.438Z",
+    "postMatchReview": {
+      "summary": "Le nul 2-2 contredit le pick du moteur (Genoa gagne, 43 %), mais mon avis d'avant-match était nuancé, de faible confiance. Les marchés de corners, tirs et tirs cadrés ne sont pas vérifiables : FotMob n'a publié ni statistiques ni déroulé.",
+      "whatWasRight": "J'avais jugé le 1N2 incertain (avis nuancé, confiance faible) et noté l'écart serré au classement. Un nul 2-2 entre deux équipes proches du milieu de tableau va dans ce sens. Le xG du moteur était assez équilibré (0,80 contre 1,18), cohérent avec un match ouvert.",
+      "whatWasMissed": "J'ai peut-être trop pesé l'avantage du Genoa à domicile et la mauvaise série de Torino. Torino a marqué deux fois à l'extérieur et pris un point. Sans déroulé, je ne sais pas comment les buts sont tombés. Je n'ai aucune preuve pour juger mes avis sur les corners, les tirs et les tirs cadrés.",
+      "outcomeVsEngine": "Le résultat contredit le pick du moteur (victoire du Genoa), puisque le match est nul. Le moteur ne voyait pas d'edge et la mise était PASS. Pour les marchés de corners, tirs et tirs cadrés, on ne peut rien conclure.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Genoa gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Le 2-2 final rend le pick Genoa faux. Les minutes des buts sont inconnues. Deux buts de Torino à l'extérieur montrent que son attaque n'était pas aussi faible que sa série sans victoire le suggérait.",
+          "lesson": "Entre deux équipes proches au classement, ne pas trop peser la forme récente de l'une. Garder un avis nuancé, qui a bien tenu ici. Le nul reste fréquent dans ce profil de match."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Genoa & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Genoa",
+          "marketId": "teamGoals",
+          "pick": "Genoa — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Torino",
+          "marketId": "teamGoals",
+          "pick": "Torino — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, donc l'issue est indéterminée. Le 2-2 ne dit rien sur les corners.",
+          "lesson": "Rien à tirer de ce match. Ne pas conclure sans donnée, et garder la moyenne du championnat (9,8) comme repère."
+        },
+        {
+          "market": "Corners — Genoa",
+          "marketId": "teamCorners",
+          "pick": "Genoa — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de corners relevés, issue indéterminée.",
+          "lesson": "Aucune leçon fiable. La marge sur 7,5 reste à vérifier avec des matchs où la donnée existe."
+        },
+        {
+          "market": "Corners — Torino",
+          "marketId": "teamCorners",
+          "pick": "Torino — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de corners relevés, issue indéterminée.",
+          "lesson": "Aucune leçon fiable. Sa moyenne à l'extérieur (5) proche du seuil de 5,5 reste un point de vigilance."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé, issue indéterminée. Deux équipes qui marquent deux buts chacune suggèrent un match ouvert, mais ce n'est pas une preuve.",
+          "lesson": "Pas de verdict possible. Attendre des données de tirs avant de juger ma confiance forte."
+        },
+        {
+          "market": "Tirs — Genoa",
+          "marketId": "teamShots",
+          "pick": "Genoa — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé, issue indéterminée.",
+          "lesson": "Aucune leçon fiable sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs — Torino",
+          "marketId": "teamShots",
+          "pick": "Torino — Moins de 15.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé, issue indéterminée. Les deux buts de Torino ne donnent pas son nombre de tirs.",
+          "lesson": "Aucune leçon fiable. Un Torino qui marque deux fois peut avoir plus d'occasions que sa moyenne."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré relevé, issue indéterminée. Quatre buts au total vont plutôt dans le sens d'un nombre de tirs cadrés élevé, sans preuve.",
+          "lesson": "Pas de verdict possible. Ce marché reste plus variable que celui des tirs."
+        },
+        {
+          "market": "Tirs cadrés — Genoa",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Genoa — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré relevé, issue indéterminée. Deux buts marqués donnent au moins deux tirs cadrés, loin du seuil de 2,5 pour conclure.",
+          "lesson": "Aucune leçon fiable sans statistiques."
+        },
+        {
+          "market": "Tirs cadrés — Torino",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Torino — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré relevé, issue indéterminée. Deux buts marqués montrent une efficacité supérieure à sa moyenne à l'extérieur (2,8).",
+          "lesson": "Aucune leçon fiable. Prudence sur l'idée que Torino cadre peu à l'extérieur."
+        }
+      ],
+      "caveats": "Un seul match. Aucun déroulé, aucune statistique, donc aucun marché de corners, tirs ou tirs cadrés n'est évaluable. Seul le score final (2-2) est connu.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7396,
+        "cache_read_input_tokens": 5866,
+        "output_tokens": 3726,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7396,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1834,
+            "cache_read_input_tokens": 5866,
+            "cache_creation_input_tokens": 1530,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1530
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0680252,
+      "createdAt": "2026-12-06T16:05:23.643Z"
+    }
   },
   {
     "matchId": "cal-2026-12-06-osasuna-elche",
@@ -2912,8 +3144,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-04T13:24:51.514Z",
-    "createdAt": "2026-12-04T13:24:51.514Z"
+    "updatedAt": "2026-12-06T16:05:56.271Z",
+    "createdAt": "2026-12-04T13:24:51.514Z",
+    "postMatchReview": {
+      "summary": "Osasuna a gagné 2-0 à domicile, ce qui va dans le sens du pick du moteur (46 %) et de ma lecture prudente d'avant-match. Les neuf marchés de corners, tirs et tirs cadrés restent indéterminés, car FotMob n'a publié ni statistiques ni déroulé. Seul le résultat peut être jugé.",
+      "whatWasRight": "Osasuna favori à domicile, en forme (but marqué sur 5 matchs de suite, 0,5 but encaissé à domicile sur 4 matchs), était la bonne direction : victoire 2-0 sans but encaissé. Mon avis « nuancé, faible » reconnaissait un avantage mince sans le surévaluer.",
+      "whatWasMissed": "Les xG du moteur donnaient Elche légèrement devant (0,655 contre 0,548), ce que le résultat contredit. J'ai peut-être trop pesé l'invincibilité d'Elche à l'extérieur (5 matchs) et l'hypothèse du nul : Elche n'a pas marqué. Sans déroulé ni statistiques, impossible de dire si le 2-0 reflète une vraie domination ou de l'efficacité.",
+      "outcomeVsEngine": "Le résultat va dans le sens du pick 1N2 du moteur (Osasuna gagne, 46 %). Il contredit les xG, qui favorisaient légèrement Elche. Les marchés de volume ne peuvent pas être confrontés au résultat, faute de données.",
+      "caveats": "Un seul match. Aucun but (minute), carton ni statistique n'est publié. La composition d'avant-match venait du magasin, pas de ce match. Les issues des marchés de volume sont indéterminées, ce n'est pas un zéro.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Osasuna gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Osasuna a gagné 2-0. Les minutes des buts ne sont pas publiées, donc on ignore comment le match s'est ouvert. Le pick du moteur était juste.",
+          "lesson": "La forme à domicile d'Osasuna sous Arrasate a primé sur la série à l'extérieur d'Elche, mal classé. Il faut peser davantage la forme à domicile d'un favori contre un mal classé, sans en faire une règle sur un seul match."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Osasuna & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Osasuna",
+          "marketId": "teamGoals",
+          "pick": "Osasuna — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Elche",
+          "marketId": "teamGoals",
+          "pick": "Elche — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 11.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner relevé : issue indéterminée. On ne sait pas si les 9,01 corners attendus ont tenu.",
+          "lesson": "Rien à corriger ni à confirmer. Garder le repère des moyennes cumulées (autour de 9 à 10) face au seuil de 11,5, à vérifier quand les données existent."
+        },
+        {
+          "market": "Corners — Osasuna",
+          "marketId": "teamCorners",
+          "pick": "Osasuna — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners d'Osasuna non relevés : issue indéterminée.",
+          "lesson": "Aucune leçon fiable. Le doute sur un match où Osasuna domine (ses 5,3 corners à domicile) reste à tester avec des données."
+        },
+        {
+          "market": "Corners — Elche",
+          "marketId": "teamCorners",
+          "pick": "Elche — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners d'Elche non relevés : issue indéterminée.",
+          "lesson": "Aucune leçon fiable. Un Elche mené 2-0 peut pousser et gagner des corners, un scénario à vérifier avec le déroulé."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 33.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé : issue indéterminée.",
+          "lesson": "Rien à conclure. Garder la marge entre les 27,57 tirs attendus et le seuil de 33,5, à valider sur des matchs documentés."
+        },
+        {
+          "market": "Tirs — Osasuna",
+          "marketId": "teamShots",
+          "pick": "Osasuna — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs d'Osasuna non relevés : issue indéterminée. La victoire 2-0 est compatible avec un volume correct, sans le prouver.",
+          "lesson": "Ne pas déduire le volume de tirs du score. Attendre des statistiques réelles."
+        },
+        {
+          "market": "Tirs — Elche",
+          "marketId": "teamShots",
+          "pick": "Elche — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs d'Elche non relevés : issue indéterminée. Le 0 but marqué ne dit rien du volume.",
+          "lesson": "Aucune leçon. Un but nul ne signifie ni peu ni beaucoup de tirs."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré relevé : issue indéterminée. Deux buts marqués donnent au moins 2 tirs cadrés, ce qui ne tranche pas le seuil de 5,5.",
+          "lesson": "Rien à conclure. Revérifier le seuil de 5,5 sur des matchs avec statistiques."
+        },
+        {
+          "market": "Tirs cadrés — Osasuna",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Osasuna — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés d'Osasuna non relevés : issue indéterminée. Les 2 buts impliquent au moins 2 tirs cadrés (hors but contre son camp), le seuil est de 2,5.",
+          "lesson": "Aucune conclusion fiable sans chiffres. La marge du seuil de 2,5 reste à confirmer."
+        },
+        {
+          "market": "Tirs cadrés — Elche",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Elche — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés d'Elche non relevés : issue indéterminée. Elche n'a pas marqué, ce qui n'informe pas sur le seuil de 5,5.",
+          "lesson": "Aucune leçon. Le point de prudence (pic à 5 à l'extérieur) reste à tester."
+        }
+      ],
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5484,
+        "cache_read_input_tokens": 8029,
+        "output_tokens": 4635,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5484,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1955,
+            "cache_read_input_tokens": 5941,
+            "cache_creation_input_tokens": 1631,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1631
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.06989980000000001,
+      "createdAt": "2026-12-06T16:05:56.270Z"
+    }
   },
   {
     "matchId": "cal-2026-12-06-everton-fulham",

@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 670,
+    "minutesObservees": 860,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 67,
-    "toursReussis": 67
+    "tours": 86,
+    "toursReussis": 86
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 4,
+    "total": 5,
     "ok": 0,
-    "partielles": 4,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -97,6 +97,21 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-06T13:01:28.900Z",
+        "raison": "périodique",
+        "debut": "2026-12-06T13:01:28.900Z",
+        "fin": "2026-12-06T13:03:41.938Z",
+        "dureeS": 133,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -106,11 +121,12 @@
     "changees": [
       "sauvegarde",
       "controle365",
+      "controle365",
       "controle365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-06T10:01:24.727Z",
+    "releves": "2026-12-06T13:03:38.799Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -145,7 +161,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 670
+    "minutesSuspendu": 860
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -580,6 +596,55 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-06|etape-en-alerte|resultats365|13:03:41",
+      "le": "2026-12-06T13:03:41.938Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-06T13:01:28.900Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|alerte-changee|controle365|13:13:40",
+      "le": "2026-12-06T13:13:40.589Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":18,\"count\":28,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":17,\"count\":27,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":2,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|rencontres-sans-identifiant:2026-12-06-erzurumspor-fk-kocaelispor|13:03:38",
+      "le": "2026-12-06T13:03:38.799Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-erzurumspor-fk-kocaelispor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Erzurumspor FK – Kocaelispor du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T13:03:38.799Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -689,12 +754,13 @@
       "2026-12-06T00:26:58.262Z",
       "2026-12-06T03:55:10.083Z",
       "2026-12-06T06:56:59.272Z",
-      "2026-12-06T09:59:51.519Z"
+      "2026-12-06T09:59:51.519Z",
+      "2026-12-06T13:01:28.900Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"New England Revolution/Philadelphia Union\\\",\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"St. Louis City/Los Angeles FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "controle365": "{\"autres\":17,\"count\":27,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":2,\"trou-prolongation\":9},\"paris\":[]}",
+      "controle365": "{\"autres\":18,\"count\":28,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
       "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 10,2 Go libres ; la sauvegarde devient impossible sous 9 Go.\"}]}"
     },
     "controles": {
@@ -984,7 +1050,8 @@
       "rencontres-sans-identifiant:2026-12-06-bucaramanga-millonarios",
       "rencontres-sans-identifiant:2026-12-06-deportivo-cali-america-de-cali",
       "rencontres-sans-identifiant:2026-12-06-new-england-revolution-columbus-crew",
-      "rencontres-sans-identifiant:2026-12-06-cruz-azul-toluca"
+      "rencontres-sans-identifiant:2026-12-06-cruz-azul-toluca",
+      "rencontres-sans-identifiant:2026-12-06-erzurumspor-fk-kocaelispor"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-06T00:48:26.695Z",
