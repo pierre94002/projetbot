@@ -2035,8 +2035,132 @@
         }
       ]
     },
-    "updatedAt": "2026-12-07T01:25:24.702Z",
-    "createdAt": "2026-12-07T01:25:24.702Z"
+    "updatedAt": "2026-12-07T05:02:40.715Z",
+    "createdAt": "2026-12-07T01:25:24.702Z",
+    "postMatchReview": {
+      "summary": "Rosario Central a gagné 2-0 à domicile, ce qui confirme la lecture prudente d'avant-match (victoire de Rosario, confiance faible). La fiche ne donne ni buteurs, ni minutes, ni statistiques, donc le déroulé du match reste inexpliqué.",
+      "whatWasRight": "J'avais retenu l'avantage du terrain, la solidité défensive de Rosario (0,5 but encaissé par match à domicile) et sa forme (invaincu en 10 matchs). Le 2-0 va dans ce sens, avec une victoire nette et sans but encaissé. Garder une confiance faible vu le flou sur l'adversaire était cohérent.",
+      "whatWasMissed": "Aucune erreur ne ressort des données disponibles. L'ambiguïté sur l'adversaire (Boca ou Gimnasia) n'a pas été levée. Sa série de 10 victoires n'a pas empêché la défaite, ce qui suggère que ces chiffres venaient d'un autre calendrier. Sans minutes ni statistiques, on ne peut pas vérifier si Rosario a vraiment dominé.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Rosario favori (1,7 but attendu contre 0,8, 52 %). Le score de 2 buts marqués et 0 encaissé est cohérent avec ces attentes. Une seule issue ne suffit pas à valider la calibration.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Rosario Central gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "faible",
+          "aiWasRight": true,
+          "explanation": "Rosario a gagné 2-0, donc le pronostic de victoire à 52 % est juste. La fiche ne publie ni les buts, ni leurs minutes, ni les xG, ni les tirs, ni la possession, donc on ne sait pas comment la victoire s'est construite. Le zéro encaissé correspond à la solidité à domicile (0,5 but encaissé par match) relevée avant le match.",
+          "lesson": "À garder : à domicile, un Rosario en forme et solide défensivement mérite d'être favori, même quand les données adverses sont peu fiables. Il faut continuer à relativiser les séries de victoires d'un adversaire dont l'identité ou le calendrier n'est pas établi. Une seule issue juste ne prouve pas que 52 % était le bon chiffre."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Rosario Central & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Rosario Central",
+          "marketId": "teamGoals",
+          "pick": "Rosario Central — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Boca Juniors/Gimnasia LP",
+          "marketId": "teamGoals",
+          "pick": "Boca Juniors/Gimnasia LP — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé, sans buteurs ni statistiques publiés (« non publié » ne veut pas dire zéro). L'identité de l'adversaire est ambiguë. Aucune cote de marché, donc aucun edge évaluable. Le résultat peut tenir à des facteurs non visibles dans la fiche.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5930,
+        "cache_read_input_tokens": 4491,
+        "output_tokens": 2023,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5930,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1050,
+            "cache_read_input_tokens": 4491,
+            "cache_creation_input_tokens": 1439,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1439
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0448562,
+      "createdAt": "2026-12-07T05:02:40.715Z"
+    }
   },
   {
     "matchId": "cal-2026-12-07-sepsi-osk-corvinul-hunedoara",

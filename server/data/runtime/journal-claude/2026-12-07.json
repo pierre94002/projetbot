@@ -2,20 +2,20 @@
   "version": 1,
   "jour": "2026-12-07",
   "canal": "claude-code",
-  "majLe": "2026-12-07T01:42:20.701Z",
+  "majLe": "2026-12-07T05:04:36.852Z",
   "totaux": {
-    "appels": 38,
-    "ok": 38,
+    "appels": 41,
+    "ok": 41,
     "echecs": 0,
     "sansTokens": 0,
     "tokens": {
-      "entree": 108,
-      "ecritureCache": 243005,
-      "lectureCache": 322957,
-      "sortie": 141756,
-      "total": 707826
+      "entree": 116,
+      "ecritureCache": 255994,
+      "lectureCache": 327448,
+      "sortie": 145761,
+      "total": 729319
     },
-    "equivalentApiUsd": 2.454388,
+    "equivalentApiUsd": 2.547308,
     "parType": {
       "avance": {
         "appels": 37,
@@ -32,18 +32,46 @@
         "equivalentApiUsd": 2.376826
       },
       "revue": {
+        "appels": 2,
+        "ok": 2,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 8,
+          "ecritureCache": 13297,
+          "lectureCache": 10269,
+          "sortie": 6716,
+          "total": 30290
+        },
+        "equivalentApiUsd": 0.122418
+      },
+      "bulletin": {
         "appels": 1,
         "ok": 1,
         "echecs": 0,
         "sansTokens": 0,
         "tokens": {
-          "entree": 4,
-          "ecritureCache": 7367,
-          "lectureCache": 5778,
-          "sortie": 4693,
-          "total": 17842
+          "entree": 2,
+          "ecritureCache": 3376,
+          "lectureCache": 0,
+          "sortie": 880,
+          "total": 4258
         },
-        "equivalentApiUsd": 0.077562
+        "equivalentApiUsd": 0.022308
+      },
+      "bilan-semaine": {
+        "appels": 1,
+        "ok": 1,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 2,
+          "ecritureCache": 3683,
+          "lectureCache": 0,
+          "sortie": 1102,
+          "total": 4787
+        },
+        "equivalentApiUsd": 0.025756
       }
     }
   },
@@ -1301,6 +1329,95 @@
         "total": 17842
       },
       "equivalentApiUsd": 0.077562
+    },
+    {
+      "id": "2026-12-07T05:02:40.709Z-8492-259-7e6b95",
+      "at": "2026-12-07T05:02:40.709Z",
+      "jour": "2026-12-07",
+      "debut": "2026-12-07T05:02:24.061Z",
+      "dureeMs": 16648,
+      "canal": "claude-code",
+      "type": "revue",
+      "detail": "après-match",
+      "match": {
+        "matchId": "cal-2026-12-07-rosario-central-boca-juniors-gimnasia-lp",
+        "home": "Rosario Central",
+        "away": "Boca Juniors/Gimnasia LP",
+        "league": "Primera División - Argentina"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 2466,
+        "message": 4122
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 5930,
+        "lectureCache": 4491,
+        "sortie": 2023,
+        "total": 12448
+      },
+      "equivalentApiUsd": 0.044856
+    },
+    {
+      "id": "2026-12-07T05:04:27.027Z-8492-260-367365",
+      "at": "2026-12-07T05:04:27.027Z",
+      "jour": "2026-12-07",
+      "debut": "2026-12-07T05:04:19.937Z",
+      "dureeMs": 7090,
+      "canal": "claude-code",
+      "type": "bulletin",
+      "detail": "bulletin du 2026-12-07",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2595,
+        "message": 2111
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 3376,
+        "lectureCache": 0,
+        "sortie": 880,
+        "total": 4258
+      },
+      "equivalentApiUsd": 0.022308
+    },
+    {
+      "id": "2026-12-07T05:04:36.850Z-8492-261-209608",
+      "at": "2026-12-07T05:04:36.850Z",
+      "jour": "2026-12-07",
+      "debut": "2026-12-07T05:04:28.299Z",
+      "dureeMs": 8551,
+      "canal": "claude-code",
+      "type": "bilan-semaine",
+      "detail": "bilan de la semaine du 2026-11-30",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2520,
+        "message": 2691
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 3683,
+        "lectureCache": 0,
+        "sortie": 1102,
+        "total": 4787
+      },
+      "equivalentApiUsd": 0.025756
     }
   ]
 }
