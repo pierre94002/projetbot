@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1100,
+    "minutesObservees": 1300,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 110,
-    "toursReussis": 110
+    "tours": 130,
+    "toursReussis": 130
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -137,6 +137,26 @@
             "resume": "2 résultats écrits (0 contrôlé par ESPN, 2 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-07T20:11:20.757Z",
+        "raison": "périodique",
+        "debut": "2026-12-07T20:11:20.757Z",
+        "fin": "2026-12-07T20:27:09.151Z",
+        "dureeS": 948,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "14 résultats écrits (7 contrôlés par ESPN, 5 non contrôlés, 2 corrigés par Pierre), 1 en attente de contrôle, 0 déjà connu ; 15 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "iaAutoApresMatch",
+            "statut": "warn",
+            "resume": "11 rencontres terminées avec analyse avant-match, sans revue : 10 revues faites, 1 échec — Mode économe : 91,3 % du budget du jour (1 096 180 / 1 200 000 tokens)."
+          }
+        ]
       }
     ]
   },
@@ -146,11 +166,12 @@
       "sauvegarde"
     ],
     "changees": [
-      "simulationSaisons"
+      "simulationSaisons",
+      "controle365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-07T17:11:16.551Z",
+    "releves": "2026-12-07T20:27:04.205Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -179,14 +200,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 45,
-    "ok": 45,
-    "echecs": 0,
-    "tokens": 771528
+    "appels": 73,
+    "ok": 72,
+    "echecs": 1,
+    "tokens": 1276363
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1100
+    "minutesSuspendu": 1300
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -602,6 +623,258 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-07|etape-en-alerte|resultats365|20:27:09",
+      "le": "2026-12-07T20:27:09.151Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 14 résultats écrits (7 contrôlés par ESPN, 5 non contrôlés, 2 corrigés par Pierre), 1 en attente de contrôle, 0 déjà connu ; 15 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-07T20:11:20.757Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|etape-en-alerte|iaAutoApresMatch|20:27:09",
+      "le": "2026-12-07T20:27:09.151Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoApresMatch",
+      "texte": "iaAutoApresMatch : 11 rencontres terminées avec analyse avant-match, sans revue : 10 revues faites, 1 échec — Mode économe : 91,3 % du budget du jour (1 096 180 / 1 200 000 tokens).",
+      "details": {
+        "passe": "2026-12-07T20:11:20.757Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|alerte-changee|controle365|20:33:54",
+      "le": "2026-12-07T20:33:54.623Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":18,\"count\":28,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":1,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":20,\"count\":30,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-bnei-sakhnin-hapoel-tel-aviv|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-bnei-sakhnin-hapoel-tel-aviv",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bnei Sakhnin – Hapoel Tel Aviv du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-burgos-cf-cadiz|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-burgos-cf-cadiz",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Burgos CF – Cádiz du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-cordoba-las-palmas|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-cordoba-las-palmas",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Córdoba – Las Palmas du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-kas-mpasa-goztepe|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-kas-mpasa-goztepe",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kasımpaşa – Göztepe du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-maccabi-netanya-maccabi-petach-tikva|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-maccabi-netanya-maccabi-petach-tikva",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Maccabi Netanya – Maccabi Petach Tikva du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-ofk-beograd-cukaricki|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-ofk-beograd-cukaricki",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : OFK Beograd – Čukarički du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Super Liga - Serbia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-panetolikos-atromitos|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-panetolikos-atromitos",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Panetolikos – Atromitos du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Super League - Greece"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-rijeka-nk-lokomotiva|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-rijeka-nk-lokomotiva",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rijeka – NK Lokomotiva du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "HNL - Croatia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-venezia-sassuolo|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-venezia-sassuolo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Venezia – Sassuolo du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-viborg-s-nderjyske|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-viborg-s-nderjyske",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Viborg – Sønderjyske du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Denmark Superliga"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-07-wis-a-p-ock-slask-wroc-aw|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-wis-a-p-ock-slask-wroc-aw",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wisła Płock – Śląsk Wrocław du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|rencontres-sans-identifiant:2026-12-06-afc-fylde-luton-town|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-06-afc-fylde-luton-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : AFC Fylde – Luton Town du 06/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "FA Cup - England"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -721,12 +994,13 @@
       "2026-12-07T08:04:40.357Z",
       "2026-12-07T11:06:03.437Z",
       "2026-12-07T14:07:23.549Z",
-      "2026-12-07T17:09:19.558Z"
+      "2026-12-07T17:09:19.558Z",
+      "2026-12-07T20:11:20.757Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Liga MX\\\",\\\"noms\\\":[\\\"1st ranked\\\",\\\"2nd ranked\\\",\\\"3rd ranked\\\",\\\"4th ranked\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"San Jose Earthquakes/Houston Dynamo FC\\\",\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\",\"{\\\"league\\\":\\\"Primera División - Argentina\\\",\\\"noms\\\":[\\\"Boca Juniors/Gimnasia LP\\\"]}\"]}",
-      "controle365": "{\"autres\":20,\"count\":30,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":2,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}"
+      "controle365": "{\"autres\":18,\"count\":28,\"parSorte\":{\"absente-chez-365\":8,\"au-dela-90-sans-espn\":1,\"controle-en-baisse\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1093,7 +1367,19 @@
       "rencontres-sans-identifiant:2026-12-07-chivas-monterrey",
       "rencontres-sans-identifiant:2026-12-07-rosario-central-boca-juniors",
       "rencontres-sans-identifiant:2026-12-07-radnicki-nis-fk-imt-beograd",
-      "rencontres-sans-identifiant:2026-12-07-sepsi-osk-corvinul-hunedoara"
+      "rencontres-sans-identifiant:2026-12-07-sepsi-osk-corvinul-hunedoara",
+      "rencontres-sans-identifiant:2026-12-07-bnei-sakhnin-hapoel-tel-aviv",
+      "rencontres-sans-identifiant:2026-12-07-burgos-cf-cadiz",
+      "rencontres-sans-identifiant:2026-12-07-cordoba-las-palmas",
+      "rencontres-sans-identifiant:2026-12-07-kas-mpasa-goztepe",
+      "rencontres-sans-identifiant:2026-12-07-maccabi-netanya-maccabi-petach-tikva",
+      "rencontres-sans-identifiant:2026-12-07-ofk-beograd-cukaricki",
+      "rencontres-sans-identifiant:2026-12-07-panetolikos-atromitos",
+      "rencontres-sans-identifiant:2026-12-07-rijeka-nk-lokomotiva",
+      "rencontres-sans-identifiant:2026-12-07-venezia-sassuolo",
+      "rencontres-sans-identifiant:2026-12-07-viborg-s-nderjyske",
+      "rencontres-sans-identifiant:2026-12-07-wis-a-p-ock-slask-wroc-aw",
+      "rencontres-sans-identifiant:2026-12-06-afc-fylde-luton-town"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-07T01:56:13.091Z",
@@ -1165,7 +1451,8 @@
         "2026-11-17",
         "2026-11-24",
         "2026-11-25",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-07"
       ],
       "classement-officiel": [
         "2026-11-20",
