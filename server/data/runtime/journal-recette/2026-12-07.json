@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 380,
+    "minutesObservees": 560,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 38,
-    "toursReussis": 38
+    "tours": 56,
+    "toursReussis": 56
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 2,
+    "total": 3,
     "ok": 0,
-    "partielles": 2,
+    "partielles": 3,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -67,6 +67,26 @@
             "resume": "Texte refusé : il citait 4, absent(s) de la fiche. Rien n’est affiché ; essai 1 sur 3, nouvel essai à la passe suivante."
           }
         ]
+      },
+      {
+        "id": "2026-12-07T08:04:40.357Z",
+        "raison": "périodique",
+        "debut": "2026-12-07T08:04:40.357Z",
+        "fin": "2026-12-07T08:06:03.200Z",
+        "dureeS": 83,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "bilanSemaine",
+            "statut": "warn",
+            "resume": "Texte refusé : il citait 4, absent(s) de la fiche. Rien n’est affiché ; essai 2 sur 3, nouvel essai à la passe suivante."
+          }
+        ]
       }
     ]
   },
@@ -80,7 +100,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-07T05:04:36.938Z",
+    "releves": "2026-12-07T08:05:59.693Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -109,14 +129,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 41,
-    "ok": 41,
+    "appels": 42,
+    "ok": 42,
     "echecs": 0,
-    "tokens": 729319
+    "tokens": 734095
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 380
+    "minutesSuspendu": 560
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -402,6 +422,38 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-07|etape-en-alerte|resultats365|08:06:03",
+      "le": "2026-12-07T08:06:03.200Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-07T08:04:40.357Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|etape-en-alerte|bilanSemaine|08:06:03",
+      "le": "2026-12-07T08:06:03.200Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "bilanSemaine",
+      "texte": "bilanSemaine : Texte refusé : il citait 4, absent(s) de la fiche. Rien n’est affiché ; essai 2 sur 3, nouvel essai à la passe suivante.",
+      "details": {
+        "passe": "2026-12-07T08:04:40.357Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -517,7 +569,8 @@
       "2026-12-06T19:07:01.051Z",
       "2026-12-06T22:14:27.670Z",
       "2026-12-07T01:21:36.023Z",
-      "2026-12-07T05:01:51.476Z"
+      "2026-12-07T05:01:51.476Z",
+      "2026-12-07T08:04:40.357Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
