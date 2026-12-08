@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 990,
+    "minutesObservees": 1180,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 99,
-    "toursReussis": 99
+    "tours": 118,
+    "toursReussis": 118
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -127,6 +127,21 @@
             "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-08T18:14:01.025Z",
+        "raison": "périodique",
+        "debut": "2026-12-08T18:14:01.025Z",
+        "fin": "2026-12-08T18:25:31.719Z",
+        "dureeS": 691,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "2 résultats écrits (2 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -141,7 +156,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-08T15:13:57.012Z",
+    "releves": "2026-12-08T18:25:27.807Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -179,14 +194,14 @@
     "dureeMs": 138177
   },
   "ia": {
-    "appels": 24,
-    "ok": 24,
+    "appels": 45,
+    "ok": 45,
     "echecs": 0,
-    "tokens": 423707
+    "tokens": 830503
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 990
+    "minutesSuspendu": 1180
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -609,6 +624,56 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-08|etape-en-alerte|resultats365|18:25:31",
+      "le": "2026-12-08T18:25:31.719Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 2 résultats écrits (2 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-08T18:14:01.025Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-08-carrarese-pisa|18:25:27",
+      "le": "2026-12-08T18:25:27.807Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-carrarese-pisa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Carrarese – Pisa du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T18:25:27.807Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-08-vicenza-mantova|18:25:27",
+      "le": "2026-12-08T18:25:27.807Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-vicenza-mantova",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Vicenza – Mantova du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T18:25:27.807Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -735,7 +800,8 @@
       "2026-12-08T06:04:40.736Z",
       "2026-12-08T09:07:16.395Z",
       "2026-12-08T12:08:53.623Z",
-      "2026-12-08T15:11:44.097Z"
+      "2026-12-08T15:11:44.097Z",
+      "2026-12-08T18:14:01.025Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
@@ -1131,7 +1197,9 @@
       "rencontres-sans-identifiant:2026-12-07-blooming-real-potosi",
       "rencontres-sans-identifiant:2026-12-07-independiente-petrolero-the-strongest",
       "rencontres-sans-identifiant:2026-12-07-nacional-potosi-san-antonio-bulo-bulo",
-      "rencontres-sans-identifiant:2026-12-08-benevento-padova"
+      "rencontres-sans-identifiant:2026-12-08-benevento-padova",
+      "rencontres-sans-identifiant:2026-12-08-carrarese-pisa",
+      "rencontres-sans-identifiant:2026-12-08-vicenza-mantova"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-07T23:52:07.854Z",
