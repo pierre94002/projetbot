@@ -8690,8 +8690,132 @@
         }
       ]
     },
-    "updatedAt": "2026-12-07T01:34:32.183Z",
-    "createdAt": "2026-12-07T01:34:32.183Z"
+    "updatedAt": "2026-12-08T18:24:39.682Z",
+    "createdAt": "2026-12-07T01:34:32.183Z",
+    "postMatchReview": {
+      "summary": "Mantova s'est imposé 4-1 à Vicenza, ce qui confirme ma lecture d'avant-match : le 3e a battu le 19e, qui restait sur 10 matchs sans victoire. L'écart est plus large que ne le suggéraient les xG du moteur (0,78 contre 2,53). Le déroulé n'est pas publié, donc je ne peux pas dire comment le match s'est joué.",
+      "whatWasRight": "J'avais vu Mantova supérieur en classement (3e contre 19e), en forme à l'extérieur, en xG et en tirs. J'avais aussi relevé la fragilité défensive de Vicenza, qui encaissait 2,3 buts par match. Le 1-4 va dans ce sens, et ma confiance moyenne sur la victoire de Mantova s'est avérée juste.",
+      "whatWasMissed": "J'avais jugé la production offensive de Mantova modeste (1,3 but par match) et gardé le nul comme possibilité. Mantova a marqué quatre fois, bien au-dessus de sa moyenne. Je n'avais pas anticipé l'ampleur du score. Sans minutes de buts ni statistiques, je ne sais pas si cet écart vient d'un fait de match (carton, penalty) ou d'une vraie domination.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Mantova favori (54 %, cote juste 1,84, 2,53 xG contre 0,78). Les quatre buts dépassent même le chiffrage. Il n'y avait pas de cote de marché, donc pas d'edge à comparer.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Mantova gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Mantova a gagné 4-1 à l'extérieur, comme le pick du moteur. Cela correspond à l'écart de forme et de classement (3e contre 19e) et à la défense de Vicenza, qui encaissait 2,3 buts par match. Les minutes des buts et les statistiques ne sont pas publiées, donc je ne peux pas détailler le déroulé.",
+          "lesson": "Garder la logique selon laquelle un candidat à la promotion qui joue à l'extérieur face à un relégable sans victoire sur 10 matchs et à la défense poreuse est favori. Ne pas trop craindre le nul quand l'écart xG et tirs est net. Une moyenne de buts modeste ne plafonne pas le score face à une défense qui encaisse beaucoup."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Mantova & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Vicenza",
+          "marketId": "teamGoals",
+          "pick": "Vicenza — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Mantova",
+          "marketId": "teamGoals",
+          "pick": "Mantova — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "caveats": "Un seul match. Déroulé et statistiques non publiés, donc la victoire n'est pas expliquée par des faits de match. Un score large peut tenir à des événements imprévisibles. La composition de Vicenza était inconnue avant le match.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3595,
+        "cache_read_input_tokens": 6490,
+        "output_tokens": 1952,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3595,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1067,
+            "cache_read_input_tokens": 4402,
+            "cache_creation_input_tokens": 1281,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1281
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.035206,
+      "createdAt": "2026-12-08T18:24:39.680Z"
+    }
   },
   {
     "matchId": "cal-2026-12-08-carrarese-pisa",
@@ -10112,8 +10236,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier match aligné), pas de celui-ci. Les marchés de buts sont exclus de l'analyse. Le classement vient des données fournies et l'échantillon est réduit : 14 matchs par équipe. Le dossier sur Carrarese date du 28/11."
     },
-    "updatedAt": "2026-12-07T01:35:41.590Z",
-    "createdAt": "2026-12-07T01:35:41.590Z"
+    "updatedAt": "2026-12-08T18:24:20.019Z",
+    "createdAt": "2026-12-07T01:35:41.590Z",
+    "postMatchReview": {
+      "summary": "Carrarese a gagné 2-0 contre Pisa, favori du moteur à 38 %. Mon avis d'avant-match était nuancé et prudent sur ce pick (forme de Carrarese, recul de Pisa), et le résultat va dans ce sens. Les marchés de corners et de tirs ne peuvent pas être jugés : aucune statistique n'a été relevée.",
+      "whatWasRight": "J'avais refusé de suivre le pick Pisa (avis « nuancé, faible »). Je m'appuyais sur la forme de Carrarese (4 victoires sur 5) et sur les 3 victoires seulement en 7 matchs de Pisa à l'extérieur. Le 2-0 confirme cette prudence. Le moteur lui-même ne voyait aucun edge (PASS).",
+      "whatWasMissed": "Je n'avais pas envisagé une victoire nette de Carrarese avec clean sheet. Je m'étais beaucoup appuyé sur le volume de tirs et de corners de Pisa, qui ne protège pas du résultat. Sans déroulé ni statistiques, je ne peux pas dire si Pisa a dominé en volume tout en perdant. Le turnover possible de Pisa restait une hypothèse invérifiable.",
+      "outcomeVsEngine": "Le résultat contredit le pick du moteur (Pisa gagne à 38 %), mais ce pick était faible et sans edge. Il va dans le sens des cotes du marché (Carrarese à 2,77 contre Pisa à 2,42) et de ma nuance sur la forme. Les marchés de volume ne peuvent pas être confrontés au moteur, faute de données.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Pisa gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Carrarese a gagné 2-0, donc le pick Pisa est faux. La fiche ne donne ni minute des buts ni statistiques. La forme de Carrarese et le recul de Pisa vont dans le sens de ce résultat, mais le déroulé ne permet pas de le prouver.",
+          "lesson": "Quand le moteur n'a pas d'edge et que l'adversaire est en série positive à domicile, la nuance prudente a bien tenu. Il faut peser davantage la forme récente que le volume de tirs d'un visiteur en baisse."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Pisa & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Carrarese",
+          "marketId": "teamGoals",
+          "pick": "Carrarese — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Pisa",
+          "marketId": "teamGoals",
+          "pick": "Pisa — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Le 2-0 ne permet pas d'en déduire le total.",
+          "lesson": "Aucune conclusion à tirer. Il ne faut pas déduire un total de corners du score seul."
+        },
+        {
+          "market": "Corners — Carrarese",
+          "marketId": "teamCorners",
+          "pick": "Carrarese — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners disponible, issue indéterminée.",
+          "lesson": "Rien à corriger ni à confirmer. Garder les moyennes de Carrarese à domicile (4,6 corners) comme référence, sans validation."
+        },
+        {
+          "market": "Corners — Pisa",
+          "marketId": "teamCorners",
+          "pick": "Pisa — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. Mon doute venait des moyennes de Pisa (7,7 par match) supérieures au seuil.",
+          "lesson": "Le doute restait légitime, mais il n'est ni validé ni invalidé. Une équipe qui perd peut aussi gagner beaucoup de corners en poussant."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, issue indéterminée. Le score de 2-0 ne dit rien du volume total.",
+          "lesson": "Pas d'enseignement sur ce marché. Il faut attendre un match avec des statistiques complètes."
+        },
+        {
+          "market": "Tirs — Carrarese",
+          "marketId": "teamShots",
+          "pick": "Carrarese — Moins de 19.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de tirs, issue indéterminée.",
+          "lesson": "Ma confiance « forte » reste non vérifiée. Un vainqueur 2-0 peut tirer davantage que sa moyenne, donc il faut garder une marge."
+        },
+        {
+          "market": "Tirs — Pisa",
+          "marketId": "teamShots",
+          "pick": "Pisa — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de tirs pour Pisa, issue indéterminée.",
+          "lesson": "Le seuil très bas reste logique d'après les moyennes, mais il n'est pas confirmé ici. Je ne dois pas mettre une confiance forte sans vérification."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 9.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés, issue indéterminée. Deux buts ont été marqués, ce qui ne donne aucun total.",
+          "lesson": "Rien à retenir de ce match. Le seuil restait proche de la moyenne, donc la prudence était justifiée."
+        },
+        {
+          "market": "Tirs cadrés — Carrarese",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Carrarese — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique relevée. Carrarese a marqué 2 buts, mais le nombre de tirs cadrés reste inconnu.",
+          "lesson": "Indéterminé. Un vainqueur 2-0 peut être efficace avec peu de tirs cadrés, donc il ne faut pas en déduire une erreur."
+        },
+        {
+          "market": "Tirs cadrés — Pisa",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Pisa — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique relevée. Pisa n'a pas marqué, mais cela ne dit rien de ses tirs cadrés.",
+          "lesson": "Indéterminé. Mon avertissement sur la moyenne proche du seuil reste valable, sans confirmation."
+        }
+      ],
+      "caveats": "Un seul match. Aucune statistique ni aucun déroulé n'ont été relevés, donc 9 marchés sur 10 sont indéterminés. Les causes du 2-0 (minutes des buts, cartons, composition réelle) sont inconnues.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7499,
+        "cache_read_input_tokens": 5968,
+        "output_tokens": 4153,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7499,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2037,
+            "cache_read_input_tokens": 5968,
+            "cache_creation_input_tokens": 1531,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1531
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0727276,
+      "createdAt": "2026-12-08T18:24:20.018Z"
+    }
   },
   {
     "matchId": "cal-2026-12-08-ascoli-juve-stabia",
