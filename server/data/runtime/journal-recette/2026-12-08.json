@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 70,
+    "minutesObservees": 260,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 7,
-    "toursReussis": 7
+    "tours": 26,
+    "toursReussis": 26
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -52,6 +52,21 @@
             "resume": "Fins de saison : 4 championnats simulés 10 000 fois, 44 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 14), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 19), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-08T03:00:31.729Z",
+        "raison": "périodique",
+        "debut": "2026-12-08T03:00:31.729Z",
+        "fin": "2026-12-08T03:04:40.489Z",
+        "dureeS": 249,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -66,7 +81,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-08T00:00:28.129Z",
+    "releves": "2026-12-08T03:04:37.505Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -104,14 +119,14 @@
     "dureeMs": 138177
   },
   "ia": {
-    "appels": 13,
-    "ok": 13,
+    "appels": 18,
+    "ok": 18,
     "echecs": 0,
-    "tokens": 235304
+    "tokens": 323838
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 70
+    "minutesSuspendu": 260
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -386,6 +401,73 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-08|etape-en-alerte|resultats365|03:04:40",
+      "le": "2026-12-08T03:04:40.489Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-08T03:00:31.729Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-07-blooming-real-potosi|03:04:37",
+      "le": "2026-12-08T03:04:37.505Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-blooming-real-potosi",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Blooming – Real Potosí du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T03:04:37.505Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-07-independiente-petrolero-the-strongest|03:04:37",
+      "le": "2026-12-08T03:04:37.505Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-independiente-petrolero-the-strongest",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Independiente Petrolero – The Strongest du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T03:04:37.505Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-07-nacional-potosi-san-antonio-bulo-bulo|03:04:37",
+      "le": "2026-12-08T03:04:37.505Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-07-nacional-potosi-san-antonio-bulo-bulo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Nacional Potosí – San Antonio Bulo Bulo du 07/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T03:04:37.505Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -507,7 +589,8 @@
       "2026-12-07T14:07:23.549Z",
       "2026-12-07T17:09:19.558Z",
       "2026-12-07T20:11:20.757Z",
-      "2026-12-07T23:27:09.416Z"
+      "2026-12-07T23:27:09.416Z",
+      "2026-12-08T03:00:31.729Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
@@ -899,7 +982,10 @@
       "rencontres-sans-identifiant:2026-12-07-guiseley-notts-county",
       "rencontres-sans-identifiant:2026-12-07-hibernian-rangers",
       "rencontres-sans-identifiant:2026-12-07-rodez-reims",
-      "rencontres-sans-identifiant:2026-12-07-sevilla-malaga"
+      "rencontres-sans-identifiant:2026-12-07-sevilla-malaga",
+      "rencontres-sans-identifiant:2026-12-07-blooming-real-potosi",
+      "rencontres-sans-identifiant:2026-12-07-independiente-petrolero-the-strongest",
+      "rencontres-sans-identifiant:2026-12-07-nacional-potosi-san-antonio-bulo-bulo"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-07T23:52:07.854Z",
