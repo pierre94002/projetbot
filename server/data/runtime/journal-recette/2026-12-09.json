@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 510,
+    "minutesObservees": 870,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 51,
-    "toursReussis": 51
+    "tours": 87,
+    "toursReussis": 87
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 3,
+    "total": 5,
     "ok": 0,
-    "partielles": 3,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -82,6 +82,36 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-09T10:16:00.189Z",
+        "raison": "périodique",
+        "debut": "2026-12-09T10:16:00.189Z",
+        "fin": "2026-12-09T10:17:39.792Z",
+        "dureeS": 100,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-09T13:17:40.007Z",
+        "raison": "périodique",
+        "debut": "2026-12-09T13:17:40.007Z",
+        "fin": "2026-12-09T13:20:58.648Z",
+        "dureeS": 199,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -97,7 +127,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-09T07:15:57.114Z",
+    "releves": "2026-12-09T13:20:54.838Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -124,14 +154,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 20,
-    "ok": 20,
+    "appels": 25,
+    "ok": 25,
     "echecs": 0,
-    "tokens": 346309
+    "tokens": 406823
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 510
+    "minutesSuspendu": 870
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -669,6 +699,38 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-09|etape-en-alerte|resultats365|10:17:39",
+      "le": "2026-12-09T10:17:39.792Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-09T10:16:00.189Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|etape-en-alerte|resultats365|13:20:58",
+      "le": "2026-12-09T13:20:58.648Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-09T13:17:40.007Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -800,7 +862,9 @@
       "2026-12-08T21:25:32.010Z",
       "2026-12-09T00:37:05.064Z",
       "2026-12-09T04:08:12.992Z",
-      "2026-12-09T07:12:51.600Z"
+      "2026-12-09T07:12:51.600Z",
+      "2026-12-09T10:16:00.189Z",
+      "2026-12-09T13:17:40.007Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
