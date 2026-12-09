@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 140,
+    "minutesObservees": 320,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 14,
-    "toursReussis": 14
+    "tours": 32,
+    "toursReussis": 32
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -52,6 +52,21 @@
             "resume": "Fins de saison : 4 championnats simulés 10 000 fois, 44 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 14), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 20), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-09T04:08:12.992Z",
+        "raison": "périodique",
+        "debut": "2026-12-09T04:08:12.992Z",
+        "fin": "2026-12-09T04:12:51.211Z",
+        "dureeS": 278,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -61,16 +76,16 @@
     "changees": [
       "audit",
       "sauvegarde",
+      "controle365",
       "controle365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-09T01:08:09.931Z",
+    "releves": "2026-12-09T04:12:48.148Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
       "buteurs-score",
-      "score-calendrier",
       "mauvaise-competition",
       "rencontres-sans-identifiant",
       "classement-officiel",
@@ -79,7 +94,7 @@
       "hors-reperes-statistiques",
       "match-aberrant"
     ],
-    "presentsAuDepart": 8
+    "presentsAuDepart": 7
   },
   "fotmob": {
     "transitions": []
@@ -93,14 +108,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 15,
-    "ok": 15,
+    "appels": 19,
+    "ok": 19,
     "echecs": 0,
-    "tokens": 251364
+    "tokens": 335837
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 140
+    "minutesSuspendu": 320
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -507,6 +522,105 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-09|etape-en-alerte|resultats365|04:12:51",
+      "le": "2026-12-09T04:12:51.211Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-09T04:08:12.992Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|alerte-changee|controle365|04:14:00",
+      "le": "2026-12-09T04:14:00.501Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":13,\"count\":23,\"parSorte\":{\"absente-chez-365\":3,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":5,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":12,\"count\":22,\"parSorte\":{\"absente-chez-365\":3,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|controle-couleur|score-calendrier|04:14:00",
+      "le": "2026-12-09T04:14:00.501Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "score-calendrier",
+      "texte": "Contrôle « Score du calendrier et des résultats » : orange → vert.",
+      "details": {
+        "de": "orange",
+        "vers": "vert",
+        "constat": "Rien à signaler. (dernier contrôle des scores le 09/12/2026)"
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-america-de-cali-bucaramanga|04:12:48",
+      "le": "2026-12-09T04:12:48.148Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-america-de-cali-bucaramanga",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : América de Cali – Bucaramanga du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T04:12:48.148Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-millonarios-deportivo-cali|04:12:48",
+      "le": "2026-12-09T04:12:48.148Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-millonarios-deportivo-cali",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Millonarios – Deportivo Cali du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T04:12:48.148Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-08-universitario-de-deportes-alianza-lima|04:12:48",
+      "le": "2026-12-09T04:12:48.148Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-universitario-de-deportes-alianza-lima",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Universitario de Deportes – Alianza Lima du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T04:12:48.148Z",
+        "league": "Liga 1 - Peru"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -636,19 +750,20 @@
       "2026-12-08T15:11:44.097Z",
       "2026-12-08T18:14:01.025Z",
       "2026-12-08T21:25:32.010Z",
-      "2026-12-09T00:37:05.064Z"
+      "2026-12-09T00:37:05.064Z",
+      "2026-12-09T04:08:12.992Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
-      "controle365": "{\"autres\":12,\"count\":22,\"parSorte\":{\"absente-chez-365\":3,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+      "controle365": "{\"autres\":13,\"count\":23,\"parSorte\":{\"absente-chez-365\":3,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":5,\"trou-prolongation\":9},\"paris\":[]}",
       "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 12,4 Go libres ; la sauvegarde devient impossible sous 9,1 Go.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
       "buteurs-score": "orange",
       "gardiens-score": "vert",
-      "score-calendrier": "orange",
+      "score-calendrier": "vert",
       "score-futur": "vert",
       "score-absent": "vert",
       "doublon-meme-sens": "vert",
@@ -1053,7 +1168,10 @@
       "rencontres-sans-identifiant:2026-12-08-swansea-city-bolton-wanderers",
       "rencontres-sans-identifiant:2026-12-08-west-bromwich-albion-cardiff-city",
       "rencontres-sans-identifiant:2026-12-08-west-ham-united-middlesbrough",
-      "rencontres-sans-identifiant:2026-12-08-wrexham-charlton-athletic"
+      "rencontres-sans-identifiant:2026-12-08-wrexham-charlton-athletic",
+      "rencontres-sans-identifiant:2026-12-09-america-de-cali-bucaramanga",
+      "rencontres-sans-identifiant:2026-12-09-millonarios-deportivo-cali",
+      "rencontres-sans-identifiant:2026-12-08-universitario-de-deportes-alianza-lima"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-09T01:01:41.259Z",
