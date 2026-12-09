@@ -49,6 +49,7 @@ import { rangee365 } from './rangee365.js';
 import { clubDe365, LIGNES_NOMMEES_CLUBS_365 } from './clubs365.js';
 import { competitionDe365 } from './competitions365.js';
 import { creerLiensParis365, lecteursDesLiens365 } from './liensParis365.js';
+import { REVISION_365, ESSAIS_MAX_STATS_365, COLONNES_365, traduireStatistiques365, marqueStatistiques365, aReprendre365 } from './statistiques365.js'; // lot E2a (07/12)
 
 // ---------------------------------------------------------------------------
 // Constantes (§ 10, G.3, H.5)
@@ -61,7 +62,7 @@ export const FEUILLES_PREMIERE_PASSE_365 = 330;
 export const PLAFOND_PREMIERE_PASSE_365 = 450;
 export const PLAFOND_JOUR_365 = 1200;
 /** Ce qu'un appel peut coûter au pire (redemande comprise) : un appel n'est lancé que si le reste le couvre. */
-export const COUT_MAX_365 = Object.freeze({ jour: 4, feuille: 2, calendrier: 10 });
+export const COUT_MAX_365 = Object.freeze({ jour: 4, feuille: 2, calendrier: 10, statistiques: 2 });
 export const TYPES_C_E1_365 = Object.freeze(['jour', 'calendrier', 'feuille']);
 export const PASSES_SOURCE_365 = 2;
 export const PASSES_ESPN_MUET = 2;
@@ -227,7 +228,7 @@ export function clientDeLaPasse365(client, budget) {
       throw error;
     }
   };
-  return { jour: garde('jour', client.jour), feuille: garde('feuille', client.feuille), calendrier: garde('calendrier', client.calendrier), etat: () => client.etat(), sante: () => client.sante?.() };
+  return { jour: garde('jour', client.jour), feuille: garde('feuille', client.feuille), calendrier: garde('calendrier', client.calendrier), statistiques: garde('statistiques', client.statistiques), etat: () => client.etat(), sante: () => client.sante?.() };
 }
 
 // ---------------------------------------------------------------------------
@@ -291,6 +292,11 @@ export function dependancesParDefaut365() {
     existe: (f) => fs.existsSync(f),
     fusionCalendrier: (entrees, { chemin, refuserFini }) => ecrireCalendrier365(entrees, { cheminCalendrier: chemin, refuserFini }),
     fusionResultats: (entrees, { chemin }) => ecrireResultats365(entrees, { cheminResultats: chemin }),
+    // Lot E2a (07/12) : le magasin des statistiques d'équipe (liste de travail, écrivain, bilan) ; absent → étape non due.
+    statistiques365: async (database) => {
+      const m = await import('../db/matchStatsDb.js');
+      return { liste: (o) => m.listeStatistiques365({ ...o, database }), completer: (entrees, o = {}) => m.completerStatistiques365(entrees, { ...o, database }), sans: (o) => m.rangeesSansStatistiques365({ ...o, database }) };
+    },
     version: versionDesEtapes365
   };
 }
@@ -1096,6 +1102,426 @@ async function lancerResultats365(ctx, deps) {
 }
 
 // ---------------------------------------------------------------------------
+// L'étape statistiques365 (lot E2a, 07/12/2026 ; conception E2a v2 § 5, § 6, § 7 ; mesures du 06/12)
+// ---------------------------------------------------------------------------
+/**
+ * Plafonds PROVISOIRES d'E2a (réglés plus tard d'après sante-365.json) : requêtes game/stats par passe, et par jour UTC
+ * — le compte du jour se relit dans la santé du client (`parJour[jour].parType.statistiques`). Jamais dans
+ * TYPES_C_E1_365 : E2a prend ce qui reste du budget de la passe APRÈS resultats365 (le même budget, `p.budget`).
+ * Lot E2a-b (I5) : 20 par passe au départ (au lieu de 60) — un 401, 403 ou 429 reçu sur game/stats ferme le client
+ * PARTAGÉ 180 min (client365.js, gelé), résultats et cotes de référence compris ; on montera d'après sante-365.json.
+ */
+export const STATS_PAR_PASSE_365 = 20;
+export const STATS_PAR_JOUR_365 = 300;
+/** I5 (lot E2a-b) : la passe a déjà dépensé plus que ce nombre de requêtes de son budget → E2a ne demande rien (« plafond-passe », neutre). */
+export const PASSE_CHARGEE_STATS_365 = 100;
+/**
+ * I3 (lot E2a-b) : âge minimal d'un match, depuis son coup d'envoi, avant toute requête game/stats. Lot E2a-Q7 : 24 h
+ * (mesure du 07/12 : sur 45 matchs du 05/12 lus 3 à 5 h après le coup d'envoi puis relus deux jours plus tard, 13 ont
+ * une des 9 colonnes retouchée et 12 un tir). Lot E2a-48h : 48 h (mesure du 09/12 : 3 matchs du 06/12 sur 50 changés
+ * à 72 h, dont 1 lu à 24 h 20). Seul porteur de ce chiffre : le résumé de l'étape le lit. À 48 h, une réponse n'attend
+ * plus ses colonnes manquantes (ATTENTE_COLONNES_365_MS, 24 h, statistiques365.js) : elle s'écrit et le dit.
+ */
+export const AGE_MIN_STATS_365_MS = 48 * 3_600_000;
+/** I2 (b) (lot E2a-b) : marques « vide » / « refus » de suite, sans un seul match écrit dans la passe → arrêt « sans-chiffres ». */
+export const MARQUES_SANS_CHIFFRES_365 = 5;
+/** § 7 (I5) : passes de suite où E2a se tait (des rangées attendent, aucun chiffre écrit) → alerte durable `stats365`. */
+export const PASSES_STATS_MUETTES = 2;
+/**
+ * § 6 : l'étape s'arrête après ce nombre de pannes de suite, ce qui garde le client partagé de SES 5 pannes de suite.
+ * Lot E2a-b (I5) : cela ne vaut que pour les pannes ; un 401, 403 ou 429 ferme le client partagé dès la première.
+ */
+export const PANNES_STATS_DE_SUITE_365 = 2;
+/** § 5 : la liste de travail commence au 30/11. */
+export const DEBUT_STATS_365 = '2026-11-30';
+/** § 7 : une rangée sortie de la liste, ou un pronostic à J+2, est nommée 7 jours ; 20 noms au plus par sorte. */
+export const JOURS_NOMMES_STATS_365 = 7;
+export const NOMMES_MAX_STATS_365 = 20;
+/**
+ * § 6 : ce qui arrête l'étape avant la fin de sa liste (codes figés ; textes de l'alerte : ui/src/utils/alerteStats365.js).
+ * Lot E2a-b : forme (I2 (a), m1 : des réponses que l'appli ne sait pas lire, sans marque), sans-chiffres (I2 (b)),
+ * magasin (m2 : une écriture du magasin a levé).
+ */
+export const ARRETS_STATS_365 = Object.freeze(['acces-refuse', 'limite', 'arret-du-jour', 'ferme', 'budget', 'pannes', 'plafond-passe', 'plafond-jour', 'forme', 'sans-chiffres', 'magasin']);
+/** § 7 : pourquoi une passe s'est tue (`raison` de l'alerte stats365 ; codes figés ; « sans-chiffres » est aussi un arrêt). */
+export const RAISONS_STATS_MUETTES_365 = Object.freeze([...ARRETS_STATS_365, 'juste-fini', 'non-ecrites']);
+
+const JOUR_STATS_MS = 86_400_000;
+const PLAFONDS_PROPRES_STATS = new Set(['plafond-passe', 'plafond-jour']); // nos plafonds : avant toute requête, jamais une passe « muette »
+const ARRETS_SERIEUX_STATS = new Set(['acces-refuse', 'limite', 'arret-du-jour', 'ferme', 'pannes', 'forme', 'sans-chiffres', 'magasin']);
+/** I2 (a), m1 (lot E2a-b) : refus de la traduction dont la cause est chez nous (table, côté) : une PANNE, jamais une marque. */
+const PANNES_DE_TRADUCTION_365 = new Set(['forme-inconnue', 'camp-inconnu', 'camp-inverse']);
+const ARRETS_EN_MOTS_365 = Object.freeze({
+  'acces-refuse': '365Scores refuse l’accès (401/403) : plus de statistiques aujourd’hui',
+  limite: '365Scores limite les demandes (429) : plus de statistiques aujourd’hui',
+  'arret-du-jour': 'statistiques arrêtées pour la journée après un refus de 365Scores',
+  ferme: 'client 365Scores fermé',
+  budget: 'budget de la passe épuisé après les résultats',
+  pannes: `${PANNES_STATS_DE_SUITE_365} pannes de suite`,
+  'plafond-passe': `plafond de ${STATS_PAR_PASSE_365} requêtes par passe`,
+  'plafond-jour': `plafond de ${STATS_PAR_JOUR_365} requêtes par jour`,
+  forme: `${PANNES_STATS_DE_SUITE_365} réponses de suite que l’appli ne sait pas lire (libellé, club ou côté inattendu) : aucune marque posée`,
+  'sans-chiffres': `${MARQUES_SANS_CHIFFRES_365} réponses de suite sans chiffres (vides ou refusées), aucun match écrit : relevé arrêté pour cette passe`,
+  magasin: 'le magasin n’a pas pu écrire (base occupée ?) : arrêt propre, rien d’écrit à moitié'
+});
+/** Les mots d'un arrêt ; « plafond-passe » posé avant toute requête parce que la passe est déjà chargée (I5) a les siens. */
+const arretEnMots365 = (arret) => (arret?.nature === 'passe-chargee'
+  ? `passe déjà chargée : ${arret.depense} requêtes avant les statistiques, plus de ${PASSE_CHARGEE_STATS_365}`
+  : ARRETS_EN_MOTS_365[arret?.raison] ?? null);
+const FAMILLES_365 = new Map(COLONNES_365.map((l) => [l.colonne, l.famille]));
+const libelleStats365 = (r) => `${r.home_name ?? '?'} – ${r.away_name ?? '?'} (${r.league ?? '?'}, ${jjmm(r.date)})`;
+const objetDuLien365 = (r) => ({ league: r.league, date: r.date, home: { teamId: r.home_id ?? null }, away: { teamId: r.away_id ?? null }, source_ref: r.source_ref, gameId: r.gameId });
+const instantDuMatch365 = (r) => {
+  const k = Date.parse(r.kickoff);
+  return Number.isFinite(k) ? k : Date.parse(`${r.date}T00:00:00Z`);
+};
+const nommer365 = (rangees) => rangees.slice(0, NOMMES_MAX_STATS_365).map((r) => ({ match: libelleStats365(r), source_ref: r.source_ref, date: r.date, marque: r.marque ? { etat: r.marque.etat ?? null, motif: r.marque.motif ?? null, essais: r.marque.essais ?? null } : null }));
+const nomsEnClair365 = (rangees) => rangees.slice(0, 5).map(libelleStats365).join(', ') + (rangees.length > 5 ? ` et ${rangees.length - 5} autre${rangees.length - 5 > 1 ? 's' : ''}` : '');
+
+/** Le compteur « statistiques muettes » (§ 7) : 'ecrit' ou 'rien-a-faire' → remis à zéro ; 'muette' → +1 ; 'neutre' → tel quel. */
+export function suiteStats365(avant, issue, raison, maintenantIso) {
+  if (issue === 'ecrit' || issue === 'rien-a-faire') return { passes: 0, depuis: null, raison: null };
+  const c = { passes: Number(avant?.passes) || 0, depuis: avant?.depuis ?? null, raison: avant?.raison ?? null };
+  if (issue === 'muette') {
+    c.passes += 1;
+    c.depuis ??= maintenantIso;
+    c.raison = raison;
+  }
+  return c;
+}
+
+/**
+ * L'étape (§ 6) : la liste de travail lue en base (§ 5), les rangées liées à un pari ou à un pronostic gelé d'abord ;
+ * une requête game/stats par match, par le client DE LA PASSE (jamais p.brut) ; chaque issue écrite tout de suite
+ * (completerStatistiques365, un match à la fois). L'étape n'appelle jamais enregistrerSante() (le client écrit sa santé).
+ * Pannes : aucune marque ; arrêt au premier « ferme », « budget », 401, 403, 429 (ces trois-là : plus d'E2a ce jour
+ * UTC), ou après 2 pannes de suite (seule une réponse lue remet ce compte à zéro, comme pour le client).
+ * Lot E2a-b (relecture du code E2a, 07/12) :
+ *  - I2 : un refus de la traduction dont la cause est chez nous (forme-inconnue, camp-inconnu, camp-inverse) est une
+ *    PANNE (aucune marque, arrêt « forme » à 2 de suite) ; 5 marques « vide » / « refus » de suite sans un seul match
+ *    écrit dans la passe → arrêt « sans-chiffres », la suite sans marque ; une liste vide ne remet le compteur des
+ *    passes muettes à zéro que si plus rien n'attend (ou s'il était déjà à zéro) : sinon « neutre ».
+ *  - I3 : aucune requête pour un match de moins de AGE_MIN_STATS_365_MS depuis son coup d'envoi (« attendre », aucune
+ *    marque) ; une passe dont tous les candidats sont trop jeunes est « neutre ».
+ *  - I4 : m12 retiré (`hasStats` n'est jamais faux dans les listes gardées : mesure du 07/12, lot-E2a-b.md).
+ *  - I5 : rien n'est demandé si la passe a déjà dépensé plus de PASSE_CHARGEE_STATS_365 requêtes (« plafond-passe »).
+ *  - I8 : les pronostics gelés à J+2 restent nommés, mais ne mettent l'étape en « warn » que pour des rangées déjà
+ *    essayées sans succès et encore récupérables.
+ *  - m2 : une erreur du magasin à l'écriture arrête l'étape proprement (« magasin »), compteurs gardés.
+ *  - m3 : « budget » sans aucune requête d'E2a → « neutre ».
+ */
+async function lancerStatistiques365(ctx, deps) {
+  const p = await etatDeLaPasse365(ctx, deps);
+  const t0 = deps.maintenant();
+  const maintenantIso = new Date(t0).toISOString();
+  const avant = ctx.derniersDetails?.('statistiques365') ?? null;
+  const magasin = await deps.statistiques365(p.database);
+  const revision = REVISION_365;
+  const jourDuClient = () => {
+    try {
+      return p.client.etat?.()?.jourUtc ?? maintenantIso.slice(0, 10);
+    } catch {
+      return maintenantIso.slice(0, 10);
+    }
+  };
+  const jourUtc = jourDuClient();
+  const faitsDuJour = () => {
+    try {
+      return Number(p.client.sante?.()?.parJour?.[jourDuClient()]?.parType?.statistiques) || 0;
+    } catch {
+      return 0;
+    }
+  };
+  const faitsAuDebut = faitsDuJour();
+  const c = {
+    candidats: 0, prioritaires: 0, traites: 0, reste: 0, ecrits: 0, colonnes: 0, exclues: 0, marquesSansChiffre: 0, vides: 0, refus: 0, attendre: 0,
+    tropJeunes: 0, incompletes: 0, ecritsIncomplets: 0, pannes: 0, formes: 0, nonRelues: 0, identifiantsIllisibles: 0, refusEcrivain: 0, illisibles: 0
+  };
+  const motifs = {};
+  const formes = {}; // I2 (a) : les refus de la traduction comptés en panne, par motif
+  const manquantesParFamille = {}; // I3 : les colonnes toujours publiées restées NULL dans un match écrit
+  const refusEcrivain = [];
+  const illisibles = [];
+  const enPanne = [];
+  let erreurLiens = null;
+  let erreurBilan = null;
+  let erreurMagasin = null;
+  // I5 (lot E2a-b) : ce que la passe a déjà dépensé de son budget (calendrier, résultats) avant cette étape.
+  const depenseAvant = Number(p.budget?.depense?.total) || 0;
+
+  // --- 1. La liste de travail (§ 5) ; ses prioritaires : les rangées liées à un pari ou à un pronostic gelé ---
+  const liens = new Map(); // source_ref → { paris, pronostics }
+  const lier = async (rangees) => {
+    let n = 0;
+    for (const r of rangees) {
+      if (liens.has(r.source_ref)) continue;
+      let l = { paris: [], pronostics: [] };
+      try {
+        l = p.liens?.liensDe?.(objetDuLien365(r)) ?? l;
+      } catch (error) {
+        erreurLiens ??= String(error?.message ?? error).slice(0, 200);
+      }
+      liens.set(r.source_ref, l);
+      if (++n % 25 === 0) await new Promise((fin) => setImmediate(fin)); // la passe ne bloque pas le serveur
+    }
+  };
+  const lie = (r) => {
+    const l = liens.get(r.source_ref);
+    return Boolean(l && (l.paris?.length || l.pronostics?.length));
+  };
+  const tous = magasin.liste({ revision, depuis: DEBUT_STATS_365, maintenant: t0, limite: null, prioritaires: [] });
+  await lier(tous);
+  const prioritaires = tous.filter(lie).map((r) => r.match_key);
+  let liste = prioritaires.length ? magasin.liste({ revision, depuis: DEBUT_STATS_365, maintenant: t0, limite: null, prioritaires }) : tous;
+  // Une rangée en panne à la passe d'avant passe en fin de liste : deux matchs en panne durable n'arrêtent pas l'étape à chaque passe.
+  const panneAvant = new Set(Array.isArray(avant?.enPanne) ? avant.enPanne : []);
+  if (panneAvant.size) liste = [...liste.filter((r) => !panneAvant.has(r.source_ref)), ...liste.filter((r) => panneAvant.has(r.source_ref))];
+  c.candidats = liste.length;
+  c.prioritaires = prioritaires.length;
+
+  // --- 2. Une requête par match ; chaque issue écrite tout de suite (lot E2a-b, I4 : m12 retiré) ---
+  let arret = avant?.arretDuJour?.jour === jourUtc ? { raison: 'arret-du-jour', nature: avant.arretDuJour.nature ?? null, statut: avant.arretDuJour.statut ?? null } : null;
+  let arretDuJour = arret ? avant.arretDuJour : null;
+  // I5 : une passe déjà chargée (plus de PASSE_CHARGEE_STATS_365 requêtes avant cette étape) ne demande rien.
+  if (!arret && depenseAvant > PASSE_CHARGEE_STATS_365) arret = { raison: 'plafond-passe', nature: 'passe-chargee', statut: null, depense: depenseAvant };
+  let pannesDeSuite = 0;
+  let marquesDeSuite = 0; // I2 (b) : marques « vide » / « refus » de suite
+  let requetes = 0;
+  /**
+   * Une issue marquée tout de suite (un match à la fois). m2 : une erreur du magasin (verrou tenu plus de 15 s, base
+   * illisible) ne sort plus de l'étape : aucune marque, le message gardé, rend false (l'appelant s'arrête proprement).
+   */
+  const marquer = (r, { etat, motif, colonnes = null, illis = [], manquantes = [] }) => {
+    const le = new Date(deps.maintenant()).toISOString();
+    const marque = marqueStatistiques365({ etat, motif, avant: r.marque, le, gameId: r.gameId, revision });
+    let b;
+    try {
+      b = magasin.completer([{ source_ref: r.source_ref, match_key: r.match_key, gameId: r.gameId, revision, marque, ...(colonnes ? { colonnes } : {}) }], { maintenant: le });
+    } catch (error) {
+      erreurMagasin = { match: libelleStats365(r), source_ref: r.source_ref, message: String(error?.message ?? error).slice(0, 200) };
+      return false;
+    }
+    c.ecrits += Number(b?.ecrits) || 0;
+    c.colonnes += Number(b?.colonnes) || 0;
+    c.exclues += Number(b?.exclues) || 0;
+    c.marquesSansChiffre += Number(b?.marques) || 0;
+    const refuse = Array.isArray(b?.refus) ? b.refus : [];
+    for (const x of refuse) {
+      c.refusEcrivain += 1;
+      if (refusEcrivain.length < NOMMES_MAX_STATS_365) refusEcrivain.push({ match: libelleStats365(r), source_ref: r.source_ref, motif: x?.motif ?? null, detail: x?.detail ?? null });
+    }
+    if (!refuse.length) {
+      if (etat === 'vide') c.vides += 1;
+      if (etat === 'refus') c.refus += 1;
+      if (motif) motifs[motif] = (motifs[motif] ?? 0) + 1;
+      if (etat === 'vide' || etat === 'refus') marquesDeSuite += 1;
+    }
+    if (Number(b?.ecrits) > 0) {
+      marquesDeSuite = 0;
+      // I3 : écrit malgré des colonnes toujours publiées restées NULL (match de plus de 24 h) : compté et dit.
+      if (manquantes.length) {
+        c.ecritsIncomplets += 1;
+        for (const colonne of new Set(manquantes.map((x) => x.colonne))) {
+          const f = FAMILLES_365.get(colonne) ?? colonne;
+          manquantesParFamille[f] = (manquantesParFamille[f] ?? 0) + 1;
+        }
+      }
+    }
+    for (const x of illis) {
+      c.illisibles += 1;
+      if (illisibles.length < NOMMES_MAX_STATS_365) illisibles.push({ match: libelleStats365(r), ...x });
+    }
+    return true;
+  };
+  let i = 0;
+  for (; i < liste.length && !arret; i++) {
+    const r = liste[i];
+    if (!aReprendre365(r.marque, { revision, maintenant: t0 })) {
+      c.nonRelues += 1; // la marque côté étape : jamais de redemande avant 24 h, jamais après 2 essais
+      continue;
+    }
+    if (!Number.isInteger(r.gameId) || r.gameId <= 0) {
+      c.identifiantsIllisibles += 1;
+      continue;
+    }
+    // I3 : trop jeune (moins de AGE_MIN_STATS_365_MS depuis le coup d'envoi) : aucune requête, aucune marque.
+    const age = t0 - instantDuMatch365(r);
+    if (age < AGE_MIN_STATS_365_MS) {
+      c.attendre += 1;
+      c.tropJeunes += 1;
+      continue;
+    }
+    if (requetes + COUT_MAX_365.statistiques > STATS_PAR_PASSE_365) {
+      arret = { raison: 'plafond-passe', nature: null, statut: null };
+      break;
+    }
+    if (faitsDuJour() + COUT_MAX_365.statistiques > STATS_PAR_JOUR_365) {
+      arret = { raison: 'plafond-jour', nature: null, statut: null };
+      break;
+    }
+    let lu;
+    let aMarquer = null;
+    try {
+      lu = await p.client.statistiques(r.gameId);
+      requetes += Number(lu?.requetes) || 0;
+    } catch (error) {
+      requetes += Number(error?.requetes) || 0;
+      if (!(error instanceof Erreur365)) throw error; // un bogue : sansPerteSurException365 garde les détails d'avant
+      const nature = error.nature;
+      if (FERMANTES.has(nature)) {
+        arret = { raison: nature, nature, statut: error.statut ?? null };
+        arretDuJour = { jour: jourUtc, nature, statut: error.statut ?? null, le: maintenantIso };
+        break;
+      }
+      if (nature === 'ferme' || nature === 'budget') {
+        arret = { raison: nature, nature, statut: null };
+        break;
+      }
+      if (nature === 'vide') aMarquer = { etat: 'vide', motif: 'sans-statistiques' };
+      else if (nature === 'introuvable') aMarquer = { etat: 'refus', motif: 'introuvable' };
+      else if (nature === 'parametre') aMarquer = { etat: 'refus', motif: 'identifiant-illisible' };
+      else {
+        c.pannes += 1; // serveur, reseau, illisible, refus, forme, autre : aucune marque
+        pannesDeSuite += 1;
+        if (enPanne.length < 50) enPanne.push(r.source_ref);
+        if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365) {
+          arret = { raison: 'pannes', nature, statut: error.statut ?? null };
+          i += 1;
+          break;
+        }
+        continue;
+      }
+    }
+    if (!aMarquer) {
+      // m1 : le score de la rangée recoupe le côté, sauf « corrige » (score de Pierre) et tirs au but.
+      const scoreDeLaRangee = r.controle === 'corrige' || r.reason === 'afterpenalties' ? null : { home: r.home_goals ?? null, away: r.away_goals ?? null };
+      const t = traduireStatistiques365(lu?.donnees, { gameId: r.gameId, revision, finDeLaRangee: r.reason ?? null, ageMs: age, scoreDeLaRangee });
+      if (t.etat === 'refus' && PANNES_DE_TRADUCTION_365.has(t.motif)) {
+        // I2 (a) : la cause est chez nous (table, côté) : une PANNE, jamais une marque (rien de fermé pour toujours).
+        c.pannes += 1;
+        c.formes += 1;
+        formes[t.motif] = (formes[t.motif] ?? 0) + 1;
+        pannesDeSuite += 1;
+        if (enPanne.length < 50) enPanne.push(r.source_ref);
+        if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365) {
+          arret = { raison: 'forme', nature: t.motif, statut: null, detail: String(t.detail ?? '').slice(0, 200) };
+          i += 1;
+          break;
+        }
+        continue;
+      }
+      pannesDeSuite = 0;
+      if (t.etat === 'attendre') {
+        c.attendre += 1; // « justEnded », « Just Ended », colonnes manquantes avant 24 h : relu plus tard, sans marque
+        if (t.motif === 'colonnes-manquantes') c.incompletes += 1;
+        continue;
+      }
+      aMarquer = { etat: t.etat, motif: t.motif, colonnes: t.etat === 'ecrit' ? { home: t.home, away: t.away } : null, illis: Array.isArray(t.illisibles) ? t.illisibles : [], manquantes: Array.isArray(t.manquantes) ? t.manquantes : [] };
+    }
+    if (!marquer(r, aMarquer)) {
+      arret = { raison: 'magasin', nature: null, statut: null }; // m2 : cette rangée sans marque, relue à la passe suivante
+      break;
+    }
+    if (marquesDeSuite >= MARQUES_SANS_CHIFFRES_365 && c.ecrits === 0) {
+      arret = { raison: 'sans-chiffres', nature: null, statut: null }; // I2 (b) : la suite reste sans marque
+      i += 1;
+      break;
+    }
+  }
+  c.traites = i;
+  c.reste = liste.length - i;
+
+  // --- 4. Le bilan nomme les rangées (§ 7) ---
+  let sans = [];
+  try {
+    sans = magasin.sans({ depuis: DEBUT_STATS_365 });
+  } catch (error) {
+    erreurBilan = String(error?.message ?? error).slice(0, 200);
+  }
+  const depuisNommes = t0 - JOURS_NOMMES_STATS_365 * JOUR_STATS_MS;
+  const jourJ2 = new Date(t0 - 2 * JOUR_STATS_MS).toISOString().slice(0, 10);
+  const jourJ2Debut = new Date(t0 - (2 + JOURS_NOMMES_STATS_365) * JOUR_STATS_MS).toISOString().slice(0, 10);
+  // Définitive : « vide » ou « refus » qui ne reviendra plus (2 essais sous la révision en cours ; I2 (d) : une marque
+  // d'une révision plus ancienne revient, elle n'est donc pas définitive).
+  const definitive = (m) => Boolean(m) && (m.etat === 'vide' || m.etat === 'refus') && Number(m.essais) >= ESSAIS_MAX_STATS_365 && !aReprendre365(m, { revision, maintenant: t0 });
+  const sansMarque = sans.filter((r) => !r.marque && t0 - instantDuMatch365(r) > JOUR_STATS_MS);
+  const sorties = sans.filter((r) => definitive(r.marque) && Date.parse(r.marque.le) >= depuisNommes);
+  const aJ2 = sans.filter((r) => typeof r.date === 'string' && r.date <= jourJ2 && r.date > jourJ2Debut);
+  await lier(aJ2);
+  const pronosticsJ2 = aJ2.filter((r) => (liens.get(r.source_ref)?.pronostics?.length ?? 0) > 0);
+  // I8 (lot E2a-b) : tous restent nommés, mais seuls pèsent sur le statut ceux déjà essayés sans succès et encore
+  // récupérables (ni sans marque — pas encore atteints, l'arriéré —, ni définitifs — déjà dans « sorties »).
+  const pronosticsJ2Pesants = pronosticsJ2.filter((r) => Boolean(r.marque) && !definitive(r.marque));
+  const enAttente = sans.filter((r) => !definitive(r.marque)).length;
+
+  // --- 5. Le compteur « statistiques muettes » et l'alerte stats365 (§ 7) ---
+  const compteurAvant = Number(avant?.muettes?.passes) || 0;
+  const issue = c.ecrits > 0 ? 'ecrit'
+    // I2 (c) : une liste vide ne remet à zéro que si plus rien n'attend, ou si le compteur l'était déjà ; sinon « neutre »
+    // (compteur et alerte gardés : des rangées marquées pendant un incident attendent leurs 24 h).
+    : liste.length === 0 ? ((enAttente === 0 && !erreurBilan) || compteurAvant === 0 ? 'rien-a-faire' : 'neutre')
+    // Nos plafonds, et le budget de la passe pris par les résultats (m3), sans aucune requête d'E2a : ni +1 ni remise à zéro.
+    : arret && (PLAFONDS_PROPRES_STATS.has(arret.raison) || arret.raison === 'budget') && requetes === 0 ? 'neutre'
+    // I3 (et m9 pour ce cas seul) : tous les candidats trop jeunes, sans arrêt : « neutre », jamais « muette ».
+    : !arret && c.tropJeunes > 0 && c.tropJeunes === liste.length ? 'neutre'
+    : 'muette';
+  const raison = arret && !PLAFONDS_PROPRES_STATS.has(arret.raison) ? arret.raison
+    : c.refusEcrivain && !c.vides && !c.refus ? 'non-ecrites'
+    : c.attendre && !c.vides && !c.refus ? 'juste-fini'
+    : 'sans-chiffres';
+  const muettes = suiteStats365(avant?.muettes, issue, raison, maintenantIso);
+  const valeur = muettes.passes >= PASSES_STATS_MUETTES
+    ? { depuis: muettes.depuis, passes: muettes.passes, raison: muettes.raison, enAttente, pronosticsJ2: pronosticsJ2.length, updatedAt: maintenantIso }
+    : null;
+
+  // --- 6. Le résumé ---
+  const phrases = [`${pluriel(c.ecrits, 'match complété', 'matchs complétés')} (${pluriel(c.colonnes, 'chiffre écrit', 'chiffres écrits')})`];
+  if (c.vides) phrases.push(`${pluriel(c.vides, 'match sans statistiques', 'matchs sans statistiques')} chez 365Scores`);
+  if (c.refus) phrases.push(`${pluriel(c.refus, 'réponse refusée', 'réponses refusées')}`);
+  phrases.push(`${pluriel(requetes, 'requête', 'requêtes')} (${STATS_PAR_PASSE_365} au plus par passe ; ${faitsDuJour()} sur ${STATS_PAR_JOUR_365} aujourd’hui)`);
+  const autres = [];
+  const motsDeLArret = arretEnMots365(arret);
+  if (c.reste) autres.push(`${pluriel(c.reste, 'match reste', 'matchs restent')} à lire (${motsDeLArret ?? 'fin de liste'}), lus aux passes suivantes`);
+  else if (arret && ARRETS_SERIEUX_STATS.has(arret.raison)) autres.push(motsDeLArret);
+  if (erreurMagasin) autres.push(`magasin : ${erreurMagasin.message} (${erreurMagasin.match})`);
+  if (c.prioritaires) autres.push(`${pluriel(c.prioritaires, 'match lié', 'matchs liés')} à un pari ou à un pronostic gelé, lu${c.prioritaires > 1 ? 's' : ''} d’abord`);
+  const justeFinis = c.attendre - c.tropJeunes - c.incompletes;
+  if (c.tropJeunes) autres.push(`${pluriel(c.tropJeunes, 'match commencé', 'matchs commencés')} il y a moins de ${AGE_MIN_STATS_365_MS / 3_600_000} h : aucune requête, lu${c.tropJeunes > 1 ? 's' : ''} plus tard`);
+  if (justeFinis > 0) autres.push(`${pluriel(justeFinis, 'match tout juste fini', 'matchs tout juste finis')}, relu${justeFinis > 1 ? 's' : ''} à la passe suivante`);
+  if (c.incompletes) autres.push(`${pluriel(c.incompletes, 'réponse sans toutes ses statistiques', 'réponses sans toutes leurs statistiques')} (match de moins de 24 h), relue${c.incompletes > 1 ? 's' : ''} plus tard`);
+  if (c.pannes) autres.push(`${pluriel(c.pannes, 'panne', 'pannes')} (aucune marque : relu${c.pannes > 1 ? 's' : ''} à la passe suivante)`);
+  const lesFormes = Object.entries(formes);
+  if (lesFormes.length) autres.push(`dont ${pluriel(c.formes, 'réponse que l’appli ne sait pas lire', 'réponses que l’appli ne sait pas lire')} (${lesFormes.map(([m, n]) => `${m} ${n}`).join(', ')})`);
+  const lesMotifs = Object.entries(motifs);
+  if (lesMotifs.length) autres.push(`motifs : ${lesMotifs.map(([m, n]) => `${m} ${n}`).join(', ')}`);
+  const lesManquantes = Object.entries(manquantesParFamille);
+  if (c.ecritsIncomplets) autres.push(`${pluriel(c.ecritsIncomplets, 'match écrit', 'matchs écrits')} sans ${lesManquantes.map(([f, n]) => `${f} (${n})`).join(', ')}`);
+  if (c.illisibles) autres.push(`${pluriel(c.illisibles, 'valeur illisible laissée vide', 'valeurs illisibles laissées vides')}`);
+  if (c.exclues) autres.push(`${pluriel(c.exclues, 'colonne exclue', 'colonnes exclues')} pour leur compétition`);
+  if (c.refusEcrivain) autres.push(`${pluriel(c.refusEcrivain, 'écriture refusée', 'écritures refusées')} par le magasin (${refusEcrivain.map((x) => x.motif).filter(Boolean).slice(0, 3).join(', ')})`);
+  if (sansMarque.length) autres.push(`${pluriel(sansMarque.length, 'match sans statistiques ni marque', 'matchs sans statistiques ni marque')} depuis plus de 24 h : ${nomsEnClair365(sansMarque)}`);
+  if (pronosticsJ2.length) autres.push(`${pluriel(pronosticsJ2.length, 'pronostic gelé encore sans statistiques', 'pronostics gelés encore sans statistiques')} à J+2 : ${nomsEnClair365(pronosticsJ2)}`);
+  if (sorties.length) autres.push(`${pluriel(sorties.length, 'match sorti', 'matchs sortis')} de la liste sans statistiques (${ESSAIS_MAX_STATS_365} essais) : ${nomsEnClair365(sorties)}`);
+  if (muettes.passes) autres.push(`statistiques muettes depuis ${pluriel(muettes.passes, 'passe', 'passes')} (${muettes.raison})`);
+  if (erreurLiens) autres.push(`liens vers les paris illisibles, ordre sans priorité : ${erreurLiens}`);
+  if (erreurBilan) autres.push(`bilan des rangées impossible : ${erreurBilan}`);
+  const summary = `${phrases.join(' ; ')}.` + (autres.length ? ` ${autres.join(' ; ')}.` : '');
+  return {
+    status: muettes.passes > 0 || ARRETS_SERIEUX_STATS.has(arret?.raison) || c.refusEcrivain || pronosticsJ2Pesants.length || erreurBilan ? 'warn' : 'ok',
+    summary,
+    details: {
+      passe: p.id, revision, compte: c, motifs, formes, requetes, faitsAuDebut, faitsDuJour: faitsDuJour(), depenseAvant,
+      plafonds: { passe: STATS_PAR_PASSE_365, jour: STATS_PAR_JOUR_365, passeChargee: PASSE_CHARGEE_STATS_365, ageMinMs: AGE_MIN_STATS_365_MS, marquesSansChiffres: MARQUES_SANS_CHIFFRES_365 },
+      arret, arretDuJour, muettes, enPanne, enAttente, manquantes: manquantesParFamille,
+      nommees: { sansMarque: nommer365(sansMarque), pronosticsJ2: nommer365(pronosticsJ2), sorties: nommer365(sorties), totaux: { sansMarque: sansMarque.length, pronosticsJ2: pronosticsJ2.length, pronosticsJ2Pesants: pronosticsJ2Pesants.length, sorties: sorties.length } },
+      illisibles, refusEcrivain, erreurLiens, erreurBilan, erreurMagasin
+    },
+    changed: c.ecrits > 0,
+    alert: { key: 'stats365', value: valeur }
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Les étapes
 // ---------------------------------------------------------------------------
 /**
@@ -1129,7 +1555,9 @@ export function creerEtapes365(deps = dependancesParDefaut365()) {
   const pourquoiPasDue = () => (fotmobOuvert() ? RAISON_FOTMOB_OUVERT : 'Pas due à cette passe.');
   return [
     { key: 'calendrier365', label: 'Calendrier (365Scores)', due, pourquoiPasDue, run: sansPerteSurException365('calendrier365', (ctx) => lancerCalendrier365(ctx, deps)) },
-    { key: 'resultats365', label: 'Résultats (365Scores, contrôlés par ESPN)', due, pourquoiPasDue, run: sansPerteSurException365('resultats365', (ctx) => lancerResultats365(ctx, deps)) }
+    { key: 'resultats365', label: 'Résultats (365Scores, contrôlés par ESPN)', due, pourquoiPasDue, run: sansPerteSurException365('resultats365', (ctx) => lancerResultats365(ctx, deps)) },
+    // Lot E2a (07/12) : due seulement si le magasin des statistiques est branché (les essais d'avant ne le fabriquent pas).
+    { key: 'statistiques365', label: 'Statistiques d’équipe (365Scores)', due: () => due() && typeof deps.statistiques365 === 'function', pourquoiPasDue: () => (fotmobOuvert() ? RAISON_FOTMOB_OUVERT : typeof deps.statistiques365 !== 'function' ? 'Magasin des statistiques non branché : étape sautée.' : 'Pas due à cette passe.'), run: sansPerteSurException365('statistiques365', (ctx) => lancerStatistiques365(ctx, deps)) }
   ];
 }
 

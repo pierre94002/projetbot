@@ -7,6 +7,7 @@ import AppIcon from '@/components/common/AppIcon.vue';
 import { etatDuFeu, titreDuFeu, texteAlerteSource365, texteAlerteControle365 } from '@/utils/controleQuotidien.js';
 import { controlesAntiFuiteDits } from '@/utils/controlesAntiFuite.js';
 import { alerteDeLaBoucleDite } from '@/utils/corrections.js';
+import { texteAlerteStats365, LIBELLE_ALERTE_STATS_365 } from '@/utils/alerteStats365.js';
 
 const route = useRoute();
 const router = useRouter();
@@ -62,6 +63,9 @@ const puce365 = computed(() => {
     titre: [alerteSource365.value, alerteControle365.value, '— Réglages › Actualisation'].filter(Boolean).join('\n')
   };
 });
+/** Lot E2a (07/12/2026) : l'alerte durable `stats365` (statistiques d'équipe muettes), une puce à elle, à côté de celle de 365Scores. */
+const alerteStats365 = computed(() => texteAlerteStats365(refresh.value?.alerts?.stats365 ?? null));
+const titreStats365 = computed(() => (alerteStats365.value ? `${alerteStats365.value}\n— Réglages › Actualisation` : ''));
 /** Contrôles anti-fuite de la nuit (étape 27) : des écarts dans la table du jour J ou dans les forces de buts. */
 const alertesFuite = computed(() => controlesAntiFuiteDits(refresh.value?.alerts ?? null));
 /** Étape 26 : l'alerte durable de la boucle de correction (ses erreurs seulement), posée par l'étape « boucleCorrection ». */
@@ -190,6 +194,18 @@ const statusLabel = computed(() => {
       >
         <AppIcon name="alert" :size="12" />
         {{ puce365.libelle }}
+      </button>
+      <button
+        v-if="alerteStats365 && isOnline"
+        type="button"
+        class="topbar__garde topbar__garde--warn"
+        :title="titreStats365"
+        :aria-label="titreStats365"
+        data-alerte-stats365
+        @click="router.push({ name: 'settings' }).catch(() => {})"
+      >
+        <AppIcon name="alert" :size="12" />
+        {{ LIBELLE_ALERTE_STATS_365 }}
       </button>
       <button
         v-if="refreshLabel && isOnline"

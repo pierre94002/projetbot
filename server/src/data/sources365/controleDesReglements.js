@@ -26,10 +26,20 @@
  * (prudence, d. 78) ; `corrige` (correction de Pierre, D.2) → « Score corrigé par vous » (relecture Fable argent-6,
  * 04/12/2026) ; `marquesDuControle365` : le badge
  * « en attente de contrôle » de la page Matchs (E.4), par le même lien que les paris.
+ * Lot E2a (07/12/2026, conception E2a v2 § 8) : un second import, la table des colonnes de statistiques365.js (pur) ;
+ * les deux codes des statistiques disent leur cas, lu sur la marque `meta.stats365` de la rangée ; un marché de
+ * statistiques réglé sur une rangée `espn` porte TEXTE_STATS_ESPN_365. Sans rangée lue : les textes d'avant.
+ * Lot E2a-b (07/12/2026, I6) : une colonne que la révision ne permet pas le dit tout de suite ; une rangée qu'E2a ne lit
+ * jamais (contrôle, meta.rev) garde le texte d'avant ; « se réglera tout seul » seulement quand c'est vrai.
+ * Lot E2a-Q7 (07/12/2026, décision de Pierre, question 7) : les tirs entrent dans la révision 1 ; un marché de
+ * statistiques réglé d'office sur une rangée `corrige` (E2a la lit aussi) porte, comme sur `espn`, TEXTE_STATS_ESPN_365 ;
+ * casStatistiques365 et texteStatistiques365 prennent en dernier paramètre { colonnes, exclusions } (par défaut, la
+ * table et les exclusions de statistiques365.js ; une table fabriquée pour les essais seulement).
  * -----------------------------------------------------------------------
  */
 
 import { motFin, motFinApres } from './resultatsRetenus.js';
+import { COLONNES_365, REVISION_365, ESSAIS_MAX_STATS_365, EXCLUSIONS_365, colonnePermise365 } from './statistiques365.js';
 
 // ---------------------------------------------------------------------------
 // Les textes, à la lettre (annexes E.1, D.9 colonne « Mes paris », E.5 ; ajout du lot C-3)
@@ -156,6 +166,112 @@ export const RECRITURES_365 = Object.freeze({
 });
 /** Inchangés (E.5) : `pas-de-resultat` suit E.4. */
 export const CODES_INCHANGES_365 = Object.freeze(['match-attribue', 'pas-de-regle', 'pas-de-resultat', 'a-la-prochaine-passe']);
+
+// ---------------------------------------------------------------------------
+// Lot E2a (07/12/2026), conception E2a v2 § 8 (m15, m16) : les marchés de statistiques, cas par cas
+// ---------------------------------------------------------------------------
+/** Un marché de statistiques réglé d'office sur une rangée `espn` : ESPN contrôle le score, jamais les chiffres. */
+export const TEXTE_STATS_ESPN_365 = 'Réglé sur les chiffres relevés par 365Scores, non contrôlés par ESPN.';
+/** La colonne du magasin que lit chaque marché de statistiques (settlementRules.js:203-212, colonne 1). */
+export const COLONNE_DU_MARCHE_365 = Object.freeze({
+  'Qui fait le plus de tirs': 'total_shots',
+  'Qui fait le plus de tirs cadrés': 'shots_on_goal',
+  'Qui fait le plus de corners': 'corner_kicks',
+  'Total tirs cadrés': 'shots_on_goal',
+  'Total corners': 'corner_kicks',
+  'Tirs par équipe': 'total_shots',
+  'Tirs cadrés par équipe': 'shots_on_goal'
+});
+const MOTS_DES_COLONNES_365 = Object.freeze({ corner_kicks: 'les corners', total_shots: 'les tirs', shots_on_goal: 'les tirs cadrés' });
+const CODES_STATISTIQUES_365 = new Set(['statistiques-non-relevees', 'prolongation-statistiques']);
+/** Les cas (figés) : la marque de la rangée, et la colonne du marché sous la révision en cours. */
+export const CAS_STATISTIQUES_365 = Object.freeze(['pas-encore-lu', 'reponse-vide', 'reponse-refusee', 'colonne-en-attente', 'colonne-exclue', 'colonne-absente', 'releve']);
+const ENCORE_UNE_FOIS = (k, sujet = "l'appli") => (k.definitive ? '' : ` ; ${sujet} les redemande une fois le lendemain. Sinon,`);
+/** `statistiques-non-relevees`, un texte par cas (remplace STATISTIQUES_365 quand la rangée est lue). */
+export const TEXTES_STATISTIQUES_365 = Object.freeze({
+  'pas-encore-lu': () => "En attente : l'appli n'a pas encore relevé les statistiques de ce match sur 365Scores. Ce pari se réglera tout seul quand elles arriveront.",
+  'reponse-vide': (k) => (k.definitive
+    ? 'En attente : 365Scores ne publie pas les statistiques de ce match. Réglez ce pari à la main.'
+    : `En attente : 365Scores n'a pas encore publié les statistiques de ce match${ENCORE_UNE_FOIS(k)} réglez ce pari à la main.`),
+  'reponse-refusee': (k) => (k.definitive
+    ? "En attente : l'appli n'a pas pu lire les statistiques de ce match sur 365Scores. Réglez ce pari à la main."
+    : `En attente : l'appli n'a pas pu lire les statistiques de ce match sur 365Scores${ENCORE_UNE_FOIS(k, 'elle')} réglez ce pari à la main.`),
+  'colonne-en-attente': (k) => `En attente : l'appli ne relève pas encore ${k.mots} sur 365Scores (en attente de votre accord). Réglez ce pari à la main.`,
+  'colonne-exclue': (k) => `En attente : l'appli ne relève pas ${k.mots} de 365Scores dans cette compétition. Réglez ce pari à la main.`,
+  'colonne-absente': (k) => `En attente : 365Scores n'a pas relevé ${k.mots} de ce match. Réglez ce pari à la main.`
+});
+/** `prolongation-statistiques` : la parenthèse du texte gelé, un texte par cas (remplace PARENTHESE_STATISTIQUES_365). */
+export const PARENTHESES_STATISTIQUES_365 = Object.freeze({
+  releve: () => '(365Scores ne les donne pas minute par minute : ses chiffres comptent la prolongation)',
+  'pas-encore-lu': () => "(365Scores ne les donne pas minute par minute, et l'appli ne les a pas encore relevés pour ce match)",
+  'reponse-vide': () => "(365Scores n'a pas publié les statistiques de ce match)",
+  'reponse-refusee': () => "(l'appli n'a pas pu lire les statistiques de ce match sur 365Scores)",
+  'colonne-en-attente': (k) => `(l'appli ne relève pas encore ${k.mots} sur 365Scores)`,
+  'colonne-exclue': (k) => `(l'appli ne relève pas ${k.mots} de 365Scores dans cette compétition)`,
+  'colonne-absente': (k) => `(365Scores n'a pas relevé ${k.mots} de ce match)`
+});
+
+/** La marque lue en base (json_extract rend le texte JSON de l'objet) : null si aucune ; illisible → 'illisible' (le texte d'avant). */
+export function marqueStats365Lue(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'object') return v;
+  try {
+    const m = JSON.parse(v);
+    return m && typeof m === 'object' && !Array.isArray(m) ? m : 'illisible';
+  } catch {
+    return 'illisible';
+  }
+}
+
+/** Lot E2a-b (I6) : les rangées qu'E2a lit (CONTROLES_STATS_365 de matchStatsDb.js, recopiés : ce fichier reste pur). */
+const CONTROLES_LUS_STATS_365 = new Set(['espn', 'non-controle', 'corrige']);
+
+/**
+ * Le cas d'une sélection de statistiques sur sa rangée `{ source_ref, controle, league, stats365, rev }` (stats365 : la
+ * marque lue, null si aucune ; rev : meta.rev, posé par FotMob). null : rien de sûr à dire (rangée sans la clé
+ * `stats365`, marque d'une autre forme, marché inconnu sous une marque « ecrit ») → le texte d'avant.
+ * Lot E2a-b (I6, les vrais paris de Pierre) : (1) une colonne que la révision en cours ne permet pas, ou que la
+ * compétition exclut → « colonne-en-attente » ou « colonne-exclue » TOUT DE SUITE, quelle que soit la marque ; (2) une
+ * rangée qu'E2a ne lit jamais (contrôle hors espn / non-controle / corrige, ou `rev` posé par FotMob) → null ; (3) la
+ * promesse « se réglera tout seul » (pas-encore-lu) ne reste que pour : colonne permise + rangée lue par E2a + aucune
+ * marque. Lot E2a-Q7 : les tirs sont permis en révision 1 comme les corners — « colonne-en-attente » n'arrive plus avec
+ * la vraie table (gardé pour une colonne à venir). `options` = { colonnes, exclusions } : la table et les exclusions de
+ * statistiques365.js par défaut.
+ */
+export function casStatistiques365(leg, rangee, options = {}) {
+  const { colonnes = COLONNES_365, exclusions = EXCLUSIONS_365 } = options ?? {};
+  if (!rangee || typeof rangee !== 'object' || !Object.hasOwn(rangee, 'stats365') || !RE_REF.test(String(rangee.source_ref ?? ''))) return null;
+  const colonne = COLONNE_DU_MARCHE_365[leg?.market] ?? null;
+  const k = { cas: null, colonne, mots: colonne ? MOTS_DES_COLONNES_365[colonne] : null, definitive: false };
+  const ligne = colonne ? colonnes.find((l) => l.colonne === colonne) ?? null : null;
+  if (ligne && !colonnePermise365(ligne, { revision: REVISION_365, league: rangee.league ?? null, exclusions })) {
+    return { ...k, cas: colonnePermise365(ligne, { revision: REVISION_365, league: null, exclusions }) ? 'colonne-exclue' : 'colonne-en-attente' };
+  }
+  if (!CONTROLES_LUS_STATS_365.has(rangee.controle) || (rangee.rev !== null && rangee.rev !== undefined)) return null;
+  const m = rangee.stats365;
+  if (m === null) return ligne ? { ...k, cas: 'pas-encore-lu' } : null;
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
+  if (m.etat === 'vide' || m.etat === 'refus') return { ...k, cas: m.etat === 'vide' ? 'reponse-vide' : 'reponse-refusee', definitive: Number(m.essais) >= ESSAIS_MAX_STATS_365 };
+  if (m.etat !== 'ecrit' || !ligne) return null;
+  const parLaMarque = colonnePermise365(ligne, { revision: Number(m.revision), league: rangee.league ?? null, exclusions });
+  if (parLaMarque) return { ...k, cas: 'releve' };
+  if (colonnePermise365(ligne, { revision: REVISION_365, league: rangee.league ?? null, exclusions })) return { ...k, cas: 'pas-encore-lu' }; // révision neuve : relue à la passe suivante
+  if (colonnePermise365(ligne, { revision: REVISION_365, league: null, exclusions })) return { ...k, cas: 'colonne-exclue' };
+  return { ...k, cas: 'colonne-en-attente' };
+}
+
+/**
+ * Le texte d'un des deux codes des statistiques pour une sélection 365Scores dont la rangée est lue ; null : celui d'avant.
+ * `options` : celles de casStatistiques365 (lot E2a-Q7).
+ */
+export function texteStatistiques365(code, texte, leg, rangee, options = {}) {
+  if (!CODES_STATISTIQUES_365.has(code) || typeof texte !== 'string') return null;
+  const k = casStatistiques365(leg, rangee, options);
+  if (!k) return null;
+  if (code === 'statistiques-non-relevees') return TEXTES_STATISTIQUES_365[k.cas === 'releve' ? 'colonne-absente' : k.cas]?.(k) ?? null;
+  if (!texte.includes(PARENTHESE_STATISTIQUES)) return null;
+  return texte.split(PARENTHESE_STATISTIQUES).join(PARENTHESES_STATISTIQUES_365[k.cas](k));
+}
 
 /** Le texte d'un code gelé pour une sélection : récrit si le résultat vient de 365Scores (ou interrupteur fermé). */
 export function texteGele365(code, texte, { de365 = false, interrupteurFerme = false } = {}) {
@@ -315,6 +431,10 @@ export function controlePourLaLecture({
         if (motif === 'trou-prolongation' && !a90) return poserControle(bet, n, { etat: 'trou-prolongation', texte: TEXTES_REGLES['trou-prolongation']() });
         if (fotmob) return;
         if (verdict === 'non-controle') return poserControle(bet, n, { etat: 'non-controle', texte: TEXTES_REGLES['non-controle']() });
+        // Lot E2a (§ 8) : un marché de statistiques réglé sur une rangée `espn` — ESPN n'a contrôlé que le score. Lot E2a-Q7
+        // (décision de Pierre, Q7 : « 365Scores, non contrôlé par ESPN » sous chaque pari réglé sur ces chiffres) : de même
+        // sur une rangée `corrige` — E2a la lit, ses chiffres viennent de 365Scores ; Pierre n'a corrigé que le score.
+        if ((verdict === 'espn' || verdict === 'corrige') && Object.hasOwn(COLONNE_DU_MARCHE_365, leg.market ?? '')) return poserControle(bet, n, { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 });
         // Reprise 1 : `corrige` = la correction de Pierre (corrections-365.json, D.2 ; annexe D.1 « correction de Pierre
         // faite »), jamais un contrôle d'ESPN. Relecture Fable argent-6 (04/12) : le texte dit que c'est SA correction
         // (« Réglé sur le résultat de 365Scores » était faux quand le pari a été revu sur son score).
@@ -344,6 +464,14 @@ export function controlePourLaLecture({
         return;
       }
       if (!RECRITURES_365[lu.code]) return;
+      // Lot E2a (§ 8) : les deux codes des statistiques disent leur cas, lu sur la marque de la rangée 365Scores.
+      if (CODES_STATISTIQUES_365.has(lu.code)) {
+        const texte = texteStatistiques365(lu.code, lu.texte, leg, rangee(leg));
+        if (texte) {
+          sortieR[bet.id][n] = { ...lu, texte };
+          return;
+        }
+      }
       const e = entreeDirecte(leg);
       const ecriteParNous = Boolean(e) && Boolean(e.ecrit?.resultatsLe || e.ecrit?.resultId) && e.ecrit?.resultatFotmob !== true;
       const r = ecriteParNous ? null : rangee(leg);
@@ -440,9 +568,11 @@ export function lecteursDuControle365(d) {
     const idDom = club(leg.homeName, leg.league ?? null);
     const idExt = club(leg.awayName, leg.league ?? null);
     if (!idDom || !idExt || idDom === idExt) return null;
-    requete ??= db().prepare('SELECT league, source_ref, controle FROM matches WHERE home_id = ? AND away_id = ? AND date BETWEEN ? AND ?');
+    // Lot E2a (§ 8) : + la marque des statistiques (meta.stats365, null si aucune) et la compétition de la rangée.
+    // Lot E2a-b (I6) : + meta.rev (une rangée touchée par FotMob n'est jamais lue par E2a : aucune promesse).
+    requete ??= db().prepare("SELECT league, source_ref, controle, json_extract(meta, '$.stats365') AS stats365, json_extract(meta, '$.rev') AS rev FROM matches WHERE home_id = ? AND away_id = ? AND date BETWEEN ? AND ?");
     const lignes = requete.all(idDom, idExt, decaler(jour, -1), decaler(jour, 1)).filter((r) => !leg.league || r.league === leg.league);
-    return lignes.length === 1 ? { source_ref: lignes[0].source_ref ?? null, controle: lignes[0].controle ?? null } : null;
+    return lignes.length === 1 ? { source_ref: lignes[0].source_ref ?? null, controle: lignes[0].controle ?? null, league: lignes[0].league ?? null, stats365: marqueStats365Lue(lignes[0].stats365), rev: lignes[0].rev ?? null } : null;
   };
   let trouver = null;
   /** La `source` du résultat de la sélection : celui qui l'a réglée (settledResultId), sinon celui du règlement (par

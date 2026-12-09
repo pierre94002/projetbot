@@ -16,6 +16,7 @@ import AppIcon from '@/components/common/AppIcon.vue';
 import { formatDateTime } from '@/utils/format.js';
 import { controlesAntiFuiteDits } from '@/utils/controlesAntiFuite.js';
 import { texteAlerteSource365, texteAlerteControle365, exemplesControle365 } from '@/utils/controleQuotidien.js';
+import { texteAlerteStats365 } from '@/utils/alerteStats365.js';
 import { nomsInconnusDits } from '@/utils/simulation.js';
 
 const props = defineProps({
@@ -92,6 +93,8 @@ const source365 = computed(() => texteAlerteSource365(props.overview?.alerts?.so
 const controle365 = computed(() => texteAlerteControle365(props.overview?.alerts?.controle365 ?? null));
 const exemples365 = computed(() => exemplesControle365(props.overview?.alerts?.controle365 ?? null));
 const autres365 = computed(() => Math.max(0, (Number(props.overview?.alerts?.controle365?.count) || 0) - exemples365.value.length));
+// Lot E2a (07/12/2026) : l'alerte durable `stats365` (statistiques d'équipe muettes), dite à côté de source365.
+const stats365 = computed(() => texteAlerteStats365(props.overview?.alerts?.stats365 ?? null));
 const autreProcessus = computed(() => props.overview?.lockedByOther ?? null);
 // Étape 27 (vérification du branchement, constat 4) : les contrôles anti-fuite de la nuit — la table du jour J et les
 // forces de buts — gardent leurs écarts en alertes durables ; dits ici en mots simples (utils/controlesAntiFuite.js),
@@ -221,6 +224,13 @@ const ageCotes = computed(() => {
         <div class="refresh-panel__alert">
           <p class="cm-note__title refresh-panel__note-title--danger">365Scores : ne répond plus</p>
           <p class="cm-note__text refresh-panel__note-text">{{ source365 }}</p>
+        </div>
+      </div>
+      <div v-if="stats365 && !running" class="cm-note is-warning" data-alerte-stats365>
+        <span class="cm-icon-box is-warning"><AppIcon name="alert" :size="17" /></span>
+        <div class="refresh-panel__alert">
+          <p class="cm-note__title refresh-panel__note-title--warning">Statistiques d’équipe (365Scores) : muettes</p>
+          <p class="cm-note__text refresh-panel__note-text">{{ stats365 }}</p>
         </div>
       </div>
       <div v-if="controle365 && !running" class="cm-note is-warning" data-alerte-controle365>

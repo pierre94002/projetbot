@@ -17,6 +17,10 @@ import { creerLiensParis365 } from '../src/data/sources365/liensParis365.js';
 import { MOTS_DE_FIN, MOTS_DE_FIN_APRES } from '../src/data/sources365/resultatsRetenus.js';
 import { blocsRetires365, lireSha1Depart365 } from './aides/ajouts365.mjs';
 import { ouvrirLeRendu, optionsDuRendu } from './aides/rendu.mjs';
+// Lot E2a-b (I7, 07/12) : import AJOUTÉ (aucune ligne d'avant changée) pour les essais E2a-1 à E2a-4 en fin de fichier.
+import { casStatistiques365, texteStatistiques365, marqueStats365Lue, TEXTES_STATISTIQUES_365, PARENTHESES_STATISTIQUES_365, TEXTE_STATS_ESPN_365, CAS_STATISTIQUES_365 } from '../src/data/sources365/controleDesReglements.js';
+// Lot E2a-Q7 (07/12) : import AJOUTÉ pour les essais E2a-Q7-1 à E2a-Q7-3 en fin de fichier (la table, pour une table fabriquée).
+import { COLONNES_365 } from '../src/data/sources365/statistiques365.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const CODE = path.resolve(ICI, '..', '..');
@@ -628,4 +632,231 @@ test('reprise 1, point 7 : l’écran — versCarte passe controle365 ; MatchCar
   } finally {
     await r.fermer();
   }
+});
+
+// --- Lot E2a-b (I6, I7) : les statistiques de Mes paris cas par cas, à la lettre ; le texte ESPN ; la marque lue -------------
+const S365 = '365:4900001';
+const rangeeStats = (stats365, extra = {}) => ({ source_ref: S365, controle: 'espn', league: 'Serie A', stats365, rev: null, ...extra });
+const marqueStats = (etat, essais) => ({ etat, motif: etat === 'vide' ? 'sans-statistiques' : etat === 'refus' ? 'un-seul-camp' : null, essais, le: '2026-12-06T12:00:00.000Z', gameId: 4900001, revision: 1 });
+const CORNERS = { market: 'Total corners' };
+const TIRS = { market: 'Tirs par équipe' };
+const TIRS_CADRES = { market: 'Tirs cadrés par équipe' };
+const GELE_NON_RELEVEES = E5.find(([c]) => c === 'statistiques-non-relevees')[1];
+const GELE_PROLONGATION = E5.find(([c]) => c === 'prolongation-statistiques')[1];
+
+test('E2a-1. Statistiques cas par cas (I7) : les 7 cas × 2 codes, textes à la lettre ; « definitive » à 2 essais, pas à 1', () => {
+  assert.deepEqual([...CAS_STATISTIQUES_365], ['pas-encore-lu', 'reponse-vide', 'reponse-refusee', 'colonne-en-attente', 'colonne-exclue', 'colonne-absente', 'releve']);
+  const nonRelevees = (leg, rangee) => texteStatistiques365('statistiques-non-relevees', GELE_NON_RELEVEES, leg, rangee);
+  const prolongation = (leg, rangee) => texteStatistiques365('prolongation-statistiques', GELE_PROLONGATION, leg, rangee);
+  const avecParenthese = (p) => `En attente : match allé en prolongation ou aux tirs au but. L'appli ne règle pas toute seule les corners et les tirs de ces matchs ${p}. Réglez ce pari à la main.`;
+  // [nom, sélection, rangée, cas, definitive, texte « statistiques-non-relevees », parenthèse « prolongation-statistiques »]
+  const cas = [
+    ['pas encore lu', CORNERS, rangeeStats(null), 'pas-encore-lu', false,
+      "En attente : l'appli n'a pas encore relevé les statistiques de ce match sur 365Scores. Ce pari se réglera tout seul quand elles arriveront.",
+      "(365Scores ne les donne pas minute par minute, et l'appli ne les a pas encore relevés pour ce match)"],
+    ['vide, 1 essai', CORNERS, rangeeStats(marqueStats('vide', 1)), 'reponse-vide', false,
+      "En attente : 365Scores n'a pas encore publié les statistiques de ce match ; l'appli les redemande une fois le lendemain. Sinon, réglez ce pari à la main.",
+      "(365Scores n'a pas publié les statistiques de ce match)"],
+    ['vide, 2 essais', CORNERS, rangeeStats(marqueStats('vide', 2)), 'reponse-vide', true,
+      'En attente : 365Scores ne publie pas les statistiques de ce match. Réglez ce pari à la main.',
+      "(365Scores n'a pas publié les statistiques de ce match)"],
+    ['refus, 1 essai', CORNERS, rangeeStats(marqueStats('refus', 1)), 'reponse-refusee', false,
+      "En attente : l'appli n'a pas pu lire les statistiques de ce match sur 365Scores ; elle les redemande une fois le lendemain. Sinon, réglez ce pari à la main.",
+      "(l'appli n'a pas pu lire les statistiques de ce match sur 365Scores)"],
+    ['refus, 2 essais', CORNERS, rangeeStats(marqueStats('refus', 2)), 'reponse-refusee', true,
+      "En attente : l'appli n'a pas pu lire les statistiques de ce match sur 365Scores. Réglez ce pari à la main.",
+      "(l'appli n'a pas pu lire les statistiques de ce match sur 365Scores)"],
+    ['tirs relevés (lot E2a-Q7)', TIRS, rangeeStats(marqueStats('ecrit', 1)), 'releve', false,
+      "En attente : 365Scores n'a pas relevé les tirs de ce match. Réglez ce pari à la main.",
+      '(365Scores ne les donne pas minute par minute : ses chiffres comptent la prolongation)'],
+    ['relevé', CORNERS, rangeeStats(marqueStats('ecrit', 1)), 'releve', false,
+      "En attente : 365Scores n'a pas relevé les corners de ce match. Réglez ce pari à la main.",
+      '(365Scores ne les donne pas minute par minute : ses chiffres comptent la prolongation)']
+  ];
+  for (const [nom, leg, rangee, k, definitive, texte, parenthese] of cas) {
+    const c = casStatistiques365(leg, rangee);
+    assert.deepEqual([c?.cas, c?.definitive], [k, definitive], nom);
+    assert.equal(nonRelevees(leg, rangee), texte, nom);
+    assert.equal(prolongation(leg, rangee), avecParenthese(parenthese), nom);
+  }
+  // « colonne-exclue » (aucune exclusion en révision 1 : EXCLUSIONS_365 vide) et « colonne-absente » : les textes seuls.
+  const k = { mots: 'les corners', definitive: false };
+  assert.equal(TEXTES_STATISTIQUES_365['colonne-exclue'](k), "En attente : l'appli ne relève pas les corners de 365Scores dans cette compétition. Réglez ce pari à la main.");
+  assert.equal(PARENTHESES_STATISTIQUES_365['colonne-exclue'](k), "(l'appli ne relève pas les corners de 365Scores dans cette compétition)");
+  assert.equal(TEXTES_STATISTIQUES_365['colonne-absente'](k), "En attente : 365Scores n'a pas relevé les corners de ce match. Réglez ce pari à la main.");
+  assert.equal(PARENTHESES_STATISTIQUES_365['colonne-absente'](k), "(365Scores n'a pas relevé les corners de ce match)");
+  // Hors des deux codes, ou sans la parenthèse gelée : rien (le texte d'avant).
+  assert.equal(texteStatistiques365('pas-de-regle', 'x', CORNERS, rangeeStats(null)), null);
+  assert.equal(texteStatistiques365('prolongation-statistiques', 'sans la parenthèse', CORNERS, rangeeStats(null)), null);
+});
+
+test('E2a-2. Texte ESPN (I7) : un marché de statistiques réglé d’office sur une rangée « espn » porte « non contrôlés par ESPN » ; un marché de buts : rien ; « non-controle » : le texte d’avant', () => {
+  assert.equal(TEXTE_STATS_ESPN_365, 'Réglé sur les chiffres relevés par 365Scores, non contrôlés par ESPN.');
+  const cas = [
+    ['co', 'espn', 'Total corners', { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 }],
+    ['ti', 'espn', 'Tirs cadrés par équipe', { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 }],
+    ['bu', 'espn', '1X2', null],
+    ['nc', 'non-controle', 'Total corners', { etat: 'non-controle', texte: E1.nonControle }]
+  ];
+  const entrees = [];
+  const bets = [];
+  cas.forEach(([k, verdict, market], i) => {
+    const resultId = `web-${JOUR}-dom-${k}-ext-${k}`;
+    entrees.push(entree(6000 + i, { home: cote(`fotmob-${20 + i}`, `Dom ${k}`), away: cote(`fotmob-${60 + i}`, `Ext ${k}`), verdict, ecrit: { resultatsLe: '2026-12-02T01:00:00Z', resultId } }));
+    bets.push(pari(`s-${k}`, reglee(`Dom ${k}`, `Ext ${k}`, { settledResultId: resultId, market })));
+  });
+  const { controles } = controlePourLaLecture({ bets, retenus: fichier(...entrees) });
+  for (const [k, , , attendu] of cas) assert.deepEqual(controles[`s-${k}`]?.[0] ?? null, attendu, `cas ${k}`);
+});
+
+test('E2a-3. La marque lue (I7) : absente → null ; objet → tel quel ; texte JSON d’un objet → l’objet ; texte cassé, tableau ou texte simple → « illisible » (le texte d’avant)', () => {
+  const m = marqueStats('vide', 1);
+  assert.equal(marqueStats365Lue(null), null);
+  assert.equal(marqueStats365Lue(undefined), null);
+  assert.equal(marqueStats365Lue(m), m);
+  assert.deepEqual(marqueStats365Lue(JSON.stringify(m)), m);
+  assert.equal(marqueStats365Lue('{"etat":'), 'illisible');
+  assert.equal(marqueStats365Lue('[1,2]'), 'illisible');
+  assert.equal(marqueStats365Lue('"ecrit"'), 'illisible');
+  assert.equal(casStatistiques365(CORNERS, rangeeStats('illisible')), null, 'marque illisible : le texte d’avant');
+  assert.equal(casStatistiques365(CORNERS, { source_ref: S365, controle: 'espn', league: 'Serie A' }), null, 'rangée sans la clé stats365 : le texte d’avant');
+});
+
+test('E2a-4. La promesse « se réglera tout seul » (I6, les vrais paris de Pierre) : tirs (lot E2a-Q7 : permis en révision 1) → comme les corners ; rangée qu’E2a ne lit jamais (divergent, meta.rev) → le texte d’avant ; la promesse seulement pour colonne permise + rangée lue + aucune marque', () => {
+  const cas = [
+    ['tirs sans marque', TIRS_CADRES, rangeeStats(null), 'pas-encore-lu'],
+    ['tirs, rangée divergente', TIRS, rangeeStats(null, { controle: 'divergent' }), null],
+    ['tirs, marque vide à 1 essai', TIRS, rangeeStats(marqueStats('vide', 1)), 'reponse-vide'],
+    ['tirs, rangée touchée par FotMob', TIRS_CADRES, rangeeStats(null, { rev: 6 }), null],
+    ['corners, divergente', CORNERS, rangeeStats(null, { controle: 'divergent' }), null],
+    ['corners, en attente de contrôle', CORNERS, rangeeStats(null, { controle: 'en-attente' }), null],
+    ['corners, contrôle absent', CORNERS, rangeeStats(null, { controle: null }), null],
+    ['corners, meta.rev', CORNERS, rangeeStats(null, { rev: 6 }), null],
+    ['corners, meta.rev et marque vide', CORNERS, rangeeStats(marqueStats('vide', 1), { rev: 6 }), null],
+    ['corners, espn', CORNERS, rangeeStats(null), 'pas-encore-lu'],
+    ['corners, non-controle', CORNERS, rangeeStats(null, { controle: 'non-controle' }), 'pas-encore-lu'],
+    ['corners, corrige', CORNERS, rangeeStats(null, { controle: 'corrige' }), 'pas-encore-lu'],
+    ['marché de buts, sans marque', { market: '1X2' }, rangeeStats(null), null]
+  ];
+  for (const [nom, leg, rangee, attendu] of cas) assert.equal(casStatistiques365(leg, rangee)?.cas ?? null, attendu, nom);
+  // Par le chemin de Mes paris : une sélection « Tirs cadrés par équipe » en attente sur une rangée pas encore lue (lot E2a-Q7 :
+  // la promesse, vraie maintenant que les tirs sont relevés).
+  const vus = [];
+  const tirs = controlePourLaLecture({
+    bets: [pari('t', jambe('Dom t', 'Ext t', { market: 'Tirs cadrés par équipe' }))],
+    reglements: { t: { 0: { etat: 'en-attente', code: 'statistiques-non-relevees', texte: GELE_NON_RELEVEES } } },
+    retenus: fichier(),
+    rangeeDeLaSelection: (leg, jour) => (vus.push(jour), rangeeStats(null, { league: CH }))
+  });
+  assert.equal(tirs.reglements.t[0].texte, "En attente : l'appli n'a pas encore relevé les statistiques de ce match sur 365Scores. Ce pari se réglera tout seul quand elles arriveront.");
+  assert.deepEqual(vus, [JOUR]);
+  // Une rangée divergente : jamais la promesse, le texte d'avant (récrit pour 365Scores).
+  const divergente = controlePourLaLecture({
+    bets: [pari('c', jambe('Dom c', 'Ext c', { market: 'Total corners' }))],
+    reglements: { c: { 0: { etat: 'en-attente', code: 'statistiques-non-relevees', texte: GELE_NON_RELEVEES } } },
+    retenus: fichier(),
+    rangeeDeLaSelection: () => rangeeStats(null, { league: CH, controle: 'divergent' })
+  });
+  assert.equal(divergente.reglements.c[0].texte, E5.find(([c]) => c === 'statistiques-non-relevees')[2]);
+});
+
+// --- Lot E2a-Q7 (07/12, décision de Pierre, Q7) : les paris de tirs sur une rangée 365Scores -------------------------------
+const MARCHES_TIRS = ['Qui fait le plus de tirs', 'Qui fait le plus de tirs cadrés', 'Total tirs cadrés', 'Tirs par équipe', 'Tirs cadrés par équipe'];
+const COLONNE_DES_TIRS = { 'Qui fait le plus de tirs': 'total_shots', 'Qui fait le plus de tirs cadrés': 'shots_on_goal', 'Total tirs cadrés': 'shots_on_goal', 'Tirs par équipe': 'total_shots', 'Tirs cadrés par équipe': 'shots_on_goal' };
+const MOTS_DES_TIRS = { total_shots: 'les tirs', shots_on_goal: 'les tirs cadrés' };
+/** La promesse de la question 7 : « 365Scores, non contrôlé par ESPN » (accordé à « chiffres » dans TEXTE_STATS_ESPN_365). */
+const PROMESSE_Q7 = /365Scores, non contrôlés? par ESPN/;
+
+test('E2a-Q7-1. Un pari de tirs réglé d’office sur une rangée 365Scores porte « 365Scores, non contrôlé par ESPN » : espn et corrige → le texte des chiffres, non-controle → le texte d’avant ; un marché de buts sur « corrige » garde « Score corrigé par vous »', () => {
+  const cas = [];
+  MARCHES_TIRS.forEach((market, j) => {
+    cas.push([`e${j}`, 'espn', market, { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 }]);
+    cas.push([`c${j}`, 'corrige', market, { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 }]);
+    cas.push([`n${j}`, 'non-controle', market, { etat: 'non-controle', texte: E1.nonControle }]);
+  });
+  cas.push(['cco', 'corrige', 'Total corners', { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 }]);
+  cas.push(['cbu', 'corrige', '1X2', { etat: 'corrige', texte: E1.corrige }]);
+  cas.push(['ebu', 'espn', '1X2', null]);
+  const entrees = [];
+  const bets = [];
+  cas.forEach(([k, verdict, market], i) => {
+    const resultId = RES_ID(`q${k}`);
+    entrees.push(entree(7000 + i, { home: cote(`fotmob-${300 + i}`, `Dom q${k}`), away: cote(`fotmob-${400 + i}`, `Ext q${k}`), verdict, ecrit: { resultatsLe: '2026-12-02T01:00:00Z', resultId } }));
+    bets.push(pari(`q-${k}`, reglee(`Dom q${k}`, `Ext q${k}`, { settledResultId: resultId, market })));
+  });
+  const { controles } = controlePourLaLecture({ bets, retenus: fichier(...entrees) });
+  for (const [k, verdict, market, attendu] of cas) {
+    const vu = controles[`q-${k}`]?.[0] ?? null;
+    assert.deepEqual(vu, attendu, `cas ${k} (${verdict}, ${market})`);
+    if (MARCHES_TIRS.includes(market)) assert.match(vu.texte, PROMESSE_Q7, `cas ${k} : la promesse de la question 7`);
+  }
+  // Entrée purgée : la colonne controle de la rangée dit « corrige » — le même texte des chiffres.
+  const purgee = controlePourLaLecture({
+    bets: [pari('qp', reglee('Dom qp', 'Ext qp', { settledResultId: RES_ID('qp'), market: 'Tirs par équipe' }))],
+    retenus: fichier(),
+    rangeeDeLaSelection: () => ({ source_ref: '365:7999', controle: 'corrige' })
+  });
+  assert.deepEqual(purgee.controles, { qp: { 0: { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 } } });
+});
+
+test('E2a-Q7-2. Un pari de tirs en attente : la promesse « se réglera tout seul » seulement sur une rangée lue sans marque ; marque « ecrit » (tirs NULL ou 0-0 au magasin) → « 365Scores n’a pas relevé … » ; vide / refus → leur texte ; rangée qu’E2a ne lit jamais → le texte d’avant, jamais la promesse', () => {
+  const PROMESSE = "En attente : l'appli n'a pas encore relevé les statistiques de ce match sur 365Scores. Ce pari se réglera tout seul quand elles arriveront.";
+  for (const market of MARCHES_TIRS) {
+    const leg = { market };
+    const colonne = COLONNE_DES_TIRS[market];
+    const mots = MOTS_DES_TIRS[colonne];
+    const nonRelevees = (rangee) => texteStatistiques365('statistiques-non-relevees', GELE_NON_RELEVEES, leg, rangee);
+    for (const controle of ['espn', 'non-controle', 'corrige']) {
+      assert.equal(casStatistiques365(leg, rangeeStats(null, { controle }))?.cas, 'pas-encore-lu', `${market}, ${controle}, sans marque`);
+      assert.equal(nonRelevees(rangeeStats(null, { controle })), PROMESSE, `${market}, ${controle}`);
+    }
+    const ecrite = rangeeStats(marqueStats('ecrit', 1));
+    assert.deepEqual([casStatistiques365(leg, ecrite)?.cas, casStatistiques365(leg, ecrite)?.colonne], ['releve', colonne], market);
+    assert.equal(nonRelevees(ecrite), `En attente : 365Scores n'a pas relevé ${mots} de ce match. Réglez ce pari à la main.`, market);
+    assert.equal(nonRelevees(rangeeStats(marqueStats('vide', 1))), "En attente : 365Scores n'a pas encore publié les statistiques de ce match ; l'appli les redemande une fois le lendemain. Sinon, réglez ce pari à la main.");
+    assert.equal(nonRelevees(rangeeStats(marqueStats('refus', 2))), "En attente : l'appli n'a pas pu lire les statistiques de ce match sur 365Scores. Réglez ce pari à la main.");
+    for (const rangee of [rangeeStats(null, { controle: 'divergent' }), rangeeStats(null, { controle: 'en-attente' }), rangeeStats(null, { rev: 6 }), rangeeStats(marqueStats('ecrit', 1), { rev: 6 })]) {
+      assert.equal(casStatistiques365(leg, rangee), null, `${market} : rangée qu’E2a ne lit jamais`);
+      assert.equal(nonRelevees(rangee), null, `${market} : le texte d’avant`);
+    }
+    for (const [k, f] of Object.entries(TEXTES_STATISTIQUES_365)) if (k !== 'pas-encore-lu') assert.doesNotMatch(f({ mots, definitive: false }), /tout seul/, `${k} : aucune promesse`);
+  }
+  // Par le chemin de Mes paris : « Tirs par équipe » en attente sur une rangée marquée « ecrit » (tirs NULL au magasin).
+  const ecrite = controlePourLaLecture({
+    bets: [pari('qt', jambe('Dom qt', 'Ext qt', { market: 'Tirs par équipe' }))],
+    reglements: { qt: { 0: { etat: 'en-attente', code: 'statistiques-non-relevees', texte: GELE_NON_RELEVEES } } },
+    retenus: fichier(),
+    rangeeDeLaSelection: () => rangeeStats(marqueStats('ecrit', 1), { league: CH })
+  });
+  assert.equal(ecrite.reglements.qt[0].texte, "En attente : 365Scores n'a pas relevé les tirs de ce match. Réglez ce pari à la main.");
+  // Une rangée divergente : le texte d'avant (récrit pour 365Scores), « Réglez ce pari à la main », jamais la promesse.
+  const divergente = controlePourLaLecture({
+    bets: [pari('qd', jambe('Dom qd', 'Ext qd', { market: 'Tirs cadrés par équipe' }))],
+    reglements: { qd: { 0: { etat: 'en-attente', code: 'statistiques-non-relevees', texte: GELE_NON_RELEVEES } } },
+    retenus: fichier(),
+    rangeeDeLaSelection: () => rangeeStats(null, { league: CH, controle: 'divergent' })
+  });
+  assert.equal(divergente.reglements.qd[0].texte, E5.find(([c]) => c === 'statistiques-non-relevees')[2]);
+  assert.doesNotMatch(divergente.reglements.qd[0].texte, /tout seul/);
+});
+
+test('E2a-Q7-3. Colonne de tirs exclue d’une compétition, ou pas encore permise (table et exclusions fabriquées, passées en paramètre) : le texte d’attente juste tout de suite, quelle que soit la marque ou la rangée — jamais « se réglera tout seul »', () => {
+  const exclusions = { 1: { total_shots: ['Serie A'], shots_on_goal: ['Serie A'] } };
+  const sansTirs = COLONNES_365.map((l) => (l.famille === 'tirs' ? { ...l, revision: null } : l));
+  const nonRelevees = (leg, rangee, o) => texteStatistiques365('statistiques-non-relevees', GELE_NON_RELEVEES, leg, rangee, o);
+  const prolongation = (leg, rangee, o) => texteStatistiques365('prolongation-statistiques', GELE_PROLONGATION, leg, rangee, o);
+  for (const [leg, mots] of [[TIRS, 'les tirs'], [TIRS_CADRES, 'les tirs cadrés']]) {
+    for (const rangee of [rangeeStats(null), rangeeStats(marqueStats('ecrit', 1)), rangeeStats(marqueStats('vide', 1)), rangeeStats(null, { controle: 'divergent' })]) {
+      const nom = `${leg.market}, marque ${rangee.stats365?.etat ?? 'aucune'}, ${rangee.controle}`;
+      assert.equal(casStatistiques365(leg, rangee, { exclusions })?.cas, 'colonne-exclue', `${nom} : exclue`);
+      assert.equal(nonRelevees(leg, rangee, { exclusions }), `En attente : l'appli ne relève pas ${mots} de 365Scores dans cette compétition. Réglez ce pari à la main.`, nom);
+      assert.ok(prolongation(leg, rangee, { exclusions }).includes(`(l'appli ne relève pas ${mots} de 365Scores dans cette compétition)`), nom);
+      assert.equal(casStatistiques365(leg, rangee, { colonnes: sansTirs })?.cas, 'colonne-en-attente', `${nom} : pas encore permise`);
+      assert.equal(nonRelevees(leg, rangee, { colonnes: sansTirs }), `En attente : l'appli ne relève pas encore ${mots} sur 365Scores (en attente de votre accord). Réglez ce pari à la main.`, nom);
+    }
+    assert.equal(casStatistiques365(leg, rangeeStats(null, { league: 'Ligue 1' }), { exclusions })?.cas, 'pas-encore-lu', `${leg.market} : une autre compétition n’est pas exclue`);
+  }
+  // Sans paramètre : la vraie table et EXCLUSIONS_365 (aucune exclusion en révision 1) — les tirs se relèvent.
+  assert.equal(casStatistiques365(TIRS, rangeeStats(null))?.cas, 'pas-encore-lu');
+  assert.equal(casStatistiques365(TIRS_CADRES, rangeeStats(marqueStats('ecrit', 1)))?.cas, 'releve');
 });

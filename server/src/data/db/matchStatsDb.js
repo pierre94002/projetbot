@@ -3146,3 +3146,180 @@ export function ecrireRangees365(entrees, { database = openDb() } = {}) {
 
 // [365, séance 1 : ajout pur, fin]
 export const __testing = { resolvePlayerKey, unpercent, teamDdl, playerDdl, DDL };
+// [365, séance 1 : ajout pur, début]
+/**
+ * -----------------------------------------------------------------------
+ * LOT E2a (07/12/2026) : les statistiques d'équipe 365Scores au magasin
+ * (conception E2a v2, § 4 et § 5 ; relecture B1, I1, I3, m6, m14). Bloc
+ * marqué comme ceux de la séance 1 : le témoin d'ajout pur
+ * (ajouts365.test.mjs) ne connaît que cette marque.
+ *   completerStatistiques365 — UNE porte : l'UPDATE de la rangée par son
+ *     source_ref ET sa match_key, jamais une rangée que FotMob a écrite
+ *     (meta.rev) ; team_stats seulement si cet UPDATE a changé UNE rangée ;
+ *     updated_at et sources n'avancent que si des chiffres sont écrits
+ *     (B1 : sinon la table du jour ne relit jamais la rangée) ; la marque
+ *     meta.stats365 passe par json(?) ; une transaction courte par match.
+ *   listeStatistiques365 — la liste de travail, lue en base, sans repère.
+ *   rangeesSansStatistiques365 — les rangées sans chiffres, pour le bilan.
+ * Rien n'est jamais supprimé ; ni controle ni meta.reason ne sont touchés.
+ * La traduction (statistiques365.js) est pure : jamais `stats[c.key]`.
+ * -----------------------------------------------------------------------
+ */
+import { COLONNES_365 as COLONNES_STATS_365, colonnesAEcrire365, adresseStatistiques365, ESSAIS_MAX_STATS_365, DELAI_REPRISE_STATS_365_MS } from '../sources365/statistiques365.js';
+
+/** Les rangées que lit E2a : les nôtres, écrites (jamais « divergent »), du 30/11 au plus tôt, jamais touchées par FotMob. */
+export const CONTROLES_STATS_365 = Object.freeze(['espn', 'non-controle', 'corrige']);
+const ETATS_MARQUE_STATS_365 = new Set(['ecrit', 'vide', 'refus']);
+const COLONNES_TEAM_STATS_365 = new Set(TEAM_COLUMNS.map((c) => c.column));
+const BASE_STATS_365 = "source_ref LIKE '365:%' AND controle IN ('espn', 'non-controle', 'corrige') AND date >= ? AND json_extract(meta, '$.rev') IS NULL";
+// Lot E2a-b (m1) : + home_goals, away_goals (le côté recoupé par le score de la réponse game/stats).
+const LUES_STATS_365 = "match_key, date, league, home_name, away_name, home_id, away_id, home_goals, away_goals, source_ref, controle, json_extract(meta, '$.reason') AS reason, json_extract(meta, '$.kickoff') AS kickoff, json_extract(meta, '$.stats365') AS stats365";
+export const SQL_STATS_365 = Object.freeze({
+  relire: "SELECT match_key, league, sources, json_extract(meta, '$.stats365') AS stats365 FROM matches WHERE source_ref = ? AND match_key = ?",
+  // LA porte (m6) : drapeau « chiffres », instant, marque, drapeau « chiffres », sources, source_ref, match_key.
+  porte: [
+    'UPDATE matches SET',
+    '  updated_at = CASE WHEN ? = 1 THEN ? ELSE updated_at END,',
+    "  meta = json_set(COALESCE(meta, '{}'), '$.stats365', json(?)),",
+    '  sources = CASE WHEN ? = 1 THEN ? ELSE sources END',
+    "WHERE source_ref = ? AND match_key = ? AND json_extract(meta, '$.rev') IS NULL"
+  ].join('\n'),
+  // La liste (I3) : depuis, révision, essais au plus, seuil des 24 h, prioritaires (JSON), limite (-1 : aucune).
+  // Lot E2a-b (I2 (d)) : une marque « vide » / « refus » d'une révision plus ancienne revient, comme « ecrit »
+  // (les essais se comptent par révision) ; même nombre de paramètres, dans le même ordre.
+  liste: [
+    `SELECT ${LUES_STATS_365} FROM matches`,
+    `WHERE ${BASE_STATS_365}`,
+    "  AND (json_extract(meta, '$.stats365') IS NULL",
+    "    OR (json_extract(meta, '$.stats365.etat') IN ('ecrit', 'vide', 'refus') AND COALESCE(json_extract(meta, '$.stats365.revision'), 0) < ?)",
+    "    OR (json_extract(meta, '$.stats365.etat') IN ('vide', 'refus') AND COALESCE(json_extract(meta, '$.stats365.essais'), 0) < ? AND json_extract(meta, '$.stats365.le') <= ?))",
+    "ORDER BY CASE WHEN match_key IN (SELECT value FROM json_each(?)) THEN 0 ELSE 1 END, date DESC, COALESCE(json_extract(meta, '$.kickoff'), '') DESC, match_key",
+    'LIMIT ?'
+  ].join('\n'),
+  sans: [
+    `SELECT ${LUES_STATS_365} FROM matches`,
+    `WHERE ${BASE_STATS_365}`,
+    "  AND COALESCE(json_extract(meta, '$.stats365.etat'), '') <> 'ecrit'",
+    'ORDER BY date DESC, match_key'
+  ].join('\n')
+});
+
+/** Une entrée de completerStatistiques365 : null si elle passe, sinon la faute en clair (refus, jamais d'exception). */
+export function fauteDEntreeStats365(e) {
+  if (!e || typeof e !== 'object') return 'entrée absente';
+  if (typeof e.source_ref !== 'string' || !/^365:[1-9]\d*$/.test(e.source_ref)) return `source_ref « ${e.source_ref} »`;
+  if (typeof e.match_key !== 'string' || e.match_key === '') return 'match_key vide';
+  if (Number(e.gameId) !== Number(e.source_ref.slice(4))) return `gameId ${e.gameId} : ${e.source_ref} attendu`;
+  if (!Number.isInteger(e.revision) || e.revision < 1) return `révision « ${e.revision} »`;
+  const m = e.marque;
+  if (!m || typeof m !== 'object' || Array.isArray(m) || !ETATS_MARQUE_STATS_365.has(m.etat)) return 'marque : ecrit, vide ou refus';
+  if (!Number.isInteger(m.essais) || m.essais < 1 || typeof m.le !== 'string' || !Number.isFinite(Date.parse(m.le)) || m.revision !== e.revision || Number(m.gameId) !== Number(e.gameId)) return 'marque mal formée';
+  if (m.etat !== 'ecrit') return null;
+  for (const camp of ['home', 'away']) {
+    const v = e.colonnes?.[camp];
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return `colonnes du camp ${camp} absentes`;
+    for (const [col, x] of Object.entries(v)) {
+      if (!COLONNES_TEAM_STATS_365.has(col)) return `colonne inconnue « ${col} »`;
+      if (x !== null && !(typeof x === 'number' && Number.isFinite(x) && x >= 0)) return `valeur « ${x} » (${camp}.${col})`;
+    }
+  }
+  return null;
+}
+
+/**
+ * Complète nos rangées (§ 4). Une entrée : { source_ref, match_key, gameId, revision, marque, colonnes?: { home, away } }
+ * (colonnes : celles de traduireStatistiques365, pour une marque « ecrit »). Rend { ecrits, marques, colonnes, exclues,
+ * refus: [{ source_ref, motif, detail }] } : `ecrits` = matchs dont des chiffres sont écrits, `marques` = marques
+ * posées sans chiffre, `colonnes` = valeurs écrites, `exclues` = colonnes refusées par la compétition (I1). Seules les
+ * colonnes que la révision permet pour la ligue relue en base, et que la marque d'avant n'avait pas, sont écrites ;
+ * toutes les autres passent à NULL, donc ne changent rien (COALESCE). Une erreur de la base : ROLLBACK, puis levée.
+ */
+export function completerStatistiques365(entrees, { database = openDb(), maintenant = null, colonnes = COLONNES_STATS_365 } = {}) {
+  const bilan = { ecrits: 0, marques: 0, colonnes: 0, exclues: 0, refus: [] };
+  const relire = database.prepare(SQL_STATS_365.relire);
+  const porte = database.prepare(SQL_STATS_365.porte);
+  const team = prepared(database).team;
+  const quand = typeof maintenant === 'string' && Number.isFinite(Date.parse(maintenant)) ? maintenant : new Date().toISOString();
+  for (const e of Array.isArray(entrees) ? entrees : []) {
+    const faute = fauteDEntreeStats365(e);
+    if (faute) {
+      bilan.refus.push({ source_ref: typeof e?.source_ref === 'string' ? e.source_ref : null, motif: 'entree-mal-formee', detail: faute });
+      continue;
+    }
+    database.exec('BEGIN IMMEDIATE');
+    try {
+      const row = relire.get(e.source_ref, e.match_key);
+      if (!row) {
+        database.exec('ROLLBACK');
+        bilan.refus.push({ source_ref: e.source_ref, motif: 'rangee-absente', detail: `aucune rangée ${e.source_ref} sous « ${e.match_key} »` });
+        continue;
+      }
+      const avant = json365(row.stats365);
+      const dejaEcrite = avant && avant.etat === 'ecrit' && Number.isInteger(avant.revision) ? avant.revision : null;
+      const choix = e.marque.etat === 'ecrit' ? colonnesAEcrire365({ revision: e.revision, avant: dejaEcrite, league: row.league, colonnes }) : { ecrire: [], exclues: [] };
+      const aEcrire = new Set(choix.ecrire);
+      const valeurs = {};
+      let n = 0;
+      for (const camp of ['home', 'away']) {
+        valeurs[camp] = TEAM_COLUMNS.map((c) => {
+          const x = aEcrire.has(c.column) ? e.colonnes[camp][c.column] ?? null : null;
+          if (x !== null) n += 1;
+          return x;
+        });
+      }
+      const chiffres = n > 0;
+      let sources = row.sources;
+      if (chiffres) {
+        const liste = json365(row.sources);
+        const adresse = adresseStatistiques365(e.gameId);
+        if (Array.isArray(liste)) sources = JSON.stringify(liste.includes(adresse) ? liste : [...liste, adresse]);
+      }
+      const changes = porte.run(chiffres ? 1 : 0, quand, JSON.stringify(e.marque), chiffres ? 1 : 0, sources, e.source_ref, e.match_key).changes;
+      if (changes !== 1) {
+        database.exec('ROLLBACK');
+        bilan.refus.push({ source_ref: e.source_ref, motif: 'porte-fermee', detail: 'rangée touchée par FotMob (meta.rev) : rien n’est écrit' });
+        continue;
+      }
+      if (chiffres) {
+        for (const camp of ['home', 'away']) team.run(e.match_key, camp, ...valeurs[camp]);
+        bilan.ecrits += 1;
+        bilan.colonnes += n;
+      } else bilan.marques += 1;
+      bilan.exclues += choix.exclues.length;
+      database.exec('COMMIT');
+    } catch (error) {
+      try { database.exec('ROLLBACK'); } catch { /* déjà annulée */ }
+      throw error;
+    }
+  }
+  return bilan;
+}
+
+const lueStats365 = (row) => ({
+  source_ref: row.source_ref, match_key: row.match_key, gameId: Number(String(row.source_ref).slice(4)), date: row.date, league: row.league,
+  home_name: row.home_name, away_name: row.away_name, home_id: row.home_id, away_id: row.away_id, controle: row.controle,
+  home_goals: row.home_goals ?? null, away_goals: row.away_goals ?? null,
+  reason: row.reason ?? null, kickoff: row.kickoff ?? null, marque: json365(row.stats365)
+});
+
+/**
+ * La liste de travail (§ 5, I3), lue en base : nos rangées écrites depuis `depuis`, jamais touchées par FotMob, sans
+ * marque, ou « vide »/« refus » à moins de 2 essais et posée il y a 24 h au moins, ou « ecrit », « vide » ou « refus »
+ * sous une révision plus ancienne que `revision` (lot E2a-b, I2 (d)). D'abord les `prioritaires` (match_key liées à un pari ou à un pronostic gelé, données par
+ * l'étape), puis du plus récent au plus ancien. Aucun fichier lu. La même règle, en clair : aReprendre365.
+ */
+export function listeStatistiques365({ revision, depuis = '2026-11-30', maintenant, limite = null, prioritaires = [], database = openDb() } = {}) {
+  if (!Number.isInteger(revision) || revision < 1) throw new TypeError('listeStatistiques365 : révision entière attendue');
+  const t = typeof maintenant === 'number' ? maintenant : Date.parse(maintenant);
+  if (!Number.isFinite(t)) throw new TypeError('listeStatistiques365 : `maintenant` attendu (ms ou ISO)');
+  const seuil = new Date(t - DELAI_REPRISE_STATS_365_MS).toISOString();
+  const cles = JSON.stringify((Array.isArray(prioritaires) ? prioritaires : []).filter((k) => typeof k === 'string'));
+  const lim = Number.isInteger(limite) && limite >= 0 ? limite : -1;
+  return database.prepare(SQL_STATS_365.liste).all(depuis, revision, ESSAIS_MAX_STATS_365, seuil, cles, lim).map(lueStats365);
+}
+
+/** Le bilan de l'étape (I5) : nos rangées écrites depuis `depuis`, jamais touchées par FotMob, sans marque « ecrit ». */
+export function rangeesSansStatistiques365({ depuis = '2026-11-30', database = openDb() } = {}) {
+  return database.prepare(SQL_STATS_365.sans).all(depuis).map(lueStats365);
+}
+// [365, séance 1 : ajout pur, fin]
