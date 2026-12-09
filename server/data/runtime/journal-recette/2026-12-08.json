@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1180,
+    "minutesObservees": 1440,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 118,
-    "toursReussis": 118
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -142,6 +143,21 @@
             "resume": "2 résultats écrits (2 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-08T21:25:32.010Z",
+        "raison": "périodique",
+        "debut": "2026-12-08T21:25:32.010Z",
+        "fin": "2026-12-08T21:37:04.796Z",
+        "dureeS": 693,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "4 résultats écrits (4 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 4 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -156,7 +172,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-08T18:25:27.807Z",
+    "releves": "2026-12-08T21:37:01.438Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -194,14 +210,14 @@
     "dureeMs": 138177
   },
   "ia": {
-    "appels": 45,
-    "ok": 45,
+    "appels": 66,
+    "ok": 66,
     "echecs": 0,
-    "tokens": 830503
+    "tokens": 1198807
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1180
+    "minutesSuspendu": 1440
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -674,6 +690,90 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-08|etape-en-alerte|resultats365|21:37:04",
+      "le": "2026-12-08T21:37:04.796Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 4 résultats écrits (4 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 4 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-08T21:25:32.010Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-08-ascoli-juve-stabia|21:37:01",
+      "le": "2026-12-08T21:37:01.438Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-ascoli-juve-stabia",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ascoli – Juve Stabia du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T21:37:01.438Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-08-sampdoria-modena|21:37:01",
+      "le": "2026-12-08T21:37:01.438Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-sampdoria-modena",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sampdoria – Modena du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T21:37:01.438Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-08-viking-feyenoord|21:37:01",
+      "le": "2026-12-08T21:37:01.438Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-viking-feyenoord",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Viking – Feyenoord du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T21:37:01.438Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-08|constat-nouveau|rencontres-sans-identifiant:2026-12-08-villarreal-sabah-fk|21:37:01",
+      "le": "2026-12-08T21:37:01.438Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-08-villarreal-sabah-fk",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Villarreal – Sabah FK du 08/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-08T21:37:01.438Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -801,7 +901,8 @@
       "2026-12-08T09:07:16.395Z",
       "2026-12-08T12:08:53.623Z",
       "2026-12-08T15:11:44.097Z",
-      "2026-12-08T18:14:01.025Z"
+      "2026-12-08T18:14:01.025Z",
+      "2026-12-08T21:25:32.010Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\",\"fichiers\"]}",
@@ -1199,7 +1300,11 @@
       "rencontres-sans-identifiant:2026-12-07-nacional-potosi-san-antonio-bulo-bulo",
       "rencontres-sans-identifiant:2026-12-08-benevento-padova",
       "rencontres-sans-identifiant:2026-12-08-carrarese-pisa",
-      "rencontres-sans-identifiant:2026-12-08-vicenza-mantova"
+      "rencontres-sans-identifiant:2026-12-08-vicenza-mantova",
+      "rencontres-sans-identifiant:2026-12-08-ascoli-juve-stabia",
+      "rencontres-sans-identifiant:2026-12-08-sampdoria-modena",
+      "rencontres-sans-identifiant:2026-12-08-viking-feyenoord",
+      "rencontres-sans-identifiant:2026-12-08-villarreal-sabah-fk"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-07T23:52:07.854Z",
