@@ -148,9 +148,12 @@ export function texteMesParis(e) {
 const remplacer = (avant, apres) => (t) => t.split(avant).join(apres);
 const FOTMOB_EN_365 = remplacer('FotMob', '365Scores');
 export const FIN_INCONNUE_FERME = 'Réglez ce pari à la main : la page FotMob de ce match ne viendra plus.';
-export const STATISTIQUES_365 = "L'appli ne relève pas encore les corners et les tirs depuis 365Scores (prévu à la prochaine mise à jour). Réglez ce pari à la main.";
+// Lot des textes (Q-b, 08/12/2026, après la séance 2) : depuis E2a + Q7, l'appli relève les corners et les tirs ; ces deux
+// textes ne servent plus que quand casStatistiques365 ne sait rien dire de sûr (marché hors des 3 colonnes, marque
+// illisible, rangée sans la clé). Ils disent donc seulement ce qui est toujours vrai.
+export const STATISTIQUES_365 = "En attente : l'appli n'a pas les chiffres de ce marché pour ce match. Réglez ce pari à la main.";
 const PARENTHESE_STATISTIQUES = '(FotMob ne les donne pas minute par minute, et peut compter les tirs de la séance)';
-const PARENTHESE_STATISTIQUES_365 = "(l'appli ne relève pas encore les corners et les tirs depuis 365Scores)";
+const PARENTHESE_STATISTIQUES_365 = '(365Scores ne les donne pas minute par minute)';
 export const RECRITURES_365 = Object.freeze({
   'regle-a-la-90e': FOTMOB_EN_365,
   'prolongation-deroule-incomplet': FOTMOB_EN_365,

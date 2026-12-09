@@ -313,7 +313,7 @@ test('4. Alerte stats365 : posée à la 2e passe muette, levée dès que des chi
   assert.equal(p2.alert.value?.passes, 2);
   assert.deepEqual([p2.alert.value.raison, p2.alert.value.enAttente, p2.alert.value.depuis], ['pannes', 3, iso(T0)]);
   const texte = texteAlerteStats365(p2.alert.value);
-  assert.equal(texte, 'Statistiques d’équipe de 365Scores muettes depuis 2 actualisations (pannes de 365Scores) : 3 matchs attendent leurs statistiques. Les paris sur les corners attendent.');
+  assert.equal(texte, 'Statistiques d’équipe de 365Scores muettes depuis 2 actualisations (pannes de 365Scores) : 3 matchs attendent leurs statistiques. Les paris sur les corners et les tirs attendent.');
   assert.equal(LIBELLE_ALERTE_STATS_365, 'Statistiques 365Scores muettes');
   assert.equal(texteAlerteStats365(null), null);
   pannes = false;
@@ -436,7 +436,7 @@ test('9. Libellé renommé chez 365Scores (I2 (a), (c)) : une panne « forme »,
   const p2 = await passer(m, 3);
   assert.deepEqual(m.appels, [4900003, 4900004], 'les deux rangées en panne passent en fin de liste');
   assert.deepEqual([p2.alert.value?.passes, p2.alert.value?.raison, p2.alert.value?.enAttente], [2, 'forme', 4]);
-  assert.equal(texteAlerteStats365(p2.alert.value), 'Statistiques d’équipe de 365Scores muettes depuis 2 actualisations (365Scores répond sous une forme que l’appli ne sait pas lire : libellé, club ou côté inattendu) : 4 matchs attendent leurs statistiques. Les paris sur les corners attendent.');
+  assert.equal(texteAlerteStats365(p2.alert.value), 'Statistiques d’équipe de 365Scores muettes depuis 2 actualisations (365Scores répond sous une forme que l’appli ne sait pas lire : libellé, club ou côté inattendu) : 4 matchs attendent leurs statistiques. Les paris sur les corners et les tirs attendent.');
   // (c) Des rangées marquées pendant un incident attendent leurs 24 h : la liste est vide, l'alerte reste.
   const marquerTout = (essais) => { for (const x of m.rangees) x.marque = { etat: 'refus', motif: 'un-seul-camp', essais, le: iso(T0 + 4 * H), gameId: x.gameId, revision: 1 }; };
   marquerTout(1);

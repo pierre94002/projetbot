@@ -34,7 +34,8 @@ const compte = (n, un, plusieurs) => `${Number(n ?? 0).toLocaleString('fr-FR')} 
 
 /**
  * « Statistiques d’équipe de 365Scores muettes depuis 2 actualisations (pannes de 365Scores) : 12 matchs attendent
- * leurs statistiques. Les paris sur les corners attendent. », ou null (pas d'alerte).
+ * leurs statistiques. Les paris sur les corners et les tirs attendent. », ou null (pas d'alerte). Les tirs depuis Q7
+ * (lot des textes, Q-d, 08/12/2026).
  */
 export function texteAlerteStats365(valeur) {
   if (!valeur || typeof valeur !== 'object') return null;
@@ -44,5 +45,5 @@ export function texteAlerteStats365(valeur) {
   const pronostics = Number(valeur.pronosticsJ2) || 0;
   const qui = attente ? compte(attente, 'match attend ses statistiques', 'matchs attendent leurs statistiques') : 'aucun chiffre écrit';
   const j2 = pronostics ? ` ; ${compte(pronostics, 'pronostic gelé encore sans statistiques', 'pronostics gelés encore sans statistiques')} à J+2` : '';
-  return `Statistiques d’équipe de 365Scores muettes depuis ${compte(passes, 'actualisation', 'actualisations')} (${raison}) : ${qui}${j2}. Les paris sur les corners attendent.`;
+  return `Statistiques d’équipe de 365Scores muettes depuis ${compte(passes, 'actualisation', 'actualisations')} (${raison}) : ${qui}${j2}. Les paris sur les corners et les tirs attendent.`;
 }
