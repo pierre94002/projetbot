@@ -395,7 +395,7 @@ test('7. Prioritaires : un match lié à un pari ou à un pronostic gelé passe 
   assert.match(c.details.erreurLiens, /bets\.json illisible/);
 });
 
-test('8. Bilan : nomme les rangées sans statistiques ni marque depuis plus de 24 h, les pronostics gelés encore sans statistiques à J+2 (warn), les sorties de la liste des 7 derniers jours', async () => {
+test('8. Bilan : nomme les rangées sans statistiques ni marque depuis plus de 48 h, les pronostics gelés encore sans statistiques à J+2 (warn), les sorties de la liste des 7 derniers jours', async () => {
   const finale = (jours) => ({ etat: 'vide', motif: 'sans-statistiques', essais: 2, le: iso(T0 - jours * 24 * H), gameId: 0, revision: 1 });
   const m = monde({
     rangees: [
@@ -411,14 +411,39 @@ test('8. Bilan : nomme les rangées sans statistiques ni marque depuis plus de 2
   assert.equal(m.appels.length, 0);
   const n = r.details.nommees;
   assert.deepEqual(n.totaux, { sansMarque: 1, pronosticsJ2: 1, pronosticsJ2Pesants: 0, sorties: 1 });
-  assert.deepEqual(n.sansMarque.map((x) => x.source_ref), ['365:4900002'], 'le match de cette nuit (moins de 24 h) n’est pas nommé');
+  assert.deepEqual(n.sansMarque.map((x) => x.source_ref), ['365:4900002'], 'le match de cette nuit (moins de 48 h) n’est pas nommé');
   assert.deepEqual(n.pronosticsJ2.map((x) => x.source_ref), ['365:4900002']);
   assert.deepEqual(n.sorties.map((x) => [x.source_ref, x.marque.essais]), [['365:4900003', 2]], 'sortie il y a 8 jours : plus nommée');
   // Lot E2a-b (I8) : nommé, mais ce pronostic porte sur une rangée jamais atteinte (sans marque) : pas de « warn ».
   assert.equal(r.status, 'ok', 'un pronostic gelé sur une rangée pas encore lue : nommé, sans « warn » (I8)');
-  assert.match(r.summary, /1 match sans statistiques ni marque depuis plus de 24 h : Dom 2 – Ext 2 \(Serie A, 05\/12\)/);
+  assert.match(r.summary, /1 match sans statistiques ni marque depuis plus de 48 h : Dom 2 – Ext 2 \(Serie A, 05\/12\)/);
   assert.match(r.summary, /1 pronostic gelé encore sans statistiques à J\+2 : Dom 2 – Ext 2/);
   assert.equal(r.details.enAttente, 2, 'les deux rangées sans marque définitive');
+});
+
+// Lot E2a-48b (09/12) : le bilan ne nomme que les rangées DUES (l'âge où la boucle les demande, AGE_MIN_STATS_365_MS),
+// jamais celles qui attendent leur âge. Avec l'ancien seuil de 24 h, chaque passe aurait nommé environ un jour de matchs.
+test('8b. Bilan à 48 h : une rangée de 30 h et une de 44 h (pronostic gelé, J+2 par la date) ne sont pas nommées ; celle de 48 h pile l’est, dans les deux listes', async () => {
+  const lie = (o) => (['365:4900001', '365:4900002', '365:4900003'].includes(o.source_ref) ? { paris: [], pronostics: [{ fixtureKey: 'x', marketKey: 'corners' }] } : AUCUN);
+  const m = monde({
+    rangees: [
+      rangee(1, { date: '2026-12-06', heure: '10:00' }), // 30 h
+      rangee(2, { date: '2026-12-05', heure: '20:00' }), // 44 h, à J+2 par la date
+      rangee(3, { date: '2026-12-05', heure: '16:00' }) // 48 h pile : due
+    ],
+    faitsDuJour: 300,
+    liens: lie
+  });
+  const r = await passer(m);
+  assert.equal(m.appels.length, 0);
+  const n = r.details.nommees;
+  assert.deepEqual(n.sansMarque.map((x) => x.source_ref), ['365:4900003'], 'seule la rangée due (48 h) est nommée');
+  assert.deepEqual(n.pronosticsJ2.map((x) => x.source_ref), ['365:4900003'], 'le pronostic d’un match de 44 h attend son âge : pas nommé');
+  assert.match(r.summary, /1 match sans statistiques ni marque depuis plus de 48 h : Dom 3 – Ext 3/);
+  assert.match(r.summary, /1 pronostic gelé encore sans statistiques à J\+2 : Dom 3 – Ext 3/);
+  assert.doesNotMatch(r.summary, /Dom 1 – Ext 1|Dom 2 – Ext 2/);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.details.enAttente, 3, 'les trois attendent, nommées ou non');
 });
 
 test('9. Libellé renommé chez 365Scores (I2 (a), (c)) : une panne « forme », aucune marque, arrêt à 2 de suite, « warn » ; alerte « forme » à la 2e passe ; une liste vide alors que des rangées attendent garde l’alerte, plus rien n’attend la lève', async () => {

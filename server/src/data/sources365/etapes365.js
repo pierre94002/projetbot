@@ -1444,9 +1444,13 @@ async function lancerStatistiques365(ctx, deps) {
   // Définitive : « vide » ou « refus » qui ne reviendra plus (2 essais sous la révision en cours ; I2 (d) : une marque
   // d'une révision plus ancienne revient, elle n'est donc pas définitive).
   const definitive = (m) => Boolean(m) && (m.etat === 'vide' || m.etat === 'refus') && Number(m.essais) >= ESSAIS_MAX_STATS_365 && !aReprendre365(m, { revision, maintenant: t0 });
-  const sansMarque = sans.filter((r) => !r.marque && t0 - instantDuMatch365(r) > JOUR_STATS_MS);
+  // Lot E2a-48b (09/12) : « due » = l'âge où la boucle la demande (AGE_MIN_STATS_365_MS, comme « trop jeune » plus haut).
+  // Le bilan ne nomme que des rangées dues : avec l'ancien seuil de 24 h (JOUR_STATS_MS), chaque passe aurait nommé
+  // environ un jour de matchs qui attendent seulement leur âge.
+  const due = (r) => t0 - instantDuMatch365(r) >= AGE_MIN_STATS_365_MS;
+  const sansMarque = sans.filter((r) => !r.marque && due(r));
   const sorties = sans.filter((r) => definitive(r.marque) && Date.parse(r.marque.le) >= depuisNommes);
-  const aJ2 = sans.filter((r) => typeof r.date === 'string' && r.date <= jourJ2 && r.date > jourJ2Debut);
+  const aJ2 = sans.filter((r) => typeof r.date === 'string' && r.date <= jourJ2 && r.date > jourJ2Debut && due(r));
   await lier(aJ2);
   const pronosticsJ2 = aJ2.filter((r) => (liens.get(r.source_ref)?.pronostics?.length ?? 0) > 0);
   // I8 (lot E2a-b) : tous restent nommés, mais seuls pèsent sur le statut ceux déjà essayés sans succès et encore
@@ -1499,7 +1503,7 @@ async function lancerStatistiques365(ctx, deps) {
   if (c.illisibles) autres.push(`${pluriel(c.illisibles, 'valeur illisible laissée vide', 'valeurs illisibles laissées vides')}`);
   if (c.exclues) autres.push(`${pluriel(c.exclues, 'colonne exclue', 'colonnes exclues')} pour leur compétition`);
   if (c.refusEcrivain) autres.push(`${pluriel(c.refusEcrivain, 'écriture refusée', 'écritures refusées')} par le magasin (${refusEcrivain.map((x) => x.motif).filter(Boolean).slice(0, 3).join(', ')})`);
-  if (sansMarque.length) autres.push(`${pluriel(sansMarque.length, 'match sans statistiques ni marque', 'matchs sans statistiques ni marque')} depuis plus de 24 h : ${nomsEnClair365(sansMarque)}`);
+  if (sansMarque.length) autres.push(`${pluriel(sansMarque.length, 'match sans statistiques ni marque', 'matchs sans statistiques ni marque')} depuis plus de ${AGE_MIN_STATS_365_MS / 3_600_000} h : ${nomsEnClair365(sansMarque)}`);
   if (pronosticsJ2.length) autres.push(`${pluriel(pronosticsJ2.length, 'pronostic gelé encore sans statistiques', 'pronostics gelés encore sans statistiques')} à J+2 : ${nomsEnClair365(pronosticsJ2)}`);
   if (sorties.length) autres.push(`${pluriel(sorties.length, 'match sorti', 'matchs sortis')} de la liste sans statistiques (${ESSAIS_MAX_STATS_365} essais) : ${nomsEnClair365(sorties)}`);
   if (muettes.passes) autres.push(`statistiques muettes depuis ${pluriel(muettes.passes, 'passe', 'passes')} (${muettes.raison})`);
