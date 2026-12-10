@@ -1358,5 +1358,1317 @@
     },
     "updatedAt": "2026-12-10T01:48:48.993Z",
     "createdAt": "2026-12-10T01:48:48.993Z"
+  },
+  {
+    "matchId": "cal-2026-12-12-erzurumspor-fk-kas-mpasa",
+    "homeName": "Erzurumspor FK",
+    "awayName": "Kasımpaşa",
+    "league": "Turkey Super League",
+    "commenceTime": "2026-12-12T10:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Erzurumspor FK vs Kasımpaşa",
+      "expectedGoals": {
+        "home": 0.671,
+        "away": 1.525,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.61,
+        "draw": 3.54,
+        "away": 2.99
+      },
+      "market": {
+        "odds1": 2.44,
+        "oddsDraw": 3.23,
+        "odds2": 2.76
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.79,
+          "away": 4.46,
+          "total": 9.24
+        },
+        "shots": {
+          "home": 13.04,
+          "away": 13.46,
+          "total": 26.49
+        },
+        "shotsOnTarget": {
+          "home": 4.29,
+          "away": 4.37,
+          "total": 8.66
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Erzurumspor FK gagne",
+          "predictedOdds": 2.61,
+          "probability": 38,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.64,
+          "probability": 61,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 3.5,
+            "key": "homeUnder"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeUnder",
+          "predictedLabel": "Erzurumspor FK & Moins de 3.5 buts",
+          "predictedOdds": 2.99,
+          "probability": 33,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "under"
+          },
+          "market": "Buts — Erzurumspor FK",
+          "predictedOutcome": "under",
+          "predictedLabel": "Erzurumspor FK — Moins de 0.5 buts",
+          "predictedOdds": 1.96,
+          "probability": 51,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Kasımpaşa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kasımpaşa — Moins de 2.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Erzurumspor FK",
+          "predictedOutcome": "over",
+          "predictedLabel": "Erzurumspor FK — Plus de 2.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Kasımpaşa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kasımpaşa — Moins de 6.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 31.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 31.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Erzurumspor FK",
+          "predictedOutcome": "over",
+          "predictedLabel": "Erzurumspor FK — Plus de 8.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 17.5,
+            "side": "under"
+          },
+          "market": "Tirs — Kasımpaşa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kasımpaşa — Moins de 17.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Erzurumspor FK",
+          "predictedOutcome": "over",
+          "predictedLabel": "Erzurumspor FK — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Kasımpaşa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kasımpaşa — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 11794,
+      "cache_read_input_tokens": 10139,
+      "output_tokens": 7863,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11794,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3044,
+          "cache_read_input_tokens": 10139,
+          "cache_creation_input_tokens": 1655,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1655
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.1278418,
+    "analysedAt": "2026-12-10T11:16:48.868Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 391,
+      "tokens": 1195,
+      "lecons": [],
+      "dossiersDu": "2026-12-10T02:04:17.371Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-281467",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-4685",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Turkey Super League",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Erzurumspor FK",
+        "teamId": "fotmob-281467",
+        "formation": "5-4-1",
+        "coach": "Serkan Özbalta",
+        "statsSince": "2026-07-01",
+        "teamMatches": 14,
+        "startXI": [
+          {
+            "id": "fotmob-150185",
+            "name": "Mustafa Yumlu",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 750,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.3,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-178899",
+            "name": "Ertuğrul Taşkıran",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 990,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.01
+            }
+          },
+          {
+            "id": "fotmob-264744",
+            "name": "Martín Rodríguez",
+            "number": 65,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 956,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.57,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-387670",
+            "name": "Orhan Ovacıklı",
+            "number": 53,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.371,
+            "y": 0.89,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 7.01
+            }
+          },
+          {
+            "id": "fotmob-553759",
+            "name": "Guram Giorbelidze",
+            "number": 15,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.371,
+            "y": 0.11,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 976,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.29,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-673749",
+            "name": "Miguel Cardoso",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 652,
+              "goals": 3,
+              "assists": 0,
+              "xg": 1.91,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-857436",
+            "name": "Nihad Mujakić",
+            "number": 18,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.305,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1094,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-883823",
+            "name": "Elisha Owusu",
+            "number": 42,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 991,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-951054",
+            "name": "Brandon Baiye",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1159,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.76,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1104401",
+            "name": "Ibrahim Diabate",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 422,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.78,
+              "rating": 6.49
+            }
+          },
+          {
+            "id": "fotmob-1398149",
+            "name": "Amar Gërxhaliu",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.695,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.31,
+              "rating": 6.72
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-305198",
+            "name": "Eren Tozlu",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 827,
+              "goals": 3,
+              "assists": 1,
+              "xg": 1.9,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-519134",
+            "name": "Gyrano Kerk",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 302,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.55,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-890544",
+            "name": "Matija Orbanić",
+            "number": 31,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 4.83
+            }
+          },
+          {
+            "id": "fotmob-952440",
+            "name": "Sefa Akgün",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 1,
+              "minutes": 183,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 6.25
+            }
+          },
+          {
+            "id": "fotmob-1117190",
+            "name": "Cengizhan Bayrak",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 1,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1246235",
+            "name": "Lawrence Agyekum",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 48,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-1392225",
+            "name": "Nəriman Akhundzada",
+            "number": 90,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 147,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.2,
+              "rating": 5.98
+            }
+          },
+          {
+            "id": "fotmob-1531530",
+            "name": "Yakup Kırtay",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 389,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.22,
+              "rating": 5.93
+            }
+          },
+          {
+            "id": "fotmob-1804781",
+            "name": "Mustafa Fettahoğlu",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 384,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.41,
+              "rating": 6.3
+            }
+          },
+          {
+            "id": "fotmob-2132142",
+            "name": "Ömer Kara",
+            "number": 25,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-305198",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Eren Tozlu",
+            "position": "Forward",
+            "starts": 10,
+            "goals": 3,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Turkey Super League",
+          "home": "Fenerbahçe",
+          "away": "Erzurumspor FK",
+          "homeGoals": 3,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Kasımpaşa",
+        "teamId": "fotmob-4685",
+        "formation": "4-2-3-1",
+        "coach": "Alfred Schreuder",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-267368",
+            "name": "Cláudio Winck",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1165,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.56,
+              "rating": 7.45
+            }
+          },
+          {
+            "id": "fotmob-331540",
+            "name": "Kerem Demirbay",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1002,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.75,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-380858",
+            "name": "Andreas Gianniotis",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-384343",
+            "name": "Haris Hajradinović",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 512,
+              "goals": 1,
+              "assists": 4,
+              "xg": 0.33,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-920861",
+            "name": "Adrian Benedyczak",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1131,
+              "goals": 9,
+              "assists": 2,
+              "xg": 6.69,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-997497",
+            "name": "Ali Kol",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 825,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.35,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-1197741",
+            "name": "Matei Cristian Ilie",
+            "number": 27,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1169,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1226789",
+            "name": "Jesurun Rak-Sakyi",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 565,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.68,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-1437464",
+            "name": "Jakob Vestergaard Jessen",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 483,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1595606",
+            "name": "Elson Mendes",
+            "number": 51,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 901,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.29,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1797902",
+            "name": "Adem Arous",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 877,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.02,
+              "rating": 7.14
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-178749",
+            "name": "Ömer Bayram",
+            "number": 18,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 14,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-820085",
+            "name": "Ali Yanar",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-937034",
+            "name": "Andri Fannar Baldursson",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 617,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-950417",
+            "name": "Güven Yalcin",
+            "number": 50,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 626,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.76,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-1540435",
+            "name": "Thiemoko Diarra",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 1,
+              "minutes": 240,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-1901439",
+            "name": "Ahmet Taha Dagbasi",
+            "number": 30,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 166,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.15
+            }
+          },
+          {
+            "id": "fotmob-2029203",
+            "name": "Emirhan Boz",
+            "number": 66,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 205,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-2075405",
+            "name": "Sercan Deniz",
+            "number": 35,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2130621",
+            "name": "Muhammed Emin Bektash",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2175248",
+            "name": "Ahmet Salih",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1403468",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Ayberk Karapo",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Turkey Super League",
+          "home": "Rizespor",
+          "away": "Kasımpaşa",
+          "homeGoals": 3,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Erzurumspor (12e, 14 pts) est en méforme : 4 défaites de suite avant le nul 2-2 contre Kocaelispor, avec 1 but marqué et 1,5 encaissé par match sur 10 matchs. Kasımpaşa (5e, 20 pts) est plus solide, avec 2,1 buts et 5,3 tirs cadrés par match. Mais Schreuder est un nouveau coach et l'équipe sort d'une défaite 3-2 à Rizespor. Les compositions sont celles du dernier match, donc un onze probable, sans absent annoncé.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Erzurumspor est en difficulté, Kasımpaşa plus régulier.",
+          "evidence": "Erzurumspor : N D D D D sur ses 5 derniers matchs. Kasımpaşa : N D V V N."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Erzurumspor produit peu et concède beaucoup. Kasımpaşa tire peu à l'extérieur mais en concède beaucoup.",
+          "evidence": "Erzurumspor sur 10 matchs : 9,8 tirs produits pour 16,1 concédés, 3 corners pour 5,7 concédés. Kasımpaşa à l'extérieur : 10,8 tirs pour 17,5 concédés, 2,5 corners pour 6,5 concédés."
+        },
+        {
+          "factor": "classement",
+          "observation": "Kasımpaşa est nettement mieux classé.",
+          "evidence": "5e avec 20 pts (diff +6) contre 12e avec 14 pts (diff -7)."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur donne Erzurumspor gagnant à 38 % alors que les buts attendus sont de 0,671 contre 1,525. Aucun edge n'est relevé et la mise est PASS.",
+          "evidence": "Cote juste 1 : 2,61 ; 2 : 2,99. Cotes du marché : 2,44 et 2,76."
+        }
+      ],
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Erzurumspor jouait en 5-4-1 à Fenerbahçe (0-3), avec Eren Tozlu (3 buts, 10 titularisations) sur le banc. Kasımpaşa, en 4-2-3-1 sous Schreuder, aligne Benedyczak (9 buts, 2 passes). Karapo (9 titularisations) n'était pas sur la feuille de match. FotMob n'annonce aucun absent.",
+      "alignmentWithModel": "Le contexte nuance le pronostic 1N2 : forme et classement favorisent plutôt Kasımpaşa. Il confirme assez bien les marchés de tirs et de corners, qui reposent sur les moyennes des deux équipes.",
+      "caveats": "Les compositions viennent du magasin et ne sont pas officielles. Kasımpaşa a un nouveau coach depuis 2 matchs, ce qui limite la valeur de sa forme récente. Le dossier d'Erzurumspor date du 30/11. Les marchés de buts ne sont pas commentés.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Erzurumspor FK gagne",
+          "verdict": "contredit",
+          "confidence": "faible",
+          "explanation": "38 % : Erzurumspor a l'avantage du terrain (3V à domicile), mais ses buts attendus sont de 0,671 contre 1,525 pour Kasımpaşa.",
+          "reasoning": "Erzurumspor reste sur 4 défaites avant un nul, et Kasımpaşa a un meilleur classement et une meilleure attaque. Le contexte penche plutôt vers Kasımpaşa, même si le pourcentage reste modeste.",
+          "probability": 38
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 9,24 corners au total, et la moyenne de la ligue est de 9,3 par match.",
+          "reasoning": "Les corners concédés (5,7 pour Erzurumspor, 6,5 pour Kasımpaşa à l'extérieur) soutiennent un total élevé.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Erzurumspor FK",
+          "pick": "Erzurumspor FK — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : 4,79 corners attendus pour Erzurumspor, qui en produit 4,8 à domicile, face à une équipe qui en concède 6,5 à l'extérieur.",
+          "reasoning": "Sa moyenne sur 10 matchs est de seulement 3 corners, ce qui laisse un peu de risque. Les chiffres à domicile et ceux de l'adversaire soutiennent pourtant la ligne.",
+          "probability": 80
+        },
+        {
+          "market": "Corners — Kasımpaşa",
+          "pick": "Kasımpaşa — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : 4,46 corners attendus pour Kasımpaşa, qui en produit 2,5 à l'extérieur.",
+          "reasoning": "Sa moyenne est de 4 corners sur 10 matchs et de 2,5 à l'extérieur. Il faudrait un match très ouvert pour dépasser 6.",
+          "probability": 80
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 31.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : 26,49 tirs attendus au total, bien sous la ligne de 31,5.",
+          "reasoning": "Erzurumspor produit 9,8 tirs et Kasımpaşa 10,8 à l'extérieur, ce qui donne un total nettement inférieur à 31,5.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Erzurumspor FK",
+          "pick": "Erzurumspor FK — Plus de 8.5 tirs",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "83 % : 13,04 tirs attendus pour Erzurumspor, qui en tire 10,8 à domicile.",
+          "reasoning": "Sa moyenne sur 10 matchs est de 9,8, donc la marge sur 8,5 est mince. Les 17,5 tirs que Kasımpaşa concède à l'extérieur aident.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Kasımpaşa",
+          "pick": "Kasımpaşa — Moins de 17.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : 13,46 tirs attendus pour Kasımpaşa, qui en tire 13,7 sur 10 matchs et 10,8 à l'extérieur.",
+          "reasoning": "Les moyennes de Kasımpaşa sont loin de 17,5. Seul un match très déséquilibré pourrait y mener.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : 8,66 tirs cadrés attendus au total, sous la ligne de 11,5.",
+          "reasoning": "Erzurumspor en produit 2,8 et Kasımpaşa 4,5 à l'extérieur, ce qui fait un total d'environ 7 à 9.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Erzurumspor FK",
+          "pick": "Erzurumspor FK — Plus de 2.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "78 % : 4,29 tirs cadrés attendus pour Erzurumspor, qui en produit 2,8 sur 10 matchs et 3,3 à domicile.",
+          "reasoning": "Sa moyenne est proche de la ligne. Kasımpaşa concède 6,5 tirs cadrés à l'extérieur, ce qui soutient le pronostic.",
+          "probability": 78
+        },
+        {
+          "market": "Tirs cadrés — Kasımpaşa",
+          "pick": "Kasımpaşa — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 4,37 tirs cadrés attendus pour Kasımpaşa, qui en produit 5,3 sur 10 matchs et 4,5 à l'extérieur.",
+          "reasoning": "Ses moyennes restent sous 6,5, même si Erzurumspor en concède 5,2 par match.",
+          "probability": 83
+        }
+      ]
+    },
+    "updatedAt": "2026-12-10T11:16:48.868Z",
+    "createdAt": "2026-12-10T11:16:48.868Z"
   }
 ]
