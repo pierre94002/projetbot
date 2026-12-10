@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 200,
+    "minutesObservees": 380,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 20,
-    "toursReussis": 20
+    "tours": 38,
+    "toursReussis": 38
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -52,6 +52,21 @@
             "resume": "Fins de saison : 4 championnats simulés 10 000 fois, 44 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 14), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 20), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-10T05:09:42.469Z",
+        "raison": "périodique",
+        "debut": "2026-12-10T05:09:42.469Z",
+        "fin": "2026-12-10T05:14:05.337Z",
+        "dureeS": 263,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "2 résultats écrits (2 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -64,7 +79,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-10T02:09:39.122Z",
+    "releves": "2026-12-10T05:14:02.611Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -91,14 +106,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 2,
-    "ok": 2,
+    "appels": 5,
+    "ok": 5,
     "echecs": 0,
-    "tokens": 26862
+    "tokens": 55970
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 200
+    "minutesSuspendu": 380
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -211,6 +226,56 @@
         "signature": "{\"autres\":12,\"count\":22,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":5,\"trou-prolongation\":9},\"paris\":[]}",
         "avant": "{\"autres\":14,\"count\":24,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":3,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":5,\"trou-prolongation\":9},\"paris\":[]}",
         "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|etape-en-alerte|resultats365|05:14:05",
+      "le": "2026-12-10T05:14:05.337Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 2 résultats écrits (2 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-10T05:09:42.469Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-atletico-nacional-once-caldas|05:14:02",
+      "le": "2026-12-10T05:14:02.611Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-atletico-nacional-once-caldas",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Atlético Nacional – Once Caldas du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T05:14:02.611Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-santa-fe-independiente-medellin|05:14:02",
+      "le": "2026-12-10T05:14:02.611Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-santa-fe-independiente-medellin",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Santa Fe – Independiente Medellín du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T05:14:02.611Z",
+        "league": "Primera A - Colombia"
       },
       "classe": "a-expliquer",
       "cause": null,
@@ -352,7 +417,8 @@
       "2026-12-09T16:20:58.914Z",
       "2026-12-09T19:23:06.005Z",
       "2026-12-09T22:29:36.992Z",
-      "2026-12-10T01:44:30.264Z"
+      "2026-12-10T01:44:30.264Z",
+      "2026-12-10T05:09:42.469Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -794,7 +860,9 @@
       "rencontres-sans-identifiant:2026-12-09-real-betis-como",
       "rencontres-sans-identifiant:2026-12-09-slovan-bratislava-shakhtar-donetsk",
       "rencontres-sans-identifiant:2026-12-09-southampton-burnley",
-      "rencontres-sans-identifiant:2026-12-09-vfb-stuttgart-lille"
+      "rencontres-sans-identifiant:2026-12-09-vfb-stuttgart-lille",
+      "rencontres-sans-identifiant:2026-12-10-atletico-nacional-once-caldas",
+      "rencontres-sans-identifiant:2026-12-10-santa-fe-independiente-medellin"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-10T02:02:48.588Z",
