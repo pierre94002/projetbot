@@ -25287,6 +25287,1305 @@
     "createdAt": "2026-12-09T22:32:07.132Z"
   },
   {
+    "matchId": "cal-2026-12-11-auxerre-toulouse",
+    "homeName": "Auxerre",
+    "awayName": "Toulouse",
+    "league": "Ligue 1 - France",
+    "commenceTime": "2026-12-11T19:45:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Auxerre vs Toulouse",
+      "expectedGoals": {
+        "home": 0.783,
+        "away": 1.624,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 4.53,
+        "draw": 3.92,
+        "away": 1.91
+      },
+      "market": {
+        "odds1": 4.21,
+        "oddsDraw": 3.67,
+        "odds2": 1.85
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.68,
+          "away": 4.59,
+          "total": 9.27
+        },
+        "shots": {
+          "home": 13.26,
+          "away": 11.97,
+          "total": 25.23
+        },
+        "shotsOnTarget": {
+          "home": 4.57,
+          "away": 4.55,
+          "total": 9.11
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Toulouse gagne",
+          "predictedOdds": 1.91,
+          "probability": 52,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.8,
+          "probability": 56,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "Toulouse & Plus de 1.5 buts",
+          "predictedOdds": 2.52,
+          "probability": 40,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Auxerre",
+          "predictedOutcome": "under",
+          "predictedLabel": "Auxerre — Moins de 1.5 buts",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Toulouse",
+          "predictedOutcome": "over",
+          "predictedLabel": "Toulouse — Plus de 0.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Auxerre",
+          "predictedOutcome": "over",
+          "predictedLabel": "Auxerre — Plus de 2.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Toulouse",
+          "predictedOutcome": "under",
+          "predictedLabel": "Toulouse — Moins de 6.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 30.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 30.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 17.5,
+            "side": "under"
+          },
+          "market": "Tirs — Auxerre",
+          "predictedOutcome": "under",
+          "predictedLabel": "Auxerre — Moins de 17.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 15.5,
+            "side": "under"
+          },
+          "market": "Tirs — Toulouse",
+          "predictedOutcome": "under",
+          "predictedLabel": "Toulouse — Moins de 15.5 tirs",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 tirs cadrés",
+          "predictedOdds": 1.28,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Auxerre",
+          "predictedOutcome": "over",
+          "predictedLabel": "Auxerre — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Toulouse",
+          "predictedOutcome": "under",
+          "predictedLabel": "Toulouse — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10057,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3149,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10057,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3149,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10057,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10057
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.071722,
+    "analysedAt": "2026-12-10T01:48:24.080Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 367,
+      "tokens": 1134,
+      "lecons": [],
+      "dossiersDu": "2026-12-09T01:03:12.488Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8583",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-9941",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Ligue 1 - France",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Auxerre",
+        "teamId": "fotmob-8583",
+        "formation": "3-4-2-1",
+        "coach": "Will Still",
+        "statsSince": "2026-07-01",
+        "teamMatches": 13,
+        "startXI": [
+          {
+            "id": "fotmob-291643",
+            "name": "Paul Nardi",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 32,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 6,
+              "starts": 6,
+              "minutes": 540,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-690149",
+            "name": "Axel Tuanzebe",
+            "number": 4,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "COD",
+            "countryName": "DR Congo",
+            "x": 0.292,
+            "y": 0.79,
+            "stats": {
+              "apps": 9,
+              "starts": 9,
+              "minutes": 765,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.37,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-904021",
+            "name": "Romain Faivre",
+            "number": 21,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.678,
+            "y": 0.7,
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 842,
+              "goals": 2,
+              "assists": 3,
+              "xg": 2.15,
+              "rating": 7.51
+            }
+          },
+          {
+            "id": "fotmob-1086647",
+            "name": "Cameron Archer",
+            "number": 9,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "JAM",
+            "countryName": "Jamaica",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 898,
+              "goals": 6,
+              "assists": 0,
+              "xg": 4.5,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-1113784",
+            "name": "Pierre Ekwah",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.485,
+            "y": 0.375,
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 293,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-1133081",
+            "name": "Sinaly Diomandé",
+            "number": 20,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "x": 0.292,
+            "y": 0.5,
+            "stats": {
+              "apps": 5,
+              "starts": 5,
+              "minutes": 450,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.33,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1192854",
+            "name": "Naouirou Ahamada",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.485,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 862,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.29,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1201760",
+            "name": "Marvin Senaya",
+            "number": 29,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "GHA",
+            "countryName": "Ghana",
+            "x": 0.485,
+            "y": 0.875,
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 245,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.17,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1203189",
+            "name": "Fredrik Oppegård",
+            "number": 22,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "NOR",
+            "countryName": "Norway",
+            "x": 0.485,
+            "y": 0.125,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 785,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-1305543",
+            "name": "Kévin Danois",
+            "number": 5,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.678,
+            "y": 0.3,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 872,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.31,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1744576",
+            "name": "Telli Siwe",
+            "number": 13,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.292,
+            "y": 0.21,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 227,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.35,
+              "rating": 7.1
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1387237",
+            "name": "Mamadou Diop",
+            "number": 23,
+            "position": "Goalkeeper",
+            "age": 26,
+            "countryCode": "MTN",
+            "countryName": "Mauritania",
+            "stats": {
+              "apps": 6,
+              "starts": 6,
+              "minutes": 540,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-1388678",
+            "name": "Clément Akpa",
+            "number": 92,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 822,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.46,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-1401248",
+            "name": "Rémy Lascary",
+            "number": 3,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "GLP",
+            "countryName": "Guadeloupe",
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 375,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.77,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1441582",
+            "name": "Arthur Piedfort",
+            "number": 46,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 524,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-1474555",
+            "name": "Christ Makosso",
+            "number": 15,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "CGO",
+            "countryName": "Congo",
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 566,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.02,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-1679978",
+            "name": "Aristide Zossou",
+            "number": 77,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 131,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-1810011",
+            "name": "Rayan Mandengue",
+            "number": 32,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "CMR",
+            "countryName": "Cameroon",
+            "stats": {
+              "apps": 8,
+              "starts": 0,
+              "minutes": 148,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.24,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1988951",
+            "name": "Lamfia Dioubaté",
+            "number": 34,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 65,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 5.89
+            }
+          },
+          {
+            "id": "fotmob-2357741",
+            "name": "Youssef Khoudda",
+            "number": 47,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 21,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.75
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-817724",
+            "age": 26,
+            "countryCode": "CMR",
+            "countryName": "Cameroon",
+            "name": "Danny Namaso",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 3,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1388678",
+            "age": 25,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "name": "Clément Akpa",
+            "position": "Defender",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1334805",
+            "age": 24,
+            "countryCode": "SEN",
+            "countryName": "Senegal",
+            "name": "Lamine Sy",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 1,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1474555",
+            "age": 22,
+            "countryCode": "CGO",
+            "countryName": "Congo",
+            "name": "Christ Makosso",
+            "position": "Defender",
+            "starts": 7,
+            "goals": 0,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Ligue 1 - France",
+          "home": "Auxerre",
+          "away": "Marseille",
+          "homeGoals": 0,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Toulouse",
+        "teamId": "fotmob-9941",
+        "formation": "4-4-2",
+        "coach": "Jens Berthel Askou",
+        "statsSince": "2026-07-01",
+        "teamMatches": 13,
+        "startXI": [
+          {
+            "id": "fotmob-656491",
+            "name": "Rasmus Nicolaisen",
+            "number": 2,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 8,
+              "starts": 9,
+              "minutes": 669,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.29,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-845943",
+            "name": "Cristian Cásseres",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "VEN",
+            "countryName": "Venezuela",
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 11,
+              "starts": 12,
+              "minutes": 990,
+              "goals": 0,
+              "assists": 6,
+              "xg": 1.09,
+              "rating": 8.21
+            }
+          },
+          {
+            "id": "fotmob-924485",
+            "name": "Mark McKenzie",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 11,
+              "starts": 12,
+              "minutes": 990,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.33,
+              "rating": 7.21
+            }
+          },
+          {
+            "id": "fotmob-1102240",
+            "name": "Casper Tengstedt",
+            "number": 20,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 9,
+              "starts": 8,
+              "minutes": 675,
+              "goals": 6,
+              "assists": 2,
+              "xg": 6.86,
+              "rating": 7.34
+            }
+          },
+          {
+            "id": "fotmob-1106866",
+            "name": "Jacen Russell-Rowe",
+            "number": 13,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "CAN",
+            "countryName": "Canada",
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 698,
+              "goals": 3,
+              "assists": 0,
+              "xg": 3.2,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-1481910",
+            "name": "Thomas Jørgensen",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 15,
+              "starts": 16,
+              "minutes": 1297,
+              "goals": 5,
+              "assists": 1,
+              "xg": 4.11,
+              "rating": 7.33
+            }
+          },
+          {
+            "id": "fotmob-1494508",
+            "name": "Niko Sigur",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "CAN",
+            "countryName": "Canada",
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 1052,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.2,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1524210",
+            "name": "Guillaume Restes",
+            "number": 16,
+            "position": "Goalkeeper",
+            "age": 21,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 11,
+              "minutes": 881,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1666482",
+            "name": "Christ Tapé",
+            "number": 12,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 11,
+              "starts": 12,
+              "minutes": 984,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.7,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-1668299",
+            "name": "Ismaïl Diallo",
+            "number": 94,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 386,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1717493",
+            "name": "Sion Oppong",
+            "number": 11,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "SWE",
+            "countryName": "Sweden",
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 723,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.31,
+              "rating": 6.63
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-637754",
+            "name": "Niklas Schmidt",
+            "number": 31,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 247,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-823293",
+            "name": "Aron Dønnum",
+            "number": 15,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "NOR",
+            "countryName": "Norway",
+            "stats": {
+              "apps": 5,
+              "starts": 3,
+              "minutes": 183,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.4,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-1362516",
+            "name": "Santiago Hidalgo",
+            "number": 9,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 10,
+              "starts": 5,
+              "minutes": 334,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.27,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1487879",
+            "name": "Mathys Niflore",
+            "number": 60,
+            "position": "Goalkeeper",
+            "age": 19,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 109,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.6
+            }
+          },
+          {
+            "id": "fotmob-1581053",
+            "name": "Mathis Amougou",
+            "number": 18,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1611220",
+            "name": "Julián Vignolo",
+            "number": 7,
+            "position": "Forward",
+            "age": 20,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 186,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.28,
+              "rating": 6.4
+            }
+          },
+          {
+            "id": "fotmob-1751857",
+            "name": "Ilyas Azizi",
+            "number": 37,
+            "position": "Forward",
+            "age": 18,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 374,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.54,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1791727",
+            "name": "Alexis Vossah",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 18,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 318,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.25,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-1791729",
+            "name": "Seny Koumbassa",
+            "number": 5,
+            "position": "Defender",
+            "age": 19,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 333,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0,
+              "rating": 6.21
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Ligue 1 - France",
+          "home": "Toulouse",
+          "away": "Rennes",
+          "homeGoals": 3,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Auxerre (16e, 11 pts, sans victoire depuis 6 matchs) est en nette baisse, avec 0,4 point par match sur les 5 derniers, et encaisse 1,7 but par match. Toulouse (10e, 17 pts) est plus stable, avec 1,7 but marqué par match, mais il vient de perdre 0-2 contre le PSG. Les compositions sont celles du dernier match, donc un onze probable. Auxerre est privé de Namaso et de Sy, absents de la dernière feuille de match, alors que Toulouse n'a aucun titulaire habituel manquant.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Toulouse est mieux classé et a un meilleur bilan que son hôte.",
+          "evidence": "Auxerre 16e, 11 pts, diff -13 ; Toulouse 10e, 17 pts, diff +2."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Auxerre n'a pas gagné depuis 6 matchs. Toulouse alterne.",
+          "evidence": "Auxerre : N D N D D sur les 5 derniers. Toulouse : D V N V D."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Toulouse crée plus de grosses occasions, et Auxerre en concède beaucoup.",
+          "evidence": "Toulouse 2,8 grosses occasions produites par match ; Auxerre en concède 2,7 et encaisse 1,7 but par match."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Auxerre est amputé de deux titulaires habituels. Toulouse est au complet.",
+          "evidence": "Namaso (10 titularisations, 3+2) et Sy (9 titularisations) absents de la feuille ; aucun absent côté Toulouse."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Toulouse est favori, avec une forme et un classement supérieurs. Les marchés de tirs et de corners d'équipe sont plus nuancés, car leurs seuils sont proches des moyennes réelles.",
+      "lineupImpact": "Il s'agit de la dernière composition alignée (2026-11-29), pas de celle de ce match. Auxerre, en 3-4-2-1 avec Will Still, a perdu Namaso (3+2) et Sy. Archer (6 buts) et Faivre (2+3) portent l'attaque. Akpa et Makosso, titulaires habituels, étaient remplaçants. Toulouse, en 4-4-2, est stable : Tengstedt (6+2), Jørgensen (5+1) et Cásseres (0+6, note 8,21) sont les moteurs. Aucun absent n'est annoncé de part et d'autre.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Toulouse gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "52 % : Toulouse marque 1,7 but par match et Auxerre en encaisse 1,7, mais Toulouse a fait 4 nuls en 6 sorties et n'a gagné qu'une fois à l'extérieur.",
+          "reasoning": "Auxerre est en nette baisse (sans victoire depuis 6 matchs) et privé de Namaso et de Sy. Toulouse reste peu dominant à l'extérieur, donc le nul garde du poids. Mon avis résultat est tenu à environ 59 %, d'où la prudence.",
+          "probability": 52
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 9,27 corners au total (4,68 + 4,59), nettement au-dessus de 6,5, et la Ligue 1 en compte 9,2 par match.",
+          "reasoning": "Auxerre en concède 5,7 par match et en produit 3,9, Toulouse en produit 4. Le total attendu laisse de la marge sur la ligne. Ce marché est mon plus solide (958/1182 en forte).",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Auxerre",
+          "pick": "Auxerre — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 4,68 corners pour Auxerre, qui en produit 3,9 sur 10 matchs et 5,2 à domicile, et Toulouse en concède 4,8.",
+          "reasoning": "La ligne est basse par rapport aux moyennes d'Auxerre, y compris à domicile. Le risque vient d'un match où Auxerre subit et n'attaque pas.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Toulouse",
+          "pick": "Toulouse — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 4,59 corners pour Toulouse, qui en produit 4 par match (3,4 à l'extérieur), loin de 6,5.",
+          "reasoning": "Toulouse n'est pas un gros pourvoyeur de corners. Auxerre, joueur de contre-attaque, en concède 5,7, ce qui laisse une marge confortable.",
+          "probability": 79
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 30.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 25,23 tirs au total, soit 13,26 pour Auxerre et 11,97 pour Toulouse, sous 30,5.",
+          "reasoning": "Auxerre tire 10,7 fois par match et Toulouse 10,8. Les deux concèdent environ 14 tirs. Le total reste sous la ligne sauf match très ouvert.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Auxerre",
+          "pick": "Auxerre — Moins de 17.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 13,26 tirs pour Auxerre, qui en produit 10,7 par match (11,8 à domicile).",
+          "reasoning": "Même son maximum à domicile reste loin de 17,5. Une équipe de contre-attaque, à 40,7 % de possession, tire rarement autant.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Toulouse",
+          "pick": "Toulouse — Moins de 15.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 11,97 tirs pour Toulouse, qui en produit 10,8 par match et 11,4 à l'extérieur.",
+          "reasoning": "Les moyennes de Toulouse sont bien sous la ligne. Auxerre en concède 13,8, ce qui garde une petite marge.",
+          "probability": 79
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "78 % : le moteur attend 9,11 tirs cadrés au total (4,57 + 4,55), au-dessus de 6,5.",
+          "reasoning": "Les tirs cadrés produits (4,1 pour Auxerre, 4,7 pour Toulouse) et concédés (4,7 et 4,1) donnent environ 9 au total. Mais des équipes à faible volume de tirs peuvent rester sous 7.",
+          "probability": 78
+        },
+        {
+          "market": "Tirs cadrés — Auxerre",
+          "pick": "Auxerre — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 4,57 tirs cadrés pour Auxerre, qui en produit 4,1 par match et 4,4 à domicile, face à une défense qui en concède 4,1.",
+          "reasoning": "La ligne est nettement sous les moyennes d'Auxerre. Archer et Faivre assurent un minimum de menace.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs cadrés — Toulouse",
+          "pick": "Toulouse — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 4,55 tirs cadrés pour Toulouse, qui en produit 4,7 par match (5 à l'extérieur), loin de 6,5.",
+          "reasoning": "Atteindre 7 tirs cadrés serait bien au-dessus de leur moyenne. Auxerre en concède 4,7, ce qui suffit pour une marge.",
+          "probability": 81
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin (dernier match aligné), pas de ce match. Aucun absent officiel n'est annoncé. Le moteur ne propose aucun edge sur le 1N2 et la mise est PASS (trop peu de bookmakers). Les marchés de buts sont retirés et ne sont pas commentés. Le dossier d'Auxerre date du 06/12 et celui de Toulouse du 05/12."
+    },
+    "updatedAt": "2026-12-10T01:48:24.080Z",
+    "createdAt": "2026-12-10T01:48:24.080Z"
+  },
+  {
     "matchId": "cal-2026-12-11-genk-oh-leuven",
     "homeName": "Genk",
     "awayName": "OH Leuven",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "majLe": "2026-11-21T21:37:12.600Z",
+  "majLe": "2026-12-10T01:56:17.899Z",
   "etapes": {
     "27": {
       "variantes": [
@@ -1996,6 +1996,68 @@
             "fourchette": [
               4.967001205594496,
               11.89154623609869
+            ],
+            "quoi": "de perte log en moins"
+          }
+        },
+        {
+          "mode": "moyenne",
+          "sens": "min",
+          "n": {
+            "lignes": 6195,
+            "blocs": 1239,
+            "matchs": 1239
+          },
+          "a": {
+            "moyenne": 0.8264345438245503
+          },
+          "b": {
+            "moyenne": 0.7667882327325285
+          },
+          "gain": 0.05964631109202253,
+          "ecartType": 0.007270717150524333,
+          "seuil": {
+            "alpha": 0.05,
+            "variantes": 322,
+            "alphaCorrige": 0.00015527950310559007,
+            "z": 3.7825518798758955
+          },
+          "fourchette": [
+            0.0321444462662608,
+            0.08714817591778426
+          ],
+          "p": 2.220446049250313e-16,
+          "verdict": "retenu",
+          "raison": "L’amélioration dépasse ce que le hasard explique : la fourchette est entièrement au-dessus de zéro (1 239 matchs, 322 variantes essayées).",
+          "controle": {
+            "percentile95": [
+              0.045292710389407305,
+              0.07471900813379867
+            ],
+            "tiragesIgnores": 0
+          },
+          "tirages": 1000,
+          "graine": 1,
+          "etape": "27",
+          "mesure": "perte-log",
+          "quoi": "Essai à blanc n° 3 de la candidate « modele-buts-v1 » face à la version en service n° 6",
+          "principal": true,
+          "le": "2026-12-10T01:56:17.899Z",
+          "lancement": "2026-11-18",
+          "version": "modele-buts-v1",
+          "fenetre": {
+            "de": "2026-11-19",
+            "a": "2026-12-09"
+          },
+          "ecartees": {
+            "avantLancement": 0,
+            "donneesVues": 0
+          },
+          "enPourcent": {
+            "gain": 7.217306142116595,
+            "fourchette": [
+              3.8895332372608293,
+              10.54507904697236
             ],
             "quoi": "de perte log en moins"
           }

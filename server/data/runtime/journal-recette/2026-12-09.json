@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1250,
+    "minutesObservees": 1440,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 125,
-    "toursReussis": 125
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -142,6 +143,26 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-09T22:29:36.992Z",
+        "raison": "périodique",
+        "debut": "2026-12-09T22:29:36.992Z",
+        "fin": "2026-12-09T22:44:30.002Z",
+        "dureeS": 893,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "22 résultats écrits (22 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 22 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "9 rencontres à venir entre 3 h et 48 h sans analyse : 8 analysées, 1 échec."
+          }
+        ]
       }
     ]
   },
@@ -157,7 +178,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-09T19:29:33.152Z",
+    "releves": "2026-12-09T22:44:26.714Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -184,14 +205,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 36,
-    "ok": 36,
-    "echecs": 0,
-    "tokens": 567870
+    "appels": 67,
+    "ok": 66,
+    "echecs": 1,
+    "tokens": 1036887
   },
   "direct": {
     "suspensions": 1,
-    "minutesSuspendu": 1230
+    "minutesSuspendu": 1420
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -823,6 +844,412 @@
       "classe": "connue",
       "cause": "direct-suspendu-fotmob",
       "rodage": true
+    },
+    {
+      "id": "2026-12-09|etape-en-alerte|resultats365|22:44:30",
+      "le": "2026-12-09T22:44:30.002Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 22 résultats écrits (22 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 22 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-09T22:29:36.992Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|etape-en-alerte|iaAutoAvantMatch|22:44:30",
+      "le": "2026-12-09T22:44:30.002Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 9 rencontres à venir entre 3 h et 48 h sans analyse : 8 analysées, 1 échec.",
+      "details": {
+        "passe": "2026-12-09T22:29:36.992Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-arezzo-cesena|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-arezzo-cesena",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Arezzo – Cesena du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-arsenal-real-madrid|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-arsenal-real-madrid",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Arsenal – Real Madrid du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-borussia-dortmund-inter|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-borussia-dortmund-inter",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Borussia Dortmund – Inter du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-castellon-eibar|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-castellon-eibar",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Castellón – Eibar du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-catanzaro-virtus-entella|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-catanzaro-virtus-entella",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Catanzaro – Virtus Entella du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-derby-county-bristol-city|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-derby-county-bristol-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Derby County – Bristol City du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-empoli-sudtirol|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-empoli-sudtirol",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Empoli – Südtirol du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-fc-andorra-mallorca|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-fc-andorra-mallorca",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Andorra – Mallorca du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-granada-tenerife|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-granada-tenerife",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Granada – Tenerife du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-hellas-verona-avellino|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-hellas-verona-avellino",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hellas Verona – Avellino du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-lask-fenerbahce|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-lask-fenerbahce",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : LASK – Fenerbahçe du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-lens-bod-glimt|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-lens-bod-glimt",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lens – Bodø/Glimt du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-lincoln-city-stoke-city|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-lincoln-city-stoke-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lincoln City – Stoke City du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-liverpool-fc-porto|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-liverpool-fc-porto",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Liverpool – FC Porto du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-palermo-cremonese|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-palermo-cremonese",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Palermo – Cremonese du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-preston-north-end-portsmouth|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-preston-north-end-portsmouth",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Preston North End – Portsmouth du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-psv-eindhoven-atletico-madrid|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-psv-eindhoven-atletico-madrid",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : PSV Eindhoven – Atlético Madrid du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-rayo-vallecano-athletic-club|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-rayo-vallecano-athletic-club",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rayo Vallecano – Athletic Club du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-real-betis-como|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-real-betis-como",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Real Betis – Como du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-slovan-bratislava-shakhtar-donetsk|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-slovan-bratislava-shakhtar-donetsk",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Slovan Bratislava – Shakhtar Donetsk du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-southampton-burnley|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-southampton-burnley",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Southampton – Burnley du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|rencontres-sans-identifiant:2026-12-09-vfb-stuttgart-lille|22:44:26",
+      "le": "2026-12-09T22:44:26.714Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-09-vfb-stuttgart-lille",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : VfB Stuttgart – Lille du 09/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T22:44:26.714Z",
+        "league": "UEFA Champions League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -958,7 +1385,8 @@
       "2026-12-09T10:16:00.189Z",
       "2026-12-09T13:17:40.007Z",
       "2026-12-09T16:20:58.914Z",
-      "2026-12-09T19:23:06.005Z"
+      "2026-12-09T19:23:06.005Z",
+      "2026-12-09T22:29:36.992Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1378,7 +1806,29 @@
       "rencontres-sans-identifiant:2026-12-08-wrexham-charlton-athletic",
       "rencontres-sans-identifiant:2026-12-09-america-de-cali-bucaramanga",
       "rencontres-sans-identifiant:2026-12-09-millonarios-deportivo-cali",
-      "rencontres-sans-identifiant:2026-12-08-universitario-de-deportes-alianza-lima"
+      "rencontres-sans-identifiant:2026-12-08-universitario-de-deportes-alianza-lima",
+      "rencontres-sans-identifiant:2026-12-09-arezzo-cesena",
+      "rencontres-sans-identifiant:2026-12-09-arsenal-real-madrid",
+      "rencontres-sans-identifiant:2026-12-09-borussia-dortmund-inter",
+      "rencontres-sans-identifiant:2026-12-09-castellon-eibar",
+      "rencontres-sans-identifiant:2026-12-09-catanzaro-virtus-entella",
+      "rencontres-sans-identifiant:2026-12-09-derby-county-bristol-city",
+      "rencontres-sans-identifiant:2026-12-09-empoli-sudtirol",
+      "rencontres-sans-identifiant:2026-12-09-fc-andorra-mallorca",
+      "rencontres-sans-identifiant:2026-12-09-granada-tenerife",
+      "rencontres-sans-identifiant:2026-12-09-hellas-verona-avellino",
+      "rencontres-sans-identifiant:2026-12-09-lask-fenerbahce",
+      "rencontres-sans-identifiant:2026-12-09-lens-bod-glimt",
+      "rencontres-sans-identifiant:2026-12-09-lincoln-city-stoke-city",
+      "rencontres-sans-identifiant:2026-12-09-liverpool-fc-porto",
+      "rencontres-sans-identifiant:2026-12-09-palermo-cremonese",
+      "rencontres-sans-identifiant:2026-12-09-preston-north-end-portsmouth",
+      "rencontres-sans-identifiant:2026-12-09-psv-eindhoven-atletico-madrid",
+      "rencontres-sans-identifiant:2026-12-09-rayo-vallecano-athletic-club",
+      "rencontres-sans-identifiant:2026-12-09-real-betis-como",
+      "rencontres-sans-identifiant:2026-12-09-slovan-bratislava-shakhtar-donetsk",
+      "rencontres-sans-identifiant:2026-12-09-southampton-burnley",
+      "rencontres-sans-identifiant:2026-12-09-vfb-stuttgart-lille"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-09T01:01:41.259Z",
@@ -1454,7 +1904,8 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-29",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-09"
       ],
       "classement-officiel": [
         "2026-11-20",
