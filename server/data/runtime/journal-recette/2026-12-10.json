@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 750,
+    "minutesObservees": 1440,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 75,
-    "toursReussis": 75
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 4,
+    "total": 7,
     "ok": 0,
-    "partielles": 4,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -97,6 +98,51 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-10T14:17:59.314Z",
+        "raison": "périodique",
+        "debut": "2026-12-10T14:17:59.314Z",
+        "fin": "2026-12-10T14:34:36.540Z",
+        "dureeS": 997,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-10T17:34:36.811Z",
+        "raison": "périodique",
+        "debut": "2026-12-10T17:34:36.811Z",
+        "fin": "2026-12-10T17:48:00.701Z",
+        "dureeS": 804,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-10T20:48:00.928Z",
+        "raison": "périodique",
+        "debut": "2026-12-10T20:48:00.928Z",
+        "fin": "2026-12-10T21:01:20.689Z",
+        "dureeS": 800,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "18 résultats écrits (18 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 18 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -109,7 +155,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-10T11:17:56.101Z",
+    "releves": "2026-12-10T21:01:16.970Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -136,14 +182,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 6,
-    "ok": 6,
+    "appels": 85,
+    "ok": 85,
     "echecs": 0,
-    "tokens": 85770
+    "tokens": 1515540
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 750
+    "minutesSuspendu": 1440
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -342,6 +388,377 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-10|etape-en-alerte|resultats365|14:34:36",
+      "le": "2026-12-10T14:34:36.540Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-10T14:17:59.314Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|etape-en-alerte|resultats365|17:48:00",
+      "le": "2026-12-10T17:48:00.701Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-10T17:34:36.811Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-kairat-almaty-universitatea-craiova|17:47:56",
+      "le": "2026-12-10T17:47:56.987Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-kairat-almaty-universitatea-craiova",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kairat Almaty – Universitatea Craiova du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T17:47:56.987Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|etape-en-alerte|resultats365|21:01:20",
+      "le": "2026-12-10T21:01:20.689Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 18 résultats écrits (18 contrôlés par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 18 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-10T20:48:00.928Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-anderlecht-hoffenheim|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-anderlecht-hoffenheim",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Anderlecht – Hoffenheim du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-ararat-armenia-nec-nijmegen|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-ararat-armenia-nec-nijmegen",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ararat Armenia – NEC Nijmegen du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-az-alkmaar-sturm-graz|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-az-alkmaar-sturm-graz",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : AZ Alkmaar – Sturm Graz du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-brann-braga|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-brann-braga",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Brann – Braga du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-fc-k-benhavn-lugano|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-fc-k-benhavn-lugano",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC København – Lugano du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-freiburg-panathinaikos|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-freiburg-panathinaikos",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Freiburg – Panathinaikos du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-getafe-inter-club-d-escaldes|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-getafe-inter-club-d-escaldes",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Getafe – Inter Club d'Escaldes du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-hapoel-beer-sheva-juventus|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-hapoel-beer-sheva-juventus",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Beer Sheva – Juventus du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-iberia-1999-fk-crvena-zvezda|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-iberia-1999-fk-crvena-zvezda",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Iberia 1999 – FK Crvena Zvezda du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-jagiellonia-bia-ystok-crystal-palace|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-jagiellonia-bia-ystok-crystal-palace",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Jagiellonia Białystok – Crystal Palace du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-kups-cska-sofia|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-kups-cska-sofia",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : KuPS – CSKA Sofia du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-lincoln-red-imps-fc-fc-midtjylland|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-lincoln-red-imps-fc-fc-midtjylland",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lincoln Red Imps FC – FC Midtjylland du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-marseille-celta-vigo|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-marseille-celta-vigo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Marseille – Celta Vigo du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-nk-celje-olympiacos|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-nk-celje-olympiacos",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : NK Celje – Olympiacos du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-omonia-nicosia-celtic|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-omonia-nicosia-celtic",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Omonia Nicosia – Celtic du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-rennes-dinamo-zagreb|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-rennes-dinamo-zagreb",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rennes – Dinamo Zagreb du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-riga-fc-atalanta|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-riga-fc-atalanta",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Riga FC – Atalanta du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-10|constat-nouveau|rencontres-sans-identifiant:2026-12-10-trabzonspor-jablonec|21:01:16",
+      "le": "2026-12-10T21:01:16.970Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-10-trabzonspor-jablonec",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Trabzonspor – Jablonec du 10/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-10T21:01:16.970Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -482,7 +899,10 @@
       "2026-12-10T01:44:30.264Z",
       "2026-12-10T05:09:42.469Z",
       "2026-12-10T08:14:05.571Z",
-      "2026-12-10T11:15:37.339Z"
+      "2026-12-10T11:15:37.339Z",
+      "2026-12-10T14:17:59.314Z",
+      "2026-12-10T17:34:36.811Z",
+      "2026-12-10T20:48:00.928Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -926,7 +1346,26 @@
       "rencontres-sans-identifiant:2026-12-09-southampton-burnley",
       "rencontres-sans-identifiant:2026-12-09-vfb-stuttgart-lille",
       "rencontres-sans-identifiant:2026-12-10-atletico-nacional-once-caldas",
-      "rencontres-sans-identifiant:2026-12-10-santa-fe-independiente-medellin"
+      "rencontres-sans-identifiant:2026-12-10-santa-fe-independiente-medellin",
+      "rencontres-sans-identifiant:2026-12-10-kairat-almaty-universitatea-craiova",
+      "rencontres-sans-identifiant:2026-12-10-anderlecht-hoffenheim",
+      "rencontres-sans-identifiant:2026-12-10-ararat-armenia-nec-nijmegen",
+      "rencontres-sans-identifiant:2026-12-10-az-alkmaar-sturm-graz",
+      "rencontres-sans-identifiant:2026-12-10-brann-braga",
+      "rencontres-sans-identifiant:2026-12-10-fc-k-benhavn-lugano",
+      "rencontres-sans-identifiant:2026-12-10-freiburg-panathinaikos",
+      "rencontres-sans-identifiant:2026-12-10-getafe-inter-club-d-escaldes",
+      "rencontres-sans-identifiant:2026-12-10-hapoel-beer-sheva-juventus",
+      "rencontres-sans-identifiant:2026-12-10-iberia-1999-fk-crvena-zvezda",
+      "rencontres-sans-identifiant:2026-12-10-jagiellonia-bia-ystok-crystal-palace",
+      "rencontres-sans-identifiant:2026-12-10-kups-cska-sofia",
+      "rencontres-sans-identifiant:2026-12-10-lincoln-red-imps-fc-fc-midtjylland",
+      "rencontres-sans-identifiant:2026-12-10-marseille-celta-vigo",
+      "rencontres-sans-identifiant:2026-12-10-nk-celje-olympiacos",
+      "rencontres-sans-identifiant:2026-12-10-omonia-nicosia-celtic",
+      "rencontres-sans-identifiant:2026-12-10-rennes-dinamo-zagreb",
+      "rencontres-sans-identifiant:2026-12-10-riga-fc-atalanta",
+      "rencontres-sans-identifiant:2026-12-10-trabzonspor-jablonec"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-10T02:02:48.588Z",

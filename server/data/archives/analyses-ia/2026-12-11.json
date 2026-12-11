@@ -1330,8 +1330,240 @@
       ],
       "caveats": "Le classement affiche 0 match joué pour les deux équipes, il n'est donc pas exploitable. Les compositions sont celles du dernier match, pas celles de ce match. Chivas n'a que 4 matchs à l'extérieur dans ses statistiques, un échantillon réduit."
     },
-    "updatedAt": "2026-12-09T04:09:28.627Z",
-    "createdAt": "2026-12-09T04:09:28.627Z"
+    "updatedAt": "2026-12-11T06:36:13.677Z",
+    "createdAt": "2026-12-09T04:09:28.627Z",
+    "postMatchReview": {
+      "summary": "Cruz Azul a gagné 2-1 à domicile, ce qui va dans le sens du pick du moteur (44 %). Mon avis d'avant-match, nuancé et de faible confiance, restait prudent. Ni déroulé ni statistiques n'ont été relevés, donc les neuf marchés de corners, tirs et tirs cadrés ne peuvent pas être jugés.",
+      "whatWasRight": "J'avais vu un match très serré (xG 1,19 contre 1,26) et refusé de trancher avec conviction. Le 2-1 confirme cette étroitesse, avec un seul but d'écart. L'avantage du domicile de Cruz Azul, que j'avais jugé réel, s'est vérifié.",
+      "whatWasMissed": "J'ai peut-être trop pesé le 1-0 de Chivas du 22/11 et les xG légèrement favorables à Chivas, alors que Cruz Azul a gagné. Sans déroulé, xG ni statistiques, je ne peux pas dire si la victoire vient d'une vraie domination ou d'un facteur ponctuel. Les compositions étaient celles du match précédent, ce qui limitait ma lecture.",
+      "outcomeVsEngine": "Le résultat va dans le sens du pick du moteur (Cruz Azul gagne, 44 %). Il contredit légèrement les xG bruts, qui donnaient un petit avantage à Chivas. Pour les marchés de corners, de tirs et de tirs cadrés, on ne peut rien conclure.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Cruz Azul gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Cruz Azul a gagné 2-1, donc le pick du moteur est juste. Les minutes des buts et les statistiques ne sont pas publiées, je ne peux donc pas dire comment le match s'est joué. L'écart d'un seul but confirme un duel serré.",
+          "lesson": "Mon avis nuancé était raisonnable avec des xG quasi égaux. Le domicile de Cruz Azul (2,75 buts marqués à domicile) pesait plus que le seul 1-0 de Chivas du 22/11. Ne pas surpondérer un dernier duel isolé face à de solides statistiques à domicile."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Cruz Azul & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Cruz Azul",
+          "marketId": "teamGoals",
+          "pick": "Cruz Azul — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Chivas",
+          "marketId": "teamGoals",
+          "pick": "Chivas — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé pour ce match, l'issue est indéterminée. On ne peut rien conclure.",
+          "lesson": "Mon avis confirmatif reste non vérifié. Garder le raisonnement (attendu 10,87 contre un seuil de 7,5), sans en tirer de leçon de réussite."
+        },
+        {
+          "market": "Corners — Cruz Azul",
+          "marketId": "teamCorners",
+          "pick": "Cruz Azul — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Pas de verdict possible. Le raisonnement (moyenne de 5,1 contre un seuil de 8,5) reste à tester sur un match avec statistiques."
+        },
+        {
+          "market": "Corners — Chivas",
+          "marketId": "teamCorners",
+          "pick": "Chivas — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Pas de verdict possible. Le seuil bas de 2,5 par rapport à la moyenne à l'extérieur (3,3) reste à vérifier."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs ne sont pas relevés, issue indéterminée. Un score de 2-1 ne dit rien du volume de tirs.",
+          "lesson": "Pas de leçon. Le raisonnement reposait sur des moyennes cumulées bien au-dessus du seuil de 22,5."
+        },
+        {
+          "market": "Tirs — Cruz Azul",
+          "marketId": "teamShots",
+          "pick": "Cruz Azul — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Les deux buts de Cruz Azul n'apportent aucune information sur le volume.",
+          "lesson": "Pas de verdict. À revoir quand les statistiques existent."
+        },
+        {
+          "market": "Tirs — Chivas",
+          "marketId": "teamShots",
+          "pick": "Chivas — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Chivas a marqué une fois, ce qui ne renseigne pas sur le volume.",
+          "lesson": "Pas de verdict. Le seuil de 8,5 était bas par rapport à la moyenne à l'extérieur de 12."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Trois buts ont été marqués, mais cela ne suffit pas pour conclure.",
+          "lesson": "Pas de verdict. Les tirs cadrés restent plus variables que les tirs."
+        },
+        {
+          "market": "Tirs cadrés — Cruz Azul",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Cruz Azul — Plus de 3.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Cruz Azul a marqué deux fois, donc au moins 2 tirs cadrés, mais le seuil de 3,5 n'est pas vérifiable.",
+          "lesson": "Pas de verdict. Mon bilan fragile sur ce type de marché (45/58) justifie la prudence."
+        },
+        {
+          "market": "Tirs cadrés — Chivas",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Chivas — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Chivas a marqué une fois, donc au moins 1 tir cadré, mais le seuil de 2,5 n'est pas vérifiable.",
+          "lesson": "Pas de verdict. À réévaluer avec des données de match complètes."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni buts, ni minutes, ni cartons, ni statistiques, donc seul le score final est exploitable. Neuf marchés sur dix sont indéterminés. Le classement et les compositions d'avant-match étaient déjà peu fiables.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7421,
+        "cache_read_input_tokens": 5843,
+        "output_tokens": 4978,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7421,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2024,
+            "cache_read_input_tokens": 5843,
+            "cache_creation_input_tokens": 1578,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1578
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0806406,
+      "createdAt": "2026-12-11T06:36:13.676Z"
+    }
   },
   {
     "matchId": "cal-2026-12-11-aurora-blooming",
@@ -4046,8 +4278,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-09T13:18:39.982Z",
-    "createdAt": "2026-12-09T13:18:39.982Z"
+    "updatedAt": "2026-12-11T15:47:32.936Z",
+    "createdAt": "2026-12-09T13:18:39.982Z",
+    "postMatchReview": {
+      "summary": "Nul spectaculaire 3-3, bien plus ouvert que la lecture d'avant-match (deux équipes peu prolifiques). Seul le 1N2 est vérifiable : la victoire de Petah Tikva (40 %) est fausse, et mon avis nuancé laissait le nul plausible. Les marchés corners, tirs et tirs cadrés restent indéterminés faute de statistiques.",
+      "whatWasRight": "J'avais nuancé le 1N2 avec faible confiance et jugé le nul très plausible (Tiberias invaincu, Petah Tikva peu fiable). Le 3-3 va dans ce sens : pas de vainqueur, l'avantage du terrain ne s'est pas concrétisé. Les défenses perméables des deux côtés (16,3 et 24,8 tirs concédés) sont compatibles avec six buts, mais la fiche ne le prouve pas.",
+      "whatWasMissed": "Je n'avais pas anticipé un match à six buts : j'insistais sur la faible production offensive (xG 0,73 et 0,515). Le 3-3 contredit ce profil de faible volume. Le déroulé (minutes des buts, cartons, penalties) n'est pas publié, donc je ne peux pas dire si un scénario particulier l'explique.",
+      "outcomeVsEngine": "Le moteur donnait Petah Tikva favori à 40 %, avec un nul à cote juste 2,85. Le nul réel contredit son pick sans être très improbable. Six buts, c'est bien au-dessus de ses xG (environ 1,25 au total) : le match est atypique. Les attendus de tirs et de corners ne peuvent pas être confrontés au réel.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Hapoel Petah Tikva gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Le 3-3 donne un nul, donc la victoire de Petah Tikva est fausse. Le détail des buts n'est pas publié, on ne sait pas si l'équipe a mené ni à quelle minute.",
+          "lesson": "Entre deux équipes de bas de tableau, garder la nuance et laisser une place réelle au nul. Un favori à 40 % reste fragile quand la forme est faible des deux côtés."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Hapoel Petah Tikva & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hapoel Petah Tikva",
+          "marketId": "teamGoals",
+          "pick": "Hapoel Petah Tikva — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Ironi Tiberias",
+          "marketId": "teamGoals",
+          "pick": "Ironi Tiberias — Moins de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, l'issue est indéterminée. Un 3-3 suggère un match ouvert, mais ce n'est pas une preuve.",
+          "lesson": "Rien à conclure sur ce marché. Vérifier que les statistiques existent avant de s'appuyer sur ce type de marché pour ce championnat."
+        },
+        {
+          "market": "Corners — Hapoel Petah Tikva",
+          "marketId": "teamCorners",
+          "pick": "Hapoel Petah Tikva — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Pas de leçon chiffrée. Le seuil restait très au-dessus de la production habituelle de l'équipe, ce raisonnement reste valable en principe."
+        },
+        {
+          "market": "Corners — Ironi Tiberias",
+          "marketId": "teamCorners",
+          "pick": "Ironi Tiberias — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Ma nuance (moyenne extérieure de 1,8, proche du seuil) reste à vérifier sur d'autres matchs."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de tirs relevée, issue indéterminée. Six buts rendent un volume élevé plausible, sans le démontrer.",
+          "lesson": "Ne pas déduire le volume de tirs du score. Il faut les données de match pour juger ce marché."
+        },
+        {
+          "market": "Tirs — Hapoel Petah Tikva",
+          "marketId": "teamShots",
+          "pick": "Hapoel Petah Tikva — Moins de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée.",
+          "lesson": "Pas de conclusion possible. Une confiance forte sur un marché sans statistique relevée est difficile à valider ensuite."
+        },
+        {
+          "market": "Tirs — Ironi Tiberias",
+          "marketId": "teamShots",
+          "pick": "Ironi Tiberias — Moins de 15.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Trois buts marqués par Tiberias (le texte du score les attribue à une des deux équipes sans précision) n'impliquent pas forcément plus de 15 tirs.",
+          "lesson": "Une équipe efficace peut marquer beaucoup sans gros volume de tirs. Ne pas lier mécaniquement buts et tirs."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Six buts impliquent au moins six tirs cadrés (hors contre son camp), proche du seuil de 6,5 mais sans le trancher.",
+          "lesson": "Avec six buts, le seuil bas de tirs cadrés total était plausiblement atteint. Garder le raisonnement sur les tirs cadrés concédés, à confirmer avec des données."
+        },
+        {
+          "market": "Tirs cadrés — Hapoel Petah Tikva",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hapoel Petah Tikva — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Petah Tikva a marqué 3 buts sur ce score, donc au moins 3 tirs cadrés environ, loin de sa moyenne de 2,6.",
+          "lesson": "Ma confiance forte était excessive pour un profil aussi variable. Sur un petit échantillon, tempérer la confiance."
+        },
+        {
+          "market": "Tirs cadrés — Ironi Tiberias",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Ironi Tiberias — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Tiberias a marqué 3 buts, donc au moins 3 tirs cadrés, ce qui laisse le seuil de 5,5 possible mais incertain.",
+          "lesson": "Le risque cité (match ouvert) s'est réalisé sur le score. Ce scénario méritait plus de poids dans la confiance."
+        }
+      ],
+      "caveats": "Un seul match. Déroulé et statistiques non publiés par FotMob : 9 marchés sur 10 sont indéterminés et aucune conclusion ne peut en être tirée. Pas de cotes de marché, donc pas d'edge à évaluer. Le 3-3 peut tenir à des facteurs non modélisables.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7229,
+        "cache_read_input_tokens": 6052,
+        "output_tokens": 2925,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7229,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2161,
+            "cache_read_input_tokens": 6052,
+            "cache_creation_input_tokens": 1177,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1177
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.059384400000000004,
+      "createdAt": "2026-12-11T15:47:32.935Z"
+    }
   },
   {
     "matchId": "cal-2026-12-11-mushuc-runa-deportivo-cuenca",
