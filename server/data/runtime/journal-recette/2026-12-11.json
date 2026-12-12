@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1201,
+    "minutesObservees": 1441,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 120,
-    "toursReussis": 120
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -137,6 +138,21 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-11T21:54:40.425Z",
+        "raison": "périodique",
+        "debut": "2026-12-11T21:54:40.425Z",
+        "fin": "2026-12-11T22:06:40.035Z",
+        "dureeS": 720,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "16 résultats écrits (13 contrôlés par ESPN, 3 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 19 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -150,7 +166,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-11T18:54:36.482Z",
+    "releves": "2026-12-11T22:06:35.555Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -177,14 +193,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 38,
-    "ok": 38,
+    "appels": 58,
+    "ok": 58,
     "echecs": 0,
-    "tokens": 637589
+    "tokens": 947606
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1201
+    "minutesSuspendu": 1441
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -736,6 +752,328 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-11|etape-en-alerte|resultats365|22:06:40",
+      "le": "2026-12-11T22:06:40.035Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 16 résultats écrits (13 contrôlés par ESPN, 3 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 19 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-11T21:54:40.425Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-almeria-albacete|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-almeria-albacete",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Almería – Albacete du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-arminia-bielefeld-kaiserslautern|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-arminia-bielefeld-kaiserslautern",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Arminia Bielefeld – Kaiserslautern du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-austria-lustenau-hartberg|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-austria-lustenau-hartberg",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Austria Lustenau – Hartberg du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Austrian Football Bundesliga"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-auxerre-toulouse|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-auxerre-toulouse",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Auxerre – Toulouse du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ligue 1 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-boulogne-rodez|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-boulogne-rodez",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Boulogne – Rodez du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ligue 2 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-corum-fk-amed-sportif|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-corum-fk-amed-sportif",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Çorum FK – Amed Sportif du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-genk-oh-leuven|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-genk-oh-leuven",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Genk – OH Leuven du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-guingamp-dijon|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-guingamp-dijon",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Guingamp – Dijon du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ligue 2 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-hamburger-sv-schalke-04|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-hamburger-sv-schalke-04",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hamburger SV – Schalke 04 du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-laval-dunkerque|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-laval-dunkerque",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Laval – Dunkerque du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ligue 2 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-legia-warszawa-pogon-szczecin|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-legia-warszawa-pogon-szczecin",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Legia Warszawa – Pogoń Szczecin du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-magdeburg-1-fc-nurnberg|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-magdeburg-1-fc-nurnberg",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Magdeburg – 1. FC Nürnberg du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-nancy-clermont-foot|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-nancy-clermont-foot",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Nancy – Clermont Foot du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ligue 2 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-nantes-annecy-fc|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-nantes-annecy-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Nantes – Annecy FC du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ligue 2 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-universitatea-cluj-cfr-cluj|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-universitatea-cluj-cfr-cluj",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Universitatea Cluj – CFR Cluj du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|rencontres-sans-identifiant:2026-12-11-wis-a-p-ock-rakow-czestochowa|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-11-wis-a-p-ock-rakow-czestochowa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wisła Płock – Raków Częstochowa du 11/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9987|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9987",
+      "texte": "Constat nouveau (classement-officiel) : Genk · classement officiel — Genk : 14 matchs au magasin pour 13 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-11|constat-nouveau|classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-1773|22:06:35",
+      "le": "2026-12-11T22:06:35.555Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-1773",
+      "texte": "Constat nouveau (classement-officiel) : OH Leuven · classement officiel — OH Leuven : 14 matchs au magasin pour 13 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-11T22:06:35.555Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
     }
   ],
   "vus": {
@@ -886,7 +1224,8 @@
       "2026-12-11T09:39:27.258Z",
       "2026-12-11T12:41:00.123Z",
       "2026-12-11T15:43:12.453Z",
-      "2026-12-11T18:48:47.526Z"
+      "2026-12-11T18:48:47.526Z",
+      "2026-12-11T21:54:40.425Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1369,7 +1708,25 @@
       "rencontres-sans-identifiant:2026-12-10-st-truiden-ajax",
       "rencontres-sans-identifiant:2026-12-10-thun-gent",
       "rencontres-sans-identifiant:2026-12-11-cruz-azul-chivas",
-      "rencontres-sans-identifiant:2026-12-11-hapoel-petah-tikva-ironi-tiberias"
+      "rencontres-sans-identifiant:2026-12-11-hapoel-petah-tikva-ironi-tiberias",
+      "rencontres-sans-identifiant:2026-12-11-almeria-albacete",
+      "rencontres-sans-identifiant:2026-12-11-arminia-bielefeld-kaiserslautern",
+      "rencontres-sans-identifiant:2026-12-11-austria-lustenau-hartberg",
+      "rencontres-sans-identifiant:2026-12-11-auxerre-toulouse",
+      "rencontres-sans-identifiant:2026-12-11-boulogne-rodez",
+      "rencontres-sans-identifiant:2026-12-11-corum-fk-amed-sportif",
+      "rencontres-sans-identifiant:2026-12-11-genk-oh-leuven",
+      "rencontres-sans-identifiant:2026-12-11-guingamp-dijon",
+      "rencontres-sans-identifiant:2026-12-11-hamburger-sv-schalke-04",
+      "rencontres-sans-identifiant:2026-12-11-laval-dunkerque",
+      "rencontres-sans-identifiant:2026-12-11-legia-warszawa-pogon-szczecin",
+      "rencontres-sans-identifiant:2026-12-11-magdeburg-1-fc-nurnberg",
+      "rencontres-sans-identifiant:2026-12-11-nancy-clermont-foot",
+      "rencontres-sans-identifiant:2026-12-11-nantes-annecy-fc",
+      "rencontres-sans-identifiant:2026-12-11-universitatea-cluj-cfr-cluj",
+      "rencontres-sans-identifiant:2026-12-11-wis-a-p-ock-rakow-czestochowa",
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9987",
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-1773"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-11T00:26:38.075Z",
@@ -1462,7 +1819,8 @@
         "2026-12-02",
         "2026-12-04",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-11"
       ],
       "chiffres-non-publies": [
         "2026-11-20",
