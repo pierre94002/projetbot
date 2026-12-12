@@ -1,0 +1,1442 @@
+[
+  {
+    "matchId": "cal-2026-12-14-atalanta-genoa",
+    "homeName": "Atalanta",
+    "awayName": "Genoa",
+    "league": "Serie A - Italy",
+    "commenceTime": "2026-12-14T17:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Atalanta vs Genoa",
+      "expectedGoals": {
+        "home": 2.13,
+        "away": 1.276,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.87,
+        "draw": 4.13,
+        "away": 4.51
+      },
+      "market": {
+        "odds1": 1.81,
+        "oddsDraw": 3.84,
+        "odds2": 4.19
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.72,
+          "away": 4.77,
+          "total": 10.49
+        },
+        "shots": {
+          "home": 16.39,
+          "away": 13.68,
+          "total": 30.07
+        },
+        "shotsOnTarget": {
+          "home": 5.88,
+          "away": 4.23,
+          "total": 10.11
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Atalanta gagne",
+          "predictedOdds": 1.87,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.51,
+          "probability": 66,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.56,
+          "probability": 64,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Atalanta & Plus de 1.5 buts",
+          "predictedOdds": 2.11,
+          "probability": 47,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Buts — Atalanta",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atalanta — Moins de 3.5 buts",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Genoa",
+          "predictedOutcome": "over",
+          "predictedLabel": "Genoa — Plus de 0.5 buts",
+          "predictedOdds": 1.39,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 13.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 13.5 corners",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — Atalanta",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atalanta — Moins de 8.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Genoa",
+          "predictedOutcome": "over",
+          "predictedLabel": "Genoa — Plus de 2.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 24.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 24.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 21.5,
+            "side": "under"
+          },
+          "market": "Tirs — Atalanta",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atalanta — Moins de 21.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 18.5,
+            "side": "under"
+          },
+          "market": "Tirs — Genoa",
+          "predictedOutcome": "under",
+          "predictedLabel": "Genoa — Moins de 18.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 7.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 7.5 tirs cadrés",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Atalanta",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atalanta — Moins de 8.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Genoa",
+          "predictedOutcome": "over",
+          "predictedLabel": "Genoa — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 6
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10333,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2946,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10333,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2946,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10333,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10333
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.070796,
+    "analysedAt": "2026-12-12T19:30:50.601Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 438,
+      "tokens": 1324,
+      "lecons": [
+        "cal-2026-10-25-genoa-venezia|totalGoals"
+      ],
+      "dossiersDu": "2026-12-12T01:28:09.287Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8524",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-10233",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Serie A - Italy",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Atalanta",
+        "teamId": "fotmob-8524",
+        "formation": "4-2-3-1",
+        "coach": "Maurizio Sarri",
+        "statsSince": "2026-07-01",
+        "teamMatches": 21,
+        "startXI": [
+          {
+            "id": "fotmob-212630",
+            "name": "Marco Sportiello",
+            "number": 57,
+            "position": "Goalkeeper",
+            "age": 34,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 270,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-244811",
+            "name": "Davide Zappacosta",
+            "number": 77,
+            "position": "Defender",
+            "age": 34,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 1114,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.63,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-446266",
+            "name": "Mario Pašalić",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 17,
+              "starts": 9,
+              "minutes": 877,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.83,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-579747",
+            "name": "Franck Kessié",
+            "number": 19,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 476,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.63,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-741049",
+            "name": "Eljif Elmas",
+            "number": 99,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "MKD",
+            "countryName": "North Macedonia",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 884,
+              "goals": 4,
+              "assists": 2,
+              "xg": 2.37,
+              "rating": 7.24
+            }
+          },
+          {
+            "id": "fotmob-833638",
+            "name": "Nikola Krstović",
+            "number": 90,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "MNE",
+            "countryName": "Montenegro",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 10,
+              "minutes": 1060,
+              "goals": 10,
+              "assists": 2,
+              "xg": 7.41,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-902651",
+            "name": "Raoul Bellanova",
+            "number": 16,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 931,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.03,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-1053714",
+            "name": "Nicola Zalewski",
+            "number": 59,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 17,
+              "starts": 11,
+              "minutes": 1038,
+              "goals": 1,
+              "assists": 7,
+              "xg": 1.07,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-1095432",
+            "name": "Charles De Ketelaere",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 13,
+              "minutes": 1227,
+              "goals": 3,
+              "assists": 4,
+              "xg": 3.96,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-1190029",
+            "name": "Thomas Kristensen",
+            "number": 31,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 9,
+              "starts": 8,
+              "minutes": 688,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.52,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1202358",
+            "name": "Giorgio Scalvini",
+            "number": 42,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1259,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.9
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-304345",
+            "name": "Sead Kolašinac",
+            "number": 23,
+            "position": "Defender",
+            "age": 33,
+            "countryCode": "BIH",
+            "countryName": "Bosnia and Herzegovina",
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 732,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.43,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-721089",
+            "name": "Gianluca Scamacca",
+            "number": 9,
+            "position": "Forward",
+            "age": 27,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 14,
+              "starts": 9,
+              "minutes": 658,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.03,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-957203",
+            "name": "Éderson",
+            "number": 13,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 19,
+              "starts": 16,
+              "minutes": 1381,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.36,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1012842",
+            "name": "Gianluca Gaetano",
+            "number": 70,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 13,
+              "starts": 9,
+              "minutes": 810,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.82,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1050178",
+            "name": "Lazar Samardžić",
+            "number": 10,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "SRB",
+            "countryName": "Serbia",
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 636,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.61,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1113694",
+            "name": "Jonathan Rowe",
+            "number": 11,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 14,
+              "starts": 8,
+              "minutes": 725,
+              "goals": 0,
+              "assists": 1,
+              "xg": 2.22,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-1130691",
+            "name": "Kamaldeen Sulemana",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "GHA",
+            "countryName": "Ghana",
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 74,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.44
+            }
+          },
+          {
+            "id": "fotmob-1191093",
+            "name": "Lorenzo Bernasconi",
+            "number": 47,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 932,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1692456",
+            "name": "Relja Obrić",
+            "number": 40,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "SVN",
+            "countryName": "Slovenia",
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 530,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.52
+            }
+          },
+          {
+            "id": "fotmob-1692852",
+            "name": "Piotr Pardel",
+            "number": 60,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1837500",
+            "name": "Mattia Sonzogni",
+            "number": 51,
+            "position": "Goalkeeper",
+            "age": 17,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-957203",
+            "age": 27,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "name": "Éderson",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 2,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1013021",
+            "age": 26,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "name": "Marco Carnesecchi",
+            "position": "Goalkeeper",
+            "starts": 16,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-30",
+          "league": "Serie A - Italy",
+          "home": "Lecce",
+          "away": "Atalanta",
+          "homeGoals": 1,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Genoa",
+        "teamId": "fotmob-10233",
+        "formation": "3-4-2-1",
+        "coach": "Daniele De Rossi",
+        "statsSince": "2026-07-01",
+        "teamMatches": 17,
+        "startXI": [
+          {
+            "id": "fotmob-586474",
+            "name": "Kingsley Ehizibue",
+            "number": 3,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.875,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 594,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.25,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-721533",
+            "name": "Justin Bijlow",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-875672",
+            "name": "Hamed Traorè",
+            "number": 25,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.625,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 497,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-914103",
+            "name": "Johan Vásquez",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.21,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1161,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.04,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-936603",
+            "name": "Milutin Osmajić",
+            "number": 18,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1136,
+              "goals": 6,
+              "assists": 1,
+              "xg": 4.74,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-942193",
+            "name": "Mikael Egill Ellertsson",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.3,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1172,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.65,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1003368",
+            "name": "Junior Messias",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.7,
+            "stats": {
+              "apps": 14,
+              "starts": 8,
+              "minutes": 733,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.83,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1184458",
+            "name": "Mario Mitaj",
+            "number": 2,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.125,
+            "stats": {
+              "apps": 5,
+              "starts": 4,
+              "minutes": 302,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 7.21
+            }
+          },
+          {
+            "id": "fotmob-1404077",
+            "name": "Sebastian Otoa",
+            "number": 34,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.5,
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 435,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-1436436",
+            "name": "Alessandro Marcandalli",
+            "number": 27,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.79,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1177,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.57,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1902062",
+            "name": "Samuel Wiafe",
+            "number": 71,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.375,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 555,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.61,
+              "rating": 6.84
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-161328",
+            "name": "Stephan El Shaarawy",
+            "number": 92,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 361,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.8,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-364104",
+            "name": "Stefano Sabelli",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 54,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.6
+            }
+          },
+          {
+            "id": "fotmob-577914",
+            "name": "Daniele Sommariva",
+            "number": 39,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-707970",
+            "name": "Djibril Sow",
+            "number": 97,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 372,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.05,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-921543",
+            "name": "Morten Frendrup",
+            "number": 32,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 982,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.15,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-951238",
+            "name": "Franz Stolz",
+            "number": 99,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.55
+            }
+          },
+          {
+            "id": "fotmob-962046",
+            "name": "Cody Drameh",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 216,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-1215057",
+            "name": "Vítinha",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 6,
+              "minutes": 717,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.57,
+              "rating": 6.56
+            }
+          },
+          {
+            "id": "fotmob-1231904",
+            "name": "Elias Havel",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 32,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.58,
+              "rating": 7.37
+            }
+          },
+          {
+            "id": "fotmob-1405996",
+            "name": "David Puczka",
+            "number": 31,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 240,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.03,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-1469120",
+            "name": "Amorim",
+            "number": 4,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 364,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-1677025",
+            "name": "Franz-Ethan Meichtry",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 1,
+              "minutes": 199,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.24,
+              "rating": 6.24
+            }
+          },
+          {
+            "id": "fotmob-1707510",
+            "name": "Lorenzo Venturino",
+            "number": 76,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 24,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.11
+            }
+          },
+          {
+            "id": "fotmob-1910652",
+            "name": "Mamedi Doucouré",
+            "number": 74,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-740944",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Leo Østigård",
+            "position": "Defender",
+            "starts": 12,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-921543",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Morten Frendrup",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 0,
+            "assists": 1,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1200591",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Tommaso Baldanzi",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 2,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "Serie A - Italy",
+          "home": "Inter",
+          "away": "Genoa",
+          "homeGoals": 4,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Atalanta (10e, 18 pts) est invaincue depuis 7 matchs et marque à chaque sortie (2,5 buts par match sur 10), même si elle en concède 2. Genoa (11e, 16 pts) est en baisse (0,8 pt par match sur les 5 derniers) et produit peu : 1,2 but, 11,5 tirs et 3,4 cadrés par match. La composition est une dernière alignée, pas officielle. Chez Atalanta, Carnesecchi (gardien habituel) était absent de la feuille ; chez Genoa, Østigård et Baldanzi étaient absents.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Atalanta invaincue mais avec beaucoup de nuls ; Genoa en recul.",
+          "evidence": "Atalanta : N V N V D sur les 5 derniers ; Genoa : N D V D V, 0,8 pt/match sur 5 contre 2,4 avant."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Atalanta domine le volume ; Genoa produit peu et possède peu le ballon.",
+          "evidence": "Atalanta à domicile 18,3 tirs, 8 cadrés, 7,5 corners ; Genoa à l'extérieur 11 tirs, 3 cadrés, 4 corners, 36,3 % de possession."
+        },
+        {
+          "factor": "classement",
+          "observation": "Deux équipes de milieu de tableau, très proches.",
+          "evidence": "10e Atalanta 18 pts (diff -2) ; 11e Genoa 16 pts (diff -7)."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Aucun edge ni mise : trop peu de bookmakers.",
+          "evidence": "Cote juste 1,87 contre 1,81 au marché ; staking PASS."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : Atalanta supérieure en volume et à domicile, Genoa peu productif. Le marché n'offre toutefois aucun edge chiffré, et les seuils de tirs et de corners restent sensibles à un match ouvert, comme le 4-4 contre l'Inter.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Atalanta : Krstović (10+2, xG 7,41), De Ketelaere (3+4) et Zalewski (1+7) animent l'attaque. Carnesecchi, gardien habituel (16 titularisations), était absent de la feuille, et Sportiello a joué. Éderson (16 titularisations) était remplaçant. Genoa : Osmajić (6+1) est le seul vrai buteur. Østigård (défenseur, 12 titularisations) et Baldanzi (2+2) étaient absents de la feuille. Frendrup était remplaçant. Aucune absence n'est annoncée par FotMob pour ce match.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Atalanta gagne",
+          "verdict": "confirme",
+          "confidence": "faible",
+          "explanation": "53 % : Atalanta invaincue depuis 7 matchs et à 2,25 buts marqués à domicile, face à un Genoa à 0,8 but marqué par match à l'extérieur.",
+          "reasoning": "Atalanta a l'avantage du domicile et du volume, mais ses nombreux nuls (4-4 Inter, 2-2 Lazio) et le bilan du moteur sur ce marché (1243/2385) imposent la prudence.",
+          "probability": 53
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 13.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 10,49 corners, et la moyenne de la Serie A est de 9,8 par match.",
+          "reasoning": "Le total attendu laisse près de 3 corners de marge sous le seuil. Genoa n'en obtient que 4 par match à l'extérieur.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — Atalanta",
+          "pick": "Atalanta — Moins de 8.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 5,72 corners attendus, Atalanta en obtient 5,2 par match sur 10 (7,5 à domicile).",
+          "reasoning": "Même sa moyenne à domicile reste sous 8,5, mais l'échantillon à domicile n'est que de 4 matchs.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Genoa",
+          "pick": "Genoa — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : 4,77 corners attendus, Genoa en obtient 3,8 par match (4 à l'extérieur).",
+          "reasoning": "Sa moyenne est au-dessus du seuil, mais elle subit beaucoup de possession adverse. Une soirée à 2 corners reste possible.",
+          "probability": 79
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 24.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : 30,07 tirs attendus (16,39 + 13,68) ; Atalanta en tire 16 et en concède 16,9.",
+          "reasoning": "Atalanta est très ouverte, ce qui soutient le total. Genoa tire peu (11,5), donc le seuil dépend surtout de l'Atalanta.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Atalanta",
+          "pick": "Atalanta — Moins de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : 16,39 tirs attendus, Atalanta en tire 16 par match (18,3 à domicile).",
+          "reasoning": "Le seuil est nettement au-dessus de ses moyennes. Un match à sens unique contre un Genoa qui défend bas pourrait toutefois le tester.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Genoa",
+          "pick": "Genoa — Moins de 18.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 13,68 tirs attendus, alors que Genoa n'en tire que 11,5 par match (11 à l'extérieur).",
+          "reasoning": "Genoa est loin du seuil, avec 11 tirs à l'extérieur. Seul un scénario très ouvert l'en rapprocherait.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "77 % : 10,11 tirs cadrés attendus (5,88 + 4,23), Atalanta en réalise 7,2 par match.",
+          "reasoning": "Atalanta fournit l'essentiel (8 cadrés à domicile), tandis que Genoa n'en a que 3 à l'extérieur. Le seuil reste donc exposé si Atalanta est peu précise.",
+          "probability": 77
+        },
+        {
+          "market": "Tirs cadrés — Atalanta",
+          "pick": "Atalanta — Moins de 8.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 5,88 tirs cadrés attendus, Atalanta en réalise 7,2 par match (8 à domicile).",
+          "reasoning": "Sa moyenne à domicile est proche du seuil, ce qui limite la marge malgré l'attendu du moteur.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Genoa",
+          "pick": "Genoa — Plus de 2.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "76 % : 4,23 tirs cadrés attendus, mais Genoa n'en réalise que 3,4 par match (3 à l'extérieur).",
+          "reasoning": "Sa moyenne à l'extérieur n'est que de 3, à peine au-dessus du seuil, et Genoa est en baisse. La défense d'Atalanta en concède 5,4 par match, ce qui soutient le pronostic.",
+          "probability": 76
+        }
+      ],
+      "caveats": "Composition non officielle (dernière alignée). Échantillons à domicile et à l'extérieur réduits (4 et 5 matchs). Aucun edge ni mise : trop peu de bookmakers. Les marchés de buts sont retirés et ne sont pas commentés."
+    },
+    "updatedAt": "2026-12-12T19:30:50.602Z",
+    "createdAt": "2026-12-12T19:30:50.602Z"
+  }
+]
