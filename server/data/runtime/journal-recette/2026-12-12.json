@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 160,
+    "minutesObservees": 340,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 16,
-    "toursReussis": 16
+    "tours": 34,
+    "toursReussis": 34
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -47,6 +47,21 @@
             "resume": "Fins de saison : 3 championnats simulés 10 000 fois, 45 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 14), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 20), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-12T04:32:51.442Z",
+        "raison": "périodique",
+        "debut": "2026-12-12T04:32:51.442Z",
+        "fin": "2026-12-12T04:34:53.418Z",
+        "dureeS": 122,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -58,7 +73,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-12T01:32:48.425Z",
+    "releves": "2026-12-12T04:34:50.510Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -85,14 +100,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 7,
-    "ok": 7,
+    "appels": 8,
+    "ok": 8,
     "echecs": 0,
-    "tokens": 117619
+    "tokens": 125893
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 160
+    "minutesSuspendu": 340
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -296,6 +311,39 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-12|etape-en-alerte|resultats365|04:34:53",
+      "le": "2026-12-12T04:34:53.418Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-12T04:32:51.442Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-oriente-petrolero-cdt-real-oruro|04:34:50",
+      "le": "2026-12-12T04:34:50.510Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-oriente-petrolero-cdt-real-oruro",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Oriente Petrolero – CDT Real Oruro du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T04:34:50.510Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -448,7 +496,8 @@
       "2026-12-11T15:43:12.453Z",
       "2026-12-11T18:48:47.526Z",
       "2026-12-11T21:54:40.425Z",
-      "2026-12-12T01:06:40.248Z"
+      "2026-12-12T01:06:40.248Z",
+      "2026-12-12T04:32:51.442Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -956,7 +1005,8 @@
       "rencontres-sans-identifiant:2026-12-11-elche-sevilla",
       "rencontres-sans-identifiant:2026-12-11-mushuc-runa-deportivo-cuenca",
       "rencontres-sans-identifiant:2026-12-11-the-strongest-guabira",
-      "rencontres-sans-identifiant:2026-12-11-udinese-frosinone"
+      "rencontres-sans-identifiant:2026-12-11-udinese-frosinone",
+      "rencontres-sans-identifiant:2026-12-12-oriente-petrolero-cdt-real-oruro"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-12T01:25:37.608Z",
