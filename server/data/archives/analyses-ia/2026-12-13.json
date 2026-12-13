@@ -1422,8 +1422,240 @@
       ],
       "caveats": "Compositions issues du magasin (dernier match aligné), non officielles. Le classement et les statistiques sont ceux de FotMob. Pas de cotes au-delà de la mise PASS (trop peu de bookmakers). Les marchés de buts ne sont volontairement pas commentés."
     },
-    "updatedAt": "2026-12-11T12:41:53.296Z",
-    "createdAt": "2026-12-11T12:41:53.296Z"
+    "updatedAt": "2026-12-13T14:22:02.574Z",
+    "createdAt": "2026-12-11T12:41:53.296Z",
+    "postMatchReview": {
+      "summary": "La Lazio a battu la Roma 2-1 à domicile, alors que le moteur donnait la Roma favorite (xG 1,95 contre 1,26). Mon avis nuancé sur la victoire romaine était prudent et s'est montré justifié. Les marchés de corners, tirs et tirs cadrés restent indéterminables, faute de statistiques relevées.",
+      "whatWasRight": "Je n'avais pas suivi aveuglément la Roma : je rappelais que la Lazio était invaincue depuis 14 matchs, solide à domicile, et que le derby restait ouvert au nul ou à la Lazio. Le 2-1 laziale va dans ce sens. Le total de 3 buts ne prouve rien sur les volumes de tirs ou de corners.",
+      "whatWasMissed": "J'ai probablement trop accordé aux chiffres offensifs romains (xG 2,69, 18 tirs) et pas assez à l'avantage du terrain et à la dynamique de la Lazio. Aucun déroulé (buts, minutes, cartons) n'est disponible, donc je ne peux pas dire ce qui a fait basculer le match.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2 : il favorisait la Roma (48 %, cote juste 2,09) et la Lazio a gagné. Il n'y avait aucun edge et la mise était PASS. Les autres marchés ne sont pas évaluables.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Roma gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Le pick « Roma gagne » est faux : la Lazio s'est imposée 2-1. Les minutes des buts et les statistiques ne sont pas publiées, donc le scénario reste inconnu. Le favori offensif a perdu à l'extérieur.",
+          "lesson": "Dans un derby de tête, les moyennes offensives d'une équipe ne suffisent pas à la rendre favorite face à une équipe invaincue à domicile. Garder l'avis nuancé quand la probabilité reste modeste (48 %), comme ici."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Roma & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Lazio",
+          "marketId": "teamGoals",
+          "pick": "Lazio — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Roma",
+          "marketId": "teamGoals",
+          "pick": "Roma — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner relevé : issue indéterminée. Le score de 2-1 n'apprend rien sur le nombre de corners.",
+          "lesson": "Pas de leçon possible sans données. Ne pas confirmer ni infirmer l'approche des moyennes (9,51 attendus) avant d'avoir le total réel."
+        },
+        {
+          "market": "Corners — Lazio",
+          "marketId": "teamCorners",
+          "pick": "Lazio — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners de la Lazio non relevés : issue indéterminée. Une Lazio gagnante a pu avoir du jeu, mais rien ne le prouve.",
+          "lesson": "À revalider quand les corners par équipe seront disponibles. Ne pas déduire les corners du score."
+        },
+        {
+          "market": "Corners — Roma",
+          "marketId": "teamCorners",
+          "pick": "Roma — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners de la Roma non relevés : issue indéterminée. Une Roma menée a pu pousser, sans preuve.",
+          "lesson": "À revalider avec des données réelles. Le scénario d'un match où la Roma subit reste le risque identifié."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 34.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé : issue indéterminée.",
+          "lesson": "Pas de conclusion. Garder la marge de ce seuil (34,5) comme hypothèse à tester avec des données."
+        },
+        {
+          "market": "Tirs — Lazio",
+          "marketId": "teamShots",
+          "pick": "Lazio — Moins de 19.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de la Lazio non relevés : issue indéterminée.",
+          "lesson": "Pas de leçon sans statistiques. Le seuil restait cohérent avec la moyenne à domicile (14,8)."
+        },
+        {
+          "market": "Tirs — Roma",
+          "marketId": "teamShots",
+          "pick": "Roma — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de la Roma non relevés : issue indéterminée. Mon avis nuancé reflétait la moyenne de 18 proche du seuil.",
+          "lesson": "À vérifier plus tard : la prudence sur un seuil proche de la moyenne produite restait raisonnable."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 13.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré relevé : issue indéterminée. Deux buts laziaux et un romain ne disent rien du volume cadré.",
+          "lesson": "Pas de conclusion. La marge mince signalée avant le match reste à tester."
+        },
+        {
+          "market": "Tirs cadrés — Lazio",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Lazio — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de la Lazio non relevés : issue indéterminée.",
+          "lesson": "Pas de leçon sans données ; le seuil de 7,5 était nettement au-dessus de sa moyenne."
+        },
+        {
+          "market": "Tirs cadrés — Roma",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Roma — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de la Roma non relevés : issue indéterminée.",
+          "lesson": "Pas de leçon sans données ; la Roma restait plus proche du seuil que la Lazio."
+        }
+      ],
+      "caveats": "Un seul match. Déroulé et statistiques non publiés par FotMob, donc neuf marchés sur dix sont indéterminés. La défaite de la Roma peut tenir à des facteurs non modélisables (compositions réelles, événements de match inconnus).",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7473,
+        "cache_read_input_tokens": 5950,
+        "output_tokens": 4012,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7473,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1846,
+            "cache_read_input_tokens": 5950,
+            "cache_creation_input_tokens": 1523,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1523
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.07121000000000001,
+      "createdAt": "2026-12-13T14:22:02.574Z"
+    }
   },
   {
     "matchId": "cal-2026-12-13-atletico-madrid-valencia",

@@ -4,12 +4,13 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1224,
+    "minutesObservees": 1414,
     "minutesDeVeille": 0,
     "minutesArret": 21,
     "minutesEnErreur": 0,
-    "tours": 123,
-    "toursReussis": 123
+    "tours": 142,
+    "toursReussis": 142,
+    "minutesNonObservees": 5
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +26,9 @@
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -146,6 +147,21 @@
             "resume": "55 résultats écrits (46 contrôlés par ESPN, 9 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 58 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-12T22:38:02.465Z",
+        "raison": "périodique",
+        "debut": "2026-12-12T22:38:02.465Z",
+        "fin": "2026-12-12T22:48:02.999Z",
+        "dureeS": 601,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "26 résultats écrits (23 contrôlés par ESPN, 3 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 27 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -157,7 +173,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-12T19:37:58.712Z",
+    "releves": "2026-12-12T22:47:59.492Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -184,14 +200,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 58,
-    "ok": 58,
+    "appels": 71,
+    "ok": 71,
     "echecs": 0,
-    "tokens": 948198
+    "tokens": 1158924
   },
   "direct": {
     "suspensions": 1,
-    "minutesSuspendu": 1090
+    "minutesSuspendu": 1280
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1647,6 +1663,226 @@
       "classe": "connue",
       "cause": "direct-suspendu-fotmob",
       "rodage": true
+    },
+    {
+      "id": "2026-12-12|etape-en-alerte|resultats365|22:48:02",
+      "le": "2026-12-12T22:48:02.999Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 26 résultats écrits (23 contrôlés par ESPN, 3 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 27 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-12T22:38:02.465Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-abb-nacional-potosi|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-abb-nacional-potosi",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : ABB – Nacional Potosí du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-angers-strasbourg|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-angers-strasbourg",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Angers – Strasbourg du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Ligue 1 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-borussia-monchengladbach-eintracht-frankfurt|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-borussia-monchengladbach-eintracht-frankfurt",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Borussia Mönchengladbach – Eintracht Frankfurt du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-brest-troyes|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-brest-troyes",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Brest – Troyes du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Ligue 1 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-como-bologna|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-como-bologna",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Como – Bologna du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-dynamo-dresden-energie-cottbus|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-dynamo-dresden-energie-cottbus",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Dynamo Dresden – Energie Cottbus du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-fcsb-sepsi-osk|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-fcsb-sepsi-osk",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FCSB – Sepsi OSK du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|rencontres-sans-identifiant:2026-12-12-gv-san-jose-independiente-petrolero|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-12-gv-san-jose-independiente-petrolero",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : GV San José – Independiente Petrolero du 12/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Primera División - Bolivia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9985|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9985",
+      "texte": "Constat nouveau (classement-officiel) : Standard Liège · classement officiel — Standard Liège : 14 matchs au magasin pour 13 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9984|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9984",
+      "texte": "Constat nouveau (classement-officiel) : Cercle Brugge · classement officiel — Cercle Brugge : 14 matchs au magasin pour 13 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-10000|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-10000",
+      "texte": "Constat nouveau (classement-officiel) : Zulte Waregem · classement officiel — Zulte Waregem : 14 matchs au magasin pour 13 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-12|constat-nouveau|classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-8475|22:47:59",
+      "le": "2026-12-12T22:47:59.492Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-8475",
+      "texte": "Constat nouveau (classement-officiel) : SK Beveren · classement officiel — SK Beveren : 14 matchs au magasin pour 13 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-12T22:47:59.492Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
     }
   ],
   "vus": {
@@ -1805,7 +2041,8 @@
       "2026-12-12T10:43:12.654Z",
       "2026-12-12T13:44:54.266Z",
       "2026-12-12T16:47:35.815Z",
-      "2026-12-12T19:27:12.394Z"
+      "2026-12-12T19:27:12.394Z",
+      "2026-12-12T22:38:02.465Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -2378,7 +2615,19 @@
       "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-6702",
       "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9988",
       "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-1218969",
-      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-8571"
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-8571",
+      "rencontres-sans-identifiant:2026-12-12-abb-nacional-potosi",
+      "rencontres-sans-identifiant:2026-12-12-angers-strasbourg",
+      "rencontres-sans-identifiant:2026-12-12-borussia-monchengladbach-eintracht-frankfurt",
+      "rencontres-sans-identifiant:2026-12-12-brest-troyes",
+      "rencontres-sans-identifiant:2026-12-12-como-bologna",
+      "rencontres-sans-identifiant:2026-12-12-dynamo-dresden-energie-cottbus",
+      "rencontres-sans-identifiant:2026-12-12-fcsb-sepsi-osk",
+      "rencontres-sans-identifiant:2026-12-12-gv-san-jose-independiente-petrolero",
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9985",
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-9984",
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-10000",
+      "classement-officiel:doublon:classement-en-trop:Belgium First Div|2026|fotmob-8475"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-12T01:25:37.608Z",
