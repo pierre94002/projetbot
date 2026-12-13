@@ -1,13 +1,14 @@
 {
   "format": 1,
-  "enService": 6,
+  "enService": 7,
   "pile": [
     1,
     2,
     3,
     4,
     5,
-    6
+    6,
+    7
   ],
   "versions": [
     {
@@ -732,6 +733,211 @@
           ]
         }
       ]
+    },
+    {
+      "numero": 7,
+      "creeeLe": "2026-12-13T19:05:23.448Z",
+      "origine": "adoption",
+      "pourquoi": "candidate adoptée dans Réglages : le juge de l’étape 16 l’a dite meilleure que la version en service sur des matchs joués après sa mise à blanc",
+      "empreinte": "81ce1929a1329c9c16ec3a1d51133173327c60e9",
+      "empreinteReglages": {
+        "football": "04f8d7ca70f4636a6b4886d4fae5c9acb5b99835"
+      },
+      "reglages": {
+        "football": {
+          "edgeThresholdMin": 0.02,
+          "edgeThresholdMax": 0.25,
+          "valueBookmakers": [
+            "unibet_fr",
+            "betclic_fr",
+            "winamax_fr",
+            "pmu_fr"
+          ],
+          "maxValueOdds": 5,
+          "defaultCorrelation": -0.075,
+          "kellyFraction": 0.125,
+          "maxStakePercent": 0.02,
+          "homeAdvantage": 1.06,
+          "cornersAdjustmentMax": 0.08,
+          "weights": {
+            "market": 1,
+            "structural": 0,
+            "exogenous": 0
+          },
+          "modeleDeButs": {
+            "version": 1,
+            "rho": -0.05,
+            "demiVies": {
+              "attaque": 35,
+              "defense": 25
+            },
+            "prior": 8,
+            "statistique": "mix",
+            "poidsXg": 0.7,
+            "changementDeChampionnat": "remise-a-zero",
+            "ancrage": {
+              "ligne": 2.5,
+              "methode": "total-equilibre"
+            },
+            "melange": {
+              "avecPlusMoins": {
+                "wT": 0.1,
+                "wS": 0.1
+              },
+              "sans": {
+                "wT": 0.55,
+                "wS": 0.1
+              }
+            },
+            "demarrageAFroid": {
+              "matchs": 8
+            },
+            "bornes": [
+              0.2,
+              6
+            ]
+          }
+        }
+      },
+      "code": {
+        "empreinte": "0b091899d40c8331a771d8c963b033a6f067aecf",
+        "fichiers": {
+          "core/engine/combiner.js": "d15e6d7bec7204f5",
+          "core/engine/confidence.js": "25dd1e7877dbe32c",
+          "core/engine/coteMinimale.js": "0ea5dee5c0b3e1fa",
+          "core/engine/engineConfig.js": "2966f7ae061ccc43",
+          "core/engine/fraicheurCotes.js": "d7f4bf125d8b7902",
+          "core/engine/goalModel.js": "236a33d7f952b12d",
+          "core/engine/oddsEngine.js": "8e59a0c5a0afd077",
+          "core/engine/poidsDeLaCombinaison.js": "b95090c75ca90657",
+          "core/engine/resultPrediction.js": "df32c8d76e8c720c",
+          "core/engine/scorePrediction.js": "44bb6ed76ed72498",
+          "core/engine/stakeSizing.js": "21c1a015077c6316",
+          "core/engine/tiltState.js": "de63bb4a3c63d88f",
+          "core/engine/valueFinder.js": "416b1fd5e3596e40",
+          "core/engine/verdictPari.js": "3b4d376c117580c7",
+          "core/engine/vosBookmakers.js": "a552e24a4e6334f1",
+          "core/market/marginRemoval.js": "b3deabcfcf1fe1d7",
+          "core/model/dixonColes.js": "83c4cf5111c071ca",
+          "core/model/poisson.js": "78be7262cce935f7",
+          "core/risk/exogenousFactors.js": "fd7749a7d45ba0fd",
+          "core/risk/gardeFous.js": "ec648da597f04395",
+          "core/risk/seriesDePertes.js": "84ad459c0c2794a2",
+          "core/risk/structuralFactors.js": "4a21c27362e21c93",
+          "core/signals/cornersSignal.js": "28e6d8c721386a52",
+          "core/xg/xgSmoothing.js": "3a125f8d663be5c0",
+          "core/xg/xgStructural.js": "724a35bcf329112a",
+          "data/db/entreesButs.js": "85ef724fc5749bc9",
+          "data/db/matchStatsRead.js": "7dc674629218dc54",
+          "data/db/scoreFormRead.js": "46e2c8b26c722bec",
+          "data/db/statInputsRead.js": "45470ac1777308c6",
+          "data/providers/matchEnrichment.js": "22c9be3d901c23c3",
+          "data/providers/standingsService.js": "5ff06688e36c3035",
+          "sports/football/bookmakerConsensus.js": "70ee1711b3040108",
+          "sports/football/index.js": "7862358c3a6c3564",
+          "sports/football/markets.js": "c1296b56003be5cb",
+          "sports/football/model.js": "253a664344483f8a",
+          "sports/football/scoreMatrix.js": "d04ef225bae98fa8",
+          "sports/football/statMarkets.js": "86fe12b131b4315e",
+          "sports/football/xgBaseline.js": "1774c087b4d30769",
+          "sports/index.js": "963bc8caf965c7bc",
+          "sports/sportPort.js": "433369bfb949df9c"
+        }
+      },
+      "lancements": [
+        {
+          "etape": "29",
+          "version": "indice-v1"
+        },
+        {
+          "etape": "30",
+          "version": "fiches-v1"
+        },
+        {
+          "etape": "37",
+          "version": "style-v1"
+        },
+        {
+          "etape": "28",
+          "version": "simulation-v1"
+        },
+        {
+          "etape": "32",
+          "version": "contexte-v1"
+        },
+        {
+          "etape": "33",
+          "version": "cartons-corners-v1"
+        },
+        {
+          "etape": "34",
+          "version": "joueurs-v1"
+        },
+        {
+          "etape": "38",
+          "version": "combinaison-v1"
+        },
+        {
+          "etape": "36",
+          "version": "coupes-v1"
+        },
+        {
+          "etape": "35",
+          "version": "debuts-de-saison-v1"
+        },
+        {
+          "etape": "39",
+          "version": "mise-v1"
+        },
+        {
+          "etape": "46",
+          "version": "direct-ancre"
+        }
+      ],
+      "depuis": 6,
+      "changements": [
+        {
+          "type": "reglage",
+          "sport": "football",
+          "cle": "modeleDeButs",
+          "libelle": "Modèle de buts unique (étape 27)",
+          "format": "modele-de-buts",
+          "avant": null,
+          "apres": {
+            "version": 1,
+            "rho": -0.05,
+            "demiVies": {
+              "attaque": 35,
+              "defense": 25
+            },
+            "prior": 8,
+            "statistique": "mix",
+            "poidsXg": 0.7,
+            "changementDeChampionnat": "remise-a-zero",
+            "ancrage": {
+              "ligne": 2.5,
+              "methode": "total-equilibre"
+            },
+            "melange": {
+              "avecPlusMoins": {
+                "wT": 0.1,
+                "wS": 0.1
+              },
+              "sans": {
+                "wT": 0.55,
+                "wS": 0.1
+              }
+            },
+            "demarrageAFroid": {
+              "matchs": 8
+            },
+            "bornes": [
+              0.2,
+              6
+            ]
+          }
+        }
+      ]
     }
   ],
   "journal": [
@@ -775,1779 +981,24 @@
       "version": 6,
       "depuis": 5,
       "origine": "code-et-reglages"
+    },
+    {
+      "le": "2026-12-13T19:05:23.448Z",
+      "action": "creation",
+      "version": 7,
+      "depuis": 6,
+      "origine": "adoption"
+    },
+    {
+      "le": "2026-12-13T19:05:23.448Z",
+      "action": "adoption",
+      "version": 7,
+      "depuis": 6,
+      "candidate": "modele-buts-v1",
+      "etape": "27"
     }
   ],
-  "candidate": {
-    "id": "modele-buts-v1",
-    "etape": "27",
-    "quoi": "Un seul modèle de buts : une grille des scores (Poisson et Dixon-Coles, rho −0,05) calée sur les cotes (1N2, et plus/moins 2,5 gratuit quand il existe), mélangée aux forces d’attaque et de défense tirées des xG ou des buts, pondérées dans le temps (demi-vies 35/25 remesurées sur 2024-25 et football-data 2001-2012 ; celles de l’étape 18, jugées sur 2019-2023, lues comme point de départ) ; tous les marchés de buts et le score en sortent ; démarrage à froid : retenu après mesure (m7).",
-    "modifications": {
-      "football": {
-        "modeleDeButs": {
-          "version": 1,
-          "rho": -0.05,
-          "demiVies": {
-            "attaque": 35,
-            "defense": 25
-          },
-          "prior": 8,
-          "statistique": "mix",
-          "poidsXg": 0.7,
-          "changementDeChampionnat": "remise-a-zero",
-          "ancrage": {
-            "ligne": 2.5,
-            "methode": "total-equilibre"
-          },
-          "melange": {
-            "avecPlusMoins": {
-              "wT": 0.1,
-              "wS": 0.1
-            },
-            "sans": {
-              "wT": 0.55,
-              "wS": 0.1
-            }
-          },
-          "demarrageAFroid": {
-            "matchs": 8
-          },
-          "bornes": [
-            0.2,
-            6
-          ]
-        }
-      }
-    },
-    "marches": [
-      "totalGoals",
-      "bothTeamsScore",
-      "teamGoals",
-      "resultAndTotal"
-    ],
-    "origine": "code",
-    "declaration": {
-      "id": "modele-buts-v1",
-      "etape": "27",
-      "quoi": "Un seul modèle de buts : une grille des scores (Poisson et Dixon-Coles, rho −0,05) calée sur les cotes (1N2, et plus/moins 2,5 gratuit quand il existe), mélangée aux forces d’attaque et de défense tirées des xG ou des buts, pondérées dans le temps (demi-vies 35/25 remesurées sur 2024-25 et football-data 2001-2012 ; celles de l’étape 18, jugées sur 2019-2023, lues comme point de départ) ; tous les marchés de buts et le score en sortent ; démarrage à froid : retenu après mesure (m7).",
-      "modifications": {
-        "football": {
-          "modeleDeButs": {
-            "version": 1,
-            "rho": -0.05,
-            "demiVies": {
-              "attaque": 35,
-              "defense": 25
-            },
-            "prior": 8,
-            "statistique": "mix",
-            "poidsXg": 0.7,
-            "changementDeChampionnat": "remise-a-zero",
-            "ancrage": {
-              "ligne": 2.5,
-              "methode": "total-equilibre"
-            },
-            "melange": {
-              "avecPlusMoins": {
-                "wT": 0.1,
-                "wS": 0.1
-              },
-              "sans": {
-                "wT": 0.55,
-                "wS": 0.1
-              }
-            },
-            "demarrageAFroid": {
-              "matchs": 8
-            },
-            "bornes": [
-              0.2,
-              6
-            ]
-          }
-        }
-      },
-      "marches": [
-        "totalGoals",
-        "bothTeamsScore",
-        "teamGoals",
-        "resultAndTotal"
-      ],
-      "enMots": "Un seul modèle pour tous les marchés de buts et le score : les pourcentages partent des cotes (1N2, et plus/moins 2,5 quand il est relevé) et sont ajustés par les xG des deux équipes ; sans cote, les xG (ou, à défaut, les buts) seuls.",
-      "horizon": {
-        "matchs": 800,
-        "jours": 21
-      },
-      "variantes": [
-        {
-          "id": "m1-v1-1n2-seul-rho-m0-04",
-          "quoi": "m1 calage sur les cotes : v1 1N2 seul (rho −0,04)"
-        },
-        {
-          "id": "m1-v2-total-par-plusmoins-2-5-equilibre-par-1n2-rho-m0-04",
-          "quoi": "m1 calage sur les cotes : v2 total par +/−2,5, équilibre par 1N2 (rho −0,04)"
-        },
-        {
-          "id": "m1-v3-moindres-carres-h-a-o-rho-m0-04",
-          "quoi": "m1 calage sur les cotes : v3 moindres carrés H,A,O (rho −0,04)"
-        },
-        {
-          "id": "m1-v4-rho-libre-par-match",
-          "quoi": "m1 calage sur les cotes : v4 rho libre par match"
-        },
-        {
-          "id": "m1-v2-borne-0-5-2-8",
-          "quoi": "m1 calage sur les cotes : v2 borné [0,5 ; 2,8]"
-        },
-        {
-          "id": "m1-v2-grille-0-10",
-          "quoi": "m1 calage sur les cotes : v2 grille 0-10"
-        },
-        {
-          "id": "m1-v2-grille-0-12",
-          "quoi": "m1 calage sur les cotes : v2 grille 0-12"
-        },
-        {
-          "id": "m1-v2-avec-plusmoins-maximum-du-marche",
-          "quoi": "m1 calage sur les cotes : v2 avec +/− maximum du marché"
-        },
-        {
-          "id": "m1-v2-avec-marge-proportionnelle-sur-le-plusmoins",
-          "quoi": "m1 calage sur les cotes : v2 avec marge proportionnelle sur le +/−"
-        },
-        {
-          "id": "m1-v2-avec-1n2-pinnacle-depuis-2012-07",
-          "quoi": "m1 calage sur les cotes : v2 avec 1N2 Pinnacle (≥ 2012-07)"
-        },
-        {
-          "id": "m1-v2-avec-1n2-moyenne-depuis-2012-07-meme-matchs",
-          "quoi": "m1 calage sur les cotes : v2 avec 1N2 moyenne (≥ 2012-07, même matchs)"
-        },
-        {
-          "id": "m1-v1-1n2-seul-pinnacle-depuis-2012-07",
-          "quoi": "m1 calage sur les cotes : v1 1N2 seul Pinnacle (≥ 2012-07)"
-        },
-        {
-          "id": "m1-rho-m0.14",
-          "quoi": "m1 corrélation des petits scores rho = -0.14 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.12",
-          "quoi": "m1 corrélation des petits scores rho = -0.12 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.1",
-          "quoi": "m1 corrélation des petits scores rho = -0.1 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.08",
-          "quoi": "m1 corrélation des petits scores rho = -0.08 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.07",
-          "quoi": "m1 corrélation des petits scores rho = -0.07 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.06",
-          "quoi": "m1 corrélation des petits scores rho = -0.06 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.05",
-          "quoi": "m1 corrélation des petits scores rho = -0.05 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.04",
-          "quoi": "m1 corrélation des petits scores rho = -0.04 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.03",
-          "quoi": "m1 corrélation des petits scores rho = -0.03 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.02",
-          "quoi": "m1 corrélation des petits scores rho = -0.02 (tour 2)"
-        },
-        {
-          "id": "m1-rho-m0.01",
-          "quoi": "m1 corrélation des petits scores rho = -0.01 (tour 2)"
-        },
-        {
-          "id": "m1-rho-0",
-          "quoi": "m1 corrélation des petits scores rho = 0 (tour 2)"
-        },
-        {
-          "id": "m1-rho-0.02",
-          "quoi": "m1 corrélation des petits scores rho = 0.02 (tour 2)"
-        },
-        {
-          "id": "m1-loi-poisson-et-dc",
-          "quoi": "m1 loi des scores : Poisson + DC"
-        },
-        {
-          "id": "m1-loi-poisson-sans-dc-rho-0",
-          "quoi": "m1 loi des scores : Poisson sans DC (rho 0)"
-        },
-        {
-          "id": "m1-loi-binomiale-negative-a-0.01-et-dc",
-          "quoi": "m1 loi des scores : Binomiale négative a=0.01 + DC"
-        },
-        {
-          "id": "m1-loi-binomiale-negative-a-0.02-et-dc",
-          "quoi": "m1 loi des scores : Binomiale négative a=0.02 + DC"
-        },
-        {
-          "id": "m1-loi-binomiale-negative-a-0.04-et-dc",
-          "quoi": "m1 loi des scores : Binomiale négative a=0.04 + DC"
-        },
-        {
-          "id": "m1-loi-binomiale-negative-a-0.08-et-dc",
-          "quoi": "m1 loi des scores : Binomiale négative a=0.08 + DC"
-        },
-        {
-          "id": "m6-nuls-delta-0",
-          "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0"
-        },
-        {
-          "id": "m6-nuls-delta-0.05",
-          "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.05"
-        },
-        {
-          "id": "m6-nuls-delta-0.1",
-          "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.1"
-        },
-        {
-          "id": "m6-nuls-delta-0.15",
-          "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.15"
-        },
-        {
-          "id": "m6-nuls-delta-0.2",
-          "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.2"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-6",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=6"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-8",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=8"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-13",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=13"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-18",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=18"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-25",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=25"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-35",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=35"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-50",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=50"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-100",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=100"
-        },
-        {
-          "id": "m2-fd-tour-1-hatt-inf",
-          "quoi": "m2 forces des équipes : fd: tour 1 hAtt=Infinity"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-6",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=6"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-8",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=8"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-13",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=13"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-18",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=18"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-25",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=25"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-35",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=35"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-50",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=50"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-100",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=100"
-        },
-        {
-          "id": "m2-fd-tour-1-hdef-inf",
-          "quoi": "m2 forces des équipes : fd: tour 1 hDef=Infinity"
-        },
-        {
-          "id": "m2-fd-tour-1-k0-0.5",
-          "quoi": "m2 forces des équipes : fd: tour 1 k0=0.5"
-        },
-        {
-          "id": "m2-fd-tour-1-k0-1",
-          "quoi": "m2 forces des équipes : fd: tour 1 k0=1"
-        },
-        {
-          "id": "m2-fd-tour-1-k0-2",
-          "quoi": "m2 forces des équipes : fd: tour 1 k0=2"
-        },
-        {
-          "id": "m2-fd-tour-1-k0-4",
-          "quoi": "m2 forces des équipes : fd: tour 1 k0=4"
-        },
-        {
-          "id": "m2-fd-tour-1-k0-8",
-          "quoi": "m2 forces des équipes : fd: tour 1 k0=8"
-        },
-        {
-          "id": "m2-fd-tour-1-k0-16",
-          "quoi": "m2 forces des équipes : fd: tour 1 k0=16"
-        },
-        {
-          "id": "m2-fd-tour-1-stat-buts",
-          "quoi": "m2 forces des équipes : fd: tour 1 stat=buts"
-        },
-        {
-          "id": "m2-fd-tour-1-fligue-1",
-          "quoi": "m2 forces des équipes : fd: tour 1 fLigue=1"
-        },
-        {
-          "id": "m2-fd-tour-1-fligue-0.5",
-          "quoi": "m2 forces des équipes : fd: tour 1 fLigue=0.5"
-        },
-        {
-          "id": "m2-fd-tour-1-fligue-0",
-          "quoi": "m2 forces des équipes : fd: tour 1 fLigue=0"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-6",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=6"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-8",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=8"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-13",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=13"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-18",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=18"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-25",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=25"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-35",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=35"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-50",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=50"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-100",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=100"
-        },
-        {
-          "id": "m2-fd-tour-2-hatt-inf",
-          "quoi": "m2 forces des équipes : fd: tour 2 hAtt=Infinity"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-6",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=6"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-8",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=8"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-13",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=13"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-18",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=18"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-25",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=25"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-35",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=35"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-50",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=50"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-100",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=100"
-        },
-        {
-          "id": "m2-fd-tour-2-hdef-inf",
-          "quoi": "m2 forces des équipes : fd: tour 2 hDef=Infinity"
-        },
-        {
-          "id": "m2-fd-tour-2-k0-0.5",
-          "quoi": "m2 forces des équipes : fd: tour 2 k0=0.5"
-        },
-        {
-          "id": "m2-fd-tour-2-k0-1",
-          "quoi": "m2 forces des équipes : fd: tour 2 k0=1"
-        },
-        {
-          "id": "m2-fd-tour-2-k0-2",
-          "quoi": "m2 forces des équipes : fd: tour 2 k0=2"
-        },
-        {
-          "id": "m2-fd-tour-2-k0-4",
-          "quoi": "m2 forces des équipes : fd: tour 2 k0=4"
-        },
-        {
-          "id": "m2-fd-tour-2-k0-8",
-          "quoi": "m2 forces des équipes : fd: tour 2 k0=8"
-        },
-        {
-          "id": "m2-fd-tour-2-k0-16",
-          "quoi": "m2 forces des équipes : fd: tour 2 k0=16"
-        },
-        {
-          "id": "m2-fd-tour-2-stat-buts",
-          "quoi": "m2 forces des équipes : fd: tour 2 stat=buts"
-        },
-        {
-          "id": "m2-fd-tour-2-fligue-1",
-          "quoi": "m2 forces des équipes : fd: tour 2 fLigue=1"
-        },
-        {
-          "id": "m2-fd-tour-2-fligue-0.5",
-          "quoi": "m2 forces des équipes : fd: tour 2 fLigue=0.5"
-        },
-        {
-          "id": "m2-fd-tour-2-fligue-0",
-          "quoi": "m2 forces des équipes : fd: tour 2 fLigue=0"
-        },
-        {
-          "id": "m2-fd-avantage-global-1.15",
-          "quoi": "m2 forces des équipes : fd: avantage global 1.15"
-        },
-        {
-          "id": "m2-fd-avantage-global-1.2",
-          "quoi": "m2 forces des équipes : fd: avantage global 1.2"
-        },
-        {
-          "id": "m2-fd-avantage-global-1.25",
-          "quoi": "m2 forces des équipes : fd: avantage global 1.25"
-        },
-        {
-          "id": "m2-fd-avantage-global-1.3",
-          "quoi": "m2 forces des équipes : fd: avantage global 1.3"
-        },
-        {
-          "id": "m2-fd-avantage-global-1.35",
-          "quoi": "m2 forces des équipes : fd: avantage global 1.35"
-        },
-        {
-          "id": "m2-fd-avantage-par-championnat-retenu",
-          "quoi": "m2 forces des équipes : fd: avantage par championnat (retenu)"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.14",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.14"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.12",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.12"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.1",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.1"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.08",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.08"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.06",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.06"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.05",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.05"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.04",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.04"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.03",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.03"
-        },
-        {
-          "id": "m2-fd-rho-stats-m0.02",
-          "quoi": "m2 forces des équipes : fd: rho stats -0.02"
-        },
-        {
-          "id": "m2-fd-rho-stats-0",
-          "quoi": "m2 forces des équipes : fd: rho stats 0"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-6",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=6"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-8",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=8"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-13",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=13"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-18",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=18"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-25",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=25"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-35",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=35"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-50",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=50"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-100",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=100"
-        },
-        {
-          "id": "m2-magasin-tour-1-hatt-inf",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=Infinity"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-6",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=6"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-8",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=8"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-13",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=13"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-18",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=18"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-25",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=25"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-35",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=35"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-50",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=50"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-100",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=100"
-        },
-        {
-          "id": "m2-magasin-tour-1-hdef-inf",
-          "quoi": "m2 forces des équipes : magasin: tour 1 hDef=Infinity"
-        },
-        {
-          "id": "m2-magasin-tour-1-k0-0.5",
-          "quoi": "m2 forces des équipes : magasin: tour 1 k0=0.5"
-        },
-        {
-          "id": "m2-magasin-tour-1-k0-1",
-          "quoi": "m2 forces des équipes : magasin: tour 1 k0=1"
-        },
-        {
-          "id": "m2-magasin-tour-1-k0-2",
-          "quoi": "m2 forces des équipes : magasin: tour 1 k0=2"
-        },
-        {
-          "id": "m2-magasin-tour-1-k0-4",
-          "quoi": "m2 forces des équipes : magasin: tour 1 k0=4"
-        },
-        {
-          "id": "m2-magasin-tour-1-k0-8",
-          "quoi": "m2 forces des équipes : magasin: tour 1 k0=8"
-        },
-        {
-          "id": "m2-magasin-tour-1-k0-16",
-          "quoi": "m2 forces des équipes : magasin: tour 1 k0=16"
-        },
-        {
-          "id": "m2-magasin-tour-1-stat-xg",
-          "quoi": "m2 forces des équipes : magasin: tour 1 stat=xg"
-        },
-        {
-          "id": "m2-magasin-tour-1-stat-buts",
-          "quoi": "m2 forces des équipes : magasin: tour 1 stat=buts"
-        },
-        {
-          "id": "m2-magasin-tour-1-stat-mix",
-          "quoi": "m2 forces des équipes : magasin: tour 1 stat=mix"
-        },
-        {
-          "id": "m2-magasin-tour-1-fligue-1",
-          "quoi": "m2 forces des équipes : magasin: tour 1 fLigue=1"
-        },
-        {
-          "id": "m2-magasin-tour-1-fligue-0.5",
-          "quoi": "m2 forces des équipes : magasin: tour 1 fLigue=0.5"
-        },
-        {
-          "id": "m2-magasin-tour-1-fligue-0",
-          "quoi": "m2 forces des équipes : magasin: tour 1 fLigue=0"
-        },
-        {
-          "id": "m2-magasin-tour-1-wxg-0.3",
-          "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.3"
-        },
-        {
-          "id": "m2-magasin-tour-1-wxg-0.5",
-          "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.5"
-        },
-        {
-          "id": "m2-magasin-tour-1-wxg-0.7",
-          "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.7"
-        },
-        {
-          "id": "m2-magasin-tour-1-wxg-0.85",
-          "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.85"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-6",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=6"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-8",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=8"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-13",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=13"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-18",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=18"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-25",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=25"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-35",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=35"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-50",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=50"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-100",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=100"
-        },
-        {
-          "id": "m2-magasin-tour-2-hatt-inf",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=Infinity"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-6",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=6"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-8",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=8"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-13",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=13"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-18",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=18"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-25",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=25"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-35",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=35"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-50",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=50"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-100",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=100"
-        },
-        {
-          "id": "m2-magasin-tour-2-hdef-inf",
-          "quoi": "m2 forces des équipes : magasin: tour 2 hDef=Infinity"
-        },
-        {
-          "id": "m2-magasin-tour-2-k0-0.5",
-          "quoi": "m2 forces des équipes : magasin: tour 2 k0=0.5"
-        },
-        {
-          "id": "m2-magasin-tour-2-k0-1",
-          "quoi": "m2 forces des équipes : magasin: tour 2 k0=1"
-        },
-        {
-          "id": "m2-magasin-tour-2-k0-2",
-          "quoi": "m2 forces des équipes : magasin: tour 2 k0=2"
-        },
-        {
-          "id": "m2-magasin-tour-2-k0-4",
-          "quoi": "m2 forces des équipes : magasin: tour 2 k0=4"
-        },
-        {
-          "id": "m2-magasin-tour-2-k0-8",
-          "quoi": "m2 forces des équipes : magasin: tour 2 k0=8"
-        },
-        {
-          "id": "m2-magasin-tour-2-k0-16",
-          "quoi": "m2 forces des équipes : magasin: tour 2 k0=16"
-        },
-        {
-          "id": "m2-magasin-tour-2-stat-xg",
-          "quoi": "m2 forces des équipes : magasin: tour 2 stat=xg"
-        },
-        {
-          "id": "m2-magasin-tour-2-stat-buts",
-          "quoi": "m2 forces des équipes : magasin: tour 2 stat=buts"
-        },
-        {
-          "id": "m2-magasin-tour-2-stat-mix",
-          "quoi": "m2 forces des équipes : magasin: tour 2 stat=mix"
-        },
-        {
-          "id": "m2-magasin-tour-2-fligue-1",
-          "quoi": "m2 forces des équipes : magasin: tour 2 fLigue=1"
-        },
-        {
-          "id": "m2-magasin-tour-2-fligue-0.5",
-          "quoi": "m2 forces des équipes : magasin: tour 2 fLigue=0.5"
-        },
-        {
-          "id": "m2-magasin-tour-2-fligue-0",
-          "quoi": "m2 forces des équipes : magasin: tour 2 fLigue=0"
-        },
-        {
-          "id": "m2-magasin-tour-2-wxg-0.3",
-          "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.3"
-        },
-        {
-          "id": "m2-magasin-tour-2-wxg-0.5",
-          "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.5"
-        },
-        {
-          "id": "m2-magasin-tour-2-wxg-0.7",
-          "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.7"
-        },
-        {
-          "id": "m2-magasin-tour-2-wxg-0.85",
-          "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.85"
-        },
-        {
-          "id": "m2-magasin-avantage-global-1.15",
-          "quoi": "m2 forces des équipes : magasin: avantage global 1.15"
-        },
-        {
-          "id": "m2-magasin-avantage-global-1.2",
-          "quoi": "m2 forces des équipes : magasin: avantage global 1.2"
-        },
-        {
-          "id": "m2-magasin-avantage-global-1.25",
-          "quoi": "m2 forces des équipes : magasin: avantage global 1.25"
-        },
-        {
-          "id": "m2-magasin-avantage-global-1.3",
-          "quoi": "m2 forces des équipes : magasin: avantage global 1.3"
-        },
-        {
-          "id": "m2-magasin-avantage-global-1.35",
-          "quoi": "m2 forces des équipes : magasin: avantage global 1.35"
-        },
-        {
-          "id": "m2-magasin-avantage-par-championnat-retenu",
-          "quoi": "m2 forces des équipes : magasin: avantage par championnat (retenu)"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.14",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.14"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.12",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.12"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.1",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.1"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.08",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.08"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.06",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.06"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.05",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.05"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.04",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.04"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.03",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.03"
-        },
-        {
-          "id": "m2-magasin-rho-stats-m0.02",
-          "quoi": "m2 forces des équipes : magasin: rho stats -0.02"
-        },
-        {
-          "id": "m2-magasin-rho-stats-0",
-          "quoi": "m2 forces des équipes : magasin: rho stats 0"
-        },
-        {
-          "id": "m2-magasin-indice-de-force-de-l-etape-29-comme-forces",
-          "quoi": "m2 forces des équipes : magasin: indice de force de l’étape 29 comme forces"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0",
-          "quoi": "m3 mélange : fd 1N2 seul w=0"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.05",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.05"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.1",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.1"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.15",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.15"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.2",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.2"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.25",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.25"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.3",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.3"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.35",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.35"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.4",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.4"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.45",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.45"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.5",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.5"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.55",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.55"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.6",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.6"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.65",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.65"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.7",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.7"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.75",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.75"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.8",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.8"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.85",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.85"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.9",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.9"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-0.95",
-          "quoi": "m3 mélange : fd 1N2 seul w=0.95"
-        },
-        {
-          "id": "m3-fd-1n2-seul-w-1",
-          "quoi": "m3 mélange : fd 1N2 seul w=1"
-        },
-        {
-          "id": "m3-fd-1n2-seul-grille-wt-ws-126-couples",
-          "quoi": "m3 mélange : fd 1N2 seul grille (wT, wS) 126 couples"
-        },
-        {
-          "id": "m3-fd-1n2-seul-poids-par-championnat-k-0",
-          "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=0"
-        },
-        {
-          "id": "m3-fd-1n2-seul-poids-par-championnat-k-100",
-          "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=100"
-        },
-        {
-          "id": "m3-fd-1n2-seul-poids-par-championnat-k-300",
-          "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=300"
-        },
-        {
-          "id": "m3-fd-1n2-seul-poids-par-championnat-k-1000",
-          "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=1000"
-        },
-        {
-          "id": "m3-fd-1n2-seul-poids-par-championnat-k-3000",
-          "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=3000"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.05",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.05"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.1",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.1"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.15",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.15"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.2",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.2"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.25",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.25"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.3",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.3"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.35",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.35"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.4",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.4"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.45",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.45"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.5",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.5"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.55",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.55"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.6",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.6"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.65",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.65"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.7",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.7"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.75",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.75"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.8",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.8"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.85",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.85"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.9",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.9"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-0.95",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=0.95"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-w-1",
-          "quoi": "m3 mélange : fd 1N2+plus/moins w=1"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-grille-wt-ws-126-couples",
-          "quoi": "m3 mélange : fd 1N2+plus/moins grille (wT, wS) 126 couples"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-0",
-          "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=0"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-100",
-          "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=100"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-300",
-          "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=300"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-1000",
-          "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=1000"
-        },
-        {
-          "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-3000",
-          "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=3000"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-m0.08",
-          "quoi": "m3 mélange : fd rho du mélange -0.08"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-m0.06",
-          "quoi": "m3 mélange : fd rho du mélange -0.06"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-m0.05",
-          "quoi": "m3 mélange : fd rho du mélange -0.05"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-m0.04",
-          "quoi": "m3 mélange : fd rho du mélange -0.04"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-m0.03",
-          "quoi": "m3 mélange : fd rho du mélange -0.03"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-m0.02",
-          "quoi": "m3 mélange : fd rho du mélange -0.02"
-        },
-        {
-          "id": "m3-fd-rho-du-melange-0",
-          "quoi": "m3 mélange : fd rho du mélange 0"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.05",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.05"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.1",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.1"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.15",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.15"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.2",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.2"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.25",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.25"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.3",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.3"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.35",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.35"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.4",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.4"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.45",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.45"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.5",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.5"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.55",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.55"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.6",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.6"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.65",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.65"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.7",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.7"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.75",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.75"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.8",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.8"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.85",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.85"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.9",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.9"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-0.95",
-          "quoi": "m3 mélange : magasin 1N2 seul w=0.95"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-w-1",
-          "quoi": "m3 mélange : magasin 1N2 seul w=1"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-grille-wt-ws-126-couples",
-          "quoi": "m3 mélange : magasin 1N2 seul grille (wT, wS) 126 couples"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-poids-par-championnat-k-0",
-          "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=0"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-poids-par-championnat-k-100",
-          "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=100"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-poids-par-championnat-k-300",
-          "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=300"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-poids-par-championnat-k-1000",
-          "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=1000"
-        },
-        {
-          "id": "m3-magasin-1n2-seul-poids-par-championnat-k-3000",
-          "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=3000"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.05",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.05"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.1",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.1"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.15",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.15"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.2",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.2"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.25",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.25"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.3",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.3"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.35",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.35"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.4",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.4"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.45",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.45"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.5",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.5"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.55",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.55"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.6",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.6"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.65",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.65"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.7",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.7"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.75",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.75"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.8",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.8"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.85",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.85"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.9",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.9"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-0.95",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.95"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-w-1",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins w=1"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-grille-wt-ws-126-couples",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins grille (wT, wS) 126 couples"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-0",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=0"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-100",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=100"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-300",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=300"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-1000",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=1000"
-        },
-        {
-          "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-3000",
-          "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=3000"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-m0.08",
-          "quoi": "m3 mélange : magasin rho du mélange -0.08"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-m0.06",
-          "quoi": "m3 mélange : magasin rho du mélange -0.06"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-m0.05",
-          "quoi": "m3 mélange : magasin rho du mélange -0.05"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-m0.04",
-          "quoi": "m3 mélange : magasin rho du mélange -0.04"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-m0.03",
-          "quoi": "m3 mélange : magasin rho du mélange -0.03"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-m0.02",
-          "quoi": "m3 mélange : magasin rho du mélange -0.02"
-        },
-        {
-          "id": "m3-magasin-rho-du-melange-0",
-          "quoi": "m3 mélange : magasin rho du mélange 0"
-        },
-        {
-          "id": "m4-livres-moyenne-fd",
-          "quoi": "m4 plus/moins 2,5 : la moyenne football-data (pré-clôture), retenue"
-        },
-        {
-          "id": "m4-livres-pinnacle-fd",
-          "quoi": "m4 plus/moins 2,5 : Pinnacle (football-data, pré-clôture)"
-        },
-        {
-          "id": "m4-livres-espn",
-          "quoi": "m4 plus/moins 2,5 : la moyenne des livres ESPN admis"
-        },
-        {
-          "id": "m7-demarrage-n0-8",
-          "quoi": "m7 démarrage à froid : le total statistique rapproché de celui du championnat tant que le club le moins connu a moins de 8 matchs (retenu)"
-        }
-      ],
-      "vues": [
-        {
-          "de": "2000-07-01",
-          "a": "2019-06-30",
-          "quoi": "football-data P1 : rho, calage sur les cotes, loi des scores, livres et marge (cotes 2005-07-29 → 2019-06-30) ; forces apprises 2001-07 → 2012-06, mélange appris 2005-07 → 2012-06, vérifiés 2012-07 → 2019-06 ; promus et démarrage à froid (m5, m7)."
-        },
-        {
-          "de": "2023-07-01",
-          "a": "2026-09-23",
-          "quoi": "Magasin : forces chauffées 2023-07 → 2024-06 ; demi-vies, rétrécissement, statistique, changement de championnat, rho, poids du mélange et démarrage à froid appris sur 2024-07 → 2025-06, vérifiés sur 2025-07 → 2026-09-23 ; livres et heures de relevé ; puissance du juge et score face au score en service sur 2025-07 → 2026-09-23."
-        }
-      ],
-      "temoins": [
-        "scoreExact"
-      ]
-    },
-    "horizon": {
-      "matchs": 800,
-      "jours": 21
-    },
-    "empreinte": "ae993f5bbe690aa2",
-    "enEssaiDepuis": "2026-11-18T11:07:04.315Z",
-    "varianteDeclareeLe": "2026-10-22T15:45:40.552Z",
-    "essai": {
-      "depuis": "2026-11-18T11:07:04.315Z",
-      "versionEnService": 6,
-      "numero": 3,
-      "variante": "modele-buts-v1~3"
-    },
-    "premiersChiffres": {
-      "regimes": {
-        "cotes-1n2-xg": 140,
-        "cotes-plusmoins-xg": 581,
-        "cotes-1n2-buts": 244,
-        "cotes-plusmoins-buts": 219,
-        "buts-seuls": 49,
-        "xg-seuls": 6
-      },
-      "calibration": {
-        "a": {
-          "bothTeamsScore": {
-            "pronostics": 1221,
-            "matchs": 1221,
-            "biais": -0.093276,
-            "ece": 0.093276
-          },
-          "resultAndTotal": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.045957,
-            "ece": 0.045957
-          },
-          "teamGoals": {
-            "pronostics": 2478,
-            "matchs": 1239,
-            "biais": -0.069543,
-            "ece": 0.069543
-          },
-          "totalGoals": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.057667,
-            "ece": 0.057667
-          }
-        },
-        "b": {
-          "bothTeamsScore": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.008347,
-            "ece": 0.0129
-          },
-          "resultAndTotal": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.022967,
-            "ece": 0.028404
-          },
-          "teamGoals": {
-            "pronostics": 2478,
-            "matchs": 1239,
-            "biais": -0.004842,
-            "ece": 0.008194
-          },
-          "totalGoals": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.01626,
-            "ece": 0.017583
-          }
-        }
-      },
-      "temoins": {
-        "matchs": 1239,
-        "a": 3.029162,
-        "b": 3.024266,
-        "exactA": 10.73,
-        "exactB": 10.73,
-        "horsGrille": 0,
-        "ecartees": {
-          "sansResultat": 106,
-          "prolongationSansScore90": 1,
-          "apresCoupDEnvoi": 2,
-          "sansIdentifiant": 34
-        },
-        "juge": false
-      },
-      "calculeLe": "2026-12-10T01:56:17.899Z",
-      "matchs": 1239,
-      "lignes": 6195,
-      "a": 0.826435,
-      "b": 0.766788,
-      "gainPct": 7.217,
-      "horizon": {
-        "matchs": 800,
-        "jours": 21
-      },
-      "joursEcoules": 21,
-      "auPlusTotLe": "2026-12-09T11:07:04.315Z",
-      "aVenir": {
-        "pronostics": 2175,
-        "matchs": 435
-      },
-      "ecartees": {
-        "autreEmpreinte": 8590,
-        "sansResultat": 325,
-        "prolongationSansScore90": 5,
-        "apresCoupDEnvoi": 10,
-        "sansIdentifiant": 170
-      },
-      "parMarche": [
-        {
-          "marketId": "bothTeamsScore",
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 0.720082,
-          "b": 0.680382
-        },
-        {
-          "marketId": "resultAndTotal",
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 1.546365,
-          "b": 1.484912
-        },
-        {
-          "marketId": "teamGoals",
-          "lignes": 2478,
-          "matchs": 1239,
-          "a": 0.617969,
-          "b": 0.551684
-        },
-        {
-          "marketId": "totalGoals",
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 0.629788,
-          "b": 0.565278
-        }
-      ]
-    },
-    "jugement": {
-      "parFamille": {
-        "bothTeamsScore": {
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 0.720082,
-          "b": 0.680382,
-          "gainPct": 5.513,
-          "fourchettePct": [
-            0.747,
-            10.279
-          ],
-          "verdict": "retenu",
-          "variantes": 322
-        },
-        "resultAndTotal": {
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 1.546365,
-          "b": 1.484912,
-          "gainPct": 3.974,
-          "fourchettePct": [
-            1.608,
-            6.34
-          ],
-          "verdict": "retenu",
-          "variantes": 322
-        },
-        "teamGoals": {
-          "lignes": 2478,
-          "matchs": 1239,
-          "a": 0.617969,
-          "b": 0.551684,
-          "gainPct": 10.726,
-          "fourchettePct": [
-            5.555,
-            15.897
-          ],
-          "verdict": "retenu",
-          "variantes": 322
-        },
-        "totalGoals": {
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 0.629788,
-          "b": 0.565278,
-          "gainPct": 10.243,
-          "fourchettePct": [
-            3.658,
-            16.828
-          ],
-          "verdict": "retenu",
-          "variantes": 322
-        }
-      },
-      "calibration": {
-        "a": {
-          "bothTeamsScore": {
-            "pronostics": 1221,
-            "matchs": 1221,
-            "biais": -0.093276,
-            "ece": 0.093276,
-            "verdict": "trop-haut",
-            "variantes": 322
-          },
-          "resultAndTotal": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.045957,
-            "ece": 0.045957,
-            "verdict": "dans-le-hasard",
-            "variantes": 322
-          },
-          "teamGoals": {
-            "pronostics": 2478,
-            "matchs": 1239,
-            "biais": -0.069543,
-            "ece": 0.069543,
-            "verdict": "trop-haut",
-            "variantes": 322
-          },
-          "totalGoals": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.057667,
-            "ece": 0.057667,
-            "verdict": "trop-haut",
-            "variantes": 322
-          }
-        },
-        "b": {
-          "bothTeamsScore": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.008347,
-            "ece": 0.0129,
-            "verdict": "dans-le-hasard",
-            "variantes": 322
-          },
-          "resultAndTotal": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.022967,
-            "ece": 0.028404,
-            "verdict": "dans-le-hasard",
-            "variantes": 322
-          },
-          "teamGoals": {
-            "pronostics": 2478,
-            "matchs": 1239,
-            "biais": -0.004842,
-            "ece": 0.008194,
-            "verdict": "dans-le-hasard",
-            "variantes": 322
-          },
-          "totalGoals": {
-            "pronostics": 1239,
-            "matchs": 1239,
-            "biais": -0.01626,
-            "ece": 0.017583,
-            "verdict": "dans-le-hasard",
-            "variantes": 322
-          }
-        }
-      },
-      "surete": {
-        "totalGoals|2.5": {
-          "pronostics": 341,
-          "matchs": 341,
-          "biais": 0.003629,
-          "ece": 0.018016,
-          "verdict": "dans-le-hasard",
-          "variantes": 1
-        },
-        "bothTeamsScore": {
-          "pronostics": 1239,
-          "matchs": 1239,
-          "biais": -0.008347,
-          "ece": 0.0129,
-          "verdict": "dans-le-hasard",
-          "variantes": 1
-        }
-      },
-      "regimes": {
-        "cotes-1n2-xg": 140,
-        "cotes-plusmoins-xg": 581,
-        "cotes-1n2-buts": 244,
-        "cotes-plusmoins-buts": 219,
-        "buts-seuls": 49,
-        "xg-seuls": 6
-      },
-      "temoins": {
-        "matchs": 1239,
-        "a": 3.029162,
-        "b": 3.024266,
-        "exactA": 10.73,
-        "exactB": 10.73,
-        "horsGrille": 0,
-        "ecartees": {
-          "sansResultat": 106,
-          "prolongationSansScore90": 1,
-          "apresCoupDEnvoi": 2,
-          "sansIdentifiant": 34
-        },
-        "juge": false
-      },
-      "le": "2026-12-10T01:56:17.899Z",
-      "principal": true,
-      "verdict": "retenu",
-      "raison": "L’amélioration dépasse ce que le hasard explique : la fourchette est entièrement au-dessus de zéro (1 239 matchs, 322 variantes essayées).",
-      "matchs": 1239,
-      "lignes": 6195,
-      "a": 0.826435,
-      "b": 0.766788,
-      "gainPct": 7.217,
-      "fourchettePct": [
-        3.89,
-        10.545
-      ],
-      "quoi": "de perte log en moins",
-      "variantes": 322,
-      "fenetre": {
-        "de": "2026-11-19",
-        "a": "2026-12-09"
-      },
-      "lancement": "2026-11-18",
-      "ecartees": {
-        "autreEmpreinte": 8590,
-        "sansResultat": 325,
-        "prolongationSansScore90": 5,
-        "apresCoupDEnvoi": 10,
-        "sansIdentifiant": 170,
-        "avantLancement": 0,
-        "donneesVues": 0
-      },
-      "parMarche": [
-        {
-          "marketId": "bothTeamsScore",
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 0.720082,
-          "b": 0.680382
-        },
-        {
-          "marketId": "resultAndTotal",
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 1.546365,
-          "b": 1.484912
-        },
-        {
-          "marketId": "teamGoals",
-          "lignes": 2478,
-          "matchs": 1239,
-          "a": 0.617969,
-          "b": 0.551684
-        },
-        {
-          "marketId": "totalGoals",
-          "lignes": 1239,
-          "matchs": 1239,
-          "a": 0.629788,
-          "b": 0.565278
-        }
-      ],
-      "versionEnService": 6,
-      "empreinte": "ae993f5bbe690aa2",
-      "essai": 3
-    },
-    "jugementsPerimes": [],
-    "banc": null
-  },
+  "candidate": null,
   "candidatesPassees": [
     {
       "id": "modele-buts-v1",
@@ -5297,7 +3748,1781 @@
       },
       "finLe": "2026-11-18T11:07:04.315Z",
       "fin": "modifiee"
+    },
+    {
+      "id": "modele-buts-v1",
+      "etape": "27",
+      "quoi": "Un seul modèle de buts : une grille des scores (Poisson et Dixon-Coles, rho −0,05) calée sur les cotes (1N2, et plus/moins 2,5 gratuit quand il existe), mélangée aux forces d’attaque et de défense tirées des xG ou des buts, pondérées dans le temps (demi-vies 35/25 remesurées sur 2024-25 et football-data 2001-2012 ; celles de l’étape 18, jugées sur 2019-2023, lues comme point de départ) ; tous les marchés de buts et le score en sortent ; démarrage à froid : retenu après mesure (m7).",
+      "modifications": {
+        "football": {
+          "modeleDeButs": {
+            "version": 1,
+            "rho": -0.05,
+            "demiVies": {
+              "attaque": 35,
+              "defense": 25
+            },
+            "prior": 8,
+            "statistique": "mix",
+            "poidsXg": 0.7,
+            "changementDeChampionnat": "remise-a-zero",
+            "ancrage": {
+              "ligne": 2.5,
+              "methode": "total-equilibre"
+            },
+            "melange": {
+              "avecPlusMoins": {
+                "wT": 0.1,
+                "wS": 0.1
+              },
+              "sans": {
+                "wT": 0.55,
+                "wS": 0.1
+              }
+            },
+            "demarrageAFroid": {
+              "matchs": 8
+            },
+            "bornes": [
+              0.2,
+              6
+            ]
+          }
+        }
+      },
+      "marches": [
+        "totalGoals",
+        "bothTeamsScore",
+        "teamGoals",
+        "resultAndTotal"
+      ],
+      "origine": "code",
+      "declaration": {
+        "id": "modele-buts-v1",
+        "etape": "27",
+        "quoi": "Un seul modèle de buts : une grille des scores (Poisson et Dixon-Coles, rho −0,05) calée sur les cotes (1N2, et plus/moins 2,5 gratuit quand il existe), mélangée aux forces d’attaque et de défense tirées des xG ou des buts, pondérées dans le temps (demi-vies 35/25 remesurées sur 2024-25 et football-data 2001-2012 ; celles de l’étape 18, jugées sur 2019-2023, lues comme point de départ) ; tous les marchés de buts et le score en sortent ; démarrage à froid : retenu après mesure (m7).",
+        "modifications": {
+          "football": {
+            "modeleDeButs": {
+              "version": 1,
+              "rho": -0.05,
+              "demiVies": {
+                "attaque": 35,
+                "defense": 25
+              },
+              "prior": 8,
+              "statistique": "mix",
+              "poidsXg": 0.7,
+              "changementDeChampionnat": "remise-a-zero",
+              "ancrage": {
+                "ligne": 2.5,
+                "methode": "total-equilibre"
+              },
+              "melange": {
+                "avecPlusMoins": {
+                  "wT": 0.1,
+                  "wS": 0.1
+                },
+                "sans": {
+                  "wT": 0.55,
+                  "wS": 0.1
+                }
+              },
+              "demarrageAFroid": {
+                "matchs": 8
+              },
+              "bornes": [
+                0.2,
+                6
+              ]
+            }
+          }
+        },
+        "marches": [
+          "totalGoals",
+          "bothTeamsScore",
+          "teamGoals",
+          "resultAndTotal"
+        ],
+        "enMots": "Un seul modèle pour tous les marchés de buts et le score : les pourcentages partent des cotes (1N2, et plus/moins 2,5 quand il est relevé) et sont ajustés par les xG des deux équipes ; sans cote, les xG (ou, à défaut, les buts) seuls.",
+        "horizon": {
+          "matchs": 800,
+          "jours": 21
+        },
+        "variantes": [
+          {
+            "id": "m1-v1-1n2-seul-rho-m0-04",
+            "quoi": "m1 calage sur les cotes : v1 1N2 seul (rho −0,04)"
+          },
+          {
+            "id": "m1-v2-total-par-plusmoins-2-5-equilibre-par-1n2-rho-m0-04",
+            "quoi": "m1 calage sur les cotes : v2 total par +/−2,5, équilibre par 1N2 (rho −0,04)"
+          },
+          {
+            "id": "m1-v3-moindres-carres-h-a-o-rho-m0-04",
+            "quoi": "m1 calage sur les cotes : v3 moindres carrés H,A,O (rho −0,04)"
+          },
+          {
+            "id": "m1-v4-rho-libre-par-match",
+            "quoi": "m1 calage sur les cotes : v4 rho libre par match"
+          },
+          {
+            "id": "m1-v2-borne-0-5-2-8",
+            "quoi": "m1 calage sur les cotes : v2 borné [0,5 ; 2,8]"
+          },
+          {
+            "id": "m1-v2-grille-0-10",
+            "quoi": "m1 calage sur les cotes : v2 grille 0-10"
+          },
+          {
+            "id": "m1-v2-grille-0-12",
+            "quoi": "m1 calage sur les cotes : v2 grille 0-12"
+          },
+          {
+            "id": "m1-v2-avec-plusmoins-maximum-du-marche",
+            "quoi": "m1 calage sur les cotes : v2 avec +/− maximum du marché"
+          },
+          {
+            "id": "m1-v2-avec-marge-proportionnelle-sur-le-plusmoins",
+            "quoi": "m1 calage sur les cotes : v2 avec marge proportionnelle sur le +/−"
+          },
+          {
+            "id": "m1-v2-avec-1n2-pinnacle-depuis-2012-07",
+            "quoi": "m1 calage sur les cotes : v2 avec 1N2 Pinnacle (≥ 2012-07)"
+          },
+          {
+            "id": "m1-v2-avec-1n2-moyenne-depuis-2012-07-meme-matchs",
+            "quoi": "m1 calage sur les cotes : v2 avec 1N2 moyenne (≥ 2012-07, même matchs)"
+          },
+          {
+            "id": "m1-v1-1n2-seul-pinnacle-depuis-2012-07",
+            "quoi": "m1 calage sur les cotes : v1 1N2 seul Pinnacle (≥ 2012-07)"
+          },
+          {
+            "id": "m1-rho-m0.14",
+            "quoi": "m1 corrélation des petits scores rho = -0.14 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.12",
+            "quoi": "m1 corrélation des petits scores rho = -0.12 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.1",
+            "quoi": "m1 corrélation des petits scores rho = -0.1 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.08",
+            "quoi": "m1 corrélation des petits scores rho = -0.08 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.07",
+            "quoi": "m1 corrélation des petits scores rho = -0.07 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.06",
+            "quoi": "m1 corrélation des petits scores rho = -0.06 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.05",
+            "quoi": "m1 corrélation des petits scores rho = -0.05 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.04",
+            "quoi": "m1 corrélation des petits scores rho = -0.04 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.03",
+            "quoi": "m1 corrélation des petits scores rho = -0.03 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.02",
+            "quoi": "m1 corrélation des petits scores rho = -0.02 (tour 2)"
+          },
+          {
+            "id": "m1-rho-m0.01",
+            "quoi": "m1 corrélation des petits scores rho = -0.01 (tour 2)"
+          },
+          {
+            "id": "m1-rho-0",
+            "quoi": "m1 corrélation des petits scores rho = 0 (tour 2)"
+          },
+          {
+            "id": "m1-rho-0.02",
+            "quoi": "m1 corrélation des petits scores rho = 0.02 (tour 2)"
+          },
+          {
+            "id": "m1-loi-poisson-et-dc",
+            "quoi": "m1 loi des scores : Poisson + DC"
+          },
+          {
+            "id": "m1-loi-poisson-sans-dc-rho-0",
+            "quoi": "m1 loi des scores : Poisson sans DC (rho 0)"
+          },
+          {
+            "id": "m1-loi-binomiale-negative-a-0.01-et-dc",
+            "quoi": "m1 loi des scores : Binomiale négative a=0.01 + DC"
+          },
+          {
+            "id": "m1-loi-binomiale-negative-a-0.02-et-dc",
+            "quoi": "m1 loi des scores : Binomiale négative a=0.02 + DC"
+          },
+          {
+            "id": "m1-loi-binomiale-negative-a-0.04-et-dc",
+            "quoi": "m1 loi des scores : Binomiale négative a=0.04 + DC"
+          },
+          {
+            "id": "m1-loi-binomiale-negative-a-0.08-et-dc",
+            "quoi": "m1 loi des scores : Binomiale négative a=0.08 + DC"
+          },
+          {
+            "id": "m6-nuls-delta-0",
+            "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0"
+          },
+          {
+            "id": "m6-nuls-delta-0.05",
+            "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.05"
+          },
+          {
+            "id": "m6-nuls-delta-0.1",
+            "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.1"
+          },
+          {
+            "id": "m6-nuls-delta-0.15",
+            "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.15"
+          },
+          {
+            "id": "m6-nuls-delta-0.2",
+            "quoi": "m6 nuls ≥ 2-2 gonflés de δ = 0.2"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-6",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=6"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-8",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=8"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-13",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=13"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-18",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=18"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-25",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=25"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-35",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=35"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-50",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=50"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-100",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=100"
+          },
+          {
+            "id": "m2-fd-tour-1-hatt-inf",
+            "quoi": "m2 forces des équipes : fd: tour 1 hAtt=Infinity"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-6",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=6"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-8",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=8"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-13",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=13"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-18",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=18"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-25",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=25"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-35",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=35"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-50",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=50"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-100",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=100"
+          },
+          {
+            "id": "m2-fd-tour-1-hdef-inf",
+            "quoi": "m2 forces des équipes : fd: tour 1 hDef=Infinity"
+          },
+          {
+            "id": "m2-fd-tour-1-k0-0.5",
+            "quoi": "m2 forces des équipes : fd: tour 1 k0=0.5"
+          },
+          {
+            "id": "m2-fd-tour-1-k0-1",
+            "quoi": "m2 forces des équipes : fd: tour 1 k0=1"
+          },
+          {
+            "id": "m2-fd-tour-1-k0-2",
+            "quoi": "m2 forces des équipes : fd: tour 1 k0=2"
+          },
+          {
+            "id": "m2-fd-tour-1-k0-4",
+            "quoi": "m2 forces des équipes : fd: tour 1 k0=4"
+          },
+          {
+            "id": "m2-fd-tour-1-k0-8",
+            "quoi": "m2 forces des équipes : fd: tour 1 k0=8"
+          },
+          {
+            "id": "m2-fd-tour-1-k0-16",
+            "quoi": "m2 forces des équipes : fd: tour 1 k0=16"
+          },
+          {
+            "id": "m2-fd-tour-1-stat-buts",
+            "quoi": "m2 forces des équipes : fd: tour 1 stat=buts"
+          },
+          {
+            "id": "m2-fd-tour-1-fligue-1",
+            "quoi": "m2 forces des équipes : fd: tour 1 fLigue=1"
+          },
+          {
+            "id": "m2-fd-tour-1-fligue-0.5",
+            "quoi": "m2 forces des équipes : fd: tour 1 fLigue=0.5"
+          },
+          {
+            "id": "m2-fd-tour-1-fligue-0",
+            "quoi": "m2 forces des équipes : fd: tour 1 fLigue=0"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-6",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=6"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-8",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=8"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-13",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=13"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-18",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=18"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-25",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=25"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-35",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=35"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-50",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=50"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-100",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=100"
+          },
+          {
+            "id": "m2-fd-tour-2-hatt-inf",
+            "quoi": "m2 forces des équipes : fd: tour 2 hAtt=Infinity"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-6",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=6"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-8",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=8"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-13",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=13"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-18",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=18"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-25",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=25"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-35",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=35"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-50",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=50"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-100",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=100"
+          },
+          {
+            "id": "m2-fd-tour-2-hdef-inf",
+            "quoi": "m2 forces des équipes : fd: tour 2 hDef=Infinity"
+          },
+          {
+            "id": "m2-fd-tour-2-k0-0.5",
+            "quoi": "m2 forces des équipes : fd: tour 2 k0=0.5"
+          },
+          {
+            "id": "m2-fd-tour-2-k0-1",
+            "quoi": "m2 forces des équipes : fd: tour 2 k0=1"
+          },
+          {
+            "id": "m2-fd-tour-2-k0-2",
+            "quoi": "m2 forces des équipes : fd: tour 2 k0=2"
+          },
+          {
+            "id": "m2-fd-tour-2-k0-4",
+            "quoi": "m2 forces des équipes : fd: tour 2 k0=4"
+          },
+          {
+            "id": "m2-fd-tour-2-k0-8",
+            "quoi": "m2 forces des équipes : fd: tour 2 k0=8"
+          },
+          {
+            "id": "m2-fd-tour-2-k0-16",
+            "quoi": "m2 forces des équipes : fd: tour 2 k0=16"
+          },
+          {
+            "id": "m2-fd-tour-2-stat-buts",
+            "quoi": "m2 forces des équipes : fd: tour 2 stat=buts"
+          },
+          {
+            "id": "m2-fd-tour-2-fligue-1",
+            "quoi": "m2 forces des équipes : fd: tour 2 fLigue=1"
+          },
+          {
+            "id": "m2-fd-tour-2-fligue-0.5",
+            "quoi": "m2 forces des équipes : fd: tour 2 fLigue=0.5"
+          },
+          {
+            "id": "m2-fd-tour-2-fligue-0",
+            "quoi": "m2 forces des équipes : fd: tour 2 fLigue=0"
+          },
+          {
+            "id": "m2-fd-avantage-global-1.15",
+            "quoi": "m2 forces des équipes : fd: avantage global 1.15"
+          },
+          {
+            "id": "m2-fd-avantage-global-1.2",
+            "quoi": "m2 forces des équipes : fd: avantage global 1.2"
+          },
+          {
+            "id": "m2-fd-avantage-global-1.25",
+            "quoi": "m2 forces des équipes : fd: avantage global 1.25"
+          },
+          {
+            "id": "m2-fd-avantage-global-1.3",
+            "quoi": "m2 forces des équipes : fd: avantage global 1.3"
+          },
+          {
+            "id": "m2-fd-avantage-global-1.35",
+            "quoi": "m2 forces des équipes : fd: avantage global 1.35"
+          },
+          {
+            "id": "m2-fd-avantage-par-championnat-retenu",
+            "quoi": "m2 forces des équipes : fd: avantage par championnat (retenu)"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.14",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.14"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.12",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.12"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.1",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.1"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.08",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.08"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.06",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.06"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.05",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.05"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.04",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.04"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.03",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.03"
+          },
+          {
+            "id": "m2-fd-rho-stats-m0.02",
+            "quoi": "m2 forces des équipes : fd: rho stats -0.02"
+          },
+          {
+            "id": "m2-fd-rho-stats-0",
+            "quoi": "m2 forces des équipes : fd: rho stats 0"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-6",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=6"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-8",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=8"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-13",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=13"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-18",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=18"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-25",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=25"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-35",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=35"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-50",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=50"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-100",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=100"
+          },
+          {
+            "id": "m2-magasin-tour-1-hatt-inf",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hAtt=Infinity"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-6",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=6"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-8",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=8"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-13",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=13"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-18",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=18"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-25",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=25"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-35",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=35"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-50",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=50"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-100",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=100"
+          },
+          {
+            "id": "m2-magasin-tour-1-hdef-inf",
+            "quoi": "m2 forces des équipes : magasin: tour 1 hDef=Infinity"
+          },
+          {
+            "id": "m2-magasin-tour-1-k0-0.5",
+            "quoi": "m2 forces des équipes : magasin: tour 1 k0=0.5"
+          },
+          {
+            "id": "m2-magasin-tour-1-k0-1",
+            "quoi": "m2 forces des équipes : magasin: tour 1 k0=1"
+          },
+          {
+            "id": "m2-magasin-tour-1-k0-2",
+            "quoi": "m2 forces des équipes : magasin: tour 1 k0=2"
+          },
+          {
+            "id": "m2-magasin-tour-1-k0-4",
+            "quoi": "m2 forces des équipes : magasin: tour 1 k0=4"
+          },
+          {
+            "id": "m2-magasin-tour-1-k0-8",
+            "quoi": "m2 forces des équipes : magasin: tour 1 k0=8"
+          },
+          {
+            "id": "m2-magasin-tour-1-k0-16",
+            "quoi": "m2 forces des équipes : magasin: tour 1 k0=16"
+          },
+          {
+            "id": "m2-magasin-tour-1-stat-xg",
+            "quoi": "m2 forces des équipes : magasin: tour 1 stat=xg"
+          },
+          {
+            "id": "m2-magasin-tour-1-stat-buts",
+            "quoi": "m2 forces des équipes : magasin: tour 1 stat=buts"
+          },
+          {
+            "id": "m2-magasin-tour-1-stat-mix",
+            "quoi": "m2 forces des équipes : magasin: tour 1 stat=mix"
+          },
+          {
+            "id": "m2-magasin-tour-1-fligue-1",
+            "quoi": "m2 forces des équipes : magasin: tour 1 fLigue=1"
+          },
+          {
+            "id": "m2-magasin-tour-1-fligue-0.5",
+            "quoi": "m2 forces des équipes : magasin: tour 1 fLigue=0.5"
+          },
+          {
+            "id": "m2-magasin-tour-1-fligue-0",
+            "quoi": "m2 forces des équipes : magasin: tour 1 fLigue=0"
+          },
+          {
+            "id": "m2-magasin-tour-1-wxg-0.3",
+            "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.3"
+          },
+          {
+            "id": "m2-magasin-tour-1-wxg-0.5",
+            "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.5"
+          },
+          {
+            "id": "m2-magasin-tour-1-wxg-0.7",
+            "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.7"
+          },
+          {
+            "id": "m2-magasin-tour-1-wxg-0.85",
+            "quoi": "m2 forces des équipes : magasin: tour 1 wXg=0.85"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-6",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=6"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-8",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=8"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-13",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=13"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-18",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=18"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-25",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=25"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-35",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=35"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-50",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=50"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-100",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=100"
+          },
+          {
+            "id": "m2-magasin-tour-2-hatt-inf",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hAtt=Infinity"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-6",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=6"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-8",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=8"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-13",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=13"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-18",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=18"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-25",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=25"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-35",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=35"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-50",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=50"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-100",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=100"
+          },
+          {
+            "id": "m2-magasin-tour-2-hdef-inf",
+            "quoi": "m2 forces des équipes : magasin: tour 2 hDef=Infinity"
+          },
+          {
+            "id": "m2-magasin-tour-2-k0-0.5",
+            "quoi": "m2 forces des équipes : magasin: tour 2 k0=0.5"
+          },
+          {
+            "id": "m2-magasin-tour-2-k0-1",
+            "quoi": "m2 forces des équipes : magasin: tour 2 k0=1"
+          },
+          {
+            "id": "m2-magasin-tour-2-k0-2",
+            "quoi": "m2 forces des équipes : magasin: tour 2 k0=2"
+          },
+          {
+            "id": "m2-magasin-tour-2-k0-4",
+            "quoi": "m2 forces des équipes : magasin: tour 2 k0=4"
+          },
+          {
+            "id": "m2-magasin-tour-2-k0-8",
+            "quoi": "m2 forces des équipes : magasin: tour 2 k0=8"
+          },
+          {
+            "id": "m2-magasin-tour-2-k0-16",
+            "quoi": "m2 forces des équipes : magasin: tour 2 k0=16"
+          },
+          {
+            "id": "m2-magasin-tour-2-stat-xg",
+            "quoi": "m2 forces des équipes : magasin: tour 2 stat=xg"
+          },
+          {
+            "id": "m2-magasin-tour-2-stat-buts",
+            "quoi": "m2 forces des équipes : magasin: tour 2 stat=buts"
+          },
+          {
+            "id": "m2-magasin-tour-2-stat-mix",
+            "quoi": "m2 forces des équipes : magasin: tour 2 stat=mix"
+          },
+          {
+            "id": "m2-magasin-tour-2-fligue-1",
+            "quoi": "m2 forces des équipes : magasin: tour 2 fLigue=1"
+          },
+          {
+            "id": "m2-magasin-tour-2-fligue-0.5",
+            "quoi": "m2 forces des équipes : magasin: tour 2 fLigue=0.5"
+          },
+          {
+            "id": "m2-magasin-tour-2-fligue-0",
+            "quoi": "m2 forces des équipes : magasin: tour 2 fLigue=0"
+          },
+          {
+            "id": "m2-magasin-tour-2-wxg-0.3",
+            "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.3"
+          },
+          {
+            "id": "m2-magasin-tour-2-wxg-0.5",
+            "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.5"
+          },
+          {
+            "id": "m2-magasin-tour-2-wxg-0.7",
+            "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.7"
+          },
+          {
+            "id": "m2-magasin-tour-2-wxg-0.85",
+            "quoi": "m2 forces des équipes : magasin: tour 2 wXg=0.85"
+          },
+          {
+            "id": "m2-magasin-avantage-global-1.15",
+            "quoi": "m2 forces des équipes : magasin: avantage global 1.15"
+          },
+          {
+            "id": "m2-magasin-avantage-global-1.2",
+            "quoi": "m2 forces des équipes : magasin: avantage global 1.2"
+          },
+          {
+            "id": "m2-magasin-avantage-global-1.25",
+            "quoi": "m2 forces des équipes : magasin: avantage global 1.25"
+          },
+          {
+            "id": "m2-magasin-avantage-global-1.3",
+            "quoi": "m2 forces des équipes : magasin: avantage global 1.3"
+          },
+          {
+            "id": "m2-magasin-avantage-global-1.35",
+            "quoi": "m2 forces des équipes : magasin: avantage global 1.35"
+          },
+          {
+            "id": "m2-magasin-avantage-par-championnat-retenu",
+            "quoi": "m2 forces des équipes : magasin: avantage par championnat (retenu)"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.14",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.14"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.12",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.12"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.1",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.1"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.08",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.08"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.06",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.06"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.05",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.05"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.04",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.04"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.03",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.03"
+          },
+          {
+            "id": "m2-magasin-rho-stats-m0.02",
+            "quoi": "m2 forces des équipes : magasin: rho stats -0.02"
+          },
+          {
+            "id": "m2-magasin-rho-stats-0",
+            "quoi": "m2 forces des équipes : magasin: rho stats 0"
+          },
+          {
+            "id": "m2-magasin-indice-de-force-de-l-etape-29-comme-forces",
+            "quoi": "m2 forces des équipes : magasin: indice de force de l’étape 29 comme forces"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0",
+            "quoi": "m3 mélange : fd 1N2 seul w=0"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.05",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.05"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.1",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.1"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.15",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.15"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.2",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.2"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.25",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.25"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.3",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.3"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.35",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.35"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.4",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.4"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.45",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.45"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.5",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.5"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.55",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.55"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.6",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.6"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.65",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.65"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.7",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.7"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.75",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.75"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.8",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.8"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.85",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.85"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.9",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.9"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-0.95",
+            "quoi": "m3 mélange : fd 1N2 seul w=0.95"
+          },
+          {
+            "id": "m3-fd-1n2-seul-w-1",
+            "quoi": "m3 mélange : fd 1N2 seul w=1"
+          },
+          {
+            "id": "m3-fd-1n2-seul-grille-wt-ws-126-couples",
+            "quoi": "m3 mélange : fd 1N2 seul grille (wT, wS) 126 couples"
+          },
+          {
+            "id": "m3-fd-1n2-seul-poids-par-championnat-k-0",
+            "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=0"
+          },
+          {
+            "id": "m3-fd-1n2-seul-poids-par-championnat-k-100",
+            "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=100"
+          },
+          {
+            "id": "m3-fd-1n2-seul-poids-par-championnat-k-300",
+            "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=300"
+          },
+          {
+            "id": "m3-fd-1n2-seul-poids-par-championnat-k-1000",
+            "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=1000"
+          },
+          {
+            "id": "m3-fd-1n2-seul-poids-par-championnat-k-3000",
+            "quoi": "m3 mélange : fd 1N2 seul poids par championnat k=3000"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.05",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.05"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.1",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.1"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.15",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.15"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.2",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.2"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.25",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.25"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.3",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.3"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.35",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.35"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.4",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.4"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.45",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.45"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.5",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.5"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.55",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.55"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.6",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.6"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.65",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.65"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.7",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.7"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.75",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.75"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.8",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.8"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.85",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.85"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.9",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.9"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-0.95",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=0.95"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-w-1",
+            "quoi": "m3 mélange : fd 1N2+plus/moins w=1"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-grille-wt-ws-126-couples",
+            "quoi": "m3 mélange : fd 1N2+plus/moins grille (wT, wS) 126 couples"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-0",
+            "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=0"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-100",
+            "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=100"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-300",
+            "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=300"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-1000",
+            "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=1000"
+          },
+          {
+            "id": "m3-fd-1n2-et-plus-moins-poids-par-championnat-k-3000",
+            "quoi": "m3 mélange : fd 1N2+plus/moins poids par championnat k=3000"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-m0.08",
+            "quoi": "m3 mélange : fd rho du mélange -0.08"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-m0.06",
+            "quoi": "m3 mélange : fd rho du mélange -0.06"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-m0.05",
+            "quoi": "m3 mélange : fd rho du mélange -0.05"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-m0.04",
+            "quoi": "m3 mélange : fd rho du mélange -0.04"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-m0.03",
+            "quoi": "m3 mélange : fd rho du mélange -0.03"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-m0.02",
+            "quoi": "m3 mélange : fd rho du mélange -0.02"
+          },
+          {
+            "id": "m3-fd-rho-du-melange-0",
+            "quoi": "m3 mélange : fd rho du mélange 0"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.05",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.05"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.1",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.1"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.15",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.15"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.2",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.2"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.25",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.25"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.3",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.3"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.35",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.35"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.4",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.4"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.45",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.45"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.5",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.5"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.55",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.55"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.6",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.6"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.65",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.65"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.7",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.7"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.75",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.75"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.8",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.8"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.85",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.85"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.9",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.9"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-0.95",
+            "quoi": "m3 mélange : magasin 1N2 seul w=0.95"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-w-1",
+            "quoi": "m3 mélange : magasin 1N2 seul w=1"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-grille-wt-ws-126-couples",
+            "quoi": "m3 mélange : magasin 1N2 seul grille (wT, wS) 126 couples"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-poids-par-championnat-k-0",
+            "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=0"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-poids-par-championnat-k-100",
+            "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=100"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-poids-par-championnat-k-300",
+            "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=300"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-poids-par-championnat-k-1000",
+            "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=1000"
+          },
+          {
+            "id": "m3-magasin-1n2-seul-poids-par-championnat-k-3000",
+            "quoi": "m3 mélange : magasin 1N2 seul poids par championnat k=3000"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.05",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.05"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.1",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.1"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.15",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.15"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.2",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.2"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.25",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.25"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.3",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.3"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.35",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.35"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.4",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.4"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.45",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.45"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.5",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.5"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.55",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.55"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.6",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.6"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.65",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.65"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.7",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.7"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.75",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.75"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.8",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.8"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.85",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.85"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.9",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.9"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-0.95",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=0.95"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-w-1",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins w=1"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-grille-wt-ws-126-couples",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins grille (wT, wS) 126 couples"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-0",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=0"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-100",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=100"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-300",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=300"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-1000",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=1000"
+          },
+          {
+            "id": "m3-magasin-1n2-et-plus-moins-poids-par-championnat-k-3000",
+            "quoi": "m3 mélange : magasin 1N2+plus/moins poids par championnat k=3000"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-m0.08",
+            "quoi": "m3 mélange : magasin rho du mélange -0.08"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-m0.06",
+            "quoi": "m3 mélange : magasin rho du mélange -0.06"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-m0.05",
+            "quoi": "m3 mélange : magasin rho du mélange -0.05"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-m0.04",
+            "quoi": "m3 mélange : magasin rho du mélange -0.04"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-m0.03",
+            "quoi": "m3 mélange : magasin rho du mélange -0.03"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-m0.02",
+            "quoi": "m3 mélange : magasin rho du mélange -0.02"
+          },
+          {
+            "id": "m3-magasin-rho-du-melange-0",
+            "quoi": "m3 mélange : magasin rho du mélange 0"
+          },
+          {
+            "id": "m4-livres-moyenne-fd",
+            "quoi": "m4 plus/moins 2,5 : la moyenne football-data (pré-clôture), retenue"
+          },
+          {
+            "id": "m4-livres-pinnacle-fd",
+            "quoi": "m4 plus/moins 2,5 : Pinnacle (football-data, pré-clôture)"
+          },
+          {
+            "id": "m4-livres-espn",
+            "quoi": "m4 plus/moins 2,5 : la moyenne des livres ESPN admis"
+          },
+          {
+            "id": "m7-demarrage-n0-8",
+            "quoi": "m7 démarrage à froid : le total statistique rapproché de celui du championnat tant que le club le moins connu a moins de 8 matchs (retenu)"
+          }
+        ],
+        "vues": [
+          {
+            "de": "2000-07-01",
+            "a": "2019-06-30",
+            "quoi": "football-data P1 : rho, calage sur les cotes, loi des scores, livres et marge (cotes 2005-07-29 → 2019-06-30) ; forces apprises 2001-07 → 2012-06, mélange appris 2005-07 → 2012-06, vérifiés 2012-07 → 2019-06 ; promus et démarrage à froid (m5, m7)."
+          },
+          {
+            "de": "2023-07-01",
+            "a": "2026-09-23",
+            "quoi": "Magasin : forces chauffées 2023-07 → 2024-06 ; demi-vies, rétrécissement, statistique, changement de championnat, rho, poids du mélange et démarrage à froid appris sur 2024-07 → 2025-06, vérifiés sur 2025-07 → 2026-09-23 ; livres et heures de relevé ; puissance du juge et score face au score en service sur 2025-07 → 2026-09-23."
+          }
+        ],
+        "temoins": [
+          "scoreExact"
+        ]
+      },
+      "horizon": {
+        "matchs": 800,
+        "jours": 21
+      },
+      "empreinte": "ae993f5bbe690aa2",
+      "enEssaiDepuis": "2026-11-18T11:07:04.315Z",
+      "varianteDeclareeLe": "2026-10-22T15:45:40.552Z",
+      "essai": {
+        "depuis": "2026-11-18T11:07:04.315Z",
+        "versionEnService": 6,
+        "numero": 3,
+        "variante": "modele-buts-v1~3"
+      },
+      "premiersChiffres": {
+        "regimes": {
+          "cotes-1n2-xg": 140,
+          "cotes-plusmoins-xg": 581,
+          "cotes-1n2-buts": 244,
+          "cotes-plusmoins-buts": 219,
+          "buts-seuls": 49,
+          "xg-seuls": 6
+        },
+        "calibration": {
+          "a": {
+            "bothTeamsScore": {
+              "pronostics": 1221,
+              "matchs": 1221,
+              "biais": -0.093276,
+              "ece": 0.093276
+            },
+            "resultAndTotal": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.045957,
+              "ece": 0.045957
+            },
+            "teamGoals": {
+              "pronostics": 2478,
+              "matchs": 1239,
+              "biais": -0.069543,
+              "ece": 0.069543
+            },
+            "totalGoals": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.057667,
+              "ece": 0.057667
+            }
+          },
+          "b": {
+            "bothTeamsScore": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.008347,
+              "ece": 0.0129
+            },
+            "resultAndTotal": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.022967,
+              "ece": 0.028404
+            },
+            "teamGoals": {
+              "pronostics": 2478,
+              "matchs": 1239,
+              "biais": -0.004842,
+              "ece": 0.008194
+            },
+            "totalGoals": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.01626,
+              "ece": 0.017583
+            }
+          }
+        },
+        "temoins": {
+          "matchs": 1239,
+          "a": 3.029162,
+          "b": 3.024266,
+          "exactA": 10.73,
+          "exactB": 10.73,
+          "horsGrille": 0,
+          "ecartees": {
+            "sansResultat": 106,
+            "prolongationSansScore90": 1,
+            "apresCoupDEnvoi": 2,
+            "sansIdentifiant": 34
+          },
+          "juge": false
+        },
+        "calculeLe": "2026-12-10T01:56:17.899Z",
+        "matchs": 1239,
+        "lignes": 6195,
+        "a": 0.826435,
+        "b": 0.766788,
+        "gainPct": 7.217,
+        "horizon": {
+          "matchs": 800,
+          "jours": 21
+        },
+        "joursEcoules": 21,
+        "auPlusTotLe": "2026-12-09T11:07:04.315Z",
+        "aVenir": {
+          "pronostics": 2175,
+          "matchs": 435
+        },
+        "ecartees": {
+          "autreEmpreinte": 8590,
+          "sansResultat": 325,
+          "prolongationSansScore90": 5,
+          "apresCoupDEnvoi": 10,
+          "sansIdentifiant": 170
+        },
+        "parMarche": [
+          {
+            "marketId": "bothTeamsScore",
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 0.720082,
+            "b": 0.680382
+          },
+          {
+            "marketId": "resultAndTotal",
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 1.546365,
+            "b": 1.484912
+          },
+          {
+            "marketId": "teamGoals",
+            "lignes": 2478,
+            "matchs": 1239,
+            "a": 0.617969,
+            "b": 0.551684
+          },
+          {
+            "marketId": "totalGoals",
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 0.629788,
+            "b": 0.565278
+          }
+        ]
+      },
+      "jugement": {
+        "parFamille": {
+          "bothTeamsScore": {
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 0.720082,
+            "b": 0.680382,
+            "gainPct": 5.513,
+            "fourchettePct": [
+              0.747,
+              10.279
+            ],
+            "verdict": "retenu",
+            "variantes": 322
+          },
+          "resultAndTotal": {
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 1.546365,
+            "b": 1.484912,
+            "gainPct": 3.974,
+            "fourchettePct": [
+              1.608,
+              6.34
+            ],
+            "verdict": "retenu",
+            "variantes": 322
+          },
+          "teamGoals": {
+            "lignes": 2478,
+            "matchs": 1239,
+            "a": 0.617969,
+            "b": 0.551684,
+            "gainPct": 10.726,
+            "fourchettePct": [
+              5.555,
+              15.897
+            ],
+            "verdict": "retenu",
+            "variantes": 322
+          },
+          "totalGoals": {
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 0.629788,
+            "b": 0.565278,
+            "gainPct": 10.243,
+            "fourchettePct": [
+              3.658,
+              16.828
+            ],
+            "verdict": "retenu",
+            "variantes": 322
+          }
+        },
+        "calibration": {
+          "a": {
+            "bothTeamsScore": {
+              "pronostics": 1221,
+              "matchs": 1221,
+              "biais": -0.093276,
+              "ece": 0.093276,
+              "verdict": "trop-haut",
+              "variantes": 322
+            },
+            "resultAndTotal": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.045957,
+              "ece": 0.045957,
+              "verdict": "dans-le-hasard",
+              "variantes": 322
+            },
+            "teamGoals": {
+              "pronostics": 2478,
+              "matchs": 1239,
+              "biais": -0.069543,
+              "ece": 0.069543,
+              "verdict": "trop-haut",
+              "variantes": 322
+            },
+            "totalGoals": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.057667,
+              "ece": 0.057667,
+              "verdict": "trop-haut",
+              "variantes": 322
+            }
+          },
+          "b": {
+            "bothTeamsScore": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.008347,
+              "ece": 0.0129,
+              "verdict": "dans-le-hasard",
+              "variantes": 322
+            },
+            "resultAndTotal": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.022967,
+              "ece": 0.028404,
+              "verdict": "dans-le-hasard",
+              "variantes": 322
+            },
+            "teamGoals": {
+              "pronostics": 2478,
+              "matchs": 1239,
+              "biais": -0.004842,
+              "ece": 0.008194,
+              "verdict": "dans-le-hasard",
+              "variantes": 322
+            },
+            "totalGoals": {
+              "pronostics": 1239,
+              "matchs": 1239,
+              "biais": -0.01626,
+              "ece": 0.017583,
+              "verdict": "dans-le-hasard",
+              "variantes": 322
+            }
+          }
+        },
+        "surete": {
+          "totalGoals|2.5": {
+            "pronostics": 341,
+            "matchs": 341,
+            "biais": 0.003629,
+            "ece": 0.018016,
+            "verdict": "dans-le-hasard",
+            "variantes": 1
+          },
+          "bothTeamsScore": {
+            "pronostics": 1239,
+            "matchs": 1239,
+            "biais": -0.008347,
+            "ece": 0.0129,
+            "verdict": "dans-le-hasard",
+            "variantes": 1
+          }
+        },
+        "regimes": {
+          "cotes-1n2-xg": 140,
+          "cotes-plusmoins-xg": 581,
+          "cotes-1n2-buts": 244,
+          "cotes-plusmoins-buts": 219,
+          "buts-seuls": 49,
+          "xg-seuls": 6
+        },
+        "temoins": {
+          "matchs": 1239,
+          "a": 3.029162,
+          "b": 3.024266,
+          "exactA": 10.73,
+          "exactB": 10.73,
+          "horsGrille": 0,
+          "ecartees": {
+            "sansResultat": 106,
+            "prolongationSansScore90": 1,
+            "apresCoupDEnvoi": 2,
+            "sansIdentifiant": 34
+          },
+          "juge": false
+        },
+        "le": "2026-12-10T01:56:17.899Z",
+        "principal": true,
+        "verdict": "retenu",
+        "raison": "L’amélioration dépasse ce que le hasard explique : la fourchette est entièrement au-dessus de zéro (1 239 matchs, 322 variantes essayées).",
+        "matchs": 1239,
+        "lignes": 6195,
+        "a": 0.826435,
+        "b": 0.766788,
+        "gainPct": 7.217,
+        "fourchettePct": [
+          3.89,
+          10.545
+        ],
+        "quoi": "de perte log en moins",
+        "variantes": 322,
+        "fenetre": {
+          "de": "2026-11-19",
+          "a": "2026-12-09"
+        },
+        "lancement": "2026-11-18",
+        "ecartees": {
+          "autreEmpreinte": 8590,
+          "sansResultat": 325,
+          "prolongationSansScore90": 5,
+          "apresCoupDEnvoi": 10,
+          "sansIdentifiant": 170,
+          "avantLancement": 0,
+          "donneesVues": 0
+        },
+        "parMarche": [
+          {
+            "marketId": "bothTeamsScore",
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 0.720082,
+            "b": 0.680382
+          },
+          {
+            "marketId": "resultAndTotal",
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 1.546365,
+            "b": 1.484912
+          },
+          {
+            "marketId": "teamGoals",
+            "lignes": 2478,
+            "matchs": 1239,
+            "a": 0.617969,
+            "b": 0.551684
+          },
+          {
+            "marketId": "totalGoals",
+            "lignes": 1239,
+            "matchs": 1239,
+            "a": 0.629788,
+            "b": 0.565278
+          }
+        ],
+        "versionEnService": 6,
+        "empreinte": "ae993f5bbe690aa2",
+        "essai": 3
+      },
+      "jugementsPerimes": [],
+      "banc": null,
+      "finLe": "2026-12-13T19:05:23.448Z",
+      "fin": "adoptee",
+      "version": 7
     }
   ],
-  "majLe": "2026-12-10T01:56:17.899Z"
+  "majLe": "2026-12-13T19:05:23.448Z"
 }
