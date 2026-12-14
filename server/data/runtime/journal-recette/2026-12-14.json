@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 640,
+    "minutesObservees": 1010,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 64,
-    "toursReussis": 64
+    "tours": 101,
+    "toursReussis": 101
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 4,
-    "ok": 3,
+    "total": 6,
+    "ok": 5,
     "partielles": 1,
     "enEchec": 0,
     "nuit": null,
@@ -69,6 +69,24 @@
         "dureeS": 133,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-12-14T12:25:07.640Z",
+        "raison": "périodique",
+        "debut": "2026-12-14T12:25:07.640Z",
+        "fin": "2026-12-14T12:33:05.297Z",
+        "dureeS": 478,
+        "issue": "ok",
+        "etapes": []
+      },
+      {
+        "id": "2026-12-14T15:33:05.559Z",
+        "raison": "périodique",
+        "debut": "2026-12-14T15:33:05.559Z",
+        "fin": "2026-12-14T15:35:23.188Z",
+        "dureeS": 138,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -80,7 +98,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-14T09:25:04.363Z",
+    "releves": "2026-12-14T15:35:20.022Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -107,14 +125,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 31,
-    "ok": 31,
+    "appels": 40,
+    "ok": 40,
     "echecs": 0,
-    "tokens": 472401
+    "tokens": 614382
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 640
+    "minutesSuspendu": 1010
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -489,7 +507,9 @@
       "2026-12-13T23:41:45.854Z",
       "2026-12-14T03:16:18.318Z",
       "2026-12-14T06:19:29.609Z",
-      "2026-12-14T09:22:54.178Z"
+      "2026-12-14T09:22:54.178Z",
+      "2026-12-14T12:25:07.640Z",
+      "2026-12-14T15:33:05.559Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
