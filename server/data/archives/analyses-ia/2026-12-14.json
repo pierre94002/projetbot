@@ -2742,8 +2742,240 @@
       ],
       "caveats": "La composition vient du magasin (dernier match aligné) et n'est pas officielle. Gaziantep a un nouvel entraîneur depuis 1 match seulement, donc l'échantillon est réduit. Les marchés de buts sont retirés. Le moteur indique PASS sur la mise (trop peu de bookmakers)."
     },
-    "updatedAt": "2026-12-13T23:48:02.045Z",
-    "createdAt": "2026-12-13T23:48:02.045Z"
+    "updatedAt": "2026-12-14T21:22:17.792Z",
+    "createdAt": "2026-12-13T23:48:02.045Z",
+    "postMatchReview": {
+      "summary": "Beşiktaş s'est imposé 3-1 à Gaziantep, ce qui confirme la lecture d'avant-match : favori net contre une équipe en crise. Les marchés de corners, tirs et tirs cadrés ne peuvent pas être jugés, car aucune statistique ni aucun déroulé n'a été relevé.",
+      "whatWasRight": "Le favori était le bon. Beşiktaş (4e, 22 pts) a gagné à l'extérieur contre le 16e (8 pts), comme le disaient le classement et la forme. Le moteur donnait 65 % à Beşiktaş avec 2,26 xG contre 1,06, et le 3-1 va dans ce sens. Ma confiance moyenne, due au bilan extérieur fragile de Beşiktaş, collait à une victoire nette mais pas écrasante.",
+      "whatWasMissed": "Gaziantep a marqué, alors que je m'appuyais sur ses 4 matchs sans but sur 5. Sur les volumes (corners, tirs, tirs cadrés), rien ne peut être confirmé ni infirmé faute de données. Les 4 buts du match montrent une rencontre plutôt ouverte, ce qui justifie mes réserves sur les tirs cadrés de Beşiktaş.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur : victoire de Beşiktaş, favori à 65 %. Les buts réels (1 et 3) sont proches des buts attendus (1,06 et 2,26) pour Gaziantep et un peu au-dessus pour Beşiktaş. Il n'y avait pas d'edge et la mise était PASS, donc il n'y a rien à valider côté valeur.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Beşiktaş gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Beşiktaş a gagné 3-1 à l'extérieur. Cela confirme la supériorité annoncée par le classement et la forme. Les minutes des buts ne sont pas publiées.",
+          "lesson": "Quand l'écart de classement et de forme est net, suivre le favori reste fiable, même avec un bilan extérieur moyen. Garder une confiance modérée, car Gaziantep a quand même marqué."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Beşiktaş & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Gaziantep FK",
+          "marketId": "teamGoals",
+          "pick": "Gaziantep FK — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Beşiktaş",
+          "marketId": "teamGoals",
+          "pick": "Beşiktaş — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners relevée, donc l'issue est indéterminée. On ne sait pas si la ligne de 5,5 a été dépassée.",
+          "lesson": "Aucune leçon chiffrée possible. Ce match ne permet pas de vérifier une ligne placée bien sous la moyenne attendue (8,55)."
+        },
+        {
+          "market": "Corners — Gaziantep FK",
+          "marketId": "teamCorners",
+          "pick": "Gaziantep FK — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Pas de données de corners : issue indéterminée. Le déroulé n'est pas publié non plus, donc on ne sait pas si Gaziantep a couru après le score.",
+          "lesson": "Aucune leçon fiable. Il faudra des corners par équipe relevés pour juger l'effet d'un match mené."
+        },
+        {
+          "market": "Corners — Beşiktaş",
+          "marketId": "teamCorners",
+          "pick": "Beşiktaş — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de données de corners : issue indéterminée. Impossible de savoir si Beşiktaş a dépassé 5,5 corners.",
+          "lesson": "Aucune leçon fiable. Garder en tête que le risque principal était un Beşiktaş dominant, ce que le 3-1 suggère sans le prouver."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de tirs relevée : issue indéterminée. Le score de 4 buts suggère un match plutôt ouvert, sans preuve.",
+          "lesson": "Aucune leçon chiffrée possible sur ce marché."
+        },
+        {
+          "market": "Tirs — Gaziantep FK",
+          "marketId": "teamShots",
+          "pick": "Gaziantep FK — Plus de 9.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés : issue indéterminée. On ne peut pas dire si être mené a fait monter son volume.",
+          "lesson": "Aucune leçon fiable. L'idée qu'être mené augmente les tirs reste à vérifier sur d'autres matchs."
+        },
+        {
+          "market": "Tirs — Beşiktaş",
+          "marketId": "teamShots",
+          "pick": "Beşiktaş — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés : issue indéterminée. Les 3 buts montrent une offensive active, sans chiffre de tirs.",
+          "lesson": "Aucune leçon chiffrée possible. Les 3 buts n'indiquent pas à eux seuls que le match s'est fermé tôt."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés : issue indéterminée. Les 4 buts rendent un match ouvert plausible, sans preuve.",
+          "lesson": "Garder la prudence notée avant le match : un match à 4 buts peut approcher la ligne. Ce match ne le vérifie pas."
+        },
+        {
+          "market": "Tirs cadrés — Gaziantep FK",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Gaziantep FK — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés : issue indéterminée. Gaziantep a marqué une fois, donc au moins un tir cadré ou un but a existé.",
+          "lesson": "Aucune leçon fiable. Le fait qu'il ait marqué nuance l'argument de la série sans but."
+        },
+        {
+          "market": "Tirs cadrés — Beşiktaş",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Beşiktaş — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés : issue indéterminée. Beşiktaş a marqué 3 fois, donc au moins 3 tirs ont fini au fond ou ont été cadrés.",
+          "lesson": "Mon avis nuancé (confiance faible) restait prudent à juste titre. Avec 3 buts, la ligne de 6,5 n'était pas hors de portée, mais rien ne le prouve."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques. Aucune minute de but, aucun xG réel, aucun tir ni corner. Seul le résultat 1-X-2 peut être jugé. Les autres marchés restent indéterminés.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5646,
+        "cache_read_input_tokens": 8143,
+        "output_tokens": 4240,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5646,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2109,
+            "cache_read_input_tokens": 6055,
+            "cache_creation_input_tokens": 1679,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1679
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0666206,
+      "createdAt": "2026-12-14T21:22:17.792Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-kifisia-fc-ofi-crete",
@@ -4184,8 +4416,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-13T23:47:38.462Z",
-    "createdAt": "2026-12-13T23:47:38.462Z"
+    "updatedAt": "2026-12-14T21:23:01.897Z",
+    "createdAt": "2026-12-13T23:47:38.462Z",
+    "postMatchReview": {
+      "summary": "Le nul 2-2 contredit le pick du moteur (Kifisia gagne à 45 %), mais colle à ma lecture prudente d'avant-match : résultat serré, OFI plus solide que ne le disait son profil offensif. Les marchés de corners et de tirs ne peuvent pas être jugés, car FotMob n'a publié ni statistiques ni déroulé.",
+      "whatWasRight": "J'avais nuancé avec une confiance faible sur le 1N2 et noté que l'issue restait très ouverte. Un nul 2-2 le confirme. Kifisia a marqué 2 buts, ce qui correspond à sa moyenne offensive d'environ 2 par match.",
+      "whatWasMissed": "Je n'avais pas anticipé qu'OFI marquerait 2 buts à l'extérieur, alors que sa moyenne y était de 0,8 but. Les absences de Fountas et d'autres titulaires ne l'ont donc pas privée de production offensive. Faute de déroulé, je ne sais pas d'où venaient les buts. Les compositions du magasin n'étaient pas officielles.",
+      "outcomeVsEngine": "Le résultat contredit le favori du moteur : Kifisia gagnait à 45 % et le nul avait une cote juste de 3,6. Il reste dans la zone d'incertitude que le moteur reconnaissait lui-même, puisqu'il ne dégageait aucun edge et que la mise était PASS. Les buts attendus (1,50 contre 1,06) donnaient un léger avantage à Kifisia, et le score réel (4 buts) dépasse leur total (environ 2,6).",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Kifisia FC gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Le moteur donnait Kifisia gagnant à 45 %, mais le match s'est fini sur un nul 2-2. Les minutes des buts n'ont pas été publiées, donc je ne peux pas dire si Kifisia a mené ou a été rejoint. Le pick est faux.",
+          "lesson": "Avec un avantage modeste (xG 1,50 contre 1,06) et une équipe visiteuse mieux classée, le nul reste un scénario sérieux. Garder l'avis nuancé, de confiance faible, pour ce type d'affiche. Ne pas surpondérer un seul succès à domicile sur six."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Kifisia FC & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Kifisia FC",
+          "marketId": "teamGoals",
+          "pick": "Kifisia FC — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — OFI Crete",
+          "marketId": "teamGoals",
+          "pick": "OFI Crete — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, l'issue est donc indéterminée. Rien ne permet de dire si le seuil de 12,5 a été dépassé.",
+          "lesson": "Pas de leçon chiffrée possible. Mon avis reposait sur des moyennes de 8,8 à 9,35 corners, à revérifier dès que les données existent."
+        },
+        {
+          "market": "Corners — Kifisia FC",
+          "marketId": "teamCorners",
+          "pick": "Kifisia FC — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé pour Kifisia, l'issue est indéterminée.",
+          "lesson": "Aucune leçon à tirer sans données. Le seuil bas de 2,5 corners restait cohérent avec ses 6,8 corners par match à domicile."
+        },
+        {
+          "market": "Corners — OFI Crete",
+          "marketId": "teamCorners",
+          "pick": "OFI Crete — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé pour OFI, l'issue est indéterminée.",
+          "lesson": "Aucune leçon à tirer sans données. Un match ouvert à 2-2 aurait pu pousser les corners d'OFI vers le haut, ce qui reste à vérifier."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 30.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés. Le score de 4 buts suggère un match ouvert, mais cela ne prouve rien sur le nombre de tirs.",
+          "lesson": "Ne pas conclure. Retenir seulement qu'un match à 4 buts peut dépasser les moyennes de tirs habituelles."
+        },
+        {
+          "market": "Tirs — Kifisia FC",
+          "marketId": "teamShots",
+          "pick": "Kifisia FC — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé pour Kifisia, l'issue est indéterminée. Ses 2 buts sont cohérents avec une production offensive correcte.",
+          "lesson": "Aucune leçon chiffrée. Le seuil de 10,5 tirs restait loin de sa moyenne à domicile de 16,8."
+        },
+        {
+          "market": "Tirs — OFI Crete",
+          "marketId": "teamShots",
+          "pick": "OFI Crete — Plus de 6.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé pour OFI, l'issue est indéterminée. Ses 2 buts à l'extérieur montrent seulement qu'elle n'a pas été étouffée en attaque.",
+          "lesson": "Mon doute sur le risque d'étouffement par un adversaire dominant ne semble pas s'être confirmé, car OFI a marqué deux fois. À confirmer avec des statistiques."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés, l'issue est indéterminée. Quatre buts ont été marqués, ce qui suppose au moins quatre tirs cadrés au total.",
+          "lesson": "Ne pas conclure. Vérifier plus tard si un match à 4 buts approche le seuil de 11,5 tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Kifisia FC",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Kifisia FC — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé pour Kifisia. Ses 2 buts impliquent au moins 2 tirs cadrés, sans plus.",
+          "lesson": "Aucune leçon à tirer sans données. Garder l'idée que son niveau moyen de 4,5 à 4,8 tirs cadrés laisse de la marge sous 7,5."
+        },
+        {
+          "market": "Tirs cadrés — OFI Crete",
+          "marketId": "teamShotsOnTarget",
+          "pick": "OFI Crete — Plus de 1.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé pour OFI. Ses 2 buts impliquent au moins 2 tirs cadrés, soit plus que le seuil de 1,5. Ce seuil a donc très probablement été atteint, mais les statistiques ne le confirment pas.",
+          "lesson": "Mon avis nuancé, de confiance moyenne, craignait l'absence de Fountas. Les 2 buts d'OFI vont à l'encontre de ce risque. Il faut prudence, car ce n'est pas une statistique relevée."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé, sans minutes de buts et sans statistiques de tirs ou de corners. Dix marchés sur onze sont donc indéterminés, et aucune conclusion ne peut en être tirée. Le seul fait établi est le score final de 2-2.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5040,
+        "cache_read_input_tokens": 7891,
+        "output_tokens": 3222,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5040,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2334,
+            "cache_read_input_tokens": 5803,
+            "cache_creation_input_tokens": 1325,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1325
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.053966200000000006,
+      "createdAt": "2026-12-14T21:23:01.896Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-nk-lokomotiva-dinamo-zagreb",
@@ -5592,8 +6056,240 @@
       ],
       "caveats": "Compositions issues du magasin (derniers onzes), pas confirmées pour ce match. Le Dinamo a un nouvel entraîneur, Jerko Leko, depuis le 05/11, avec seulement 5 matchs, ce qui limite la lecture de son style. Les marchés de buts sont volontairement exclus. Les xG de Lokomotiva ne sont pas relevés."
     },
-    "updatedAt": "2026-12-13T23:48:24.134Z",
-    "createdAt": "2026-12-13T23:48:24.134Z"
+    "updatedAt": "2026-12-14T21:23:20.208Z",
+    "createdAt": "2026-12-13T23:48:24.134Z",
+    "postMatchReview": {
+      "summary": "Le Dinamo a gagné 4-0 à Lokomotiva, ce qui confirme la lecture d'avant-match sur le 1N2. Le déroulé et les statistiques ne sont pas publiés. Tous les marchés de corners et de tirs restent donc invérifiables.",
+      "whatWasRight": "J'avais bien vu la supériorité du Dinamo (79 %, xG 2,9 contre 0,9) en m'appuyant sur sa forme, son classement et sa série de 5 victoires. Le 0-4 le confirme. La différence de niveau annoncée (2e contre 9e) s'est vérifiée dans le score.",
+      "whatWasMissed": "Je n'ai pas anticipé l'ampleur du score. Le 4-0 dépasse les 2,9 xG du Dinamo, et ce que j'ai écrit sur le risque d'un Dinamo en rotation ou moins solide à l'extérieur n'a pas pesé. Sans minutes de buts ni statistiques, je ne peux rien dire de plus sur le scénario.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui voyait le Dinamo très favori. Le score lui est même nettement plus favorable que l'attendu. Les marchés de volume ne peuvent pas être jugés, faute de données.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Dinamo Zagreb gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Le Dinamo l'a emporté 0-4, conformément au pronostic. Les minutes des buts ne sont pas connues.",
+          "lesson": "Quand forme, classement et xG vont tous dans le même sens, suivre le favori était juste, même si sa moindre solidité à l'extérieur était un bémol. Cette lecture mérite d'être gardée."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Dinamo Zagreb & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — NK Lokomotiva",
+          "marketId": "teamGoals",
+          "pick": "NK Lokomotiva — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Dinamo Zagreb",
+          "marketId": "teamGoals",
+          "pick": "Dinamo Zagreb — Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Quatre buts dans un match dominé peuvent gonfler le volume, sans preuve ici.",
+          "lesson": "Pas de conclusion possible. Il reste à vérifier plus tard si un match très déséquilibré fait monter les corners du favori."
+        },
+        {
+          "market": "Corners — NK Lokomotiva",
+          "marketId": "teamCorners",
+          "pick": "NK Lokomotiva — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Un score de 0-4 laisse penser que Lokomotiva a couru après le score, mais rien ne le prouve.",
+          "lesson": "Ne rien en déduire. Il faudra contrôler si le fait d'être mené augmente ou non les corners de l'équipe dominée."
+        },
+        {
+          "market": "Corners — Dinamo Zagreb",
+          "marketId": "teamCorners",
+          "pick": "Dinamo Zagreb — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. La domination attendue pouvait gonfler le chiffre, mais aucune donnée ne le confirme.",
+          "lesson": "Sans donnée, aucune leçon. Ma réserve sur la domination du Dinamo reste à tester sur un match où les corners sont relevés."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 33.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, issue indéterminée. Un 4-0 suggère une grosse production du Dinamo, mais le total reste inconnu.",
+          "lesson": "Ne rien conclure. Un score large peut pousser le total des tirs vers le haut, à surveiller quand les données existent."
+        },
+        {
+          "market": "Tirs — NK Lokomotiva",
+          "marketId": "teamShots",
+          "pick": "NK Lokomotiva — Plus de 7.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique absente, donc indéterminée. Le risque que j'avais noté, celui d'un match mené tôt, s'est peut-être réalisé, mais on ne peut pas le vérifier.",
+          "lesson": "Pas de leçon sur ce marché. Le risque d'une équipe qui se ferme après avoir encaissé tôt reste à évaluer."
+        },
+        {
+          "market": "Tirs — Dinamo Zagreb",
+          "marketId": "teamShots",
+          "pick": "Dinamo Zagreb — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés. Quatre buts rendent un volume élevé plausible, sans preuve.",
+          "lesson": "Aucune conclusion. Seuil bas par rapport à ses moyennes : cette logique reste à confirmer."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Quatre buts impliquent au moins quatre tirs cadrés, ce qui ne suffit pas pour juger le seuil de 6,5.",
+          "lesson": "Ne rien conclure. Le seuil se jugera avec des données complètes."
+        },
+        {
+          "market": "Tirs cadrés — NK Lokomotiva",
+          "marketId": "teamShotsOnTarget",
+          "pick": "NK Lokomotiva — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, indéterminée. Lokomotiva n'a pas marqué (0 but), ce qui ne dit rien sur le nombre de tirs cadrés.",
+          "lesson": "Aucune leçon. Un 0 but ne prouve pas peu de tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Dinamo Zagreb",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Dinamo Zagreb — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Non relevé, indéterminé. Mon avis nuancé tenait à la moyenne proche du seuil et au 7-0 récent. Ce 4-0 va plutôt dans ce sens, sans preuve chiffrée.",
+          "lesson": "Prudence maintenue : quand le Dinamo gagne largement, ses tirs cadrés peuvent approcher ou dépasser 7,5. À vérifier avec des données."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques publiés. Neuf marchés sur dix sont indéterminés, donc rien n'est jugé sur les volumes. Le score de 0-4 ne suffit pas à valider ou invalider les seuils de corners et de tirs.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3889,
+        "cache_read_input_tokens": 2088,
+        "output_tokens": 2026,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3889,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2026,
+            "cache_read_input_tokens": 2088,
+            "cache_creation_input_tokens": 3889,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 3889
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0362376,
+      "createdAt": "2026-12-14T21:23:20.207Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-atalanta-genoa",
@@ -7032,8 +7728,240 @@
       ],
       "caveats": "Composition non officielle (dernière alignée). Échantillons à domicile et à l'extérieur réduits (4 et 5 matchs). Aucun edge ni mise : trop peu de bookmakers. Les marchés de buts sont retirés et ne sont pas commentés."
     },
-    "updatedAt": "2026-12-12T19:30:50.602Z",
-    "createdAt": "2026-12-12T19:30:50.602Z"
+    "updatedAt": "2026-12-14T21:21:10.518Z",
+    "createdAt": "2026-12-12T19:30:50.602Z",
+    "postMatchReview": {
+      "summary": "Atalanta s'est imposée 3-0, ce qui confirme la lecture prudente d'avant-match en faveur du domicile. Le déroulé et les statistiques ne sont pas publiés. Les marchés de corners, de tirs et de tirs cadrés ne peuvent donc pas être jugés.",
+      "whatWasRight": "Le sens du résultat : Atalanta gagne, comme le moteur (53 %) et mon avis (confirme, faible). Le score de 3-0 cadre avec une équipe qui marque à chaque sortie face à un Genoa peu productif (0,8 but marqué par match à l'extérieur).",
+      "whatWasMissed": "Je n'ai pas anticipé l'ampleur de la victoire, 3-0 avec un Genoa muet. Je ne peux pas dire si les marchés de volume ont tenu, faute de statistiques. Je n'ai pas non plus de preuve sur l'impact des compositions (Carnesecchi, Østigård, Baldanzi).",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2 : Atalanta favorite, xG 2,13 contre 1,28. Le 3-0 est proche de ces xG côté Atalanta. Pour les autres marchés, on ne peut rien conclure.",
+      "caveats": "Un seul match. Aucun but, minute, carton ni statistique de tirs ou de corners n'est disponible : ce n'est pas zéro. Les 9 marchés de volume restent indéterminés et ne sont pas évalués.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Atalanta gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "faible",
+          "aiWasRight": true,
+          "explanation": "Atalanta a gagné 3-0, donc le pronostic est juste. Les minutes des buts ne sont pas connues. Le score correspond à l'avantage du domicile et à l'attaque de Genoa, très faible.",
+          "lesson": "Garder la confiance faible pour un favori à 53 % malgré ses nuls récents : la direction était bonne. Le 1N2 reste fiable quand une attaque qui marque à chaque match reçoit une équipe peu productive à l'extérieur."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Atalanta & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Atalanta",
+          "marketId": "teamGoals",
+          "pick": "Atalanta — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Genoa",
+          "marketId": "teamGoals",
+          "pick": "Genoa — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner relevé : issue indéterminée. Le 3-0 ne permet pas de déduire le total de corners.",
+          "lesson": "Sans statistiques, on ne peut pas juger ce marché. Il faut attendre les données avant d'en tirer une leçon."
+        },
+        {
+          "market": "Corners — Atalanta",
+          "marketId": "teamCorners",
+          "pick": "Atalanta — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners d'Atalanta ne sont pas relevés, donc l'issue est indéterminée. Une victoire nette peut générer beaucoup de corners, mais ce n'est pas vérifiable ici.",
+          "lesson": "Si Atalanta domine, la moyenne à domicile de 7,5 corners peut être testée, comme je l'avais noté. Le constat reste à faire avec des données."
+        },
+        {
+          "market": "Corners — Genoa",
+          "marketId": "teamCorners",
+          "pick": "Genoa — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de corners pour Genoa. Il est impossible de dire si Genoa a atteint 3 corners lors de cette défaite 0-3.",
+          "lesson": "Une équipe battue peut obtenir peu de corners. Garder ce risque en tête, sans conclusion ici."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 24.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Total des tirs non relevé : indéterminé. Le 3-0 ne donne pas le volume global.",
+          "lesson": "Pas de leçon chiffrée. Le seuil dépendait surtout d'Atalanta, ce qui reste à vérifier avec des statistiques."
+        },
+        {
+          "market": "Tirs — Atalanta",
+          "marketId": "teamShots",
+          "pick": "Atalanta — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs d'Atalanta non relevés, indéterminé. Trois buts suggèrent une domination, sans prouver le nombre de tirs.",
+          "lesson": "Ne pas déduire un volume de tirs du score. Attendre les statistiques avant de réviser le risque d'un match à sens unique."
+        },
+        {
+          "market": "Tirs — Genoa",
+          "marketId": "teamShots",
+          "pick": "Genoa — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs de Genoa non relevés, indéterminé. Un Genoa muet est plausible, mais rien ne le prouve.",
+          "lesson": "Le raisonnement sur la faible production de Genoa (11 tirs à l'extérieur) reste à confirmer par les données."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, indéterminé. Trois buts impliquent au moins trois tirs cadrés d'Atalanta, sans rien dire du total.",
+          "lesson": "Le risque d'une Atalanta imprécise reste non évalué. Il faut des statistiques pour conclure."
+        },
+        {
+          "market": "Tirs cadrés — Atalanta",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Atalanta — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés d'Atalanta non relevés, indéterminé. Trois buts, mais aucun décompte du nombre de tirs cadrés.",
+          "lesson": "Avec une moyenne à domicile proche du seuil, un gros score peut le tester. À vérifier avec des données."
+        },
+        {
+          "market": "Tirs cadrés — Genoa",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Genoa — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Genoa non relevés, indéterminé. Mon avis était nuancé, donc sans verdict à évaluer. Genoa n'a pas marqué.",
+          "lesson": "La nuance restait justifiée pour une équipe en baisse qui tire peu à l'extérieur. Aucune confirmation chiffrée disponible."
+        }
+      ],
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5979,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1968,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5979,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1968,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 5979,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5979
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0436,
+      "createdAt": "2026-12-14T21:21:10.518Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-otelul-galati-petrolul-ploiesti",
@@ -8387,8 +9315,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-13T23:48:47.977Z",
-    "createdAt": "2026-12-13T23:48:47.977Z"
+    "updatedAt": "2026-12-14T21:23:40.084Z",
+    "createdAt": "2026-12-13T23:48:47.977Z",
+    "postMatchReview": {
+      "summary": "Oțelul a gagné 1-0 à domicile contre Petrolul, 4e. Cela va dans le sens du léger favori du moteur (45 %) et de l'avantage du terrain que je soulignais, mais contre le classement. Aucune statistique ni aucun déroulé ne sont relevés, donc tous les marchés de corners et de tirs restent indéterminés.",
+      "whatWasRight": "J'avais retenu l'avantage du terrain d'Oțelul (21,3 tirs à domicile) et signalé que le résultat était le marché le plus fragile. Le 1-0 confirme un match serré, avec un seul but d'écart. Il ne prouve rien sur les corners ni sur les tirs.",
+      "whatWasMissed": "Ma nuance à faible confiance sur le résultat sous-estimait un peu Oțelul : le classement et la forme (1 victoire sur 5) pesaient trop dans ma lecture. Je ne peux rien dire des marchés de volume, faute de données : minute du but, tirs et corners sont inconnus.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui voyait Oțelul légèrement favori (1,46 xG contre 1,07, 45 %). Il contredit le classement, qui favorisait Petrolul. Pour les autres marchés, on ne peut pas conclure.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Oțelul Galați gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Oțelul a gagné 1-0, ce qui valide le pick du moteur. Le déroulé (minute du but) n'est pas publié.",
+          "lesson": "Ne pas trop surpondérer le classement face à l'avantage du terrain et aux tirs à domicile d'Oțelul. Mon avis nuancé n'est ni confirmé ni infirmé, mais l'avantage domicile mérite plus de poids."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Oțelul Galați & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Oțelul Galați",
+          "marketId": "teamGoals",
+          "pick": "Oțelul Galați — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Petrolul Ploiești",
+          "marketId": "teamGoals",
+          "pick": "Petrolul Ploiești — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 11.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Un score de 1-0 n'en dit rien.",
+          "lesson": "Aucune conclusion possible. Il faudra vérifier cette ligne quand les statistiques seront disponibles."
+        },
+        {
+          "market": "Corners — Oțelul Galați",
+          "marketId": "teamCorners",
+          "pick": "Oțelul Galați — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners relevée. La moyenne à domicile (7,5) était proche de la ligne.",
+          "lesson": "Aucune conclusion possible. Garder en tête que la ligne était proche de la moyenne à domicile, sur un petit échantillon."
+        },
+        {
+          "market": "Corners — Petrolul Ploiești",
+          "marketId": "teamCorners",
+          "pick": "Petrolul Ploiești — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. Les données manquantes ne valident ni n'infirment la faible production extérieure de Petrolul."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 34.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés. Le 1-0 ne permet pas de conclure.",
+          "lesson": "Aucune conclusion possible. Revoir ce marché dès que des statistiques sont disponibles."
+        },
+        {
+          "market": "Tirs — Oțelul Galați",
+          "marketId": "teamShots",
+          "pick": "Oțelul Galați — Moins de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés. Mon risque signalé (21,3 tirs à domicile près de la ligne) reste invérifiable.",
+          "lesson": "Aucune conclusion possible. Un risque lié à la moyenne à domicile reste à surveiller."
+        },
+        {
+          "market": "Tirs — Petrolul Ploiești",
+          "marketId": "teamShots",
+          "pick": "Petrolul Ploiești — Moins de 15.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés. Le seul but marqué ne permet pas de trancher.",
+          "lesson": "Aucune conclusion possible. Le score faible incite seulement à ne pas supposer un volume élevé de tirs cadrés sans confirmation."
+        },
+        {
+          "market": "Tirs cadrés — Oțelul Galați",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Oțelul Galați — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible."
+        },
+        {
+          "market": "Tirs cadrés — Petrolul Ploiești",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Petrolul Ploiești — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques publiés par FotMob. Seul le score final (1-0) est connu. Neuf des dix marchés sont indéterminés et le résultat peut tenir à un facteur non modélisable.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4723,
+        "cache_read_input_tokens": 7906,
+        "output_tokens": 2301,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4723,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1665,
+            "cache_read_input_tokens": 5818,
+            "cache_creation_input_tokens": 993,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 993
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0434912,
+      "createdAt": "2026-12-14T21:23:40.083Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-hapoel-haifa-hapoel-beer-sheva",
@@ -9681,8 +10841,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier match aligné), pas de ce match. Aucun edge chiffré n'est disponible (trop peu de bookmakers). Le moteur ne donne aucun pronostic sur les marchés de buts, qui sont retirés. Je n'ai aucune information sur un éventuel changement d'entraîneur."
     },
-    "updatedAt": "2026-12-13T23:49:57.909Z",
-    "createdAt": "2026-12-13T23:49:57.909Z"
+    "updatedAt": "2026-12-14T21:22:36.422Z",
+    "createdAt": "2026-12-13T23:49:57.909Z",
+    "postMatchReview": {
+      "summary": "Beer Sheva a gagné 1-3 à Haifa, dans le sens du favori désigné par le moteur et par ma lecture nuancée. Aucun déroulé ni aucune statistique n'ont été relevés. Seul le marché du résultat peut donc être jugé. Les marchés de corners et de tirs restent indéterminés.",
+      "whatWasRight": "Le classement et le bilan à l'extérieur de Beer Sheva (3e, 5 victoires en 6 matchs en déplacement) pointaient vers le bon vainqueur. Le score de 1-3 le confirme. J'avais aussi retenu que Haifa avait une défense fragile à exploiter, et Beer Sheva a marqué trois fois. Ma prudence sur la certitude du résultat était raisonnable.",
+      "whatWasMissed": "Je n'ai pas anticipé l'ampleur de l'écart, 3 buts marqués par Beer Sheva à l'extérieur. J'ai peut-être trop pesé le 0-4 de Netanya, qui n'a pas eu de suite. Sans déroulé, je ne peux pas dire si Turgeman ou le gardien remplaçant ont joué un rôle.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Beer Sheva gagnant à 58 % (xG 1,95 contre 1,11). Il ne le contredit pas. Les marchés de volume ne peuvent pas être comparés au moteur faute de statistiques.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Hapoel Beer Sheva gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Beer Sheva a gagné 1-3, ce qui valide le pick du moteur. Le détail des buts et de leurs minutes n'est pas publié. Le score est cohérent avec l'écart de classement et le xG de 1,95 contre 1,11.",
+          "lesson": "Ma lecture nuancée était prudente mais juste sur le fond. Un 3e de classement avec un bon bilan à l'extérieur reste à privilégier contre un 9e à domicile, même après une défaite lourde. Une seule contre-performance (0-4) ne doit pas trop pondérer l'avis."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Hapoel Beer Sheva & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hapoel Haifa",
+          "marketId": "teamGoals",
+          "pick": "Hapoel Haifa — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hapoel Beer Sheva",
+          "marketId": "teamGoals",
+          "pick": "Hapoel Beer Sheva — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 11.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Le 1-3 ne dit rien sur le nombre de corners.",
+          "lesson": "Aucune conclusion à tirer. Mon avis fort reposait sur une moyenne de ligue de 9,3 et un attendu de 8,87, à revérifier quand les données seront disponibles."
+        },
+        {
+          "market": "Corners — Hapoel Haifa",
+          "marketId": "teamCorners",
+          "pick": "Hapoel Haifa — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée. L'issue est indéterminée.",
+          "lesson": "Pas d'enseignement possible. Le seuil bas de 2,5 était cohérent avec les moyennes de Haifa à domicile."
+        },
+        {
+          "market": "Corners — Hapoel Beer Sheva",
+          "marketId": "teamCorners",
+          "pick": "Hapoel Beer Sheva — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de corners disponible. L'issue est indéterminée, même si Beer Sheva a marqué trois buts.",
+          "lesson": "Pas d'enseignement possible. Une équipe qui mène peut produire moins de corners, mais rien ne le prouve ici."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés. L'issue est indéterminée. Le score ne renseigne pas sur le volume.",
+          "lesson": "Pas de conclusion. À garder en tête : un match ouvert avec 4 buts augmente plutôt le volume de tirs, mais ce n'est pas vérifié."
+        },
+        {
+          "market": "Tirs — Hapoel Haifa",
+          "marketId": "teamShots",
+          "pick": "Hapoel Haifa — Moins de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de tirs n'a été relevée. L'issue est indéterminée.",
+          "lesson": "Pas d'enseignement possible sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs — Hapoel Beer Sheva",
+          "marketId": "teamShots",
+          "pick": "Hapoel Beer Sheva — Moins de 14.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Beer Sheva ne sont pas relevés. Trois buts marqués rendent un volume élevé possible, mais rien n'est prouvé. L'issue est indéterminée.",
+          "lesson": "Je ne peux pas tester ma prudence sur les équipes de possession. Le nombre de buts ne remplace pas la statistique de tirs."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé. L'issue est indéterminée. Quatre buts ont été marqués, ce qui suggère un certain nombre de tirs cadrés sans le prouver.",
+          "lesson": "Pas de leçon chiffrée. Mon avis nuancé reste sans vérification."
+        },
+        {
+          "market": "Tirs cadrés — Hapoel Haifa",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hapoel Haifa — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de tirs cadrés disponible. L'issue est indéterminée.",
+          "lesson": "Pas d'enseignement possible sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs cadrés — Hapoel Beer Sheva",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hapoel Beer Sheva — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Beer Sheva ne sont pas relevés. Il a marqué 3 buts, mais le total de tirs cadrés n'est pas connu. L'issue est indéterminée.",
+          "lesson": "Ne pas déduire le nombre de tirs cadrés du score. Il faut attendre les données avant de juger ma prudence."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni déroulé ni statistiques, donc neuf marchés sur dix sont indéterminés. Seul le résultat 1-3 est connu, sans minutes de buts, cartons ni xG réel. Aucune conclusion causale n'est possible.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4251,
+        "cache_read_input_tokens": 2088,
+        "output_tokens": 2071,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4251,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2071,
+            "cache_read_input_tokens": 2088,
+            "cache_creation_input_tokens": 4251,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4251
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0381356,
+      "createdAt": "2026-12-14T21:22:36.421Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-piast-gliwice-zag-ebie-lubin",
@@ -11134,8 +12526,240 @@
       "lineupImpact": "Compositions = dernières alignées (onze probable, non officiel). Piast : Łabojko, Ntamack (12 tit., 2+1) et Czerwiński étaient remplaçants le 27/11 ; leur retour est possible. Sanca (5+1) et Vallejo (5+3) restent les menaces. Zagłębie : Reguła (5 buts) et Nalepa absents de la dernière feuille, aucun absent annoncé par FotMob ; l'attaque (Szabó, Sypek) est moins productive, ce qui soutient les marchés de tirs bas pour Zagłębie.",
       "caveats": "Compositions non publiées (source magasin). Aucune cote retenue : pas d'edge (trop peu de bookmakers). Marchés de buts non commentés. Dossier Piast daté du 28/11, un peu ancien."
     },
-    "updatedAt": "2026-12-13T23:49:10.608Z",
-    "createdAt": "2026-12-13T23:49:10.608Z"
+    "updatedAt": "2026-12-14T21:24:00.912Z",
+    "createdAt": "2026-12-13T23:49:10.608Z",
+    "postMatchReview": {
+      "summary": "Piast s'est imposé 3-1 à domicile, ce qui confirme la lecture prudente d'avant-match en faveur de l'équipe locale. Le déroulé et les statistiques n'ont pas été relevés par FotMob. Les neuf marchés de corners, tirs et tirs cadrés restent donc invérifiables.",
+      "whatWasRight": "Le pronostic du résultat était bon. Piast était plus solide à domicile (5V-1N-2D) et Zagłębie très faible à l'extérieur (1 victoire en 8). Le 3-1 le confirme, avec deux buts d'écart. L'avis « confirme, faible » était mesuré.",
+      "whatWasMissed": "Aucune statistique ne permet de juger les marchés de corners et de tirs. Le score (4 buts) suggère un match plus ouvert que prévu, mais ce n'est pas démontré. Zagłębie a marqué malgré une attaque jugée peu productive, et Piast a marqué trois fois, au-dessus de sa moyenne de 1,5 but.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur : Piast était donné favori (44 %, xG 1,49 contre 1,16) et gagne nettement. Le moteur n'avait retenu aucune mise (PASS), donc aucun edge n'est en jeu.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Piast Gliwice gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "faible",
+          "aiWasRight": true,
+          "explanation": "Piast a gagné 3-1, le pick est juste. Les minutes des buts ne sont pas connues. Le domicile et la fragilité de Zagłębie à l'extérieur ont pesé.",
+          "lesson": "À garder : Piast à domicile contre une équipe faible à l'extérieur, même après une défaite 0-1 récente. Une confiance faible reste adaptée à un 1N2 ouvert."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Piast Gliwice & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Piast Gliwice",
+          "marketId": "teamGoals",
+          "pick": "Piast Gliwice — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Zagłębie Lubin",
+          "marketId": "teamGoals",
+          "pick": "Zagłębie Lubin — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners relevée, l'issue est indéterminée. Rien ne permet de juger.",
+          "lesson": "Pas de conclusion possible. Vérifier si les corners sont relevés avant de tirer une leçon."
+        },
+        {
+          "market": "Corners — Piast Gliwice",
+          "marketId": "teamCorners",
+          "pick": "Piast Gliwice — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés. Le 3-1 suggère une pression de Piast, sans preuve chiffrée.",
+          "lesson": "Pas de leçon fiable. Ne pas déduire les corners du score."
+        },
+        {
+          "market": "Corners — Zagłębie Lubin",
+          "marketId": "teamCorners",
+          "pick": "Zagłębie Lubin — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Pas de leçon fiable faute de données."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 25.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Quatre buts au total vont plutôt dans le sens d'un match ouvert, sans preuve.",
+          "lesson": "Pas de conclusion. Ne pas inférer les tirs depuis le score."
+        },
+        {
+          "market": "Tirs — Piast Gliwice",
+          "marketId": "teamShots",
+          "pick": "Piast Gliwice — Moins de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Piast non relevés. Trois buts marqués ne disent rien du volume de tirs.",
+          "lesson": "Un score large peut venir d'un haut volume ou d'une grande efficacité : attendre les données."
+        },
+        {
+          "market": "Tirs — Zagłębie Lubin",
+          "marketId": "teamShots",
+          "pick": "Zagłębie Lubin — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Zagłębie non relevés. Un but marqué, sans autre information.",
+          "lesson": "Pas de leçon fiable faute de données."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Quatre buts impliquent au moins quatre tirs cadrés, mais le seuil de 6,5 n'est pas vérifiable.",
+          "lesson": "Pas de conclusion. Les buts ne donnent qu'un plancher de tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Piast Gliwice",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Piast Gliwice — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Piast non relevés. Trois buts donnent un minimum de trois, loin du seuil de 7,5.",
+          "lesson": "Ne pas conclure sans les statistiques."
+        },
+        {
+          "market": "Tirs cadrés — Zagłębie Lubin",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Zagłębie Lubin — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Zagłębie non relevés. Un but donne un minimum de un, le seuil de 2,5 n'est pas vérifiable.",
+          "lesson": "Pas de leçon fiable faute de données."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé, sans buteurs ni minutes, et sans statistiques d'équipe. Seul le score final (3-1) est connu. Aucune conclusion solide ne peut être tirée sur les marchés de corners, de tirs et de tirs cadrés.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5108,
+        "cache_read_input_tokens": 8019,
+        "output_tokens": 2476,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5108,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1712,
+            "cache_read_input_tokens": 5931,
+            "cache_creation_input_tokens": 1265,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1265
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0468038,
+      "createdAt": "2026-12-14T21:24:00.912Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-teplice-sparta-prague",
@@ -12496,8 +14120,240 @@
       ],
       "lineupImpact": "Les compositions sont celles du dernier match aligné, pas celles de ce match. Côté Teplice, le onze s'appuie sur Pulkrab (4 buts, 4 passes) et Radosta (4 buts, 3 passes). Mareček, titulaire habituel (12 titularisations), n'était pas sur la feuille de match. Côté Sparta, Brunes (9 buts, 4 passes) et Mercado (8 buts, 3 passes) étaient titulaires. Macek et Suchomel (14 titularisations chacun) étaient remplaçants. Aucune absence n'est annoncée pour ce match. Le nouvel entraîneur Blaza n'a dirigé qu'un match, ce qui rend la rotation incertaine."
     },
-    "updatedAt": "2026-12-13T23:49:34.459Z",
-    "createdAt": "2026-12-13T23:49:34.459Z"
+    "updatedAt": "2026-12-14T21:24:26.185Z",
+    "createdAt": "2026-12-13T23:49:34.459Z",
+    "postMatchReview": {
+      "summary": "Teplice a gagné 3-1 face à un Sparta que le moteur donnait favori (56 %). Ma lecture nuancée sur le 1N2 (forme irrégulière de Sparta, nouvel entraîneur, Teplice solide à domicile) a donc tenu. Le déroulé et les statistiques ne sont pas publiés, donc les marchés de volume ne peuvent pas être jugés.",
+      "whatWasRight": "J'avais refusé de suivre le moteur sur Sparta : 1 victoire sur ses 5 derniers matchs, bilan de 3-3-3 à l'extérieur, entraîneur arrivé depuis un seul match. Teplice a gagné 3-1, ce qui valide cette prudence. J'avais aussi noté ses 5 victoires en 7 matchs à domicile.",
+      "whatWasMissed": "Je n'ai pas anticipé que Teplice pouvait marquer 3 buts, alors que le moteur ne lui en attendait que 1,1. Je n'ai pas assez pesé la fragilité de Sparta. Sans buts, minutes ni statistiques, la cause exacte reste inconnue.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2 : il donnait Sparta gagnant à 56 % et Teplice à environ 21 %. Le score de 3-1 dépasse aussi nettement les buts attendus de Teplice (1,1). Les marchés de volume restent indéterminés.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Sparta Prague gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Sparta n'a pas gagné : Teplice s'est imposé 3-1. Les minutes des buts ne sont pas publiées, on ne peut pas dire comment le match s'est joué. Le moteur voyait Sparta à 56 %, la réalité va à l'inverse.",
+          "lesson": "Garder la nuance quand le favori du moteur est seulement un peu meilleur, avec une forme irrégulière, un nouvel entraîneur et un bilan moyen à l'extérieur. Ne pas se fier au seul différentiel de buts de la saison, et donner plus de crédit à Teplice à domicile."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Sparta Prague & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Teplice",
+          "marketId": "teamGoals",
+          "pick": "Teplice — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Sparta Prague",
+          "marketId": "teamGoals",
+          "pick": "Sparta Prague — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, l'issue est indéterminée. Rien ne permet de juger le 'moins de 12,5'.",
+          "lesson": "Aucune leçon fiable. Ce marché reste à évaluer sur un match où les statistiques sont publiées."
+        },
+        {
+          "market": "Corners — Teplice",
+          "marketId": "teamCorners",
+          "pick": "Teplice — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners de Teplice non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. Un score de 3-1 ne dit rien sur les corners."
+        },
+        {
+          "market": "Corners — Sparta Prague",
+          "marketId": "teamCorners",
+          "pick": "Sparta Prague — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners de Sparta non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. Il faudra vérifier si un Sparta mené pousse davantage sur les corners quand les données existent."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 25.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. Le doute sur un match à score déséquilibré (3-1) reste à vérifier avec des données."
+        },
+        {
+          "market": "Tirs — Teplice",
+          "marketId": "teamShots",
+          "pick": "Teplice — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Teplice non relevés, issue indéterminée. Trois buts marqués suggèrent une bonne production, mais ce n'est pas une preuve.",
+          "lesson": "Ne pas déduire les tirs du score. À contrôler quand les statistiques seront disponibles."
+        },
+        {
+          "market": "Tirs — Sparta Prague",
+          "marketId": "teamShots",
+          "pick": "Sparta Prague — Moins de 19.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Sparta non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible sur ce marché."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Quatre buts au total ne suffisent pas pour conclure.",
+          "lesson": "Aucune conclusion possible. Le risque noté (Teplice concède 6,8 tirs cadrés) reste à vérifier."
+        },
+        {
+          "market": "Tirs cadrés — Teplice",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Teplice — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Teplice non relevés, issue indéterminée. Avec 3 buts, le seuil de 6,5 a pu être approché, sans preuve.",
+          "lesson": "Ne pas conclure. Garder en tête que la marge était la plus faible sur ce marché (74 %)."
+        },
+        {
+          "market": "Tirs cadrés — Sparta Prague",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Sparta Prague — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Sparta non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible sur ce marché."
+        }
+      ],
+      "caveats": "Un seul match, et le déroulé (buts, minutes, cartons) et les statistiques ne sont pas publiés. Neuf marchés sur dix sont indéterminés. Le seul fait établi est le score de 3-1, qui ne permet pas d'expliquer le résultat.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5688,
+        "cache_read_input_tokens": 8242,
+        "output_tokens": 2866,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5688,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1852,
+            "cache_read_input_tokens": 6154,
+            "cache_creation_input_tokens": 1622,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1622
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0530684,
+      "createdAt": "2026-12-14T21:24:26.185Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-beitar-jerusalem-hapoel-tel-aviv",
@@ -13818,8 +15674,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-13T23:50:40.051Z",
-    "createdAt": "2026-12-13T23:50:40.051Z"
+    "updatedAt": "2026-12-14T21:21:45.090Z",
+    "createdAt": "2026-12-13T23:50:40.051Z",
+    "postMatchReview": {
+      "summary": "Beitar Jérusalem s'est imposé 1-0 face à Hapoel Tel Aviv, pourtant favori du moteur (41 %). Ma lecture était nuancée, avec une confiance faible. Elle insistait sur la solidité de Beitar à domicile, et le résultat va dans ce sens. Aucune statistique ni aucun déroulé n'a été relevé, donc les marchés de corners, tirs et tirs cadrés ne peuvent pas être jugés.",
+      "whatWasRight": "J'avais refusé de suivre franchement le favori. Je notais que Beitar était invaincu à domicile depuis 5 matchs et dominait la possession chez lui, et que l'avantage d'Hapoel restait mince. La victoire 1-0 de Beitar va dans ce sens. Le score serré correspond aussi à des buts attendus proches (1,28 contre 1,42).",
+      "whatWasMissed": "Je n'ai pas présenté une victoire de Beitar comme une issue plausible, alors que ses atouts à domicile figuraient déjà dans mon analyse. Je n'ai pas non plus pesé l'effet d'un nouvel entraîneur ni d'un rebond après la défaite 0-2 contre Beer Sheva. La fiche ne donne ni l'auteur ni la minute du but, donc je ne peux rien dire du scénario du match.",
+      "outcomeVsEngine": "Le résultat contredit le moteur, qui donnait Hapoel gagnant à 41 % (cote juste 2,45) contre 3,00 pour Beitar. Il n'y avait pas d'edge chiffré et la mise était PASS. Un seul match ne remet pas le modèle en cause : Hapoel n'était qu'un favori léger.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Hapoel Tel Aviv gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Hapoel a perdu 1-0 à Beitar, donc le pick du moteur est faux. Mon avis nuancé, à faible confiance, tenait compte de la solidité de Beitar à domicile. Un seul but a suffi, mais la fiche n'en donne ni la minute ni l'auteur.",
+          "lesson": "Quand les buts attendus sont proches (1,28 contre 1,42) et que l'équipe à domicile est invaincue chez elle, un favori à environ 41 % reste fragile. Garder une confiance faible dans ce cas était justifié."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Hapoel Tel Aviv & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Beitar Jerusalem",
+          "marketId": "teamGoals",
+          "pick": "Beitar Jerusalem — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hapoel Tel Aviv",
+          "marketId": "teamGoals",
+          "pick": "Hapoel Tel Aviv — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 10.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, donc l'issue est indéterminée. Le score de 1-0 ne permet pas de conclure.",
+          "lesson": "Rien à corriger faute de données. Ne pas compter ce marché comme un succès ni comme un échec."
+        },
+        {
+          "market": "Corners — Beitar Jerusalem",
+          "marketId": "teamCorners",
+          "pick": "Beitar Jerusalem — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, issue indéterminée. Je jugeais la marge fine, car Beitar tourne à 5,8 corners à domicile pour un seuil de 6,5.",
+          "lesson": "Pour une équipe dont la moyenne domicile est proche du seuil, la marge reste fine. Il faut vérifier la donnée avant de juger l'avis."
+        },
+        {
+          "market": "Corners — Hapoel Tel Aviv",
+          "marketId": "teamCorners",
+          "pick": "Hapoel Tel Aviv — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, issue indéterminée. Un Hapoel mené 1-0 pouvait davantage attaquer, mais la fiche ne permet pas de le vérifier.",
+          "lesson": "Le score ne se traduit pas directement en corners. Attendre des données relevées avant de tirer une leçon."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, issue indéterminée. Rien dans la fiche ne confirme ni n'infirme le volume attendu de 28 tirs.",
+          "lesson": "Aucune leçon fiable sans statistiques. Garder en tête que la confiance reposait sur le volume habituel de Beitar à domicile."
+        },
+        {
+          "market": "Tirs — Beitar Jerusalem",
+          "marketId": "teamShots",
+          "pick": "Beitar Jerusalem — Moins de 20.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, issue indéterminée. Mon avis nuancé signalait que le seuil de 20,5 restait au-dessus des moyennes de Beitar, mais qu'un match dominé pouvait le dépasser.",
+          "lesson": "Le risque d'un match dominé par Beitar reste le point à surveiller quand on évalue ce marché. Il n'est ni confirmé ni infirmé ici."
+        },
+        {
+          "market": "Tirs — Hapoel Tel Aviv",
+          "marketId": "teamShots",
+          "pick": "Hapoel Tel Aviv — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, issue indéterminée. Un Hapoel mené au score aurait pu tirer davantage, mais rien ne permet de l'établir.",
+          "lesson": "Pas de conclusion possible. La marge confortable face au seuil de 8,5 reste l'argument à vérifier sur des matchs documentés."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé, issue indéterminée. Un 1-0 reste compatible avec un faible total, mais ce n'est pas démontré.",
+          "lesson": "Ne pas déduire des tirs cadrés d'un score faible. Attendre la statistique relevée."
+        },
+        {
+          "market": "Tirs cadrés — Beitar Jerusalem",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Beitar Jerusalem — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé, issue indéterminée. Beitar a marqué une fois, mais cela ne dit rien du total de tirs cadrés.",
+          "lesson": "Un seul but ne renseigne pas sur le nombre de tirs cadrés. Aucune correction possible."
+        },
+        {
+          "market": "Tirs cadrés — Hapoel Tel Aviv",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hapoel Tel Aviv — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé, issue indéterminée. Hapoel n'a pas marqué, mais cela ne prouve rien sur ses tirs cadrés.",
+          "lesson": "Une équipe qui ne marque pas peut quand même cadrer beaucoup. Ne rien conclure sans donnée."
+        }
+      ],
+      "caveats": "Un seul match. Le déroulé et les statistiques ne sont pas publiés, donc neuf marchés sur dix restent indéterminés et aucune leçon ne peut s'appuyer sur des minutes ou des chiffres. Le résultat 1-0 peut tenir à un facteur non modélisable : l'effet du nouvel entraîneur, la composition réelle ou un but isolé.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5465,
+        "cache_read_input_tokens": 8079,
+        "output_tokens": 4641,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5465,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2321,
+            "cache_read_input_tokens": 5991,
+            "cache_creation_input_tokens": 1562,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1562
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0698938,
+      "createdAt": "2026-12-14T21:21:45.089Z"
+    }
   },
   {
     "matchId": "cal-2026-12-14-eldense-andorra",
