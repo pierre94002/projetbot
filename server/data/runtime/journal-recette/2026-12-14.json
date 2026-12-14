@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 90,
+    "minutesObservees": 270,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 9,
-    "toursReussis": 9
+    "tours": 27,
+    "toursReussis": 27
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
-    "ok": 0,
+    "total": 2,
+    "ok": 1,
     "partielles": 1,
     "enEchec": 0,
     "nuit": null,
@@ -42,16 +42,27 @@
             "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-14T03:16:18.318Z",
+        "raison": "périodique",
+        "debut": "2026-12-14T03:16:18.318Z",
+        "fin": "2026-12-14T03:19:29.386Z",
+        "dureeS": 191,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
   "alertes": {
     "posees": [],
     "levees": [],
-    "changees": []
+    "changees": [
+      "controle365"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-14T00:16:15.557Z",
+    "releves": "2026-12-14T03:19:26.356Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -78,14 +89,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 28,
-    "ok": 28,
+    "appels": 29,
+    "ok": 29,
     "echecs": 0,
-    "tokens": 440156
+    "tokens": 457514
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 90
+    "minutesSuspendu": 270
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -236,6 +247,39 @@
         "classe": "orange",
         "trouveLe": "2026-12-14T00:16:15.557Z",
         "league": "Serie A - Ecuador"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-14|alerte-changee|controle365|03:21:01",
+      "le": "2026-12-14T03:21:01.447Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":14,\"count\":24,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":6,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-14|constat-nouveau|rencontres-sans-identifiant:2026-12-13-alianza-lima-universitario-de-deportes|03:19:26",
+      "le": "2026-12-14T03:19:26.356Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-13-alianza-lima-universitario-de-deportes",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Alianza Lima – Universitario de Deportes du 13/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-14T03:19:26.356Z",
+        "league": "Liga 1 - Peru"
       },
       "classe": "a-expliquer",
       "cause": null,
@@ -407,12 +451,13 @@
       "2026-12-13T14:19:52.487Z",
       "2026-12-13T17:22:59.253Z",
       "2026-12-13T20:34:58.125Z",
-      "2026-12-13T23:41:45.854Z"
+      "2026-12-13T23:41:45.854Z",
+      "2026-12-14T03:16:18.318Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
-      "controle365": "{\"autres\":14,\"count\":24,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":6,\"trou-prolongation\":9},\"paris\":[]}"
+      "controle365": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1062,7 +1107,8 @@
       "rencontres-sans-identifiant:2026-12-13-crystal-palace-manchester-united",
       "rencontres-sans-identifiant:2026-12-13-csd-macara-aucas",
       "rencontres-sans-identifiant:2026-12-13-fc-porto-estrela-da-amadora",
-      "rencontres-sans-identifiant:2026-12-13-independiente-del-valle-barcelona-sc"
+      "rencontres-sans-identifiant:2026-12-13-independiente-del-valle-barcelona-sc",
+      "rencontres-sans-identifiant:2026-12-13-alianza-lima-universitario-de-deportes"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-14T00:10:47.128Z",
