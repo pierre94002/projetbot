@@ -2,20 +2,20 @@
   "version": 1,
   "jour": "2026-12-14",
   "canal": "claude-code",
-  "majLe": "2026-12-14T03:18:49.791Z",
+  "majLe": "2026-12-14T06:22:51.209Z",
   "totaux": {
-    "appels": 29,
-    "ok": 29,
+    "appels": 31,
+    "ok": 31,
     "echecs": 0,
     "sansTokens": 0,
     "tokens": {
-      "entree": 78,
-      "ecritureCache": 179200,
-      "lectureCache": 188560,
-      "sortie": 89676,
-      "total": 457514
+      "entree": 84,
+      "ecritureCache": 187661,
+      "lectureCache": 192050,
+      "sortie": 92606,
+      "total": 472401
     },
-    "equivalentApiUsd": 1.651428,
+    "equivalentApiUsd": 1.715282,
     "parType": {
       "avance": {
         "appels": 23,
@@ -44,6 +44,34 @@
           "total": 88714
         },
         "equivalentApiUsd": 0.306191
+      },
+      "bulletin": {
+        "appels": 1,
+        "ok": 1,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 4,
+          "ecritureCache": 4653,
+          "lectureCache": 3490,
+          "sortie": 1936,
+          "total": 10083
+        },
+        "equivalentApiUsd": 0.038678
+      },
+      "bilan-semaine": {
+        "appels": 1,
+        "ok": 1,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 2,
+          "ecritureCache": 3808,
+          "lectureCache": 0,
+          "sortie": 994,
+          "total": 4804
+        },
+        "equivalentApiUsd": 0.025176
       }
     }
   },
@@ -1004,6 +1032,62 @@
         "total": 17358
       },
       "equivalentApiUsd": 0.064896
+    },
+    {
+      "id": "2026-12-14T06:22:41.350Z-9496-74-16b35f",
+      "at": "2026-12-14T06:22:41.350Z",
+      "jour": "2026-12-14",
+      "debut": "2026-12-14T06:22:27.673Z",
+      "dureeMs": 13677,
+      "canal": "claude-code",
+      "type": "bulletin",
+      "detail": "bulletin du 2026-12-14",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2595,
+        "message": 2357
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 4653,
+        "lectureCache": 3490,
+        "sortie": 1936,
+        "total": 10083
+      },
+      "equivalentApiUsd": 0.038678
+    },
+    {
+      "id": "2026-12-14T06:22:51.207Z-9496-75-c50ede",
+      "at": "2026-12-14T06:22:51.207Z",
+      "jour": "2026-12-14",
+      "debut": "2026-12-14T06:22:42.685Z",
+      "dureeMs": 8522,
+      "canal": "claude-code",
+      "type": "bilan-semaine",
+      "detail": "bilan de la semaine du 2026-12-07",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2520,
+        "message": 2912
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 3808,
+        "lectureCache": 0,
+        "sortie": 994,
+        "total": 4804
+      },
+      "equivalentApiUsd": 0.025176
     }
   ]
 }
