@@ -9922,5 +9922,1379 @@
     },
     "updatedAt": "2026-12-14T12:29:22.165Z",
     "createdAt": "2026-12-14T12:29:22.165Z"
+  },
+  {
+    "matchId": "cal-2026-12-16-atromitos-aek-athens",
+    "homeName": "Atromitos",
+    "awayName": "AEK Athens",
+    "league": "Super League - Greece",
+    "commenceTime": "2026-12-16T17:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Atromitos vs AEK Athens",
+      "expectedGoals": {
+        "home": 0.9,
+        "away": 1.923,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 6.71,
+        "draw": 4.74,
+        "away": 1.56
+      },
+      "market": {
+        "odds1": 5.88,
+        "oddsDraw": 4.25,
+        "odds2": 1.51
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.35,
+          "away": 3.96,
+          "total": 8.31
+        },
+        "shots": {
+          "home": 14.19,
+          "away": 11.3,
+          "total": 25.49
+        },
+        "shotsOnTarget": {
+          "home": 4.13,
+          "away": 4.19,
+          "total": 8.31
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "AEK Athens gagne",
+          "predictedOdds": 1.56,
+          "probability": 64,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.95,
+          "probability": 51,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "AEK Athens & Plus de 1.5 buts",
+          "predictedOdds": 1.9,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Atromitos",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atromitos — Moins de 1.5 buts",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — AEK Athens",
+          "predictedOutcome": "under",
+          "predictedLabel": "AEK Athens — Moins de 2.5 buts",
+          "predictedOdds": 1.43,
+          "probability": 70,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 corners",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Atromitos",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atromitos — Moins de 6.5 corners",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — AEK Athens",
+          "predictedOutcome": "under",
+          "predictedLabel": "AEK Athens — Moins de 5.5 corners",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 30.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 30.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "over"
+          },
+          "market": "Tirs — Atromitos",
+          "predictedOutcome": "over",
+          "predictedLabel": "Atromitos — Plus de 9.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 15.5,
+            "side": "under"
+          },
+          "market": "Tirs — AEK Athens",
+          "predictedOutcome": "under",
+          "predictedLabel": "AEK Athens — Moins de 15.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Atromitos",
+          "predictedOutcome": "over",
+          "predictedLabel": "Atromitos — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.33,
+          "probability": 75,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — AEK Athens",
+          "predictedOutcome": "over",
+          "predictedLabel": "AEK Athens — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10567,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3041,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10567,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3041,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10567,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10567
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.072682,
+    "analysedAt": "2026-12-14T18:37:15.463Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 498,
+      "tokens": 1572,
+      "lecons": [
+        "cal-2026-11-02-atromitos-nfc-volos|resultAndTotal",
+        "cal-2026-11-02-atromitos-nfc-volos|totalGoals"
+      ],
+      "dossiersDu": "2026-12-14T00:12:02.919Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-10187",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8563",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Super League - Greece",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Atromitos",
+        "teamId": "fotmob-10187",
+        "formation": "4-2-3-1",
+        "coach": "Dušan Kerkez",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-140819",
+            "name": "Steven Zuber",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1131,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.45,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-179759",
+            "name": "Hördur Magnússon",
+            "number": 32,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 741,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-433311",
+            "name": "Dani García",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 7,
+              "starts": 7,
+              "minutes": 520,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-574217",
+            "name": "Lefteris Choutesiotis",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-866108",
+            "name": "Samuel Moutoussamy",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1171,
+              "goals": 3,
+              "assists": 1,
+              "xg": 0.58,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-891748",
+            "name": "Serginho",
+            "number": 70,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 492,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.73,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-1085343",
+            "name": "Gerasimos Mitoglou",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 542,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-1087743",
+            "name": "Juan Perea",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 736,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.94,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1289351",
+            "name": "Georgios Papadopoulos",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 652,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1428562",
+            "name": "Mattheos Mountes",
+            "number": 12,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 854,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1429994",
+            "name": "Thanasis Karamanis",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 661,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.25,
+              "rating": 6.65
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-261654",
+            "name": "Jere Uronen",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 8,
+              "minutes": 708,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-490413",
+            "name": "Seny Dieng",
+            "number": 88,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 270,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-848335",
+            "name": "Cristopher Núnez",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 461,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.36,
+              "rating": 6.31
+            }
+          },
+          {
+            "id": "fotmob-914839",
+            "name": "Lefteris Lyratzis",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 420,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.11,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1065450",
+            "name": "Georgios Tzovaras",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 202,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1076940",
+            "name": "Theocharis Tsingaras",
+            "number": 5,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 676,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1080171",
+            "name": "Kelvin Ofori",
+            "number": 97,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 3,
+              "minutes": 342,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1434524",
+            "name": "Dimitrios Tsakmakis",
+            "number": 44,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 524,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1683522",
+            "name": "Panagiotis Tsantilas",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 5,
+              "minutes": 540,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.55,
+              "rating": 6.22
+            }
+          },
+          {
+            "id": "fotmob-1838613",
+            "name": "Elton Hoxha",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 18,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.03
+            }
+          },
+          {
+            "id": "fotmob-2132001",
+            "name": "Anastasios Kotsis",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 1,
+              "minutes": 143,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-2209586",
+            "name": "Petros Tsagdis",
+            "number": 29,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-819752",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Dimitrios Stavropoulos",
+            "position": "Defender",
+            "starts": 11,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Super League - Greece",
+          "home": "Atromitos",
+          "away": "Panathinaikos",
+          "homeGoals": 0,
+          "awayGoals": 4
+        }
+      },
+      "away": {
+        "team": "AEK Athens",
+        "teamId": "fotmob-8563",
+        "formation": "4-3-1-2",
+        "coach": "Marko Nikolić",
+        "statsSince": "2026-07-01",
+        "teamMatches": 24,
+        "startXI": [
+          {
+            "id": "fotmob-403049",
+            "name": "Thomas Strakosha",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 720,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.1
+            }
+          },
+          {
+            "id": "fotmob-463291",
+            "name": "Luka Jović",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 19,
+              "starts": 18,
+              "minutes": 1502,
+              "goals": 8,
+              "assists": 1,
+              "xg": 6.2,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-547454",
+            "name": "Kaan Kairinen",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.21,
+            "stats": {
+              "apps": 13,
+              "starts": 8,
+              "minutes": 663,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.35,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-574844",
+            "name": "Răzvan Marin",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 16,
+              "minutes": 1388,
+              "goals": 3,
+              "assists": 5,
+              "xg": 2.81,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-637737",
+            "name": "Harold Moukoudi",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1620,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.7,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-725695",
+            "name": "Aboubakary Koïta",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 1133,
+              "goals": 5,
+              "assists": 3,
+              "xg": 3.2,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-762721",
+            "name": "Lovro Majer",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.79,
+            "stats": {
+              "apps": 19,
+              "starts": 16,
+              "minutes": 1325,
+              "goals": 1,
+              "assists": 6,
+              "xg": 1.18,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-796504",
+            "name": "Barnabás Varga",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 17,
+              "starts": 12,
+              "minutes": 1049,
+              "goals": 10,
+              "assists": 0,
+              "xg": 5.34,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-949866",
+            "name": "Lazaros Rota",
+            "number": 12,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1482,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.83,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-1015750",
+            "name": "Stavros Pilios",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 20,
+              "starts": 19,
+              "minutes": 1728,
+              "goals": 2,
+              "assists": 3,
+              "xg": 1.33,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-1285815",
+            "name": "Filipe Relvas",
+            "number": 44,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1710,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.56,
+              "rating": 7.13
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-115180",
+            "name": "Domagoj Vida",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 251,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-184639",
+            "name": "Petros Mantalos",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 6,
+              "minutes": 542,
+              "goals": 1,
+              "assists": 7,
+              "xg": 1.5,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-299879",
+            "name": "Alberto Brignoli",
+            "number": 91,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 990,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-300916",
+            "name": "João Mário",
+            "number": 23,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 230,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.05,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-395914",
+            "name": "Charalambos Lykogiannis",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 162,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-448859",
+            "name": "Mijat Gaćinović",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 16,
+              "starts": 7,
+              "minutes": 604,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.99,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-617396",
+            "name": "Dereck Kutesa",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 2,
+              "minutes": 239,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.66,
+              "rating": 6.3
+            }
+          },
+          {
+            "id": "fotmob-1106943",
+            "name": "Zine",
+            "number": 90,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 19,
+              "starts": 6,
+              "minutes": 823,
+              "goals": 5,
+              "assists": 1,
+              "xg": 4.32,
+              "rating": 7.01
+            }
+          },
+          {
+            "id": "fotmob-1197823",
+            "name": "Milán Vitális",
+            "number": 27,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 15,
+              "minutes": 1236,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.42,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-1295674",
+            "name": "Martin Georgiev",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 228,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.4
+            }
+          },
+          {
+            "id": "fotmob-1412199",
+            "name": "Dimitrios Kaloskamis",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 194,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1661197",
+            "name": "Christos Alexiou",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 147,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": 8.01
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Super League - Greece",
+          "home": "AEK Athens",
+          "away": "PAOK Thessaloniki",
+          "homeGoals": 3,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Atromitos (12e, 7 pts) enchaîne trois défaites (Olympiacos 1-2, Panetolikos 1-2, Panathinaikos 0-4) et n'a pas gagné à l'extérieur depuis 8 matchs de championnat. AEK (3e, 26 pts) est en hausse, avec 4 victoires sur ses 5 derniers matchs, dont 4-0 contre Volos. Cependant, l'AEK est plus modeste à l'extérieur (0,5 but marqué par match sur 4 sorties). Les compositions sont celles du dernier match, donc un onze probable : AEK complet autour de Varga, Jović, Majer et Marin, Atromitos sans Stavropoulos.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Grand écart entre une équipe de haut de tableau et une équipe en zone de barrage de relégation.",
+          "evidence": "Atromitos 12e, 7 pts, diff -7 ; AEK 3e, 26 pts, diff +19."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Atromitos en baisse, AEK en hausse.",
+          "evidence": "Atromitos : D D D N N sur ses 5 derniers ; AEK : V V V V D."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "L'AEK tire davantage, mais moins à l'extérieur. Atromitos produit peu.",
+          "evidence": "AEK 13,9 tirs et 5,3 corners sur 10 matchs, 13,8 tirs et 5,8 corners en 4 sorties ; Atromitos 9,4 tirs, 3,3 corners, 2,6 cadrés."
+        },
+        {
+          "factor": "compositions",
+          "observation": "AEK à son meilleur niveau. Atromitos privé d'un défenseur habituel.",
+          "evidence": "Aucun titulaire habituel AEK absent ; Stavropoulos (11 titularisations) absent côté Atromitos."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : l'AEK est favori net. Les marchés de tirs et de corners sont plus nuancés, car les moyennes de l'AEK à l'extérieur sont proches de ses moyennes générales.",
+      "caveats": "Compositions issues du magasin (dernier match aligné), donc non officielles. Échantillon de l'AEK à l'extérieur réduit (4 matchs). Aucun edge chiffré et mise PASS faute de bookmakers. Marchés de buts non commentés, conformément à la consigne.",
+      "lineupImpact": "Source magasin : dernière composition alignée, pas celle du match. L'AEK reste très riche en attaque : Varga 10 buts, Jović 8+1, Koïta 5+3, Majer 1+6, Marin 3+5, et aucun titulaire habituel absent. Atromitos aligne Perea (2+2, xG 1,94) et Zuber (xG 1,45) en pointes, mais manque Stavropoulos en défense, après un 0-4 encaissé. Cela soutient le favori AEK et un volume offensif correct des deux côtés.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "AEK Athens gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "64 % : l'AEK compte 8 victoires en 11 matchs (diff +19) face à un Atromitos battu 6 fois en 11 et sans victoire à l'extérieur.",
+          "reasoning": "La forme et le classement vont nettement dans le sens de l'AEK. Sa faiblesse offensive en déplacement (0,5 but par match sur 4 sorties) explique que le pourcentage reste mesuré.",
+          "probability": 64
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 8,31 corners au total (4,35 + 3,96), nettement au-dessus du seuil, et la ligue tourne à 8,8 par match.",
+          "reasoning": "L'AEK produit 5,3 corners par match et Atromitos en concède 3,8. La moyenne de la ligue soutient aussi le seuil bas.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — Atromitos",
+          "pick": "Atromitos — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : Atromitos n'obtient que 3,3 corners par match (1,5 à domicile) et le moteur en attend 4,35.",
+          "reasoning": "Atromitos produit peu et sera probablement dominé. Le seuil de 6,5 est très au-dessus de ses moyennes.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — AEK Athens",
+          "pick": "AEK Athens — Moins de 5.5 corners",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "77 % : le moteur attend 3,96 corners pour l'AEK, malgré 5,3 par match sur 10 matchs.",
+          "reasoning": "L'AEK a 5,8 corners par match à l'extérieur et Atromitos en concède 3,8 : le seuil est plus proche des moyennes que ne le laisse penser le chiffre du moteur. Avis prudent.",
+          "probability": 77
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 30.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 25,49 tirs au total, et les moyennes cumulées tournent autour de 23 à 25.",
+          "reasoning": "AEK 13,9 tirs et Atromitos 9,4 donnent un total bien sous 30,5. Seul un match très ouvert ferait dépasser ce seuil.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Atromitos",
+          "pick": "Atromitos — Plus de 9.5 tirs",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "82 % : le moteur attend 14,19 tirs, alors qu'Atromitos en prend 9,4 par match (9,5 à domicile) mais en concède 16 à l'AEK.",
+          "reasoning": "La moyenne propre d'Atromitos est juste sous le seuil, et l'AEK domine les tirs. Le chiffre du moteur repose sur ce que l'AEK concède, ce qui est plus fragile.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — AEK Athens",
+          "pick": "AEK Athens — Moins de 15.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 11,3 tirs pour l'AEK, qui en prend 13,9 par match et 13,8 à l'extérieur.",
+          "reasoning": "Les moyennes de l'AEK sont sous 15,5, y compris en déplacement. Atromitos ne concède que 10,9 tirs.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 8,31 tirs cadrés (4,13 + 4,19), et l'AEK en produit 4,4 par match.",
+          "reasoning": "AEK 4,4 et Atromitos 2,6 donnent environ 7 par match, au-dessus de 5,5. Atromitos concède 4,6 tirs cadrés, ce qui renforce le total.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Atromitos",
+          "pick": "Atromitos — Plus de 2.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "75 % : le moteur attend 4,13 tirs cadrés, mais Atromitos n'en produit que 2,6 par match (3 à domicile).",
+          "reasoning": "Sa moyenne est à peine au-dessus du seuil, alors que l'AEK n'en concède que 4,4 environ. Le chiffre du moteur est plus optimiste que la forme offensive d'Atromitos.",
+          "probability": 75
+        },
+        {
+          "market": "Tirs cadrés — AEK Athens",
+          "pick": "AEK Athens — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "76 % : le moteur attend 4,19 tirs cadrés, l'AEK en produit 4,4 par match (3 à l'extérieur) et Atromitos en concède 4,6.",
+          "reasoning": "Même avec sa moyenne extérieure de 3, l'AEK reste au-dessus du seuil, avec Varga et Jović en pointe.",
+          "probability": 76
+        }
+      ]
+    },
+    "updatedAt": "2026-12-14T18:37:15.463Z",
+    "createdAt": "2026-12-14T18:37:15.463Z"
   }
 ]
