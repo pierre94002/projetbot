@@ -33,9 +33,19 @@
  * base par l'écrivain) n'est pas dans ses exclusions. Révision 1 = les 9 colonnes mesurées égales à FotMob, et (lot
  * E2a-Q7, décision de Pierre du 07/12, question 7) la famille des tirs entière : tirs, cadrés, hors cadre, contrés, dans
  * et hors de la surface — dans la révision 1 livrée, pas une révision 2, puisqu'aucune rangée n'a encore été écrite en
- * révision 1. Les attendus (Q6) attendent la réponse de Pierre, famille entière : m4 et m5 restent à faire avant toute
- * révision 2. Jamais : yellow_cards (id 1), errors_leading_to_goal (id 66), ni les définitions différentes (passes,
- * duels, centres, tacles…).
+ * révision 1. Révision 2 (lot Q6, accord de Pierre du 13/12, question 6) : les attendus, famille entière — xG (76), xG
+ * cadré (79), passes décisives attendues (78) ; xG et xG cadré exclus pour « Premier League - Russia » et « Primeira
+ * Liga - Portugal » (mesure du 05/12 et du 13/12 : rapport à FotMob de 1,11 à 1,23 dans ces deux-là seulement).
+ * Jamais : yellow_cards (id 1), errors_leading_to_goal (id 66), ni les définitions différentes (passes, duels, centres,
+ * tacles…).
+ * Lot Q6 (13/12/2026, synthèse de la relecture E2a, m4, m5, m8 ; décisions D1 à D6 de la consigne) :
+ *  - m4 : la marque garde `ecritRevision` (la révision des derniers chiffres écrits) d'une marque à l'autre ; une relecture
+ *    sans colonne neuve devient « vide » de la révision en cours (motif rien-de-neuf), relue une fois le lendemain, sans
+ *    jamais perdre ce qui est déjà écrit (revisionEcrite365, estRelecture365).
+ *  - m5 : les exclusions sont cumulatives (une colonne exclue sous une révision k l'est sous toute révision ≥ k).
+ *  - m8 (b, c) : la date d'une marque est l'ISO exacte de toISOString (le SQL la compare en TEXTE) ; une valeur entière
+ *    est un entier, 100 au plus ; la possession ne s'écrit que si les deux camps sont lus et que leur somme vaut 99 à 101.
+ *  - D5 : relecturePermise365 dit si une compétition reçoit les relectures de la révision 2 (xG permis, jamais exclu).
  * Lot E2a-Q7 — PAS DE FAMILLE DES TIRS À MOITIÉ : pour un camp, aucun autre tir sans « Total Shots » (ANCRE_TIRS_365).
  * L'ancre absente ou illisible, les autres tirs publiés de ce camp restent NULL et `manquantes` le dit ({ camp,
  * colonne: 'total_shots' }) : avant 24 h la réponse attend (comme pour une colonne toujours publiée), après elle s'écrit
@@ -47,8 +57,8 @@
 
 import { finDeMatch365 } from './finsDeMatch.js';
 
-/** La révision en cours de la table : la seule permise (lot E2a-Q7 : les tirs y entrent ; Q6, les attendus, reste ouverte). */
-export const REVISION_365 = 1;
+/** La révision en cours de la table : la seule permise (lot E2a-Q7 : les tirs en révision 1 ; lot Q6, D1 : les attendus en révision 2). */
+export const REVISION_365 = 2;
 
 const ligne = (colonne, id, libelle, lecture, famille, revision) => Object.freeze({ colonne, id, libelle, lecture, famille, revision });
 /**
@@ -73,21 +83,31 @@ export const COLONNES_365 = Object.freeze([
   ligne('blocked_shots', 6, 'Shots Blocked', 'entier', 'tirs', 1),
   ligne('shots_insidebox', 146, 'Shots Inside The Box', 'entier', 'tirs', 1),
   ligne('shots_outsidebox', 147, 'Shots Outside The Box', 'entier', 'tirs', 1),
-  // Q6 : les attendus, entiers.
-  ligne('expected_goals', 76, 'Expected Goals', 'decimal', 'attendus', null),
-  ligne('xgot', 79, 'Expected Goals On Target', 'decimal', 'attendus', null),
-  ligne('expected_assists', 78, 'Expected Assists', 'decimal', 'attendus', null)
+  // Lot Q6 (D1, D6 ; accord de Pierre du 13/12, question 6) : les attendus, famille entière, en révision 2 (xG et xG cadré
+  // exclus de deux compétitions : EXCLUSIONS_365). Repasser une ligne à null la retire sans rien d'autre à changer (D6).
+  ligne('expected_goals', 76, 'Expected Goals', 'decimal', 'attendus', 2),
+  ligne('xgot', 79, 'Expected Goals On Target', 'decimal', 'attendus', 2),
+  ligne('expected_assists', 78, 'Expected Assists', 'decimal', 'attendus', 2)
 ]);
 
 /** Lot E2a-Q7 : la famille des tirs et son ancre — pour un camp, aucun autre tir ne s'écrit sans « Total Shots ». */
 export const FAMILLE_TIRS_365 = 'tirs';
 export const ANCRE_TIRS_365 = 'total_shots';
 
+/** Lot Q6 (D2) : les deux compétitions où le xG et le xG cadré de 365Scores s'écartent de FotMob (clés exactes du magasin). */
+export const LIGUES_SANS_XG_365 = Object.freeze(['Premier League - Russia', 'Primeira Liga - Portugal']);
 /**
  * Les exclusions par compétition (I1), par révision : { [révision]: { [colonne]: [ligues du magasin] } }. Une colonne
- * exclue reste NULL pour une rangée de ces ligues, et l'écrivain la compte. Révision 1 : aucune.
+ * exclue reste NULL pour une rangée de ces ligues, et l'écrivain la compte. Révision 1 : aucune. Révision 2 (lot Q6,
+ * D2) : expected_goals et xgot pour la Russie et le Portugal ; expected_assists n'est pas exclu. Lot Q6 (m5) : CUMULATIVES
+ * — une exclusion posée sous la révision k vaut pour toute révision ≥ k, sans recopie (colonnePermise365).
  */
-export const EXCLUSIONS_365 = Object.freeze({ 1: Object.freeze({}) });
+export const EXCLUSIONS_365 = Object.freeze({
+  1: Object.freeze({}),
+  2: Object.freeze({ expected_goals: LIGUES_SANS_XG_365, xgot: LIGUES_SANS_XG_365 })
+});
+/** Lot Q6 (D5) : la colonne qui dit qu'une compétition a des attendus chez 365Scores (relectures de la révision 2). */
+export const ANCRE_ATTENDUS_365 = 'expected_goals';
 
 /** Les états d'une traduction, et ceux d'une marque (`attendre` n'en pose jamais). */
 export const ETATS_STATISTIQUES_365 = Object.freeze(['ecrit', 'vide', 'refus', 'attendre']);
@@ -98,12 +118,16 @@ export const ETATS_STATISTIQUES_365 = Object.freeze(['ecrit', 'vide', 'refus', '
  * valeurs-illisibles (refus : des colonnes publiées, toutes illisibles) ; introuvable (refus : 404 de game/stats) ;
  * identifiant-illisible (refus : gameId refusé par le client sans requête). Lot E2a-b : colonnes-manquantes (attendre,
  * I3 : une colonne toujours publiée manque, match de moins de 24 h) ; camp-inverse (refus, m1 : score de la réponse
- * égal à celui de la rangée à l'envers). Retiré (I4) : liste-sans-statistiques.
+ * égal à celui de la rangée à l'envers). Retiré (I4) : liste-sans-statistiques. Lot Q6 (m4) : rien-de-neuf (vide, posé
+ * par l'écrivain : une relecture dont la réponse n'a aucune valeur pour les colonnes neuves de la révision ; les chiffres
+ * déjà écrits restent, `ecritRevision` le dit). Lot Q6-b (C3) : valeurs-exclues (vide, posé par l'écrivain : une rangée
+ * jamais écrite dont toutes les valeurs de la réponse sont dans des colonnes exclues pour sa compétition, par exemple
+ * xG et xGOT seuls en Russie ; elle suit le calendrier des « vide » au lieu d'être redemandée à chaque passe).
  */
 export const MOTIFS_STATISTIQUES_365 = Object.freeze([
   'camp-inconnu', 'un-seul-camp', 'fin-differente', 'forme-inconnue', 'autre-match',
   'juste-fini', 'sans-statistiques', 'aucune-valeur', 'valeurs-illisibles', 'introuvable', 'identifiant-illisible',
-  'colonnes-manquantes', 'camp-inverse'
+  'colonnes-manquantes', 'camp-inverse', 'rien-de-neuf', 'valeurs-exclues'
 ]);
 /** Une marque « vide » ou « refus » revient au plus une fois par révision, et pas avant 24 h (I3, I2 (d)). */
 export const ESSAIS_MAX_STATS_365 = 2;
@@ -122,11 +146,20 @@ export const adresseStatistiques365 = (gameId) => `https://webws.365scores.com/w
 const estObjet = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
 const entierPositif = (x) => Number.isSafeInteger(Number(x)) && Number(x) > 0 && x !== null && x !== '' && typeof x !== 'boolean';
 
-/** La ligne de la table est-elle permise pour cette révision et cette ligue ? */
+/**
+ * La ligne de la table est-elle permise pour cette révision et cette ligue ? Lot Q6 (m5) : les exclusions sont
+ * cumulatives — la colonne est refusée pour la ligue si elle est exclue sous UNE révision k ≤ `revision` (une exclusion
+ * posée sous la clé 1 et non recopiée sous la clé 2 vaut toujours) ; jamais une exclusion d'une révision plus récente.
+ */
 export function colonnePermise365(l, { revision = REVISION_365, league = null, exclusions = EXCLUSIONS_365 } = {}) {
   if (!l || !Number.isInteger(l.revision) || !Number.isInteger(revision) || l.revision > revision) return false;
-  const exclues = exclusions?.[revision]?.[l.colonne];
-  return !(Array.isArray(exclues) && league !== null && exclues.includes(league));
+  if (league === null) return true;
+  for (const [k, parColonne] of Object.entries(exclusions ?? {})) {
+    if (!(Number(k) <= revision)) continue; // une clé illisible ou d'une révision plus récente : ignorée
+    const exclues = parColonne?.[l.colonne];
+    if (Array.isArray(exclues) && exclues.includes(league)) return false;
+  }
+  return true;
 }
 
 /** Les colonnes permises (noms de colonnes de team_stats), dans l'ordre de la table. */
@@ -154,11 +187,14 @@ export function colonnesAEcrire365({ revision = REVISION_365, avant = null, leag
   return { ecrire, exclues };
 }
 
-/** Une valeur publiée, lue strictement : { valeur } (nombre) ou { illisible } (le texte reçu). */
+/** Lot Q6 (m8 c) : le plafond large d'une valeur (maxima réels sur 495 réponses : corners 16, fautes 29, touches 44). */
+export const PLAFOND_VALEUR_365 = 100;
+
+/** Une valeur publiée, lue strictement : { valeur } (nombre) ou { illisible } (le texte reçu). Lot Q6 (m8 c) : 100 au plus. */
 export function lireValeur365(brut, lecture) {
   if (typeof brut !== 'string') return { illisible: brut === undefined ? '(absente)' : String(brut) };
-  if (lecture === 'entier' && /^\d+$/.test(brut)) return { valeur: Number(brut) };
-  if (lecture === 'decimal' && /^\d+(\.\d+)?$/.test(brut)) return { valeur: Number(brut) };
+  if (lecture === 'entier' && /^\d+$/.test(brut) && Number(brut) <= PLAFOND_VALEUR_365) return { valeur: Number(brut) };
+  if (lecture === 'decimal' && /^\d+(\.\d+)?$/.test(brut) && Number(brut) <= PLAFOND_VALEUR_365) return { valeur: Number(brut) };
   if (lecture === 'pourcentage' && /^\d{1,3}%$/.test(brut)) {
     const n = Number(brut.slice(0, -1));
     if (n >= 0 && n <= 100) return { valeur: n };
@@ -166,7 +202,38 @@ export function lireValeur365(brut, lecture) {
   return { illisible: brut };
 }
 
+/**
+ * Lot Q6 (m8 c) : la garde d'une valeur à l'entrée de l'écrivain (matchStatsDb.js, fauteDEntreeStats365) : null si elle
+ * passe, sinon la faute en clair. null passe toujours (rien d'écrit). Un nombre fini ≥ 0 ; pour une colonne de la table :
+ * un entier pour une lecture « entier », et PLAFOND_VALEUR_365 au plus. Une colonne hors de la table : la seule règle
+ * du nombre (l'écrivain ne l'écrit de toute façon pas).
+ */
+export function fauteDeValeur365(colonne, x, colonnes = COLONNES_365) {
+  if (x === null) return null;
+  if (!(typeof x === 'number' && Number.isFinite(x) && x >= 0)) return `valeur « ${x} » (${colonne})`;
+  const l = Array.isArray(colonnes) ? colonnes.find((c) => c.colonne === colonne) : null;
+  if (!l) return null;
+  if (l.lecture === 'entier' && !Number.isInteger(x)) return `valeur « ${x} » (${colonne}) : un entier attendu`;
+  if (x > PLAFOND_VALEUR_365) return `valeur « ${x} » (${colonne}) : plus de ${PLAFOND_VALEUR_365}`;
+  return null;
+}
+
+/**
+ * Lot Q6 (m8 b) : la date d'une marque, comparée en TEXTE par la liste de travail (`le` ≤ le seuil des 24 h) : seule
+ * l'ISO exacte de toISOString passe (« 2026-12-07T10:00:00Z », sans millièmes, se trierait mal). null si elle passe.
+ */
+export function fauteDeDate365(le) {
+  if (typeof le !== 'string' || !Number.isFinite(Date.parse(le))) return `date « ${le} » illisible`;
+  return new Date(Date.parse(le)).toISOString() === le ? null : `date « ${le} » : l’ISO exacte (toISOString) attendue`;
+}
+
 const issue = (etat, motif, plus = {}) => ({ etat, motif, home: {}, away: {}, illisibles: [], ...plus });
+const POSSESSION_365 = 'ball_possession';
+/**
+ * Lot Q6-b (C6, relecture Q6, constat G) : chaque attendu et les tirs qui le jugent — un xG (ou un xG cadré) à 0 des DEUX
+ * côtés alors que le match a des tirs (ou des tirs cadrés) d'au moins un côté est un « 0 » de remplissage, pas une mesure.
+ */
+const ZEROS_DE_REMPLISSAGE_365 = Object.freeze([['expected_goals', 'total_shots'], ['xgot', 'shots_on_goal']]);
 /** Un score publié lisible : entier >= 0 (365Scores écrit -1 quand il n'y en a pas), sinon null. */
 const but365 = (x) => (typeof x === 'number' && Number.isInteger(x) && x >= 0 ? x : typeof x === 'string' && /^\d+$/.test(x) ? Number(x) : null);
 const JUSTE_FINI_365 = 'Just Ended';
@@ -243,6 +310,21 @@ export function traduireStatistiques365(reponse, { gameId, revision = REVISION_3
       }
     }
   }
+  // Lot Q6 (m8 c) : la possession ne s'écrit que si les deux camps sont lus et que leur somme vaut 99 à 101 (les
+  // arrondis) ; sinon NULL des deux côtés, et chaque valeur lue est dite illisible (deux fois « 57% » : rien d'écrit).
+  const lPossession = permises.find((l) => l.colonne === POSSESSION_365);
+  if (lPossession) {
+    const [dom, ext] = [sortie.home[POSSESSION_365], sortie.away[POSSESSION_365]];
+    const lues2 = typeof dom === 'number' && typeof ext === 'number';
+    if ((typeof dom === 'number' || typeof ext === 'number') && !(lues2 && dom + ext >= 99 && dom + ext <= 101)) {
+      for (const camp of ['home', 'away']) {
+        if (typeof sortie[camp][POSSESSION_365] !== 'number') continue;
+        sortie[camp][POSSESSION_365] = null;
+        valeurs -= 1;
+        sortie.illisibles.push({ camp, colonne: POSSESSION_365, valeur: lues.get(`${lPossession.id}|${camp}`)?.value ?? '?' });
+      }
+    }
+  }
   // Lot E2a-Q7 : pas de famille des tirs à moitié — l'ancre d'un camp NULL (absente, illisible, ou non permise par la
   // table) : les autres tirs de ce camp restent NULL, jamais écrits seuls, et le camp sera dit dans `manquantes`.
   const coupees = [];
@@ -252,6 +334,20 @@ export function traduireStatistiques365(reponse, { gameId, revision = REVISION_3
     for (const l of autres) sortie[camp][l.colonne] = null;
     valeurs -= autres.length;
     if (autres.length) coupees.push({ camp, colonne: ANCRE_TIRS_365 });
+  }
+  // Lot Q6-b (C6, constat G) : le « 0 » de remplissage — un attendu à 0 des deux côtés alors que les tirs qui le jugent
+  // sont > 0 d'au moins un côté : NULL des deux côtés, chaque valeur dite illisible (rien ne l'écrira, et m6 ne pourrait
+  // jamais la corriger). Des tirs inconnus (NULL, après la coupe ci-dessus) : rien n'est jugé. Un 0 - 0 sans aucun tir, ou
+  // un 0 d'un seul côté, reste écrit.
+  for (const [colonne, tirs] of ZEROS_DE_REMPLISSAGE_365) {
+    const l = permises.find((x) => x.colonne === colonne);
+    if (!l || !['home', 'away'].every((camp) => sortie[camp][colonne] === 0)) continue;
+    if (!['home', 'away'].some((camp) => typeof sortie[camp][tirs] === 'number' && sortie[camp][tirs] > 0)) continue;
+    for (const camp of ['home', 'away']) {
+      sortie[camp][colonne] = null;
+      valeurs -= 1;
+      sortie.illisibles.push({ camp, colonne, valeur: lues.get(`${l.id}|${camp}`)?.value ?? '?' });
+    }
   }
   if (!valeurs) return issue(sortie.illisibles.length ? 'refus' : 'vide', sortie.illisibles.length ? 'valeurs-illisibles' : 'aucune-valeur', { illisibles: sortie.illisibles });
 
@@ -278,15 +374,72 @@ export function traduireStatistiques365(reponse, { gameId, revision = REVISION_3
 }
 
 /**
+ * Lot Q6 (m4) : la révision sous laquelle la rangée a reçu ses derniers chiffres — celle d'une marque « ecrit », sinon
+ * le champ `ecritRevision` (gardé d'une marque à l'autre), sinon null (jamais rien d'écrit). Une marque « ecrit » d'avant
+ * le lot Q6 n'a pas ce champ : sa révision suffit.
+ */
+export function revisionEcrite365(marque) {
+  if (!estObjet(marque)) return null;
+  if (marque.etat === 'ecrit' && Number.isInteger(marque.revision) && marque.revision >= 1) return marque.revision;
+  return Number.isInteger(marque.ecritRevision) && marque.ecritRevision >= 1 ? marque.ecritRevision : null;
+}
+
+/**
+ * Lot Q6 (D5) : une RELECTURE — la rangée a déjà ses chiffres, écrits sous une révision plus ancienne que `revision`
+ * (« ecrit » de la révision 1, ou « vide » / « refus » d'une relecture qui garde `ecritRevision`). Rang 3 de la file :
+ * jamais prioritaire, seulement dans une compétition qui a des attendus (relecturePermise365 et la liste du magasin).
+ */
+export function estRelecture365(marque, { revision = REVISION_365 } = {}) {
+  const ecrite = revisionEcrite365(marque);
+  return ecrite !== null && ecrite < revision;
+}
+
+/**
+ * Lot Q6-b (C2, relecture Q6, constat C) : une REVENANTE — une marque « vide » ou « refus » d'une révision plus ancienne
+ * que `revision` (sans révision : 0, comme aReprendre365), sur une rangée qui n'a jamais rien reçu (sinon c'est une
+ * relecture) : elle revient une fois sous la révision en cours (I2 (d)), avec peu de chances d'y trouver des chiffres.
+ * L'étape la range, dans son rang, après les autres rangées sans chiffres, et sa nouvelle marque ne compte pas dans
+ * l'arrêt « sans-chiffres ».
+ */
+export function estRevenante365(marque, { revision = REVISION_365 } = {}) {
+  if (!estObjet(marque) || (marque.etat !== 'vide' && marque.etat !== 'refus') || revisionEcrite365(marque) !== null) return false;
+  const deLaMarque = Number(marque.revision ?? 0);
+  return Number.isFinite(deLaMarque) && deLaMarque < revision;
+}
+
+/**
+ * Lot Q6 (D5, D6) : une compétition peut-elle recevoir les relectures ? Seulement si la révision en cours permet
+ * l'ancre des attendus (expected_goals) pour elle : jamais une compétition exclue (D2, et toute exclusion ajoutée plus
+ * tard, cumulative), jamais si la ligne de l'ancre repasse à null. L'autre condition (au moins un expected_goals déjà
+ * écrit dans cette compétition) se lit en base (competitionsAvecXg365, matchStatsDb.js).
+ */
+export function relecturePermise365(league, { revision = REVISION_365, colonnes = COLONNES_365, exclusions = EXCLUSIONS_365 } = {}) {
+  if (typeof league !== 'string' || league === '') return false;
+  const ancre = Array.isArray(colonnes) ? colonnes.find((l) => l.colonne === ANCRE_ATTENDUS_365) : null;
+  return Boolean(ancre) && colonnePermise365(ancre, { revision, league, exclusions });
+}
+
+/** Lot Q6 (D5) : la révision qui permet l'ancre des attendus pour la première fois (null : aucune, pas de relecture). */
+export function revisionDesAttendus365({ revision = REVISION_365, colonnes = COLONNES_365 } = {}) {
+  const ancre = Array.isArray(colonnes) ? colonnes.find((l) => l.colonne === ANCRE_ATTENDUS_365) : null;
+  return ancre && Number.isInteger(ancre.revision) && ancre.revision <= revision ? ancre.revision : null;
+}
+
+/**
  * La marque `meta.stats365` (I3) : { etat, motif, essais, le, gameId, revision }. `avant` = la marque déjà posée (ou
  * null) : `essais` compte chaque issue marquée (ecrit, vide, refus) SOUS LA MÊME RÉVISION (I2 (d), lot E2a-b : une
  * marque d'une autre révision repart de 1), jamais une panne ni un « attendre ».
+ * Lot Q6 (m4) : une marque « vide » ou « refus » posée sur une rangée qui a déjà des chiffres garde `ecritRevision` (la
+ * révision de ces chiffres, revisionEcrite365 de `avant`) ; une marque « ecrit » ne le porte pas (sa révision le dit).
  */
 export function marqueStatistiques365({ etat, motif = null, avant = null, le, gameId, revision = REVISION_365 }) {
   if (!['ecrit', 'vide', 'refus'].includes(etat)) throw new TypeError(`statistiques365 : marque « ${etat} » impossible`);
   const memeRevision = estObjet(avant) && Number.isInteger(avant.revision) && avant.revision === revision;
   const essais = (memeRevision && Number.isInteger(avant.essais) && avant.essais > 0 ? avant.essais : 0) + 1;
-  return { etat, motif: etat === 'ecrit' ? null : motif, essais, le, gameId: Number(gameId), revision };
+  const marque = { etat, motif: etat === 'ecrit' ? null : motif, essais, le, gameId: Number(gameId), revision };
+  const ecrite = etat === 'ecrit' ? null : revisionEcrite365(avant);
+  if (ecrite !== null) marque.ecritRevision = ecrite;
+  return marque;
 }
 
 /**
@@ -294,6 +447,9 @@ export function marqueStatistiques365({ etat, motif = null, avant = null, le, ga
  * (matchStatsDb.js), recoupée par l'essai du magasin. Sans marque : oui. « ecrit » : seulement sous une révision plus
  * ancienne. « vide » ou « refus » : sous une révision plus ancienne (I2 (d), lot E2a-b : les essais se comptent par
  * révision), sinon moins de 2 essais ET posée il y a 24 h au moins. Une marque d'une autre forme : non.
+ * Lot Q6 (m4) : une relecture sans colonne neuve (« vide » rien-de-neuf de la révision en cours, avec `ecritRevision`)
+ * suit la règle des « vide » : relue une fois le lendemain, puis plus jamais sous cette révision. La FILE (rangs 1 à 3,
+ * D5) est faite par l'étape, jamais ici.
  */
 export function aReprendre365(marque, { revision = REVISION_365, maintenant = Date.now() } = {}) {
   if (marque === null || marque === undefined) return true;

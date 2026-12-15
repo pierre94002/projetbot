@@ -21,6 +21,9 @@ import { ouvrirLeRendu, optionsDuRendu } from './aides/rendu.mjs';
 import { casStatistiques365, texteStatistiques365, marqueStats365Lue, TEXTES_STATISTIQUES_365, PARENTHESES_STATISTIQUES_365, TEXTE_STATS_ESPN_365, CAS_STATISTIQUES_365 } from '../src/data/sources365/controleDesReglements.js';
 // Lot E2a-Q7 (07/12) : import AJOUTÉ pour les essais E2a-Q7-1 à E2a-Q7-3 en fin de fichier (la table, pour une table fabriquée).
 import { COLONNES_365 } from '../src/data/sources365/statistiques365.js';
+// Lot Q6 (13/12) : import AJOUTÉ — les marques fabriquées des essais E2a sont de la révision EN COURS (2 depuis Q6) : sous
+// une révision plus ancienne, une marque « vide » à 2 essais revient (Q5) et n'est plus « définitive ».
+import { REVISION_365 } from '../src/data/sources365/statistiques365.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const CODE = path.resolve(ICI, '..', '..');
@@ -637,7 +640,7 @@ test('reprise 1, point 7 : l’écran — versCarte passe controle365 ; MatchCar
 // --- Lot E2a-b (I6, I7) : les statistiques de Mes paris cas par cas, à la lettre ; le texte ESPN ; la marque lue -------------
 const S365 = '365:4900001';
 const rangeeStats = (stats365, extra = {}) => ({ source_ref: S365, controle: 'espn', league: 'Serie A', stats365, rev: null, ...extra });
-const marqueStats = (etat, essais) => ({ etat, motif: etat === 'vide' ? 'sans-statistiques' : etat === 'refus' ? 'un-seul-camp' : null, essais, le: '2026-12-06T12:00:00.000Z', gameId: 4900001, revision: 1 });
+const marqueStats = (etat, essais) => ({ etat, motif: etat === 'vide' ? 'sans-statistiques' : etat === 'refus' ? 'un-seul-camp' : null, essais, le: '2026-12-06T12:00:00.000Z', gameId: 4900001, revision: REVISION_365 });
 const CORNERS = { market: 'Total corners' };
 const TIRS = { market: 'Tirs par équipe' };
 const TIRS_CADRES = { market: 'Tirs cadrés par équipe' };
@@ -859,4 +862,59 @@ test('E2a-Q7-3. Colonne de tirs exclue d’une compétition, ou pas encore permi
   // Sans paramètre : la vraie table et EXCLUSIONS_365 (aucune exclusion en révision 1) — les tirs se relèvent.
   assert.equal(casStatistiques365(TIRS, rangeeStats(null))?.cas, 'pas-encore-lu');
   assert.equal(casStatistiques365(TIRS_CADRES, rangeeStats(marqueStats('ecrit', 1)))?.cas, 'releve');
+});
+
+// --- Lot Q6-b (13/12/2026, relecture du lot Q6, constat S, C7) : les jumeaux du règlement sous une marque de révision 1 -----
+// Écrits par l'agent du lot Q6-b SANS être lancés (la consigne : l'orchestrateur lance ce fichier) ; mutants nommés dans
+// essais-tmp/q6b/mutants-q6b-reglements.json. Les marques fabriquées portent leur révision EN CLAIR (1 ou 2), jamais
+// REVISION_365 : l'essai garde la règle de la révision 2.
+const marqueDeRevision = (etat, essais, revision) => ({ ...marqueStats(etat, essais), revision });
+const SINON_VIDE_ANCIENNE = "En attente : 365Scores n'a pas encore publié les statistiques de ce match ; l'appli les redemande encore, deux fois au plus (lors d'une prochaine actualisation, puis le lendemain). Sinon, réglez ce pari à la main.";
+const SINON_REFUS_ANCIENNE = "En attente : l'appli n'a pas pu lire les statistiques de ce match sur 365Scores ; elle les redemande encore, deux fois au plus (lors d'une prochaine actualisation, puis le lendemain). Sinon, réglez ce pari à la main.";
+
+test('QB7. Lot Q6-b (C7, constat S) : sous la révision 2, une marque de révision 1 — « ecrit » de révision 1 + un pari « Total corners » : les corners sont relevés, comme sous la révision 2 (réglé d’office : « Réglé sur les chiffres relevés par 365Scores… » ; en attente : « 365Scores n’a pas relevé les corners… », jamais la promesse « se réglera tout seul ») ; « vide » de révision 1 à 2 essais : pas définitive, le texte « Sinon … » des deux essais à venir ; jumeau : la même « vide » de révision 2 est définitive', () => {
+  assert.equal(REVISION_365, 2, 'essai écrit pour la révision 2');
+  const RELEVES = "En attente : 365Scores n'a pas relevé les corners de ce match. Réglez ce pari à la main.";
+  const nonRelevees = (rangee) => texteStatistiques365('statistiques-non-relevees', GELE_NON_RELEVEES, CORNERS, rangee);
+  // (a) « ecrit » de révision 1 : les corners (permis en révision 1) sont dans la base — « releve », comme une « ecrit » de révision 2.
+  for (const revision of [1, 2]) {
+    const rangee = rangeeStats(marqueDeRevision('ecrit', 1, revision));
+    const k = casStatistiques365(CORNERS, rangee);
+    assert.deepEqual([k?.cas, k?.colonne, k?.definitive], ['releve', 'corner_kicks', false], `ecrit de révision ${revision}`);
+    assert.equal(nonRelevees(rangee), RELEVES, `ecrit de révision ${revision}`);
+    assert.doesNotMatch(nonRelevees(rangee), /tout seul/, `ecrit de révision ${revision} : jamais la promesse`);
+  }
+  // Par le chemin de Mes paris : une sélection « Total corners » en attente sur la rangée « ecrit » de révision 1.
+  const enAttente = controlePourLaLecture({
+    bets: [pari('qb7a', jambe('Dom qb7a', 'Ext qb7a', { market: 'Total corners' }))],
+    reglements: { qb7a: { 0: { etat: 'en-attente', code: 'statistiques-non-relevees', texte: GELE_NON_RELEVEES } } },
+    retenus: fichier(),
+    rangeeDeLaSelection: () => rangeeStats(marqueDeRevision('ecrit', 1, 1), { league: CH })
+  });
+  assert.equal(enAttente.reglements.qb7a[0].texte, RELEVES);
+  // (b) Réglée d'office sur ces chiffres (entrée purgée, la rangée « espn » de révision 1 retrouvée) : le texte des chiffres.
+  const reglees = controlePourLaLecture({
+    bets: [pari('qb7', reglee('Dom qb7', 'Ext qb7', { settledResultId: RES_ID('qb7'), market: 'Total corners' }))],
+    retenus: fichier(),
+    rangeeDeLaSelection: () => rangeeStats(marqueDeRevision('ecrit', 1, 1))
+  });
+  assert.deepEqual(reglees.controles, { qb7: { 0: { etat: 'stats-365', texte: TEXTE_STATS_ESPN_365 } } });
+  // (c) « vide » / « refus » de révision 1 à 2 essais : redemandées sous la révision 2 (I2 (d)) — pas définitives, le texte « Sinon … ».
+  for (const [etat, cas, texte] of [['vide', 'reponse-vide', SINON_VIDE_ANCIENNE], ['refus', 'reponse-refusee', SINON_REFUS_ANCIENNE]]) {
+    const rangee = rangeeStats(marqueDeRevision(etat, 2, 1));
+    const k = casStatistiques365(CORNERS, rangee);
+    assert.deepEqual([k?.cas, k?.definitive, k?.ancienneRevision], [cas, false, true], `${etat} de révision 1, 2 essais`);
+    assert.equal(nonRelevees(rangee), texte, `${etat} de révision 1, 2 essais`);
+  }
+  const vide1 = controlePourLaLecture({
+    bets: [pari('qb7v', jambe('Dom qb7v', 'Ext qb7v', { market: 'Total corners' }))],
+    reglements: { qb7v: { 0: { etat: 'en-attente', code: 'statistiques-non-relevees', texte: GELE_NON_RELEVEES } } },
+    retenus: fichier(),
+    rangeeDeLaSelection: () => rangeeStats(marqueDeRevision('vide', 2, 1), { league: CH })
+  });
+  assert.equal(vide1.reglements.qb7v[0].texte, SINON_VIDE_ANCIENNE);
+  // Jumeau : la même « vide » à 2 essais, de révision 2 — plus jamais relue : définitive, « Réglez ce pari à la main. ».
+  const vide2 = rangeeStats(marqueDeRevision('vide', 2, 2));
+  assert.deepEqual([casStatistiques365(CORNERS, vide2)?.cas, casStatistiques365(CORNERS, vide2)?.definitive], ['reponse-vide', true]);
+  assert.equal(nonRelevees(vide2), 'En attente : 365Scores ne publie pas les statistiques de ce match. Réglez ce pari à la main.');
 });

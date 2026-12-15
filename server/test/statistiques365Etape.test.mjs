@@ -13,6 +13,9 @@
  * Lot E2a-Q7 (07/12, décision de Pierre, Q7) : aucune requête avant 24 h (essai 11 récrit), les tirs dans la révision 1
  * (IDS_REVISION_1), la famille des tirs coupée dite « écrit sans tirs » (essai 11), les tirs au magasin (essai 15).
  * Lot E2a-48h (mesure du 09/12) : aucune requête avant 48 h (essai 11 : 47 h 59 non lu, 48 h pile lu) ; T0 gardé.
+ * Lot Q6 (13/12, révision 2 : les attendus) : les marques « de la révision en cours » des essais 5, 8, 9, 12 passent de 1
+ * à REVISION_365 (2) ; essais 3 et 15 : les attendus sont passés au magasin ; le magasin fabriqué applique la règle de
+ * l'écrivain (colonnes neuves, m6, rien-de-neuf de m4) et peut avoir `avecXg` ; essais Q10 à Q14 ajoutés (D5, m4).
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +29,11 @@ import {
 } from '../src/data/sources365/etapes365.js';
 import { Erreur365, creerClient365 } from '../src/data/sources365/client365.js';
 import { aReprendre365, MOTIFS_STATISTIQUES_365 } from '../src/data/sources365/statistiques365.js';
+// Lot Q6 : import AJOUTÉ (la révision en cours, et la règle de l'écrivain recopiée en petit par le magasin fabriqué).
+import { REVISION_365, COLONNES_365, colonnesAEcrire365, revisionEcrite365, marqueStatistiques365 } from '../src/data/sources365/statistiques365.js';
 import { texteAlerteStats365, RAISONS_STATS_365, LIBELLE_ALERTE_STATS_365 } from '../../ui/src/utils/alerteStats365.js';
+// Lot Q6-b : import AJOUTÉ (les réglages du client partagé : il se ferme à sa 5e panne de suite).
+import { REGLAGES_365 } from '../src/data/sources365/client365.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const MODELE = JSON.parse(fs.readFileSync(path.join(ICI, '..', 'data', 'fixtures', '365', 'statistiques', 'stats-4732631.json'), 'utf8'));
@@ -39,6 +46,13 @@ const copie = (x) => JSON.parse(JSON.stringify(x));
 const AUCUN = { paris: [], pronostics: [] };
 /** Les identifiants 365Scores de la révision 1 : les 9, et (lot E2a-Q7) la famille des tirs 3, 4, 5, 6, 146, 147. */
 const IDS_REVISION_1 = new Set([8, 9, 2, 12, 25, 15, 23, 10, 13, 3, 4, 5, 6, 146, 147]);
+/** Lot Q6 : la révision 2 ajoute les attendus (76 xG, 79 xG cadré, 78 passes attendues). */
+const IDS_ATTENDUS = new Set([76, 79, 78]);
+const IDS_REVISION_2 = new Set([...IDS_REVISION_1, ...IDS_ATTENDUS]);
+const FAMILLES = new Map(COLONNES_365.map((l) => [l.colonne, l.famille]));
+const RUSSIE = 'Premier League - Russia';
+/** Lot Q6 : une marque « ecrit » de la révision 1 (une relecture en révision 2), posée il y a `heures` heures. */
+const ecriteRev1 = (n, heures = 100) => ({ etat: 'ecrit', motif: null, essais: 1, le: iso(T0 - heures * H), gameId: 4900000 + n, revision: 1 });
 
 /** Une vraie réponse game/stats (4732631, fin normale), rendue pour un autre match. */
 function reponse(gameId, changer = null) {
@@ -68,9 +82,13 @@ function rangee(n, { date = '2026-12-05', heure = '15:00', league = 'Serie A', m
  * la liste (aReprendre365, l'ordre du § 5), sauf `sansRegle` (il rend tout : la garde de l'étape seule protège).
  * Lot E2a-b : `requetesDuJourAuDebut` (le budget de la passe borné par le plafond du jour), `completerLeve(n)` (le
  * magasin lève à son n-ième appel, m2), `client` (un VRAI client365 à la place du faux, I4).
+ * Lot Q6 : `avecXg` = les compétitions où un xG de 365Scores est déjà écrit (un tableau, une fonction, ou null : le
+ * magasin n'a pas cette lecture) ; chaque appel est noté dans `m.appelsAvecXg`. L'écrivain fabriqué suit la règle de
+ * matchStatsDb.js : seules les colonnes neuves pour la ligue, jamais un chiffre déjà là (m6), « ecrit » sans valeur
+ * neuve sur une rangée déjà écrite → « vide » rien-de-neuf (m4), ecritRevision relu sur la rangée.
  */
-function monde({ rangees = [], reponses = () => undefined, liens = () => AUCUN, jours = {}, depenseAvant = 0, faitsDuJour = 0, sansRegle = false, requetesDuJourAuDebut = 0, completerLeve = null, client = null } = {}) {
-  const m = { t: T0, rangees, details: {}, alertes: {}, appels: [], ecritures: [], listes: [], parJour: {}, jours, depenseAvant, sansRegle, budgets: [], requetesDuJourAuDebut, appelsCompleter: 0 };
+function monde({ rangees = [], reponses = () => undefined, liens = () => AUCUN, jours = {}, depenseAvant = 0, faitsDuJour = 0, sansRegle = false, requetesDuJourAuDebut = 0, completerLeve = null, client = null, avecXg = null } = {}) {
+  const m = { t: T0, rangees, details: {}, alertes: {}, appels: [], ecritures: [], listes: [], parJour: {}, jours, depenseAvant, sansRegle, budgets: [], requetesDuJourAuDebut, appelsCompleter: 0, appelsAvecXg: [] };
   const jour = () => iso(m.t).slice(0, 10);
   m.parJour[jour()] = { statistiques: faitsDuJour };
   m.client = {
@@ -99,22 +117,65 @@ function monde({ rangees = [], reponses = () => undefined, liens = () => AUCUN, 
     completer(entrees, { maintenant } = {}) {
       m.appelsCompleter += 1;
       if (completerLeve && m.appelsCompleter === completerLeve) throw new Error('SQLITE_BUSY: database is locked (essai)');
-      const b = { ecrits: 0, marques: 0, colonnes: 0, exclues: 0, refus: [] };
+      // Lot Q6-b (C5) : + xg, les matchs dont l'expected_goals est écrit (l'ancre des attendus), comme l'écrivain.
+      const b = { ecrits: 0, marques: 0, colonnes: 0, exclues: 0, gardees: 0, rienDeNeuf: 0, attendus: 0, xg: 0, refus: [] };
       for (const e of entrees) {
         m.ecritures.push({ ...e, maintenant });
         const r = m.rangees.find((x) => x.source_ref === e.source_ref);
-        r.marque = e.marque;
-        const n = e.colonnes ? [...Object.values(e.colonnes.home), ...Object.values(e.colonnes.away)].filter((v) => v !== null).length : 0;
+        // Lot Q6 : la règle de l'écrivain, en petit (pour une rangée jamais écrite, la même chose qu'avant : toutes les
+        // colonnes de la traduction comptées).
+        const deja = revisionEcrite365(r.marque);
+        const choix = e.marque.etat === 'ecrit' ? colonnesAEcrire365({ revision: e.revision, avant: deja, league: r.league ?? null }) : { ecrire: [], exclues: [] };
+        const ecrites = { home: {}, away: {} };
+        let n = 0;
+        let proposees = 0;
+        let attendus = 0;
+        let xg = 0;
+        for (const camp of ['home', 'away']) {
+          for (const c of choix.ecrire) {
+            const x = e.colonnes?.[camp]?.[c] ?? null;
+            if (x === null) continue;
+            proposees += 1;
+            if ((r.chiffres?.[camp]?.[c] ?? null) !== null) {
+              b.gardees += 1;
+              continue;
+            }
+            ecrites[camp][c] = x;
+            n += 1;
+            if (FAMILLES.get(c) === 'attendus') attendus += 1;
+            if (c === 'expected_goals') xg += 1;
+          }
+        }
+        let marque = e.marque;
+        if (marque.etat === 'ecrit' && proposees === 0) {
+          if (deja === null) {
+            b.refus.push({ source_ref: e.source_ref, motif: 'aucun-chiffre', detail: 'marque « ecrit » sans aucune valeur à écrire : rien n’est écrit' });
+            continue;
+          }
+          marque = marqueStatistiques365({ etat: 'vide', motif: 'rien-de-neuf', avant: r.marque, le: marque.le, gameId: e.gameId, revision: e.revision });
+          b.rienDeNeuf += 1;
+        } else if (marque.etat !== 'ecrit' && deja !== null) marque = { ...marque, ecritRevision: deja };
+        r.marque = marque;
         if (n) {
           b.ecrits += 1;
           b.colonnes += n;
-          r.chiffres = e.colonnes;
+          if (attendus) b.attendus += 1;
+          if (xg) b.xg += 1;
+          r.chiffres = { home: { ...(r.chiffres?.home ?? {}), ...ecrites.home }, away: { ...(r.chiffres?.away ?? {}), ...ecrites.away } };
         } else b.marques += 1;
+        b.exclues += choix.exclues.length;
       }
       return b;
     },
-    sans: ({ depuis }) => m.rangees.filter((r) => r.date >= depuis && r.marque?.etat !== 'ecrit').map((r) => ({ ...r }))
+    // Lot Q6 (m4) : comme la requête `sans`, une rangée qui garde ecritRevision a ses chiffres.
+    sans: ({ depuis }) => m.rangees.filter((r) => r.date >= depuis && r.marque?.etat !== 'ecrit' && (r.marque?.ecritRevision ?? null) === null).map((r) => ({ ...r }))
   };
+  if (avecXg !== null) {
+    m.magasin.avecXg = (o) => {
+      m.appelsAvecXg.push({ ...o });
+      return typeof avecXg === 'function' ? avecXg(o) : [...avecXg];
+    };
+  }
   m.liens = liens;
   m.deps = { maintenant: () => m.t, statistiques365: async () => m.magasin };
   if (client) m.client = client;
@@ -273,7 +334,8 @@ test('3. Vides : « vide » du client → marque vide ; traduction vide ou refus
     jours: { '2026-12-05': [{ id: 4900001, hasStats: false }], '2026-12-04': [{ id: 4900002, hasStats: true }] },
     reponses: (id) => ({
       4900003: erreur('vide'),
-      4900004: reponse(4900004, (r) => { r.statistics = r.statistics.filter((s) => !IDS_REVISION_1.has(s.id)); }),
+      // Lot Q6 : sans aucune colonne de la révision en cours (la 2 : la révision 1 et les attendus) → vide, aucune-valeur.
+      4900004: reponse(4900004, (r) => { r.statistics = r.statistics.filter((s) => !IDS_REVISION_2.has(s.id)); }),
       4900005: reponse(4900005, (r) => { r.games[0].isHomeAwayInverted = true; }),
       4900006: reponse(4900006, (r) => { r.games[0].justEnded = true; })
     })[id]
@@ -338,7 +400,8 @@ test('4. Alerte stats365 : posée à la 2e passe muette, levée dès que des chi
 });
 
 test('5. Marque côté étape : jamais redemandé avant 24 h, une seule fois après, plus jamais après 2 essais — même si le magasin les rendait', async () => {
-  const m = monde({ rangees: [rangee(1), rangee(2, { marque: { etat: 'ecrit', motif: null, essais: 1, le: iso(T0 - 50 * H), gameId: 4900002, revision: 1 } })], sansRegle: true, reponses: () => erreur('vide') });
+  // Lot Q6 : la marque « ecrit » de la révision EN COURS (REVISION_365) ; une « ecrit » de la révision 1 est une relecture (Q10).
+  const m = monde({ rangees: [rangee(1), rangee(2, { marque: { etat: 'ecrit', motif: null, essais: 1, le: iso(T0 - 50 * H), gameId: 4900002, revision: REVISION_365 } })], sansRegle: true, reponses: () => erreur('vide') });
   const p1 = await passer(m);
   assert.deepEqual(m.appels, [4900001]);
   assert.equal(p1.details.compte.nonRelues, 1, 'la rangée écrite sous la révision en cours n’est jamais redemandée');
@@ -396,7 +459,7 @@ test('7. Prioritaires : un match lié à un pari ou à un pronostic gelé passe 
 });
 
 test('8. Bilan : nomme les rangées sans statistiques ni marque depuis plus de 48 h, les pronostics gelés encore sans statistiques à J+2 (warn), les sorties de la liste des 7 derniers jours', async () => {
-  const finale = (jours) => ({ etat: 'vide', motif: 'sans-statistiques', essais: 2, le: iso(T0 - jours * 24 * H), gameId: 0, revision: 1 });
+  const finale = (jours) => ({ etat: 'vide', motif: 'sans-statistiques', essais: 2, le: iso(T0 - jours * 24 * H), gameId: 0, revision: REVISION_365 }); // lot Q6 : révision en cours
   const m = monde({
     rangees: [
       rangee(1, { date: '2026-12-07', heure: '01:00' }),
@@ -463,7 +526,7 @@ test('9. Libellé renommé chez 365Scores (I2 (a), (c)) : une panne « forme »,
   assert.deepEqual([p2.alert.value?.passes, p2.alert.value?.raison, p2.alert.value?.enAttente], [2, 'forme', 4]);
   assert.equal(texteAlerteStats365(p2.alert.value), 'Statistiques d’équipe de 365Scores muettes depuis 2 actualisations (365Scores répond sous une forme que l’appli ne sait pas lire : libellé, club ou côté inattendu) : 4 matchs attendent leurs statistiques. Les paris sur les corners et les tirs attendent.');
   // (c) Des rangées marquées pendant un incident attendent leurs 24 h : la liste est vide, l'alerte reste.
-  const marquerTout = (essais) => { for (const x of m.rangees) x.marque = { etat: 'refus', motif: 'un-seul-camp', essais, le: iso(T0 + 4 * H), gameId: x.gameId, revision: 1 }; };
+  const marquerTout = (essais) => { for (const x of m.rangees) x.marque = { etat: 'refus', motif: 'un-seul-camp', essais, le: iso(T0 + 4 * H), gameId: x.gameId, revision: REVISION_365 }; }; // lot Q6 : révision en cours
   marquerTout(1);
   const p3 = await passer(m, 5);
   assert.deepEqual([m.appels.length, p3.details.compte.candidats, p3.details.enAttente], [0, 0, 4]);
@@ -559,7 +622,7 @@ test('12. Arriéré (I8) : 200 rangées liées à des pronostics gelés à J+3, 
   assert.equal(r.status, 'ok', 'l’arriéré seul ne met pas la passe « à vérifier »');
   assert.match(r.summary, /181 pronostics gelés encore sans statistiques à J\+2/);
   // Déjà essayé et encore récupérable (1 essai) : pèse ; définitif (2 essais, déjà dans « sorties ») : ne pèse pas.
-  const marque = (essais, heures) => ({ etat: 'vide', motif: 'sans-statistiques', essais, le: iso(T0 - heures * H), gameId: 0, revision: 1 });
+  const marque = (essais, heures) => ({ etat: 'vide', motif: 'sans-statistiques', essais, le: iso(T0 - heures * H), gameId: 0, revision: REVISION_365 }); // lot Q6 : révision en cours
   const w = monde({ rangees: [rangee(1, { date: '2026-12-04', marque: marque(1, 2) }), rangee(2, { date: '2026-12-04', marque: marque(2, 30) })], liens: lie });
   const s = await passer(w);
   assert.equal(w.appels.length, 0);
@@ -607,7 +670,7 @@ test('14. Erreur du magasin (m2) : « completer » lève au 2e appel → arrêt 
   assert.deepEqual(m.appels, [4900002, 4900003]);
 });
 
-test('15. Lot E2a-Q7 (décision de Pierre, Q7) : une réponse qui porte les tirs → les 6 colonnes de tirs passées au magasin avec les 9, chiffre pour chiffre ; jamais le xG ni les jaunes ; une réponse sans 146 ni 147 → NULL, jamais 0, et rien de dit', async () => {
+test('15. Lot E2a-Q7 (décision de Pierre, Q7) : une réponse qui porte les tirs → les 6 colonnes de tirs passées au magasin avec les 9, chiffre pour chiffre ; les attendus depuis le lot Q6, jamais les jaunes ; une réponse sans 146 ni 147 → NULL, jamais 0, et rien de dit', async () => {
   const TIRS = ['total_shots', 'shots_on_goal', 'shots_off_goal', 'blocked_shots', 'shots_insidebox', 'shots_outsidebox'];
   const sansSurface = (id) => reponse(id, (r) => { r.statistics = r.statistics.filter((s) => s.id !== 146 && s.id !== 147); });
   const m = monde({ rangees: [rangee(1, { date: '2026-12-05' }), rangee(2, { date: '2026-12-04' })], reponses: (id) => (id === 4900002 ? sansSurface(id) : undefined) });
@@ -618,7 +681,11 @@ test('15. Lot E2a-Q7 (décision de Pierre, Q7) : une réponse qui porte les tirs
   assert.deepEqual(TIRS.map((x) => pleine.colonnes.home[x]), [15, 4, 6, 5, 10, 5], 'domicile (308) : relu à la main dans la réponse');
   assert.deepEqual(TIRS.map((x) => pleine.colonnes.away[x]), [13, 5, 4, 4, 9, 4], 'extérieur (229)');
   assert.equal(pleine.colonnes.home.corner_kicks, 3, 'avec les 9');
-  for (const camp of ['home', 'away']) for (const x of ['expected_goals', 'xgot', 'expected_assists', 'yellow_cards']) assert.ok(!Object.hasOwn(pleine.colonnes[camp], x), `${camp} ${x} : jamais passé au magasin`);
+  for (const camp of ['home', 'away']) assert.ok(!Object.hasOwn(pleine.colonnes[camp], 'yellow_cards'), `${camp} yellow_cards : jamais passé au magasin`);
+  // Lot Q6 (D1) : les attendus passés au magasin, chiffre pour chiffre (76, 79, 78 relus à la main dans la réponse).
+  assert.deepEqual(['expected_goals', 'xgot', 'expected_assists'].map((x) => [pleine.colonnes.home[x], pleine.colonnes.away[x]]), [[1.52, 1.03], [0.79, 0.62], [0.53, 0.65]]);
+  assert.equal(r.details.compte.attendus, 2, 'deux matchs avec leurs xG');
+  assert.match(r.summary, /2 matchs avec leurs xG de 365Scores/);
   const sans = m.ecritures.find((e) => e.gameId === 4900002);
   assert.deepEqual([sans.colonnes.home.shots_insidebox, sans.colonnes.home.shots_outsidebox, sans.colonnes.away.shots_insidebox, sans.colonnes.away.shots_outsidebox], [null, null, null, null], 'non publiés → NULL, jamais 0');
   assert.deepEqual([sans.colonnes.home.total_shots, sans.colonnes.away.shots_on_goal], [15, 5]);
@@ -627,4 +694,292 @@ test('15. Lot E2a-Q7 (décision de Pierre, Q7) : une réponse qui porte les tirs
   const chiffres = (e) => [...Object.values(e.colonnes.home), ...Object.values(e.colonnes.away)].filter((v) => v !== null).length;
   assert.equal(chiffres(pleine) - chiffres(sans), 4, 'les 4 chiffres de la surface, seuls en moins');
   assert.equal(r.details.compte.colonnes, chiffres(pleine) + chiffres(sans));
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Lot Q6 (13/12/2026) : la file des relectures de la révision 2 (D5) et la relecture sans xG neuf (m4)
+// ---------------------------------------------------------------------------------------------------------------------
+/** Une réponse 4732631 sans ses attendus (une compétition, ou un match, où 365Scores n'en publie pas). */
+const sansAttendus = (id) => reponse(id, (r) => { r.statistics = r.statistics.filter((s) => !IDS_ATTENDUS.has(s.id)); });
+
+test('Q10. Lot Q6 (D5) : la file — rang 1 les rangées sans chiffres liées à un pari, rang 2 les autres, rang 3 les relectures du plus récent au plus ancien, seulement là où un xG de 365Scores est déjà écrit, jamais en Russie ni au Portugal ; une relecture n’est jamais liée ni prioritaire ; UNE lecture des compétitions par passe, et aucune sans relecture', async () => {
+  const vus = [];
+  const lies = new Set(['365:4900002', '365:4900004']);
+  const m = monde({
+    rangees: [
+      rangee(1, { date: '2026-12-05' }), // rang 2
+      rangee(2, { date: '2026-12-03' }), // rang 1 (lié à un pari)
+      rangee(3, { date: '2026-12-05', heure: '12:00', marque: ecriteRev1(3) }), // rang 3, la plus récente
+      rangee(4, { date: '2026-12-04', marque: ecriteRev1(4) }), // rang 3, liée à un pari : jamais prioritaire
+      rangee(5, { date: '2026-12-05', league: 'Ligue 1', marque: ecriteRev1(5) }), // aucun xG écrit en Ligue 1 : hors file
+      rangee(6, { date: '2026-12-05', league: RUSSIE, marque: ecriteRev1(6) }), // exclue (D2) : hors file
+      rangee(7, { date: '2026-12-02', marque: { etat: 'vide', motif: 'sans-statistiques', essais: 2, le: iso(T0 - 100 * H), gameId: 4900007, revision: 1 } }) // rang 2 (aucun chiffre)
+    ],
+    liens: (o) => (vus.push(o.source_ref), lies.has(o.source_ref) ? { paris: [{ id: 'b', jambe: 0 }], pronostics: [] } : AUCUN),
+    avecXg: ['Serie A', RUSSIE]
+  });
+  const r = await passer(m);
+  assert.deepEqual(m.appels, [4900002, 4900001, 4900007, 4900003, 4900004], 'rang 1, rang 2, puis les relectures');
+  assert.deepEqual(m.listes.map((l) => l.prioritaires), [[], ['2026-12-03-dom-2-ext-2']], 'la relecture liée n’est pas prioritaire');
+  assert.deepEqual(vus, ['365:4900001', '365:4900002', '365:4900007'], 'les relectures ne sont jamais liées');
+  assert.deepEqual(m.appelsAvecXg, [{ depuis: '2026-11-30', revision: 2 }], 'une seule lecture des compétitions');
+  const c = r.details.compte;
+  assert.deepEqual([c.prioritaires, c.candidats, c.relectures, c.relecturesHorsFile, c.relecturesLues], [1, 5, 2, 2, 2]);
+  assert.deepEqual([c.ecrits, c.ecritsNeufs, c.attendus, c.rienDeNeuf], [5, 3, 5, 0]);
+  assert.deepEqual(r.details.competitionsAvecXg, ['Serie A', RUSSIE]);
+  // La relecture n'écrit que les attendus ; les rangées hors file gardent leur marque de la révision 1.
+  const trois = m.rangees.find((x) => x.gameId === 4900003);
+  assert.deepEqual([trois.marque.etat, trois.marque.revision, Object.keys(trois.chiffres.home)], ['ecrit', 2, ['expected_goals', 'xgot', 'expected_assists']]);
+  assert.deepEqual([5, 6].map((n) => m.rangees.find((x) => x.gameId === 4900000 + n).marque.revision), [1, 1]);
+  assert.match(r.summary, /relecture des xG : 2 matchs relus sur 2 en file, 2 complétés/);
+  assert.match(r.summary, /1 match lié à un pari ou à un pronostic gelé, lu d’abord/);
+  assert.deepEqual([r.status, r.details.muettes.passes], ['ok', 0]);
+  // Jumeau : aucune relecture dans la liste → aucune lecture des compétitions.
+  const sans = monde({ rangees: [rangee(1), rangee(2, { date: '2026-12-04' })], avecXg: ['Serie A'] });
+  const s = await passer(sans);
+  assert.deepEqual([sans.appels, sans.appelsAvecXg, s.details.competitionsAvecXg, s.details.compte.relectures], [[4900001, 4900002], [], null, 0]);
+  assert.doesNotMatch(s.summary, /relecture des xG/);
+});
+
+test('Q11. Lot Q6 (D5) : la liste des compétitions avec xG absente, qui lève ou illisible → aucune relecture à cette passe, « warn », et c’est dit ; vide (premier jour) → aucune relecture, sans alerte ; les rangées sans chiffres sont lues de toute façon', async () => {
+  const lignes = () => [rangee(1, { date: '2026-12-04' }), rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) })];
+  const cas = [
+    ['absente', null, /magasin sans liste des compétitions avec xG/],
+    ['qui lève', () => { throw new Error('SQLITE_BUSY: database is locked (essai)'); }, /SQLITE_BUSY/],
+    ['illisible', () => 'pas une liste', /liste des compétitions avec xG illisible/]
+  ];
+  for (const [nom, avecXg, motif] of cas) {
+    const m = monde({ rangees: lignes(), avecXg });
+    const r = await passer(m);
+    assert.deepEqual(m.appels, [4900001], `${nom} : seule la rangée sans chiffres`);
+    assert.match(r.details.erreurAvecXg ?? '', motif, nom);
+    assert.equal(r.status, 'warn', nom);
+    assert.match(r.summary, /relecture des xG sautée : /, nom);
+    assert.deepEqual([r.details.compte.relectures, r.details.compte.relecturesHorsFile], [0, 1], nom);
+  }
+  // Premier jour : aucun xG de 365Scores encore écrit → aucune relecture, rien d'anormal.
+  const premier = monde({ rangees: lignes(), avecXg: [] });
+  const p = await passer(premier);
+  assert.deepEqual([premier.appels, p.details.erreurAvecXg, p.status, p.details.compte.relecturesHorsFile], [[4900001], null, 'ok', 1]);
+  // Jumeau positif : la Serie A a déjà un xG → la relecture est lue, après la rangée sans chiffres.
+  const ok = monde({ rangees: lignes(), avecXg: ['Serie A'] });
+  const o = await passer(ok);
+  assert.deepEqual([ok.appels, o.details.erreurAvecXg, o.status], [[4900001, 4900003], null, 'ok']);
+});
+
+test('Q12. Lot Q6 (D5) : une rangée en panne à la passe d’avant va en fin de SON rang — une rangée sans chiffres jamais derrière les relectures', async () => {
+  const m = monde({
+    rangees: [
+      rangee(1, { date: '2026-12-05' }), // sans chiffres, en panne à la passe d'avant
+      rangee(2, { date: '2026-12-04' }),
+      rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) }),
+      rangee(4, { date: '2026-12-04', marque: ecriteRev1(4) }) // relecture en panne à la passe d'avant
+    ],
+    avecXg: ['Serie A']
+  });
+  m.details.statistiques365 = { enPanne: ['365:4900001', '365:4900004'] };
+  await passer(m);
+  assert.deepEqual(m.appels, [4900002, 4900001, 4900003, 4900004]);
+});
+
+test('Q13. Lot Q6 (m4) : une relecture sans xG neuf → « vide » rien-de-neuf posé par l’écrivain (chiffres gardés, ecritRevision 1), ni « vide » compté ni passe muette ; relue une fois le lendemain, puis plus jamais ; jamais nommée ; ses colonnes manquantes d’une révision déjà écrite ne sont pas dites', async () => {
+  const m = monde({ rangees: [rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) })], avecXg: ['Serie A'], reponses: (id) => sansAttendus(id) });
+  m.details.statistiques365 = { muettes: { passes: 1, depuis: iso(T0 - 3 * H), raison: 'pannes' } };
+  const r = await passer(m);
+  assert.deepEqual(m.appels, [4900003]);
+  assert.equal(marques(m)[4900003], 'vide:rien-de-neuf#1');
+  assert.deepEqual([m.rangees[0].marque.revision, m.rangees[0].marque.ecritRevision], [2, 1]);
+  const c = r.details.compte;
+  assert.deepEqual([c.rienDeNeuf, c.vides, c.refus, c.ecrits, c.relecturesLues], [1, 0, 0, 0, 1]);
+  // Lot Q6-b (C9, constat M) : jamais « muette » ; une relecture seule quand plus rien n'attend (enAttente 0) rend
+  // désormais « rien-a-faire » (compteur à zéro) — au lot Q6, « neutre » (ni +1 ni remise à zéro).
+  assert.deepEqual([r.details.enAttente, r.details.muettes], [0, { passes: 0, depuis: null, raison: null }], 'jamais « muette » ; « rien-a-faire » (C9)');
+  assert.equal(r.changed, false);
+  assert.match(r.summary, /1 relecture sans xG neuf \(chiffres déjà écrits gardés ; relu une fois le lendemain\)/);
+  for (const h of [3, 23.9]) {
+    await passer(m, h);
+    assert.deepEqual(m.appels, [], `${h} h après : rien`);
+  }
+  await passer(m, 25);
+  assert.deepEqual(m.appels, [4900003], 'le lendemain : une fois');
+  assert.equal(marques(m)[4900003], 'vide:rien-de-neuf#2');
+  const fin = await passer(m, 50);
+  assert.deepEqual(m.appels, [], 'puis plus jamais sous la révision 2');
+  assert.deepEqual(fin.details.nommees.totaux, { sansMarque: 0, pronosticsJ2: 0, pronosticsJ2Pesants: 0, sorties: 0 }, 'des chiffres déjà écrits : jamais nommée');
+  // Colonnes manquantes : une relecture sans corners n'est pas « écrite sans corners » (elle n'écrit que les attendus) ;
+  // jumeau : la même réponse pour une rangée sans chiffres l'est.
+  const sansCorners = (id) => reponse(id, (x) => { x.statistics = x.statistics.filter((s) => s.id !== 8); });
+  const relue = monde({ rangees: [rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) })], avecXg: ['Serie A'], reponses: sansCorners });
+  const q = await passer(relue);
+  assert.deepEqual([q.details.compte.ecrits, q.details.compte.ecritsIncomplets, q.details.manquantes], [1, 0, {}]);
+  assert.doesNotMatch(q.summary, /écrits? sans/);
+  const neuve = monde({ rangees: [rangee(1, { date: '2026-12-05' })], reponses: sansCorners });
+  const n = await passer(neuve);
+  assert.deepEqual([n.details.compte.ecritsIncomplets, n.details.manquantes], [1, { corners: 1 }]);
+});
+
+test('Q14. Lot Q6 (D5) : des xG relus et écrits ne cachent jamais une rangée sans chiffres restée vide (passe « muette », pas « ecrit ») ; des relectures seules en panne sérieuse → « muette » ; une rangée neuve écrite → « ecrit »', async () => {
+  // (a) Une rangée neuve « vide » chez 365Scores, une relecture écrite : muette.
+  const a = monde({ rangees: [rangee(1, { date: '2026-12-05' }), rangee(3, { date: '2026-12-04', marque: ecriteRev1(3) })], avecXg: ['Serie A'], reponses: (id) => (id === 4900001 ? erreur('vide') : undefined) });
+  const ra = await passer(a);
+  assert.deepEqual(a.appels, [4900001, 4900003]);
+  assert.deepEqual([ra.details.compte.ecrits, ra.details.compte.ecritsNeufs, ra.details.muettes.passes, ra.details.muettes.raison, ra.changed], [1, 0, 1, 'sans-chiffres', true]);
+  // (b) Jumeau : la rangée neuve écrite → « ecrit », le compteur repart de zéro.
+  const b = monde({ rangees: [rangee(1, { date: '2026-12-05' }), rangee(3, { date: '2026-12-04', marque: ecriteRev1(3) })], avecXg: ['Serie A'] });
+  b.details.statistiques365 = { muettes: { passes: 1, depuis: iso(T0 - 3 * H), raison: 'pannes' } };
+  const rb = await passer(b);
+  assert.deepEqual([rb.details.compte.ecritsNeufs, rb.details.muettes.passes], [1, 0]);
+  // (c) Des relectures seules, deux pannes de suite (rien d'écrit) : « muette » (365Scores en panne toucherait aussi les neuves).
+  const c = monde({ rangees: [rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) }), rangee(4, { date: '2026-12-04', marque: ecriteRev1(4) })], avecXg: ['Serie A'], reponses: () => erreur('serveur', 502) });
+  const rc = await passer(c);
+  assert.deepEqual([rc.details.arret?.raison, rc.details.muettes.passes, rc.details.muettes.raison], ['pannes', 1, 'pannes']);
+  // (d) Jumeau : des relectures seules, une écrite puis une panne (sans arrêt) → « neutre » au lot Q6 ; lot Q6-b (C9,
+  // constat M) : plus rien n'attend (enAttente 0) → « rien-a-faire », le compteur repart de zéro (jamais « muette »).
+  const d = monde({ rangees: [rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) }), rangee(4, { date: '2026-12-04', marque: ecriteRev1(4) })], avecXg: ['Serie A'], reponses: (id) => (id === 4900004 ? erreur('serveur', 502) : undefined) });
+  d.details.statistiques365 = { muettes: { passes: 1, depuis: iso(T0 - 3 * H), raison: 'pannes' } };
+  const rd = await passer(d);
+  assert.deepEqual([rd.details.compte.ecrits, rd.details.compte.pannes, rd.details.enAttente, rd.details.muettes.passes], [1, 1, 0, 0]);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Lot Q6-b (13/12/2026) : les corrections de la relecture du lot Q6 (C1, C2, C5, C9 ; consigne-lot-Q6b.md)
+// ---------------------------------------------------------------------------------------------------------------------
+/** Une marque « vide » (ou « refus ») de la révision 1 à 2 essais : elle revient une fois sous la révision 2 (I2 (d)). */
+const ancienne = (n, etat = 'vide') => ({ etat, motif: etat === 'vide' ? 'sans-statistiques' : 'un-seul-camp', essais: 2, le: iso(T0 - 100 * H), gameId: 4900000 + n, revision: 1 });
+const enPanneSur = (ids) => (id) => (ids.includes(id) ? erreur('serveur', 502) : undefined);
+
+test('QB1. Lot Q6-b (C1, constat B) : une rangée déjà en panne à la passe d’avant ne compte jamais dans les pannes de suite — 2 rangées sans chiffres en panne durable puis des relectures : les relectures sont lues ; variante : 1 panne durable + 1 panne passagère sur la première relecture : pas d’arrêt ; jumeaux : 2 pannes neuves de suite → arrêt comme avant, une panne durable entre deux neuves ne remet pas le compte à zéro ; la garde du client partagé : 4 pannes du client de suite, durables comprises → arrêt', async () => {
+  const lignes = () => [
+    rangee(1, { date: '2026-12-05' }), // sans chiffres, saine
+    rangee(2, { date: '2026-12-04' }), // sans chiffres, en panne à la passe d'avant
+    rangee(3, { date: '2026-12-03' }), // sans chiffres, en panne à la passe d'avant
+    rangee(4, { date: '2026-12-05', marque: ecriteRev1(4) }), // relecture
+    rangee(5, { date: '2026-12-04', marque: ecriteRev1(5) }) // relecture
+  ];
+  // Témoin : 2 et 3 toujours en panne, et déjà en panne à la passe d'avant → les relectures sont lues.
+  const m = monde({ rangees: lignes(), avecXg: ['Serie A'], reponses: enPanneSur([4900002, 4900003]) });
+  m.details.statistiques365 = { enPanne: ['365:4900002', '365:4900003'] };
+  const r = await passer(m);
+  assert.deepEqual(m.appels, [4900001, 4900002, 4900003, 4900004, 4900005], 'les relectures sont lues');
+  assert.equal(r.details.arret, null);
+  const c = r.details.compte;
+  assert.deepEqual([c.pannes, c.relecturesLues, c.ecritsNeufs, c.ecrits], [2, 2, 1, 3]);
+  assert.deepEqual(r.details.enPanne, ['365:4900002', '365:4900003'], 'toujours en panne : en fin de rang à la passe suivante');
+  assert.match(r.summary, /2 pannes \(aucune marque : relus à la passe suivante\)/);
+  // Variante du contradicteur : 1 panne durable (2) + 1 panne passagère sur la première relecture (4) → pas d'arrêt.
+  const v = monde({ rangees: lignes().filter((x) => x.gameId !== 4900003), avecXg: ['Serie A'], reponses: enPanneSur([4900002, 4900004]) });
+  v.details.statistiques365 = { enPanne: ['365:4900002'] };
+  const rv = await passer(v);
+  assert.deepEqual(v.appels, [4900001, 4900002, 4900004, 4900005]);
+  assert.deepEqual([rv.details.arret, rv.details.compte.pannes, rv.details.compte.relecturesLues], [null, 2, 2]);
+  // Jumeau : les mêmes pannes, NEUVES (rien en panne à la passe d'avant) → arrêt après la deuxième, comme avant.
+  const j = monde({ rangees: lignes(), avecXg: ['Serie A'], reponses: enPanneSur([4900002, 4900003]) });
+  const rj = await passer(j);
+  assert.deepEqual(j.appels, [4900001, 4900002, 4900003]);
+  assert.deepEqual([rj.details.arret?.raison, rj.details.compte.relecturesLues], ['pannes', 0]);
+  // Jumeau : une panne durable (2, en fin de rang) entre deux pannes neuves (3, puis la relecture 4) ne remet pas le compte
+  // à zéro → arrêt à la deuxième neuve.
+  const k = monde({ rangees: lignes(), avecXg: ['Serie A'], reponses: enPanneSur([4900002, 4900003, 4900004]) });
+  k.details.statistiques365 = { enPanne: ['365:4900002'] };
+  const rk = await passer(k);
+  assert.deepEqual(k.appels, [4900001, 4900003, 4900002, 4900004]);
+  assert.equal(rk.details.arret?.raison, 'pannes');
+  // La garde du client partagé (il se ferme à sa 5e panne de suite, client365.js) : 4 pannes du client de suite, durables
+  // comprises → arrêt, la relecture attend ; 3 → pas d'arrêt.
+  assert.equal(REGLAGES_365.pannesAvantArret, 5);
+  const quatre = () => [rangee(1, { date: '2026-12-05' }), ...[2, 3, 6, 7].map((n) => rangee(n, { date: '2026-12-04' })), rangee(4, { date: '2026-12-05', marque: ecriteRev1(4) })];
+  const g = monde({ rangees: quatre(), avecXg: ['Serie A'], reponses: enPanneSur([4900002, 4900003, 4900006, 4900007]) });
+  g.details.statistiques365 = { enPanne: ['365:4900002', '365:4900003', '365:4900006', '365:4900007'] };
+  const rg = await passer(g);
+  assert.deepEqual(g.appels, [4900001, 4900002, 4900003, 4900006, 4900007]);
+  assert.deepEqual([rg.details.arret?.raison, rg.details.compte.relecturesLues], ['pannes', 0]);
+  const trois = monde({ rangees: quatre().filter((x) => x.gameId !== 4900007), avecXg: ['Serie A'], reponses: enPanneSur([4900002, 4900003, 4900006]) });
+  trois.details.statistiques365 = { enPanne: ['365:4900002', '365:4900003', '365:4900006'] };
+  const rt = await passer(trois);
+  assert.deepEqual([trois.appels, rt.details.arret], [[4900001, 4900002, 4900003, 4900006, 4900004], null]);
+  // La même règle pour les pannes de la traduction (« forme ») : 2 rangées sans chiffres dont la réponse est illisible
+  // (libellé renommé), déjà en panne à la passe d'avant → les relectures sont lues ; jumeau : neuves → arrêt « forme ».
+  const renomme = (id) => reponse(id, (x) => { for (const s of x.statistics) if (s.id === 8) s.name = 'Corner Kicks'; });
+  const formes = () => monde({ rangees: lignes(), avecXg: ['Serie A'], reponses: (id) => ([4900002, 4900003].includes(id) ? renomme(id) : undefined) });
+  const f = formes();
+  f.details.statistiques365 = { enPanne: ['365:4900002', '365:4900003'] };
+  const rf = await passer(f);
+  assert.deepEqual(f.appels, [4900001, 4900002, 4900003, 4900004, 4900005], 'formes durables : les relectures sont lues');
+  assert.deepEqual([rf.details.arret, rf.details.compte.formes, rf.details.compte.relecturesLues], [null, 2, 2]);
+  const fj = formes();
+  const rfj = await passer(fj);
+  assert.deepEqual(fj.appels, [4900001, 4900002, 4900003]);
+  assert.deepEqual([rfj.details.arret?.raison, rfj.details.compte.relecturesLues], ['forme', 0]);
+});
+
+test('QB2. Lot Q6-b (C2, constat C) : les « vide » / « refus » d’une révision plus ancienne qui reviennent (I2 (d)) — 6 de suite qui rendent « vide », rien d’écrit : aucun arrêt « sans-chiffres », passe « neutre » ; jumeau : 6 rangées SANS marque → arrêt « sans-chiffres » à la 5e, « muette », comme avant ; l’ordre : dans leur rang, après les autres rangées sans chiffres', async () => {
+  const avantMuet = () => ({ muettes: { passes: 1, depuis: iso(T0 - 3 * H), raison: 'pannes' } });
+  // Témoin : 6 revenantes de suite qui rendent « vide », 0 écrit.
+  const m = monde({ rangees: [1, 2, 3, 4, 5, 6].map((n) => rangee(n, { date: '2026-12-04', marque: ancienne(n) })), reponses: () => erreur('vide') });
+  m.details.statistiques365 = avantMuet();
+  const r = await passer(m);
+  assert.equal(m.appels.length, 6, 'les 6 lues : aucun arrêt « sans-chiffres »');
+  assert.equal(r.details.arret, null);
+  assert.deepEqual([r.details.compte.vides, r.details.compte.ecrits], [6, 0]);
+  assert.deepEqual(r.details.muettes, avantMuet().muettes, 'passe « neutre » : ni +1 ni remise à zéro');
+  assert.equal(marques(m)[4900001], 'vide:sans-statistiques#1', 'marquée sous la révision 2 (1 essai) : relue une fois le lendemain');
+  // Jumeau : 6 rangées SANS marque qui rendent « vide » → arrêt « sans-chiffres » à la 5e, passe « muette ».
+  const j = monde({ rangees: [1, 2, 3, 4, 5, 6].map((n) => rangee(n, { date: '2026-12-04' })), reponses: () => erreur('vide') });
+  j.details.statistiques365 = avantMuet();
+  const rj = await passer(j);
+  assert.equal(j.appels.length, MARQUES_SANS_CHIFFRES_365);
+  assert.deepEqual([rj.details.arret?.raison, rj.details.muettes.passes, rj.details.muettes.raison], ['sans-chiffres', 2, 'sans-chiffres']);
+  // L'ordre (a) : rang 1 (liées à un pari) puis rang 2 ; dans chaque rang, les revenantes après les autres rangées sans
+  // chiffres (sans marque, ou marquées sous la révision en cours).
+  const lies = new Set(['365:4900003', '365:4900004']);
+  const o = monde({
+    rangees: [
+      rangee(1, { date: '2026-12-05', marque: ancienne(1) }), // rang 2, revenante (la plus récente)
+      rangee(2, { date: '2026-12-03' }), // rang 2, sans marque
+      rangee(5, { date: '2026-12-01', marque: { etat: 'vide', motif: 'sans-statistiques', essais: 1, le: iso(T0 - 30 * H), gameId: 4900005, revision: REVISION_365 } }), // rang 2, révision en cours
+      rangee(3, { date: '2026-12-05', marque: ancienne(3, 'refus') }), // rang 1, revenante
+      rangee(4, { date: '2026-12-02' }) // rang 1, sans marque
+    ],
+    liens: (x) => (lies.has(x.source_ref) ? { paris: [{ id: 'b', jambe: 0 }], pronostics: [] } : AUCUN)
+  });
+  await passer(o);
+  assert.deepEqual(o.appels, [4900004, 4900003, 4900002, 4900005, 4900001]);
+});
+
+test('QB5. Lot Q6-b (C5, constat O) : « N matchs avec leurs xG » ne compte que les matchs dont l’expected_goals est écrit — un match russe (xG et xGOT exclus, xA seul écrit) n’y est pas ; jumeau : la Serie A y est', async () => {
+  const russe = monde({ rangees: [rangee(1, { date: '2026-12-05', league: RUSSIE })] });
+  const r = await passer(russe);
+  assert.deepEqual([r.details.compte.ecrits, r.details.compte.attendus, r.details.compte.xg], [1, 1, 0]);
+  assert.deepEqual(Object.keys(russe.rangees[0].chiffres.home).filter((x) => FAMILLES.get(x) === 'attendus'), ['expected_assists'], 'xA seul écrit');
+  assert.doesNotMatch(r.summary, /avec (ses|leurs) xG/);
+  const italie = monde({ rangees: [rangee(1, { date: '2026-12-05' })] });
+  const i = await passer(italie);
+  assert.deepEqual([i.details.compte.attendus, i.details.compte.xg], [1, 1]);
+  assert.match(i.summary, /1 match avec ses xG de 365Scores/);
+});
+
+test('QB9. Lot Q6-b (C9, constat M) : des relectures seules, plus rien en attente (enAttente 0), bilan lu, sans arrêt sérieux → « rien-a-faire » : compteur à zéro, l’alerte stats365 part ; jumeaux : une rangée sans chiffres qui attend ses 24 h → « neutre » (compteur et alerte gardés) ; deux pannes de suite (arrêt sérieux) → « muette », comme au lot Q6 (Q14 c)', async () => {
+  const relues = () => [rangee(3, { date: '2026-12-05', marque: ecriteRev1(3) }), rangee(4, { date: '2026-12-04', marque: ecriteRev1(4) })];
+  const avantMuet = () => ({ muettes: { passes: 2, depuis: iso(T0 - 6 * H), raison: 'pannes' } });
+  const m = monde({ rangees: relues(), avecXg: ['Serie A'] });
+  m.details.statistiques365 = avantMuet();
+  const r = await passer(m);
+  assert.deepEqual(m.appels, [4900003, 4900004]);
+  assert.deepEqual([r.details.enAttente, r.details.erreurBilan, r.details.arret], [0, null, null]);
+  assert.deepEqual(r.details.muettes, { passes: 0, depuis: null, raison: null }, '« rien-a-faire » : le compteur repart de zéro');
+  assert.deepEqual(r.alert, { key: 'stats365', value: null }, 'l’alerte part : plus rien n’attend');
+  assert.equal(r.status, 'ok');
+  // Jumeau : une rangée sans chiffres « vide » de la révision en cours, posée il y a 3 h (hors liste, elle attend ses 24 h).
+  const vide = { etat: 'vide', motif: 'sans-statistiques', essais: 1, le: iso(T0 - 3 * H), gameId: 4900006, revision: REVISION_365 };
+  const attend = monde({ rangees: [...relues(), rangee(6, { date: '2026-12-04', marque: vide })], avecXg: ['Serie A'] });
+  attend.details.statistiques365 = avantMuet();
+  const a = await passer(attend);
+  assert.deepEqual(attend.appels, [4900003, 4900004], 'elle n’est pas demandée');
+  assert.deepEqual([a.details.enAttente, a.details.muettes], [1, avantMuet().muettes], '« neutre »');
+  assert.equal(a.alert.value?.passes, 2, 'l’alerte reste');
+  // Jumeau : relectures seules, deux pannes de suite (arrêt sérieux), rien en attente → « muette ».
+  const panne = monde({ rangees: relues(), avecXg: ['Serie A'], reponses: () => erreur('serveur', 502) });
+  panne.details.statistiques365 = avantMuet();
+  const p = await passer(panne);
+  assert.deepEqual([p.details.arret?.raison, p.details.enAttente, p.details.muettes.passes], ['pannes', 0, 3]);
 });

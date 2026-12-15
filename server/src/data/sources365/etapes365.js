@@ -50,6 +50,11 @@ import { clubDe365, LIGNES_NOMMEES_CLUBS_365 } from './clubs365.js';
 import { competitionDe365 } from './competitions365.js';
 import { creerLiensParis365, lecteursDesLiens365 } from './liensParis365.js';
 import { REVISION_365, ESSAIS_MAX_STATS_365, COLONNES_365, traduireStatistiques365, marqueStatistiques365, aReprendre365 } from './statistiques365.js'; // lot E2a (07/12)
+// Lot Q6 (13/12, révision 2 : D5, la file des relectures ; m4, les chiffres déjà écrits).
+import { estRelecture365, relecturePermise365, revisionEcrite365, revisionDesAttendus365, colonnesAEcrire365 } from './statistiques365.js';
+// Lot Q6-b (13/12, relecture du lot Q6 : C1, la garde du client partagé ; C2, les « vide » / « refus » qui reviennent).
+import { REGLAGES_365 } from './client365.js';
+import { estRevenante365 } from './statistiques365.js';
 
 // ---------------------------------------------------------------------------
 // Constantes (§ 10, G.3, H.5)
@@ -295,7 +300,8 @@ export function dependancesParDefaut365() {
     // Lot E2a (07/12) : le magasin des statistiques d'équipe (liste de travail, écrivain, bilan) ; absent → étape non due.
     statistiques365: async (database) => {
       const m = await import('../db/matchStatsDb.js');
-      return { liste: (o) => m.listeStatistiques365({ ...o, database }), completer: (entrees, o = {}) => m.completerStatistiques365(entrees, { ...o, database }), sans: (o) => m.rangeesSansStatistiques365({ ...o, database }) };
+      // Lot Q6 (D5) : + avecXg, les compétitions où l'étape a déjà écrit un expected_goals (une requête par passe au plus).
+      return { liste: (o) => m.listeStatistiques365({ ...o, database }), completer: (entrees, o = {}) => m.completerStatistiques365(entrees, { ...o, database }), sans: (o) => m.rangeesSansStatistiques365({ ...o, database }), avecXg: (o) => m.competitionsAvecXg365({ ...o, database }) };
     },
     version: versionDesEtapes365
   };
@@ -1130,8 +1136,17 @@ export const PASSES_STATS_MUETTES = 2;
 /**
  * § 6 : l'étape s'arrête après ce nombre de pannes de suite, ce qui garde le client partagé de SES 5 pannes de suite.
  * Lot E2a-b (I5) : cela ne vaut que pour les pannes ; un 401, 403 ou 429 ferme le client partagé dès la première.
+ * Lot Q6-b (C1, relecture Q6, constat B) : des pannes NEUVES — une rangée déjà en panne à la passe d'avant n'y compte
+ * jamais, quel que soit son rang ; la garde du client partagé passe alors aussi par PANNES_CLIENT_STATS_365.
  */
 export const PANNES_STATS_DE_SUITE_365 = 2;
+/**
+ * Lot Q6-b (C1) : la garde du client partagé. Il se ferme à sa `pannesAvantArret`-ième panne de suite (5, client365.js)
+ * pour toutes les étapes et les cotes de 365Scores ; les rangées déjà en panne ne comptant plus dans
+ * PANNES_STATS_DE_SUITE_365, l'étape s'arrête aussi après ce nombre de pannes du client de suite, durables comprises (une
+ * de moins que le client ; seule une réponse lue remet ce compte à zéro, comme pour le client).
+ */
+export const PANNES_CLIENT_STATS_365 = REGLAGES_365.pannesAvantArret - 1;
 /** § 5 : la liste de travail commence au 30/11. */
 export const DEBUT_STATS_365 = '2026-11-30';
 /** § 7 : une rangée sortie de la liste, ou un pronostic à J+2, est nommée 7 jours ; 20 noms au plus par sorte. */
@@ -1195,7 +1210,9 @@ export function suiteStats365(avant, issue, raison, maintenantIso) {
  * une requête game/stats par match, par le client DE LA PASSE (jamais p.brut) ; chaque issue écrite tout de suite
  * (completerStatistiques365, un match à la fois). L'étape n'appelle jamais enregistrerSante() (le client écrit sa santé).
  * Pannes : aucune marque ; arrêt au premier « ferme », « budget », 401, 403, 429 (ces trois-là : plus d'E2a ce jour
- * UTC), ou après 2 pannes de suite (seule une réponse lue remet ce compte à zéro, comme pour le client).
+ * UTC), ou après 2 pannes de suite (seule une réponse lue remet ce compte à zéro, comme pour le client). Lot Q6-b (C1) :
+ * 2 pannes NEUVES de suite (une rangée déjà en panne à la passe d'avant n'y compte jamais), ou 4 pannes du client de
+ * suite, durables comprises (PANNES_CLIENT_STATS_365 : la garde du client partagé, qui se ferme à sa 5e).
  * Lot E2a-b (relecture du code E2a, 07/12) :
  *  - I2 : un refus de la traduction dont la cause est chez nous (forme-inconnue, camp-inconnu, camp-inverse) est une
  *    PANNE (aucune marque, arrêt « forme » à 2 de suite) ; 5 marques « vide » / « refus » de suite sans un seul match
@@ -1209,6 +1226,20 @@ export function suiteStats365(avant, issue, raison, maintenantIso) {
  *    essayées sans succès et encore récupérables.
  *  - m2 : une erreur du magasin à l'écriture arrête l'étape proprement (« magasin »), compteurs gardés.
  *  - m3 : « budget » sans aucune requête d'E2a → « neutre ».
+ * Lot Q6 (13/12/2026, révision 2 : les attendus de 365Scores ; décisions D5, D6 de la consigne) :
+ *  - D5, la file : rang 1, les rangées sans chiffres liées à un pari ou à un pronostic gelé ; rang 2, les autres rangées
+ *    sans chiffres ; rang 3, les relectures (des chiffres d'une révision plus ancienne : estRelecture365), du plus récent
+ *    au plus ancien, seulement dans les compétitions où l'étape a déjà écrit un expected_goals de 365Scores (magasin.avecXg,
+ *    UNE requête par passe, et seulement s'il y a des relectures à ranger) et jamais dans une compétition exclue
+ *    (relecturePermise365). Une relecture n'est jamais liée ni prioritaire. Les rangées en panne à la passe d'avant vont
+ *    en fin de LEUR rang (une rangée sans chiffres ne passe jamais derrière les relectures). Lot Q6-b (C1) : elles ne
+ *    comptent plus dans les pannes de suite (deux d'entre elles bloquaient toutes les relectures, à chaque passe).
+ *  - Une relecture n'écrit que les colonnes neuves (l'écrivain) : ses colonnes manquantes ou illisibles d'une révision
+ *    déjà écrite ne sont ni comptées ni dites. Une relecture sans valeur neuve devient « vide » rien-de-neuf (l'écrivain,
+ *    m4) : ni « vide » compté, ni marque de suite.
+ *  - Les relectures seules (aucune rangée sans chiffres demandée) ne rendent jamais une passe « muette » ni « ecrit » :
+ *    les chiffres des paris sont déjà là ; seuls un arrêt sérieux ou un refus de l'écrivain comptent. Inversement, des
+ *    xG relus et écrits ne cachent jamais des rangées neuves restées sans chiffres (« ecrit » = une rangée neuve écrite).
  */
 async function lancerStatistiques365(ctx, deps) {
   const p = await etatDeLaPasse365(ctx, deps);
@@ -1235,7 +1266,11 @@ async function lancerStatistiques365(ctx, deps) {
   const faitsAuDebut = faitsDuJour();
   const c = {
     candidats: 0, prioritaires: 0, traites: 0, reste: 0, ecrits: 0, colonnes: 0, exclues: 0, marquesSansChiffre: 0, vides: 0, refus: 0, attendre: 0,
-    tropJeunes: 0, incompletes: 0, ecritsIncomplets: 0, pannes: 0, formes: 0, nonRelues: 0, identifiantsIllisibles: 0, refusEcrivain: 0, illisibles: 0
+    tropJeunes: 0, incompletes: 0, ecritsIncomplets: 0, pannes: 0, formes: 0, nonRelues: 0, identifiantsIllisibles: 0, refusEcrivain: 0, illisibles: 0,
+    // Lot Q6 : la file des relectures (D5) et ce que l'écrivain rend en plus (m4, m6, attendus).
+    relectures: 0, relecturesHorsFile: 0, relecturesLues: 0, ecritsNeufs: 0, rienDeNeuf: 0, gardees: 0, attendus: 0,
+    // Lot Q6-b : les revenantes (C2 : en file, demandées) ; les matchs dont l'expected_goals est écrit (C5).
+    revenantes: 0, revenantesLues: 0, xg: 0
   };
   const motifs = {};
   const formes = {}; // I2 (a) : les refus de la traduction comptés en panne, par motif
@@ -1246,6 +1281,9 @@ async function lancerStatistiques365(ctx, deps) {
   let erreurLiens = null;
   let erreurBilan = null;
   let erreurMagasin = null;
+  let erreurAvecXg = null; // lot Q6 (D5) : la liste des compétitions avec xG illisible → aucune relecture à cette passe
+  let avecXg = null; // lot Q6 (D5) : les compétitions lues (null : pas demandées, aucune relecture à ranger)
+  let demandesNeuves = 0; // lot Q6 : requêtes pour des rangées sans chiffres (rangs 1 et 2)
   // I5 (lot E2a-b) : ce que la passe a déjà dépensé de son budget (calendrier, résultats) avant cette étape.
   const depenseAvant = Number(p.budget?.depense?.total) || 0;
 
@@ -1269,15 +1307,52 @@ async function lancerStatistiques365(ctx, deps) {
     const l = liens.get(r.source_ref);
     return Boolean(l && (l.paris?.length || l.pronostics?.length));
   };
+  // Lot Q6 (D5) : une relecture (des chiffres d'une révision plus ancienne) n'est jamais liée ni prioritaire.
+  const relecture = (r) => estRelecture365(r.marque, { revision });
   const tous = magasin.liste({ revision, depuis: DEBUT_STATS_365, maintenant: t0, limite: null, prioritaires: [] });
-  await lier(tous);
-  const prioritaires = tous.filter(lie).map((r) => r.match_key);
-  let liste = prioritaires.length ? magasin.liste({ revision, depuis: DEBUT_STATS_365, maintenant: t0, limite: null, prioritaires }) : tous;
-  // Une rangée en panne à la passe d'avant passe en fin de liste : deux matchs en panne durable n'arrêtent pas l'étape à chaque passe.
+  await lier(tous.filter((r) => !relecture(r)));
+  const prioritaires = tous.filter((r) => !relecture(r) && lie(r)).map((r) => r.match_key);
+  const lue = prioritaires.length ? magasin.liste({ revision, depuis: DEBUT_STATS_365, maintenant: t0, limite: null, prioritaires }) : tous;
+  const neuves = lue.filter((r) => !relecture(r)); // rangs 1 et 2, dans l'ordre de la liste (prioritaires d'abord)
+  let relectures = lue.filter(relecture); // rang 3, du plus récent au plus ancien (l'ordre de la liste)
+  if (relectures.length) {
+    // D5 : UNE requête par passe, et seulement ici. Illisible ou absente → aucune relecture à cette passe, et c'est dit.
+    const revisionAttendus = revisionDesAttendus365({ revision });
+    let competitions = [];
+    if (revisionAttendus !== null) {
+      try {
+        if (typeof magasin.avecXg !== 'function') throw new Error('magasin sans liste des compétitions avec xG');
+        const l = magasin.avecXg({ depuis: DEBUT_STATS_365, revision: revisionAttendus });
+        if (!Array.isArray(l)) throw new Error('liste des compétitions avec xG illisible');
+        competitions = l.filter((x) => typeof x === 'string');
+      } catch (error) {
+        erreurAvecXg = String(error?.message ?? error).slice(0, 200);
+      }
+    }
+    avecXg = competitions;
+    const enFile = new Set(competitions.filter((league) => relecturePermise365(league, { revision })));
+    const gardees = relectures.filter((r) => enFile.has(r.league));
+    c.relecturesHorsFile = relectures.length - gardees.length;
+    relectures = gardees;
+  }
+  // Une rangée en panne à la passe d'avant passe en fin de SON groupe (rangs 1 et 2, puis rang 3) : une rangée sans
+  // chiffres ne passe jamais derrière les relectures (lot Q6, D5). Lot Q6-b (C1, constat B) : rangées ainsi, deux matchs
+  // en panne durable venaient juste avant les relectures et arrêtaient l'étape à chaque passe ; une rangée déjà en panne
+  // à la passe d'avant ne compte donc plus dans les pannes de suite (`panneNeuve`, la boucle plus bas).
   const panneAvant = new Set(Array.isArray(avant?.enPanne) ? avant.enPanne : []);
-  if (panneAvant.size) liste = [...liste.filter((r) => !panneAvant.has(r.source_ref)), ...liste.filter((r) => panneAvant.has(r.source_ref))];
+  const panneEnFin = (l) => (panneAvant.size ? [...l.filter((r) => !panneAvant.has(r.source_ref)), ...l.filter((r) => panneAvant.has(r.source_ref))] : l);
+  // Lot Q6-b (C2 a, constat C) : dans son rang (1 : liée à un pari ou à un pronostic gelé ; 2 : les autres), une
+  // « vide » / « refus » d'une révision plus ancienne qui revient (I2 (d), estRevenante365) passe après les autres
+  // rangées sans chiffres (sans marque, ou marquées sous la révision en cours) ; les pannes restent en fin de groupe.
+  const revenante = (r) => estRevenante365(r.marque, { revision });
+  const rangUn = new Set(prioritaires);
+  const revenantesEnFin = (l) => [...l.filter((r) => !revenante(r)), ...l.filter(revenante)];
+  const sansChiffres = [...revenantesEnFin(neuves.filter((r) => rangUn.has(r.match_key))), ...revenantesEnFin(neuves.filter((r) => !rangUn.has(r.match_key)))];
+  const liste = [...panneEnFin(sansChiffres), ...panneEnFin(relectures)];
   c.candidats = liste.length;
   c.prioritaires = prioritaires.length;
+  c.relectures = relectures.length;
+  c.revenantes = sansChiffres.filter(revenante).length;
 
   // --- 2. Une requête par match ; chaque issue écrite tout de suite (lot E2a-b, I4 : m12 retiré) ---
   let arret = avant?.arretDuJour?.jour === jourUtc ? { raison: 'arret-du-jour', nature: avant.arretDuJour.nature ?? null, statut: avant.arretDuJour.statut ?? null } : null;
@@ -1285,6 +1360,11 @@ async function lancerStatistiques365(ctx, deps) {
   // I5 : une passe déjà chargée (plus de PASSE_CHARGEE_STATS_365 requêtes avant cette étape) ne demande rien.
   if (!arret && depenseAvant > PASSE_CHARGEE_STATS_365) arret = { raison: 'plafond-passe', nature: 'passe-chargee', statut: null, depense: depenseAvant };
   let pannesDeSuite = 0;
+  // Lot Q6-b (C1) : seule une panne NEUVE compte dans `pannesDeSuite` (une rangée déjà en panne à la passe d'avant,
+  // quel que soit son rang, n'y compte jamais) ; toute panne du client compte dans `pannesClientDeSuite` (la garde du
+  // client partagé, PANNES_CLIENT_STATS_365), remis à zéro par une réponse lue.
+  const panneNeuve = (r) => !panneAvant.has(r.source_ref);
+  let pannesClientDeSuite = 0;
   let marquesDeSuite = 0; // I2 (b) : marques « vide » / « refus » de suite
   let requetes = 0;
   /**
@@ -1302,9 +1382,16 @@ async function lancerStatistiques365(ctx, deps) {
       return false;
     }
     c.ecrits += Number(b?.ecrits) || 0;
+    if (!relecture(r)) c.ecritsNeufs += Number(b?.ecrits) || 0; // lot Q6 : « ecrit » = une rangée sans chiffres écrite
     c.colonnes += Number(b?.colonnes) || 0;
     c.exclues += Number(b?.exclues) || 0;
     c.marquesSansChiffre += Number(b?.marques) || 0;
+    // Lot Q6 : m4 (relecture sans valeur neuve : « vide » rien-de-neuf posé par l'écrivain, jamais compté « vide »),
+    // m6 (valeurs déjà écrites gardées), matchs dont un attendu est écrit.
+    c.rienDeNeuf += Number(b?.rienDeNeuf) || 0;
+    c.gardees += Number(b?.gardees) || 0;
+    c.attendus += Number(b?.attendus) || 0;
+    c.xg += Number(b?.xg) || 0; // lot Q6-b (C5) : les matchs dont l'expected_goals est écrit (l'xA seul n'y compte pas)
     const refuse = Array.isArray(b?.refus) ? b.refus : [];
     for (const x of refuse) {
       c.refusEcrivain += 1;
@@ -1314,7 +1401,8 @@ async function lancerStatistiques365(ctx, deps) {
       if (etat === 'vide') c.vides += 1;
       if (etat === 'refus') c.refus += 1;
       if (motif) motifs[motif] = (motifs[motif] ?? 0) + 1;
-      if (etat === 'vide' || etat === 'refus') marquesDeSuite += 1;
+      // Lot Q6-b (C2 b) : la nouvelle marque d'une revenante ne compte pas dans l'arrêt « sans-chiffres ».
+      if ((etat === 'vide' || etat === 'refus') && !revenante(r)) marquesDeSuite += 1;
     }
     if (Number(b?.ecrits) > 0) {
       marquesDeSuite = 0;
@@ -1361,9 +1449,13 @@ async function lancerStatistiques365(ctx, deps) {
     }
     let lu;
     let aMarquer = null;
+    if (relecture(r)) c.relecturesLues += 1;
+    else if (revenante(r)) c.revenantesLues += 1; // lot Q6-b (C2 c) : ni une rangée neuve, ni une relecture
+    else demandesNeuves += 1;
     try {
       lu = await p.client.statistiques(r.gameId);
       requetes += Number(lu?.requetes) || 0;
+      pannesClientDeSuite = 0; // lot Q6-b (C1) : une réponse lue, comme le client (noterReussite)
     } catch (error) {
       requetes += Number(error?.requetes) || 0;
       if (!(error instanceof Erreur365)) throw error; // un bogue : sansPerteSurException365 garde les détails d'avant
@@ -1382,9 +1474,10 @@ async function lancerStatistiques365(ctx, deps) {
       else if (nature === 'parametre') aMarquer = { etat: 'refus', motif: 'identifiant-illisible' };
       else {
         c.pannes += 1; // serveur, reseau, illisible, refus, forme, autre : aucune marque
-        pannesDeSuite += 1;
+        if (panneNeuve(r)) pannesDeSuite += 1; // lot Q6-b (C1)
+        pannesClientDeSuite += 1;
         if (enPanne.length < 50) enPanne.push(r.source_ref);
-        if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365) {
+        if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365 || pannesClientDeSuite >= PANNES_CLIENT_STATS_365) {
           arret = { raison: 'pannes', nature, statut: error.statut ?? null };
           i += 1;
           break;
@@ -1401,7 +1494,7 @@ async function lancerStatistiques365(ctx, deps) {
         c.pannes += 1;
         c.formes += 1;
         formes[t.motif] = (formes[t.motif] ?? 0) + 1;
-        pannesDeSuite += 1;
+        if (panneNeuve(r)) pannesDeSuite += 1; // lot Q6-b (C1)
         if (enPanne.length < 50) enPanne.push(r.source_ref);
         if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365) {
           arret = { raison: 'forme', nature: t.motif, statut: null, detail: String(t.detail ?? '').slice(0, 200) };
@@ -1416,7 +1509,14 @@ async function lancerStatistiques365(ctx, deps) {
         if (t.motif === 'colonnes-manquantes') c.incompletes += 1;
         continue;
       }
-      aMarquer = { etat: t.etat, motif: t.motif, colonnes: t.etat === 'ecrit' ? { home: t.home, away: t.away } : null, illis: Array.isArray(t.illisibles) ? t.illisibles : [], manquantes: Array.isArray(t.manquantes) ? t.manquantes : [] };
+      // Lot Q6 : une relecture n'écrit que ses colonnes neuves (colonnesAEcrire365, la règle de l'écrivain) : les colonnes
+      // manquantes ou illisibles d'une révision déjà écrite ne sont ni comptées ni dites.
+      const neuvesIci = relecture(r) ? new Set(colonnesAEcrire365({ revision, avant: revisionEcrite365(r.marque), league: r.league ?? null }).ecrire) : null;
+      const utile = (x) => !neuvesIci || neuvesIci.has(x?.colonne);
+      aMarquer = {
+        etat: t.etat, motif: t.motif, colonnes: t.etat === 'ecrit' ? { home: t.home, away: t.away } : null,
+        illis: (Array.isArray(t.illisibles) ? t.illisibles : []).filter(utile), manquantes: (Array.isArray(t.manquantes) ? t.manquantes : []).filter(utile)
+      };
     }
     if (!marquer(r, aMarquer)) {
       arret = { raison: 'magasin', nature: null, statut: null }; // m2 : cette rangée sans marque, relue à la passe suivante
@@ -1460,17 +1560,31 @@ async function lancerStatistiques365(ctx, deps) {
 
   // --- 5. Le compteur « statistiques muettes » et l'alerte stats365 (§ 7) ---
   const compteurAvant = Number(avant?.muettes?.passes) || 0;
-  const issue = c.ecrits > 0 ? 'ecrit'
+  // Lot Q6 : « ecrit » = une rangée SANS chiffres écrite (des xG relus et écrits ne cachent jamais des rangées neuves
+  // restées sans chiffres).
+  const issue = c.ecritsNeufs > 0 ? 'ecrit'
     // I2 (c) : une liste vide ne remet à zéro que si plus rien n'attend, ou si le compteur l'était déjà ; sinon « neutre »
     // (compteur et alerte gardés : des rangées marquées pendant un incident attendent leurs 24 h).
     : liste.length === 0 ? ((enAttente === 0 && !erreurBilan) || compteurAvant === 0 ? 'rien-a-faire' : 'neutre')
+    // Lot Q6-b (C9, constat M) : des relectures seules (aucune rangée sans chiffres dans la liste) quand plus rien n'attend
+    // (enAttente 0, bilan lu), sans arrêt sérieux ni refus de l'écrivain : « rien-a-faire », comme la liste vide d'avant le
+    // lot Q6 (l'alerte part « quand plus rien n'attend », alerteStats365.js). Un arrêt sérieux reste « muette » (Q14 c).
+    : sansChiffres.length === 0 && enAttente === 0 && !erreurBilan && !(arret && ARRETS_SERIEUX_STATS.has(arret.raison)) && !c.refusEcrivain ? 'rien-a-faire'
     // Nos plafonds, et le budget de la passe pris par les résultats (m3), sans aucune requête d'E2a : ni +1 ni remise à zéro.
     : arret && (PLAFONDS_PROPRES_STATS.has(arret.raison) || arret.raison === 'budget') && requetes === 0 ? 'neutre'
     // I3 (et m9 pour ce cas seul) : tous les candidats trop jeunes, sans arrêt : « neutre », jamais « muette ».
     : !arret && c.tropJeunes > 0 && c.tropJeunes === liste.length ? 'neutre'
+    // Lot Q6 (D5) : des relectures seules (aucune rangée sans chiffres demandée) : « neutre » (les chiffres des paris sont
+    // déjà là), sauf rien d'écrit ET un arrêt sérieux ou un refus de l'écrivain (une panne qui toucherait aussi les neuves).
+    // Lot Q6-b (C2 c) : de même des revenantes (« vide » / « refus » d'une révision plus ancienne, I2 (d)), seules ou avec
+    // des relectures : lues sans rien d'écrit, elles ne font jamais une passe « muette ».
+    : demandesNeuves === 0 && (c.relecturesLues > 0 || c.revenantesLues > 0) && (c.ecrits > 0 || (!(arret && ARRETS_SERIEUX_STATS.has(arret.raison)) && !c.refusEcrivain)) ? 'neutre'
     : 'muette';
   const raison = arret && !PLAFONDS_PROPRES_STATS.has(arret.raison) ? arret.raison
     : c.refusEcrivain && !c.vides && !c.refus ? 'non-ecrites'
+    // Lot Q6-b (C1) : les pannes durables ne font plus d'arrêt ; une passe qui se tait sans arrêt et dont les seuls échecs
+    // sont des pannes se tait pour ces pannes (« forme » si toutes viennent de la traduction), jamais « sans-chiffres ».
+    : c.pannes && !c.vides && !c.refus ? (c.formes === c.pannes ? 'forme' : 'pannes')
     : c.attendre && !c.vides && !c.refus ? 'juste-fini'
     : 'sans-chiffres';
   const muettes = suiteStats365(avant?.muettes, issue, raison, maintenantIso);
@@ -1480,6 +1594,8 @@ async function lancerStatistiques365(ctx, deps) {
 
   // --- 6. Le résumé ---
   const phrases = [`${pluriel(c.ecrits, 'match complété', 'matchs complétés')} (${pluriel(c.colonnes, 'chiffre écrit', 'chiffres écrits')})`];
+  // Lot Q6 ; lot Q6-b (C5, constat O) : seuls les matchs dont l'expected_goals est écrit (un xA seul n'est pas « ses xG »).
+  if (c.xg) phrases.push(`${pluriel(c.xg, 'match avec ses xG', 'matchs avec leurs xG')} de 365Scores`);
   if (c.vides) phrases.push(`${pluriel(c.vides, 'match sans statistiques', 'matchs sans statistiques')} chez 365Scores`);
   if (c.refus) phrases.push(`${pluriel(c.refus, 'réponse refusée', 'réponses refusées')}`);
   phrases.push(`${pluriel(requetes, 'requête', 'requêtes')} (${STATS_PAR_PASSE_365} au plus par passe ; ${faitsDuJour()} sur ${STATS_PAR_JOUR_365} aujourd’hui)`);
@@ -1502,6 +1618,12 @@ async function lancerStatistiques365(ctx, deps) {
   if (c.ecritsIncomplets) autres.push(`${pluriel(c.ecritsIncomplets, 'match écrit', 'matchs écrits')} sans ${lesManquantes.map(([f, n]) => `${f} (${n})`).join(', ')}`);
   if (c.illisibles) autres.push(`${pluriel(c.illisibles, 'valeur illisible laissée vide', 'valeurs illisibles laissées vides')}`);
   if (c.exclues) autres.push(`${pluriel(c.exclues, 'colonne exclue', 'colonnes exclues')} pour leur compétition`);
+  // Lot Q6 : la file des relectures (D5), les relectures sans xG neuf (m4), les valeurs déjà écrites gardées (m6).
+  const relusEcrits = c.ecrits - c.ecritsNeufs;
+  if (c.relectures) autres.push(`relecture des xG : ${pluriel(c.relecturesLues, 'match relu', 'matchs relus')} sur ${c.relectures} en file${relusEcrits > 0 ? `, ${pluriel(relusEcrits, 'complété', 'complétés')}` : ''}`);
+  if (c.rienDeNeuf) autres.push(`${pluriel(c.rienDeNeuf, 'relecture sans xG neuf', 'relectures sans xG neuf')} (chiffres déjà écrits gardés ; relu${c.rienDeNeuf > 1 ? 's' : ''} une fois le lendemain)`);
+  if (c.gardees) autres.push(`${pluriel(c.gardees, 'valeur déjà écrite gardée', 'valeurs déjà écrites gardées')} (un chiffre n’en remplace jamais un autre)`);
+  if (erreurAvecXg) autres.push(`relecture des xG sautée : ${erreurAvecXg}`);
   if (c.refusEcrivain) autres.push(`${pluriel(c.refusEcrivain, 'écriture refusée', 'écritures refusées')} par le magasin (${refusEcrivain.map((x) => x.motif).filter(Boolean).slice(0, 3).join(', ')})`);
   if (sansMarque.length) autres.push(`${pluriel(sansMarque.length, 'match sans statistiques ni marque', 'matchs sans statistiques ni marque')} depuis plus de ${AGE_MIN_STATS_365_MS / 3_600_000} h : ${nomsEnClair365(sansMarque)}`);
   if (pronosticsJ2.length) autres.push(`${pluriel(pronosticsJ2.length, 'pronostic gelé encore sans statistiques', 'pronostics gelés encore sans statistiques')} à J+2 : ${nomsEnClair365(pronosticsJ2)}`);
@@ -1511,14 +1633,15 @@ async function lancerStatistiques365(ctx, deps) {
   if (erreurBilan) autres.push(`bilan des rangées impossible : ${erreurBilan}`);
   const summary = `${phrases.join(' ; ')}.` + (autres.length ? ` ${autres.join(' ; ')}.` : '');
   return {
-    status: muettes.passes > 0 || ARRETS_SERIEUX_STATS.has(arret?.raison) || c.refusEcrivain || pronosticsJ2Pesants.length || erreurBilan ? 'warn' : 'ok',
+    status: muettes.passes > 0 || ARRETS_SERIEUX_STATS.has(arret?.raison) || c.refusEcrivain || pronosticsJ2Pesants.length || erreurBilan || erreurAvecXg ? 'warn' : 'ok',
     summary,
     details: {
       passe: p.id, revision, compte: c, motifs, formes, requetes, faitsAuDebut, faitsDuJour: faitsDuJour(), depenseAvant,
       plafonds: { passe: STATS_PAR_PASSE_365, jour: STATS_PAR_JOUR_365, passeChargee: PASSE_CHARGEE_STATS_365, ageMinMs: AGE_MIN_STATS_365_MS, marquesSansChiffres: MARQUES_SANS_CHIFFRES_365 },
       arret, arretDuJour, muettes, enPanne, enAttente, manquantes: manquantesParFamille,
       nommees: { sansMarque: nommer365(sansMarque), pronosticsJ2: nommer365(pronosticsJ2), sorties: nommer365(sorties), totaux: { sansMarque: sansMarque.length, pronosticsJ2: pronosticsJ2.length, pronosticsJ2Pesants: pronosticsJ2Pesants.length, sorties: sorties.length } },
-      illisibles, refusEcrivain, erreurLiens, erreurBilan, erreurMagasin
+      illisibles, refusEcrivain, erreurLiens, erreurBilan, erreurMagasin,
+      competitionsAvecXg: avecXg, erreurAvecXg // lot Q6 (D5)
     },
     changed: c.ecrits > 0,
     alert: { key: 'stats365', value: valeur }

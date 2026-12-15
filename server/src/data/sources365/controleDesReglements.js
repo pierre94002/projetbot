@@ -35,11 +35,16 @@
  * statistiques réglé d'office sur une rangée `corrige` (E2a la lit aussi) porte, comme sur `espn`, TEXTE_STATS_ESPN_365 ;
  * casStatistiques365 et texteStatistiques365 prennent en dernier paramètre { colonnes, exclusions } (par défaut, la
  * table et les exclusions de statistiques365.js ; une table fabriquée pour les essais seulement).
+ * Lot Q6 (13/12/2026, révision 2 ; synthèse E2a Q5 et m4) : « definitive » lit la révision de la marque (une marque
+ * « vide » ou « refus » d'une révision plus ancienne sera relue : jamais « Réglez ce pari à la main » sans « Sinon ») ;
+ * une marque « vide » ou « refus » posée sur des chiffres déjà écrits (`ecritRevision`) dit « releve » pour une colonne
+ * permise sous cette révision, comme une marque « ecrit ».
  * -----------------------------------------------------------------------
  */
 
 import { motFin, motFinApres } from './resultatsRetenus.js';
 import { COLONNES_365, REVISION_365, ESSAIS_MAX_STATS_365, EXCLUSIONS_365, colonnePermise365 } from './statistiques365.js';
+import { revisionEcrite365 } from './statistiques365.js'; // lot Q6 (m4)
 
 // ---------------------------------------------------------------------------
 // Les textes, à la lettre (annexes E.1, D.9 colonne « Mes paris », E.5 ; ajout du lot C-3)
@@ -189,7 +194,12 @@ const MOTS_DES_COLONNES_365 = Object.freeze({ corner_kicks: 'les corners', total
 const CODES_STATISTIQUES_365 = new Set(['statistiques-non-relevees', 'prolongation-statistiques']);
 /** Les cas (figés) : la marque de la rangée, et la colonne du marché sous la révision en cours. */
 export const CAS_STATISTIQUES_365 = Object.freeze(['pas-encore-lu', 'reponse-vide', 'reponse-refusee', 'colonne-en-attente', 'colonne-exclue', 'colonne-absente', 'releve']);
-const ENCORE_UNE_FOIS = (k, sujet = "l'appli") => (k.definitive ? '' : ` ; ${sujet} les redemande une fois le lendemain. Sinon,`);
+// Lot Q6-b (C8, relecture Q6, constat P) : une marque d'une révision plus ancienne (k.ancienneRevision) revient sous la
+// révision en cours (I2 (d)) : redemandée une première fois à une prochaine actualisation, puis, si elle est encore
+// « vide » ou « refus », une seconde fois le lendemain — « une fois le lendemain » serait faux pour elle.
+const ENCORE_UNE_FOIS = (k, sujet = "l'appli") => (k.definitive ? ''
+  : k.ancienneRevision ? ` ; ${sujet} les redemande encore, deux fois au plus (lors d'une prochaine actualisation, puis le lendemain). Sinon,`
+  : ` ; ${sujet} les redemande une fois le lendemain. Sinon,`);
 /** `statistiques-non-relevees`, un texte par cas (remplace STATISTIQUES_365 quand la rangée est lue). */
 export const TEXTES_STATISTIQUES_365 = Object.freeze({
   'pas-encore-lu': () => "En attente : l'appli n'a pas encore relevé les statistiques de ce match sur 365Scores. Ce pari se réglera tout seul quand elles arriveront.",
@@ -254,7 +264,17 @@ export function casStatistiques365(leg, rangee, options = {}) {
   const m = rangee.stats365;
   if (m === null) return ligne ? { ...k, cas: 'pas-encore-lu' } : null;
   if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
-  if (m.etat === 'vide' || m.etat === 'refus') return { ...k, cas: m.etat === 'vide' ? 'reponse-vide' : 'reponse-refusee', definitive: Number(m.essais) >= ESSAIS_MAX_STATS_365 };
+  // Lot Q6 (m4) : « vide » ou « refus » posé sur des chiffres déjà écrits (ecritRevision, une relecture) : la colonne
+  // permise sous la révision de ces chiffres est relevée (elle est dans la base), comme sous une marque « ecrit ».
+  const ecrite = revisionEcrite365(m);
+  if (m.etat !== 'ecrit' && ecrite !== null && ligne && colonnePermise365(ligne, { revision: ecrite, league: rangee.league ?? null, exclusions })) return { ...k, cas: 'releve' };
+  // Lot Q6 (Q5) : définitive = plus jamais relue — 2 essais SOUS LA RÉVISION EN COURS (la règle de la liste,
+  // aReprendre365) ; une marque d'une révision plus ancienne revient (I2 (d)) : jamais définitive.
+  // Lot Q6-b (C8) : `ancienneRevision` dit au texte qu'elle sera redemandée deux fois au plus (ENCORE_UNE_FOIS).
+  if (m.etat === 'vide' || m.etat === 'refus') {
+    const ancienneRevision = Number(m.revision ?? 0) < REVISION_365;
+    return { ...k, cas: m.etat === 'vide' ? 'reponse-vide' : 'reponse-refusee', definitive: Number(m.essais) >= ESSAIS_MAX_STATS_365 && !ancienneRevision, ancienneRevision };
+  }
   if (m.etat !== 'ecrit' || !ligne) return null;
   const parLaMarque = colonnePermise365(ligne, { revision: Number(m.revision), league: rangee.league ?? null, exclusions });
   if (parLaMarque) return { ...k, cas: 'releve' };
