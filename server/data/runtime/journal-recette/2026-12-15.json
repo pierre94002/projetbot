@@ -4,20 +4,29 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1040,
+    "minutesObservees": 1104,
     "minutesDeVeille": 0,
-    "minutesArret": 0,
+    "minutesArret": 60,
     "minutesEnErreur": 0,
-    "tours": 104,
-    "toursReussis": 104
+    "tours": 111,
+    "toursReussis": 111
   },
   "serveur": {
-    "demarrages": [],
+    "demarrages": [
+      {
+        "le": "2026-12-15T18:10:53.094Z",
+        "pid": 6392,
+        "commit": "b6349799d8dab84f6ed549a875d55e0c6599f6f7",
+        "type": "arret-du-serveur",
+        "id": "2026-12-15|arret-du-serveur|6392|18:10:53",
+        "empreinteDesCauses": "e63436e62cc37f4729eeaa77ad4e6cf73958ed4d"
+      }
+    ],
     "trous": []
   },
   "passes": {
-    "total": 6,
-    "ok": 4,
+    "total": 7,
+    "ok": 5,
     "partielles": 2,
     "enEchec": 0,
     "nuit": null,
@@ -98,6 +107,15 @@
         "dureeS": 162,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-12-15T18:11:53.162Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-15T18:11:53.162Z",
+        "fin": "2026-12-15T18:14:27.077Z",
+        "dureeS": 154,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -112,7 +130,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-15T16:08:11.908Z",
+    "releves": "2026-12-15T18:14:24.368Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -148,10 +166,10 @@
     "dureeMs": 165968
   },
   "ia": {
-    "appels": 16,
-    "ok": 16,
+    "appels": 17,
+    "ok": 17,
     "echecs": 0,
-    "tokens": 248791
+    "tokens": 259227
   },
   "direct": {
     "suspensions": 0,
@@ -427,6 +445,42 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-15|arret-du-serveur|6392|18:10:53",
+      "le": "2026-12-15T18:10:53.094Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "6392",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 12048,
+        "commitAvant": "9a2bc90deff5af02f200e4c3af8bf2b17ccadc0a",
+        "commit": "b6349799d8dab84f6ed549a875d55e0c6599f6f7",
+        "code": "change",
+        "ecartMin": 60,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|direct-repris|direct|18:14:53",
+      "le": "2026-12-15T18:14:53.107Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 2
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -607,7 +661,8 @@
       "2026-12-15T06:55:36.581Z",
       "2026-12-15T09:59:09.847Z",
       "2026-12-15T13:01:09.443Z",
-      "2026-12-15T16:05:32.972Z"
+      "2026-12-15T16:05:32.972Z",
+      "2026-12-15T18:11:53.162Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1286,7 +1341,7 @@
     "fotmob": "coupe",
     "sauvegarde": "2026-12-15T00:43:35.130Z",
     "restauration": "2026-12-15T00:46:35.804Z",
-    "direct": true,
+    "direct": false,
     "ia": {
       "2026-11-25": {
         "deSuite": true,

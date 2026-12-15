@@ -8098,5 +8098,970 @@
     },
     "updatedAt": "2026-12-15T13:03:31.654Z",
     "createdAt": "2026-12-15T13:03:31.654Z"
+  },
+  {
+    "matchId": "cal-2026-12-17-excelsior-31-nec-nijmegen",
+    "homeName": "Excelsior '31",
+    "awayName": "NEC Nijmegen",
+    "league": "KNVB Cup - Netherlands",
+    "commenceTime": "2026-12-17T17:45:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Excelsior '31 vs NEC Nijmegen",
+      "expectedGoals": {
+        "home": 0.831,
+        "away": 3.658,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 35.65,
+        "draw": 16.36,
+        "away": 1.1
+      },
+      "market": {
+        "odds1": 19,
+        "oddsDraw": 10,
+        "odds2": 1.08
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": null,
+      "marketPredictions": [
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.81,
+          "probability": 55,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 2.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "NEC Nijmegen & Plus de 2.5 buts",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Excelsior '31",
+          "predictedOutcome": "under",
+          "predictedLabel": "Excelsior '31 — Moins de 1.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Buts — NEC Nijmegen",
+          "predictedOutcome": "over",
+          "predictedLabel": "NEC Nijmegen — Plus de 2.5 buts",
+          "predictedOdds": 1.41,
+          "probability": 71,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 297.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9138,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1296,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9138,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1296,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 9138,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9138
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.049516000000000004,
+    "analysedAt": "2026-12-15T18:13:39.292Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 328,
+      "tokens": 1037,
+      "lecons": [],
+      "dossiersDu": "2026-12-15T00:47:43.576Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-4637",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8464",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "KNVB Cup - Netherlands",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Excelsior '31",
+        "teamId": "fotmob-4637",
+        "formation": "4-1-4-1",
+        "coach": null,
+        "statsSince": "2026-02-20",
+        "teamMatches": 1,
+        "startXI": [
+          {
+            "id": null,
+            "name": "Vincent Schmidt",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Simon Seppenwoolde",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.89,
+            "y": 0.5,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Stan ter Haar",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.625,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Kai Wesselink",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.875,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Morris de Wilde",
+            "number": 20,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": null
+          },
+          {
+            "id": "fotmob-867141",
+            "name": "Niels Leemhuis",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.375,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.38
+            }
+          },
+          {
+            "id": "fotmob-919925",
+            "name": "Kevin Reimink",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 120,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 8.6
+            }
+          },
+          {
+            "id": "fotmob-1075252",
+            "name": "Max Leeflang",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.5,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 120,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.24
+            }
+          },
+          {
+            "id": "fotmob-1249977",
+            "name": "Alex De Jong",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 120,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.55
+            }
+          },
+          {
+            "id": "fotmob-1503594",
+            "name": "Mika Schrijver",
+            "number": 12,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 120,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 8
+            }
+          },
+          {
+            "id": "fotmob-1841211",
+            "name": "Sam Holsink",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.125,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.51
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": null,
+            "name": "Patrick Maneschijn",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Stijn Beverdam",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Milan Borkent",
+            "number": 27,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Dyon Esink",
+            "number": 25,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Calvin Scholten",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Jayden de Jonge",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Kevin Peppels",
+            "number": 24,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Tom Koelman",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Semir Lbenay",
+            "number": 17,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Wessel Hofste",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Maurice van de Maat",
+            "number": 23,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": "fotmob-882409",
+            "name": "Shaquile Woudstra",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-10-27",
+          "league": "KNVB Cup - Netherlands",
+          "home": "Excelsior '31",
+          "away": "ADO Den Haag",
+          "homeGoals": 1,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "NEC Nijmegen",
+        "teamId": "fotmob-8464",
+        "formation": "3-4-3",
+        "coach": "Dick Schreuder",
+        "statsSince": "2026-07-01",
+        "teamMatches": 26,
+        "startXI": [
+          {
+            "id": "fotmob-94267",
+            "name": "Dušan Tadić",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 18,
+              "starts": 16,
+              "minutes": 1458,
+              "goals": 2,
+              "assists": 4,
+              "xg": 2.5,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-117541",
+            "name": "Tjaronn Chery",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 21,
+              "starts": 21,
+              "minutes": 1785,
+              "goals": 7,
+              "assists": 3,
+              "xg": 8.52,
+              "rating": 7.39
+            }
+          },
+          {
+            "id": "fotmob-147594",
+            "name": "Bryan Linssen",
+            "number": 30,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 22,
+              "starts": 20,
+              "minutes": 1740,
+              "goals": 8,
+              "assists": 0,
+              "xg": 5.8,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-774237",
+            "name": "Willum Willumsson",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 15,
+              "starts": 3,
+              "minutes": 454,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.18,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-891870",
+            "name": "Mitchel Bakker",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.79,
+            "stats": {
+              "apps": 6,
+              "starts": 3,
+              "minutes": 348,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.93,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1052861",
+            "name": "Darko Nejašmić",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 21,
+              "starts": 21,
+              "minutes": 1772,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.63,
+              "rating": 7.39
+            }
+          },
+          {
+            "id": "fotmob-1082954",
+            "name": "Gonzalo Crettaz",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1698,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-1185294",
+            "name": "Ahmetcan Kaplan",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 9,
+              "minutes": 809,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.62,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-1335315",
+            "name": "Deveron Fonville",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.21,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1299,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.28,
+              "rating": 7.06
+            }
+          },
+          {
+            "id": "fotmob-1366049",
+            "name": "Noé Lebreton",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 23,
+              "starts": 21,
+              "minutes": 1858,
+              "goals": 2,
+              "assists": 1,
+              "xg": 3.98,
+              "rating": 7.01
+            }
+          },
+          {
+            "id": "fotmob-1436850",
+            "name": "Clement Bischoff",
+            "number": 99,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 21,
+              "starts": 18,
+              "minutes": 1516,
+              "goals": 5,
+              "assists": 2,
+              "xg": 3.85,
+              "rating": 7.04
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-680905",
+            "name": "Jamiro Monteiro",
+            "number": 35,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 19,
+              "starts": 9,
+              "minutes": 880,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.85,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-784495",
+            "name": "Dennis Geiger",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 425,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.18,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1162969",
+            "name": "Isak Hansen-Aarøen",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 197,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1184793",
+            "name": "Nikolas Polster",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 580,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-1479919",
+            "name": "Almugera Kabar",
+            "number": 66,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 321,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 5.96
+            }
+          },
+          {
+            "id": "fotmob-1525033",
+            "name": "Gabriel Brás",
+            "number": 73,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 670,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-1667708",
+            "name": "Adam Tahaui",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 433,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.16,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-1703112",
+            "name": "Freek Entius",
+            "number": 36,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1804643",
+            "name": "Yassin Moslih",
+            "number": 42,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 1,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1896583",
+            "name": "Kevin Kers",
+            "number": 34,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 16,
+              "starts": 8,
+              "minutes": 700,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.98,
+              "rating": 6.8
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1386070",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Tobias Storm",
+            "position": "Defender",
+            "starts": 16,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Dutch Eredivisie",
+          "home": "NEC Nijmegen",
+          "away": "FC Twente",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Le moteur ne livre aucun pronostic : le marché 1N2 est trop déséquilibré et la mise est en PASS faute de bookmakers. NEC Nijmegen, qui joue à l'extérieur, a pris 6 victoires sur ses 10 derniers matchs (VVVDVDVVDN) avec 1,9 but marqué et 1,4 encaissé par match. Excelsior '31 n'a qu'un match connu (1-1 contre ADO Den Haag en coupe, 27/10) et très peu de données. Les compositions sont celles du dernier match aligné, pas celles de cette rencontre.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "NEC est en bonne forme sur le plan des résultats, alors qu'Excelsior n'a qu'un seul match de référence.",
+          "evidence": "NEC : VVVDVDVVDN sur 10 matchs. Excelsior : 1 N (1-1 contre ADO Den Haag)."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "NEC domine la possession et les tirs, y compris à l'extérieur. L'échantillon d'Excelsior est trop mince pour comparer.",
+          "evidence": "NEC : 1,9 / 1,4 buts, 16,9 tirs, 57,9 % de possession. À l'extérieur : 2 / 1 but sur 5 matchs."
+        },
+        {
+          "factor": "classement",
+          "observation": "Le classement d'Excelsior ne repose que sur un match, et NEC est absent du classement de la coupe.",
+          "evidence": "Excelsior 29e, 1 point en 1 match. NEC : absent."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur donne NEC archi-favori, sans edge ni mise.",
+          "evidence": "Buts attendus : 0,831 pour Excelsior contre 3,658 pour NEC. Mise PASS (trop_peu_de_bookmakers)."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le même sens que le moteur : NEC est nettement supérieur sur le papier. Mais le moteur ne propose aucun pronostic, et l'échantillon d'Excelsior est trop mince pour mesurer l'écart.",
+      "lineupImpact": "Source magasin : ce sont les derniers onze alignés, pas ceux de ce match. Pour NEC (3-4-3, Dick Schreuder, dernier match le 29/11 contre Twente), on retrouve Tadić (2+4), Chery (7+3) et Linssen (8+0) devant. Le défenseur Tobias Storm (16 titularisations) était absent de la feuille de match. Aucun absent n'est annoncé par FotMob. Excelsior (4-1-4-1) a aligné un onze surtout inconnu du magasin, avec Reimink (note 8,6) dans les buts. Une rotation de NEC avant ou pendant la coupe reste possible.",
+      "caveats": "Aucun pronostic du moteur et aucune statistique attendue (pas assez de relevés). Excelsior n'a qu'un match connu, et plusieurs de ses joueurs sont inconnus du magasin. Le classement de NEC est absent. Les compositions ne sont pas celles du match. L'historique d'entraîneur d'Excelsior est inconnu. Les marchés de buts ne sont pas commentés, car le moteur les a retirés.",
+      "marketViews": []
+    },
+    "updatedAt": "2026-12-15T18:13:39.292Z",
+    "createdAt": "2026-12-15T18:13:39.292Z"
   }
 ]
