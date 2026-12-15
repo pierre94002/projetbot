@@ -2,34 +2,34 @@
   "version": 1,
   "jour": "2026-12-15",
   "canal": "claude-code",
-  "majLe": "2026-12-15T03:54:10.869Z",
+  "majLe": "2026-12-15T06:59:06.997Z",
   "totaux": {
-    "appels": 7,
-    "ok": 7,
+    "appels": 9,
+    "ok": 9,
     "echecs": 0,
     "sansTokens": 0,
     "tokens": {
-      "entree": 26,
-      "ecritureCache": 44290,
-      "lectureCache": 46096,
-      "sortie": 22688,
-      "total": 113100
+      "entree": 32,
+      "ecritureCache": 54898,
+      "lectureCache": 51903,
+      "sortie": 27607,
+      "total": 134440
     },
-    "equivalentApiUsd": 0.41331,
+    "equivalentApiUsd": 0.506105,
     "parType": {
       "revue": {
-        "appels": 6,
-        "ok": 6,
+        "appels": 7,
+        "ok": 7,
         "echecs": 0,
         "sansTokens": 0,
         "tokens": {
-          "entree": 24,
-          "ecritureCache": 33913,
-          "lectureCache": 46096,
-          "sortie": 19940,
-          "total": 99973
+          "entree": 28,
+          "ecritureCache": 41312,
+          "lectureCache": 51903,
+          "sortie": 23855,
+          "total": 117098
         },
-        "equivalentApiUsd": 0.344318
+        "equivalentApiUsd": 0.414233
       },
       "avance": {
         "appels": 1,
@@ -44,6 +44,20 @@
           "total": 13127
         },
         "equivalentApiUsd": 0.068992
+      },
+      "bulletin": {
+        "appels": 1,
+        "ok": 1,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 2,
+          "ecritureCache": 3209,
+          "lectureCache": 0,
+          "sortie": 1004,
+          "total": 4215
+        },
+        "equivalentApiUsd": 0.02288
       }
     }
   },
@@ -278,6 +292,67 @@
         "total": 13127
       },
       "equivalentApiUsd": 0.068992
+    },
+    {
+      "id": "2026-12-15T06:57:27.445Z-12048-19-7b9b47",
+      "at": "2026-12-15T06:57:27.445Z",
+      "jour": "2026-12-15",
+      "debut": "2026-12-15T06:56:57.698Z",
+      "dureeMs": 29747,
+      "canal": "claude-code",
+      "type": "revue",
+      "detail": "après-match",
+      "match": {
+        "matchId": "cal-2026-12-14-universidad-catolica-everton-cd",
+        "home": "Universidad Católica",
+        "away": "Everton CD",
+        "league": "Primera División - Chile"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 2466,
+        "message": 6804
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 7399,
+        "lectureCache": 5807,
+        "sortie": 3915,
+        "total": 17125
+      },
+      "equivalentApiUsd": 0.069915
+    },
+    {
+      "id": "2026-12-15T06:59:06.995Z-12048-20-00e043",
+      "at": "2026-12-15T06:59:06.995Z",
+      "jour": "2026-12-15",
+      "debut": "2026-12-15T06:58:59.633Z",
+      "dureeMs": 7362,
+      "canal": "claude-code",
+      "type": "bulletin",
+      "detail": "bulletin du 2026-12-15",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2595,
+        "message": 1785
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 3209,
+        "lectureCache": 0,
+        "sortie": 1004,
+        "total": 4215
+      },
+      "equivalentApiUsd": 0.02288
     }
   ]
 }

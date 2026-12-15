@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 310,
+    "minutesObservees": 490,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 31,
-    "toursReussis": 31
+    "tours": 49,
+    "toursReussis": 49
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 2,
-    "ok": 0,
+    "total": 3,
+    "ok": 1,
     "partielles": 2,
     "enEchec": 0,
     "nuit": null,
@@ -62,6 +62,15 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-15T06:55:36.581Z",
+        "raison": "périodique",
+        "debut": "2026-12-15T06:55:36.581Z",
+        "fin": "2026-12-15T06:59:09.712Z",
+        "dureeS": 213,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -76,7 +85,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-15T03:55:33.769Z",
+    "releves": "2026-12-15T06:59:07.088Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -112,14 +121,14 @@
     "dureeMs": 165968
   },
   "ia": {
-    "appels": 7,
-    "ok": 7,
+    "appels": 9,
+    "ok": 9,
     "echecs": 0,
-    "tokens": 113100
+    "tokens": 134440
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 310
+    "minutesSuspendu": 490
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -374,6 +383,23 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-universidad-catolica-everton-cd|06:59:07",
+      "le": "2026-12-15T06:59:07.088Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-universidad-catolica-everton-cd",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Universidad Católica – Everton CD du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T06:59:07.088Z",
+        "league": "Primera División - Chile"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -550,7 +576,8 @@
       "2026-12-14T18:35:23.424Z",
       "2026-12-14T21:17:35.890Z",
       "2026-12-15T00:25:08.403Z",
-      "2026-12-15T03:51:59.556Z"
+      "2026-12-15T03:51:59.556Z",
+      "2026-12-15T06:55:36.581Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1223,7 +1250,8 @@
       "rencontres-sans-identifiant:2026-12-14-espanyol-celta-vigo",
       "rencontres-sans-identifiant:2026-12-14-hull-city-tottenham-hotspur",
       "rencontres-sans-identifiant:2026-12-14-juventus-monza",
-      "rencontres-sans-identifiant:2026-12-14-sochaux-montpellier"
+      "rencontres-sans-identifiant:2026-12-14-sochaux-montpellier",
+      "rencontres-sans-identifiant:2026-12-14-universidad-catolica-everton-cd"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-15T00:43:35.130Z",
