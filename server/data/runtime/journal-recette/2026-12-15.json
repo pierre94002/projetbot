@@ -4,33 +4,79 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 120,
+    "minutesObservees": 310,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 12,
-    "toursReussis": 12
+    "tours": 31,
+    "toursReussis": 31
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 0,
+    "total": 2,
     "ok": 0,
-    "partielles": 0,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
-    "liste": []
+    "liste": [
+      {
+        "id": "2026-12-15T00:25:08.403Z",
+        "raison": "périodique",
+        "debut": "2026-12-15T00:25:08.403Z",
+        "fin": "2026-12-15T00:51:58.947Z",
+        "dureeS": 1611,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controle",
+            "statut": "warn",
+            "resume": "Depuis le 2026-11-15 : 783 rencontres contrôlées, 4 anomalies (buteurs : 4). Rien n'est corrigé automatiquement."
+          },
+          {
+            "cle": "sauvegarde",
+            "statut": "warn",
+            "resume": "Base de 3,31 Go copiée et compressée à 0,56 Go en 5 min 12 s (cotemaster-2026-12-15.db.gz, données de l'appli 33,2 Mo) ; gardées : 7 quotidiennes, 4 hebdomadaires, 4 mensuelles (12 copies en tout, 3 fichiers retirés) ; restauration d'essai saine en 2 min 46 s (contrôle rapide, 64 655 rencontres, der"
+          },
+          {
+            "cle": "simulationSaisons",
+            "statut": "warn",
+            "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-15T03:51:59.556Z",
+        "raison": "périodique",
+        "debut": "2026-12-15T03:51:59.556Z",
+        "fin": "2026-12-15T03:55:36.395Z",
+        "dureeS": 217,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      }
+    ]
   },
   "alertes": {
-    "posees": [],
+    "posees": [
+      "sauvegarde"
+    ],
     "levees": [],
-    "changees": []
+    "changees": [
+      "controle365",
+      "controle365"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-14T21:25:05.315Z",
+    "releves": "2026-12-15T03:55:33.769Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -66,14 +112,14 @@
     "dureeMs": 165968
   },
   "ia": {
-    "appels": 6,
-    "ok": 6,
+    "appels": 7,
+    "ok": 7,
     "echecs": 0,
-    "tokens": 99973
+    "tokens": 113100
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 120
+    "minutesSuspendu": 310
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -113,6 +159,219 @@
         "dureeMs": 165968
       },
       "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|etape-en-alerte|controle|00:51:58",
+      "le": "2026-12-15T00:51:58.947Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controle",
+      "texte": "controle : Depuis le 2026-11-15 : 783 rencontres contrôlées, 4 anomalies (buteurs : 4). Rien n'est corrigé automatiquement.",
+      "details": {
+        "passe": "2026-12-15T00:25:08.403Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "audit-buteurs-gardiens",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|etape-en-alerte|sauvegarde|00:51:58",
+      "le": "2026-12-15T00:51:58.947Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "sauvegarde",
+      "texte": "sauvegarde : Base de 3,31 Go copiée et compressée à 0,56 Go en 5 min 12 s (cotemaster-2026-12-15.db.gz, données de l'appli 33,2 Mo) ; gardées : 7 quotidiennes, 4 hebdomadaires, 4 mensuelles (12 copies en tout, 3 fichiers retirés) ; restauration d'essai saine en 2 min 46 s (contrôle rapide, 64 655 rencontres, der",
+      "details": {
+        "passe": "2026-12-15T00:25:08.403Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|etape-en-alerte|simulationSaisons|00:51:58",
+      "le": "2026-12-15T00:51:58.947Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "simulationSaisons",
+      "texte": "simulationSaisons : Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag",
+      "details": {
+        "passe": "2026-12-15T00:25:08.403Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "calendriers-incomplets",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|alerte-posee|sauvegarde|01:00:36",
+      "le": "2026-12-15T01:00:36.040Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "sauvegarde",
+      "texte": "Alerte « sauvegarde » posée.",
+      "details": {
+        "signature": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 13,6 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|alerte-changee|controle365|01:00:36",
+      "le": "2026-12-15T01:00:36.040Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":10,\"count\":20,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-benfica-braga|00:51:56",
+      "le": "2026-12-15T00:51:56.433Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-benfica-braga",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Benfica – Braga du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T00:51:56.433Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-eldense-fc-andorra|00:51:56",
+      "le": "2026-12-15T00:51:56.433Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-eldense-fc-andorra",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Eldense – FC Andorra du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T00:51:56.433Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-espanyol-celta-vigo|00:51:56",
+      "le": "2026-12-15T00:51:56.433Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-espanyol-celta-vigo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Espanyol – Celta Vigo du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T00:51:56.433Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-hull-city-tottenham-hotspur|00:51:56",
+      "le": "2026-12-15T00:51:56.433Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-hull-city-tottenham-hotspur",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hull City – Tottenham Hotspur du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T00:51:56.433Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-juventus-monza|00:51:56",
+      "le": "2026-12-15T00:51:56.433Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-juventus-monza",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Juventus – Monza du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T00:51:56.433Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|constat-nouveau|rencontres-sans-identifiant:2026-12-14-sochaux-montpellier|00:51:56",
+      "le": "2026-12-15T00:51:56.433Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-14-sochaux-montpellier",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sochaux – Montpellier du 14/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-15T00:51:56.433Z",
+        "league": "Ligue 2 - France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|etape-en-alerte|resultats365|03:55:36",
+      "le": "2026-12-15T03:55:36.395Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-15T03:51:59.556Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-15|alerte-changee|controle365|04:00:36",
+      "le": "2026-12-15T04:00:36.662Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":10,\"count\":20,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
       "cause": null,
       "rodage": true
     }
@@ -289,12 +548,15 @@
       "2026-12-14T12:25:07.640Z",
       "2026-12-14T15:33:05.559Z",
       "2026-12-14T18:35:23.424Z",
-      "2026-12-14T21:17:35.890Z"
+      "2026-12-14T21:17:35.890Z",
+      "2026-12-15T00:25:08.403Z",
+      "2026-12-15T03:51:59.556Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
-      "controle365": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":3,\"trou-prolongation\":9},\"paris\":[]}"
+      "controle365": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 13,6 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -955,7 +1217,13 @@
       "rencontres-sans-identifiant:2026-12-14-nk-lokomotiva-dinamo-zagreb",
       "rencontres-sans-identifiant:2026-12-14-otelul-galati-petrolul-ploiesti",
       "rencontres-sans-identifiant:2026-12-14-piast-gliwice-zag-ebie-lubin",
-      "rencontres-sans-identifiant:2026-12-14-teplice-sparta-prague"
+      "rencontres-sans-identifiant:2026-12-14-teplice-sparta-prague",
+      "rencontres-sans-identifiant:2026-12-14-benfica-braga",
+      "rencontres-sans-identifiant:2026-12-14-eldense-fc-andorra",
+      "rencontres-sans-identifiant:2026-12-14-espanyol-celta-vigo",
+      "rencontres-sans-identifiant:2026-12-14-hull-city-tottenham-hotspur",
+      "rencontres-sans-identifiant:2026-12-14-juventus-monza",
+      "rencontres-sans-identifiant:2026-12-14-sochaux-montpellier"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-15T00:43:35.130Z",
@@ -999,7 +1267,8 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "calendriers-incomplets": [
         "2026-11-16",
@@ -1030,7 +1299,8 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "controle-du-jour": [
         "2026-11-16",

@@ -1,0 +1,1279 @@
+[
+  {
+    "matchId": "cal-2026-12-17-bucaramanga-santa-fe",
+    "homeName": "Bucaramanga",
+    "awayName": "Santa Fe",
+    "league": "Primera A - Colombia",
+    "commenceTime": "2026-12-17T00:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Bucaramanga vs Santa Fe",
+      "expectedGoals": {
+        "home": 1.423,
+        "away": 1.051,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.28,
+        "draw": 3.4,
+        "away": 3.74
+      },
+      "market": {
+        "odds1": 2.15,
+        "oddsDraw": 3.13,
+        "odds2": 3.4
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.51,
+          "away": 4,
+          "total": 8.52
+        },
+        "shots": {
+          "home": 14.36,
+          "away": 11.21,
+          "total": 25.56
+        },
+        "shotsOnTarget": {
+          "home": 4.84,
+          "away": 4.14,
+          "total": 8.98
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Bucaramanga gagne",
+          "predictedOdds": 2.28,
+          "probability": 44,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 2,
+          "probability": 50,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Bucaramanga & Plus de 1.5 buts",
+          "predictedOdds": 3.05,
+          "probability": 33,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Bucaramanga",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bucaramanga — Moins de 2.5 buts",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Santa Fe",
+          "predictedOutcome": "under",
+          "predictedLabel": "Santa Fe — Moins de 1.5 buts",
+          "predictedOdds": 1.39,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Bucaramanga",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bucaramanga — Moins de 6.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Santa Fe",
+          "predictedOutcome": "under",
+          "predictedLabel": "Santa Fe — Moins de 5.5 corners",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 30.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 30.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "over"
+          },
+          "market": "Tirs — Bucaramanga",
+          "predictedOutcome": "over",
+          "predictedLabel": "Bucaramanga — Plus de 9.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 7.5,
+            "side": "over"
+          },
+          "market": "Tirs — Santa Fe",
+          "predictedOutcome": "over",
+          "predictedLabel": "Santa Fe — Plus de 7.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 tirs cadrés",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Bucaramanga",
+          "predictedOutcome": "over",
+          "predictedLabel": "Bucaramanga — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Santa Fe",
+          "predictedOutcome": "over",
+          "predictedLabel": "Santa Fe — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.33,
+          "probability": 75,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 300.92,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10377,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2748,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10377,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2748,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10377,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10377
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.068992,
+    "analysedAt": "2026-12-15T03:54:10.873Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 488,
+      "tokens": 1536,
+      "lecons": [
+        "cal-2026-11-20-bucaramanga-america-de-cali|totalCorners",
+        "cal-2026-11-04-cucuta-santa-fe|totalGoals",
+        "cal-2026-10-27-santa-fe-bucaramanga|bothTeamsScore",
+        "cal-2026-10-22-santa-fe-cd-jaguares|resultAndTotal",
+        "cal-2026-10-25-once-caldas-deportivo-pereira|teamCorners:home",
+        "cal-2026-10-11-chico-fc-cucuta|teamGoals:home"
+      ],
+      "dossiersDu": "2026-12-15T00:47:43.576Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-4401",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-7818",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Primera A - Colombia",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Bucaramanga",
+        "teamId": "fotmob-4401",
+        "formation": "4-3-3",
+        "coach": "Pablo Peirano",
+        "statsSince": "2026-01-01",
+        "teamMatches": 46,
+        "startXI": [
+          {
+            "id": "fotmob-323438",
+            "name": "Fredy Hinestroza",
+            "number": 8,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 34,
+              "starts": 31,
+              "minutes": 2520,
+              "goals": 1,
+              "assists": 3,
+              "xg": 0.87,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-412815",
+            "name": "Luciano Pons",
+            "number": 27,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 38,
+              "starts": 37,
+              "minutes": 3221,
+              "goals": 18,
+              "assists": 5,
+              "xg": 12.64,
+              "rating": 7.22
+            }
+          },
+          {
+            "id": "fotmob-466633",
+            "name": "Fabry Castro",
+            "number": 22,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 19,
+              "starts": 13,
+              "minutes": 1212,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.56,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-615929",
+            "name": "Fabián Sambueza",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 35,
+              "starts": 34,
+              "minutes": 2778,
+              "goals": 7,
+              "assists": 8,
+              "xg": 5.63,
+              "rating": 7.21
+            }
+          },
+          {
+            "id": "fotmob-921607",
+            "name": "Leonardo Flores",
+            "number": 28,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 39,
+              "starts": 20,
+              "minutes": 1994,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.87,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1071475",
+            "name": "José Ortiz",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 48,
+              "starts": 43,
+              "minutes": 4050,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.44,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1190851",
+            "name": "Emerson Batalla",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 36,
+              "starts": 31,
+              "minutes": 2783,
+              "goals": 12,
+              "assists": 7,
+              "xg": 7.6,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-1195101",
+            "name": "Cristopher Fiermarín",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 35,
+              "starts": 35,
+              "minutes": 3150,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-1221306",
+            "name": "Carlos Romaña",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 36,
+              "starts": 24,
+              "minutes": 2228,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.53,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1319785",
+            "name": "Aldair Gutiérrez",
+            "number": 19,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 37,
+              "starts": 28,
+              "minutes": 2550,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.77,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-1387848",
+            "name": "Felix Charrupí",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 38,
+              "starts": 36,
+              "minutes": 3009,
+              "goals": 4,
+              "assists": 2,
+              "xg": 1.73,
+              "rating": 7.05
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-72994",
+            "name": "Diego Novoa",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 26,
+              "starts": 26,
+              "minutes": 2309,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-629672",
+            "name": "Jhon Salazar",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 30,
+              "starts": 12,
+              "minutes": 1232,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.3,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-739740",
+            "name": "Nilson Castrillón",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1128,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-861556",
+            "name": "Omar Albornoz",
+            "number": 80,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 17,
+              "starts": 4,
+              "minutes": 642,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-1054273",
+            "name": "Brandon Caicedo",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 30,
+              "starts": 5,
+              "minutes": 672,
+              "goals": 6,
+              "assists": 2,
+              "xg": 5.75,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-1343211",
+            "name": "Aldair Zárate",
+            "number": 20,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 29,
+              "starts": 15,
+              "minutes": 1279,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.54,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-1562699",
+            "name": "José García",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 33,
+              "starts": 29,
+              "minutes": 2476,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.72,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-1813505",
+            "name": "Adrián Murillo",
+            "number": 5,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 0,
+              "minutes": 106,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.37
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1562699",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "José García",
+            "position": "Defender",
+            "starts": 29,
+            "goals": 2,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Primera A - Colombia",
+          "home": "Deportivo Cali",
+          "away": "Bucaramanga",
+          "homeGoals": 1,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Santa Fe",
+        "teamId": "fotmob-7818",
+        "formation": "4-4-2",
+        "coach": "Federico Mociulsky",
+        "statsSince": "2026-01-01",
+        "teamMatches": 61,
+        "startXI": [
+          {
+            "id": "fotmob-197456",
+            "name": "Emanuel Olivera",
+            "number": 18,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 52,
+              "starts": 49,
+              "minutes": 4365,
+              "goals": 5,
+              "assists": 1,
+              "xg": 3.05,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-207474",
+            "name": "Daniel Torres",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 52,
+              "starts": 45,
+              "minutes": 3857,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.68,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-282162",
+            "name": "Helibelton Palacios",
+            "number": 13,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 48,
+              "starts": 46,
+              "minutes": 4109,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.63,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-491242",
+            "name": "Alexis Zapata",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 46,
+              "starts": 14,
+              "minutes": 1538,
+              "goals": 3,
+              "assists": 3,
+              "xg": 3.07,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-520959",
+            "name": "Andrés Mosquera",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 42,
+              "starts": 42,
+              "minutes": 3703,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-835409",
+            "name": "Nahuel Lautaro Bustos",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 49,
+              "starts": 25,
+              "minutes": 2110,
+              "goals": 11,
+              "assists": 7,
+              "xg": 8,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1097612",
+            "name": "Víctor Moreno",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 43,
+              "starts": 41,
+              "minutes": 3602,
+              "goals": 2,
+              "assists": 1,
+              "xg": 2.17,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-1200713",
+            "name": "Emerson Rodríguez",
+            "number": 25,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 17,
+              "starts": 11,
+              "minutes": 991,
+              "goals": 3,
+              "assists": 1,
+              "xg": 1.15,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-1345056",
+            "name": "Franco Fagúndez",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 44,
+              "starts": 24,
+              "minutes": 2406,
+              "goals": 15,
+              "assists": 8,
+              "xg": 4.94,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-1422890",
+            "name": "Jhojan Torres",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 52,
+              "starts": 34,
+              "minutes": 3041,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.14,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1454807",
+            "name": "Luis Palacios",
+            "number": 14,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 47,
+              "starts": 28,
+              "minutes": 2670,
+              "goals": 3,
+              "assists": 1,
+              "xg": 3.96,
+              "rating": 6.54
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-71550",
+            "name": "Hugo Rodallega",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 56,
+              "starts": 46,
+              "minutes": 4210,
+              "goals": 22,
+              "assists": 3,
+              "xg": 16.29,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-579659",
+            "name": "Omar Fernández",
+            "number": 8,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 42,
+              "starts": 29,
+              "minutes": 2424,
+              "goals": 5,
+              "assists": 10,
+              "xg": 2.85,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-747221",
+            "name": "Maximiliano Lovera",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 31,
+              "starts": 8,
+              "minutes": 1105,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.51,
+              "rating": 6.6
+            }
+          },
+          {
+            "id": "fotmob-1202617",
+            "name": "Ewil Murillo",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 533,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.37,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-1236305",
+            "name": "Iván Scarpeta",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 27,
+              "starts": 20,
+              "minutes": 1898,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.07,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-1350735",
+            "name": "Weimar Asprilla",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 15,
+              "minutes": 1427,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1572864",
+            "name": "Kilian Toscano",
+            "number": 6,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 45,
+              "starts": 27,
+              "minutes": 2381,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-2035418",
+            "name": "Jhojan Zúñiga",
+            "number": 42,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2035440",
+            "name": "Cristhian Portocarrero",
+            "number": 39,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 19,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.24
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-71550",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Hugo Rodallega",
+            "position": "Midfielder",
+            "starts": 46,
+            "goals": 22,
+            "assists": 3,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-282301",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Christian Mafla",
+            "position": "Defender",
+            "starts": 37,
+            "goals": 2,
+            "assists": 3,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Primera A - Colombia",
+          "home": "Santa Fe",
+          "away": "Atlético Nacional",
+          "homeGoals": 1,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Bucaramanga est en grande forme (4 victoires sur 5, dont 2-0 à Santa Fe le 13/12) avec 1,9 but marqué et 1 concédé sur 10 matchs. Santa Fe est plus mitigé (2 V, 2 N, 1 D sur 5) mais solide défensivement (0,6 concédé), et sa production à l'extérieur est faible (0,8 but, 11 tirs). Les compositions sont celles du dernier match, donc un onze probable : Rodallega est remplaçant côté Santa Fe, Mafla absent de la feuille.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Bucaramanga enchaîne les victoires, Santa Fe est moins régulier.",
+          "evidence": "Bucaramanga : V V V V N sur 5 ; Santa Fe : D V V N N."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Bucaramanga tire davantage, Santa Fe obtient plus de corners.",
+          "evidence": "Tirs 15,3 contre 12,6 ; corners 4,6 contre 5,3 ; Santa Fe à l'extérieur : 11 tirs et 4,8 corners."
+        },
+        {
+          "factor": "classement",
+          "observation": "Santa Fe est 3e après 3 journées ; Bucaramanga est absent du classement fourni.",
+          "evidence": "Santa Fe 4 pts, 1-1-1."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onzes probables, non officiels.",
+          "evidence": "Rodallega (22+3) remplaçant ; Mafla (37 titularisations) hors feuille."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : l'avantage de Bucaramanga est net sur la forme et les tirs. Il reste modéré, car le marché du résultat est ouvert, Santa Fe défend bien et aucun edge n'est relevé (PASS).",
+      "caveats": "Bucaramanga est absent du classement. Les compositions viennent du magasin (dernier match), pas du match. Bucaramanga a un nouvel entraîneur, Peirano, depuis le 03/11, donc un échantillon court. Les corners restent très variables : une leçon confirmée montre que le moteur s'y est déjà trompé pour Bucaramanga. Aucun avis sur les marchés de buts.",
+      "lineupImpact": "Ce sont les derniers onzes alignés, pas ceux du match. Bucaramanga garde Pons (18+5) et Batalla (12+7) devant, avec García remplaçant. Santa Fe a Rodallega (22+3) sur le banc et sans Mafla, ce qui peut réduire sa menace, même si Fagúndez (15+8) et Bustos (11+7) sont là. Aucune absence annoncée par FotMob.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Bucaramanga gagne",
+          "verdict": "confirme",
+          "confidence": "faible",
+          "explanation": "44 % : Bucaramanga marque 1,9 et concède 1 par match, a battu Santa Fe 2-0, mais Santa Fe n'encaisse que 0,6 par match.",
+          "reasoning": "La forme (4 victoires sur 5) et le 2-0 du 13/12 soutiennent Bucaramanga. Le nul reste très possible face à une défense solide.",
+          "probability": 44
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 5.5 corners",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 8,52 corners au total, avec 4,6 et 5,3 par match pour les deux équipes.",
+          "reasoning": "Les moyennes appuient un total supérieur à 5,5. Mais la variance des corners est forte et la leçon du 20/11 invite à la prudence.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Bucaramanga",
+          "pick": "Bucaramanga — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Bucaramanga attend 4,51 corners, avec 4,6 par match sur 10 matchs et 4 à domicile.",
+          "reasoning": "La moyenne est bien sous 6,5, donc la ligne haute est plausible. Elle apporte peu d'information.",
+          "probability": 80
+        },
+        {
+          "market": "Corners — Santa Fe",
+          "pick": "Santa Fe — Moins de 5.5 corners",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "76 % : le moteur attend 4 corners pour Santa Fe, contre 5,3 par match sur 10 matchs et 4,8 à l'extérieur.",
+          "reasoning": "Sa moyenne est proche de la ligne. Un match où Santa Fe court après le score peut la dépasser.",
+          "probability": 76
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 30.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 25,56 tirs, et les moyennes cumulées sont de 15,3 et 12,6 tirs par match.",
+          "reasoning": "Le total attendu reste nettement sous 30,5. Seul un match ouvert avec beaucoup de tirs le ferait dépasser.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Bucaramanga",
+          "pick": "Bucaramanga — Plus de 9.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 14,36 tirs, et Bucaramanga en tente 15,3 par match (14,5 à domicile).",
+          "reasoning": "Son volume habituel est largement au-dessus de la ligne, et Santa Fe en concède 11,3 par match.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Santa Fe",
+          "pick": "Santa Fe — Plus de 7.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : le moteur attend 11,21 tirs, pour 12,6 par match et 11 à l'extérieur.",
+          "reasoning": "Même son rendement faible à l'extérieur reste au-dessus de la ligne. Bucaramanga concède 11,4 tirs par match.",
+          "probability": 80
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 8,98 tirs cadrés, avec 5,5 et 5,4 par match, soit environ 11 au maximum en moyenne cumulée.",
+          "reasoning": "Les moyennes laissent une marge sous 11,5. Un pic de tirs cadrés reste possible.",
+          "probability": 79
+        },
+        {
+          "market": "Tirs cadrés — Bucaramanga",
+          "pick": "Bucaramanga — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 4,84 tirs cadrés, et Bucaramanga en produit 5,5 par match (5,3 à domicile).",
+          "reasoning": "Sa moyenne est à plus du double de la ligne, ce qui rend le dépassement très probable.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Santa Fe",
+          "pick": "Santa Fe — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "75 % : le moteur attend 4,14 tirs cadrés, pour 5,4 par match et 4,5 à l'extérieur.",
+          "reasoning": "Sa moyenne à l'extérieur reste au-dessus de la ligne. L'absence de Rodallega dans le onze probable ajoute un petit doute.",
+          "probability": 75
+        }
+      ]
+    },
+    "updatedAt": "2026-12-15T03:54:10.873Z",
+    "createdAt": "2026-12-15T03:54:10.873Z"
+  }
+]
