@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 860,
+    "minutesObservees": 1040,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 86,
-    "toursReussis": 86
+    "tours": 104,
+    "toursReussis": 104
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
-    "ok": 3,
+    "total": 6,
+    "ok": 4,
     "partielles": 2,
     "enEchec": 0,
     "nuit": null,
@@ -89,6 +89,15 @@
         "dureeS": 263,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-12-15T16:05:32.972Z",
+        "raison": "périodique",
+        "debut": "2026-12-15T16:05:32.972Z",
+        "fin": "2026-12-15T16:08:14.500Z",
+        "dureeS": 162,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -103,7 +112,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-15T13:05:29.896Z",
+    "releves": "2026-12-15T16:08:11.908Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -139,14 +148,14 @@
     "dureeMs": 165968
   },
   "ia": {
-    "appels": 15,
-    "ok": 15,
+    "appels": 16,
+    "ok": 16,
     "echecs": 0,
-    "tokens": 235582
+    "tokens": 248791
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 860
+    "minutesSuspendu": 1040
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -597,7 +606,8 @@
       "2026-12-15T03:51:59.556Z",
       "2026-12-15T06:55:36.581Z",
       "2026-12-15T09:59:09.847Z",
-      "2026-12-15T13:01:09.443Z"
+      "2026-12-15T13:01:09.443Z",
+      "2026-12-15T16:05:32.972Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
