@@ -7,19 +7,27 @@ import TeamCrest from '@/components/matches/TeamCrest.vue';
 import FavoriteStar from '@/components/common/FavoriteStar.vue';
 import { useFavoritesStore } from '@/stores/favoritesStore.js';
 import { formatShortDay } from '@/utils/format.js';
+import { phraseDeProvenance, texteDeduction } from '@/utils/provenanceClassement.js';
 
 const props = defineProps({
   loading: { type: Boolean, default: false },
   error: { type: String, default: null },
   rows: { type: Array, default: () => [] },
-  // Table officielle relevée chez FotMob, ou calculée sur les résultats du
-  // magasin. La différence se dit : seule l'officielle porte les pénalités
-  // de points et les départages du règlement.
+  // Table officielle (relevée chez FotMob jusqu'au 30/11/2026, chez 365Scores
+  // depuis le lot D : sa source est `sourceLabel`), ou calculée sur les
+  // résultats du magasin. La différence se dit : seule l'officielle porte les
+  // pénalités de points et les départages du règlement.
   official: { type: Boolean, default: false },
   // Compétition : retrouve le logo d'un club que la table ne désigne que par son nom.
   league: { type: String, default: null },
+  // Le relevé de la table MONTRÉE (pas la date la plus récente de la compétition).
   fetchedAt: { type: String, default: null },
   seasonLabel: { type: String, default: null },
+  // Lot D-2b (B20) : la source de la table montrée (« 365Scores », « FotMob ») et
+  // le jour où 365Scores l'a vérifiée, rendus par le contrôleur. Nuls par défaut :
+  // sans source connue, la phrase n'en dit aucune (jamais « FotMob » par défaut).
+  sourceLabel: { type: String, default: null },
+  verifiedAt: { type: String, default: null },
   // Matchs reportés de la saison, pas encore joués (cf. standings.controller.js) :
   // { homeName, awayName, originalDate, newDate|null }. Chaque ligne porte en
   // plus `postponedMatches`, le nombre de ceux qui concernent l'équipe.
@@ -44,21 +52,19 @@ function zoneClass(description) {
   return '';
 }
 
-const hasDeductions = computed(() => props.rows.some((row) => row.deduction));
+// La légende « −N » paraît quand au moins une pastille paraît (même règle : texteDeduction).
+const hasDeductions = computed(() => props.rows.some((row) => texteDeduction(row.deduction)));
 
 /** La forme d'une ligne, de la plus ancienne à la plus récente (lecture de gauche à droite). */
 const formeChronologique = (row) => [...(props.formOf?.(row) ?? [])].reverse();
 const RESULTATS = { V: 'Victoire', N: 'Nul', D: 'Défaite' };
 const titreForme = (f) => `${RESULTATS[f.result] ?? f.result} ${f.score} ${f.home ? 'contre' : 'chez'} ${f.opponent} — ${formatShortDay(f.date)}`;
 
-const sourceLine = computed(() => {
-  const saison = props.seasonLabel ? ` — saison ${props.seasonLabel}` : '';
-  if (props.official) {
-    const quand = props.fetchedAt ? `, relevé le ${new Date(props.fetchedAt).toLocaleDateString('fr-FR')}` : '';
-    return `Classement officiel (FotMob)${saison}${quand}`;
-  }
-  return `Classement calculé sur les résultats du magasin${saison} — sans pénalités ni départages du règlement`;
-});
+// Lot D-2b (B20) : la phrase dit la source et les jours (de Paris) de la table montrée ;
+// la table calculée garde sa phrase d'avant (utils/provenanceClassement.js).
+const sourceLine = computed(() =>
+  phraseDeProvenance({ official: props.official, sourceLabel: props.sourceLabel, seasonLabel: props.seasonLabel, fetchedAt: props.fetchedAt, verifiedAt: props.verifiedAt })
+);
 </script>
 
 <template>
@@ -67,7 +73,8 @@ const sourceLine = computed(() => {
   <EmptyState v-else-if="rows.length === 0" icon="matches" title="Aucun classement trouvé" />
 
   <div v-else class="standings">
-    <!-- D'où vient la table : officielle (FotMob) ou calculée sur le magasin. -->
+    <!-- D'où vient la table : officielle (sa source et ses jours, ceux de la table
+         montrée) ou calculée sur le magasin. -->
     <p class="standings__source">
       <AppIcon :name="official ? 'check' : 'database'" :size="12" />
       <span>{{ sourceLine }}</span>
@@ -113,7 +120,8 @@ const sourceLine = computed(() => {
                   :size="11"
                   :label="row.teamName"
                 />
-                <span v-if="row.deduction" class="standings__deduction" :title="`Pénalité de ${Math.abs(row.deduction)} point(s)`">{{ row.deduction > 0 ? '−' : '' }}{{ Math.abs(row.deduction) }}</span>
+                <!-- Lot D-2b : toujours « −N » (365Scores range la pénalité en négatif, FotMob en positif). -->
+                <span v-if="texteDeduction(row.deduction)" class="standings__deduction" :title="`Pénalité de ${Math.abs(row.deduction)} point(s)`">{{ texteDeduction(row.deduction) }}</span>
                 <span
                   v-if="row.postponedMatches"
                   class="standings__postponed"

@@ -1,0 +1,31 @@
+{
+"origine": "pistes/p-365/d/donnees/d-classements/brut/42.json (sonde du 05/12, Israël, générale)",
+"sha1": "cec4c6d976fbdde0a0094cbf21412f4c249a6b60",
+"regle": "RÉEL, extrait réduit (lot D-1, essais-tmp/d1/extraire.awk) : clés lues par classements365.js ; une rangée par ligne, dans l'ordre de « cles » ; matchs = nextMatch et detailedRecentForm (1re entrée) de la 1re rangée de chaque groupe qui en a, et toute entrée en cours ; un match = [competitionId, seasonNum, stageNum, startTime, statusGroup] ; controle revérifié au chargement.",
+"competitionId": 42, "seasonNum": 89, "stageNum": 1, "isCurrentStage": true, "displayName": "Premier League",
+"groups": [],
+"destinations": [[1, "Championship Round"], [2, "Relegation Round"]],
+"cles": ["competitor.id", "position", "gamePlayed", "gamesWon", "gamesEven", "gamesLost", "for", "against", "ratio", "points", "groupNum", "destinationNum", "hasPointsDeduction"],
+"rangees": [
+  [566,1,13,10,3,0,39,12,27,33,null,1,false],
+  [567,2,12,9,1,2,26,9,17,28,null,1,false],
+  [579,3,12,7,2,3,22,17,5,23,null,1,false],
+  [559,4,12,6,4,2,19,14,5,22,null,1,false],
+  [562,5,13,6,2,5,23,23,0,20,null,1,false],
+  [560,6,12,5,4,3,21,13,8,19,null,1,false],
+  [561,7,12,4,5,3,9,8,1,17,null,2,false],
+  [575,8,13,4,5,4,16,20,-4,17,null,2,false],
+  [564,9,12,4,2,6,19,24,-5,14,null,2,false],
+  [614,10,13,2,4,7,18,28,-10,10,null,2,false],
+  [574,11,13,3,1,9,9,23,-14,10,null,2,false],
+  [563,12,13,2,2,9,10,21,-11,8,null,2,false],
+  [571,13,13,2,2,9,7,21,-14,8,null,2,false],
+  [606,14,13,3,5,5,12,17,-5,5,null,2,true]
+],
+"matchs": {
+  "0": {"nextMatch": [42,89,1,"2026-12-12T17:00:00+00:00",2], "detailedRecentForm": [[42,89,1,"2026-12-05T13:00:00+00:00",4]]}
+},
+"games": [[42,89,1,"2026-12-05T17:30:00+00:00",3], [42,89,1,"2026-12-05T16:00:00+00:00",3]],
+"pointsDeductions": [[606, -6], [606, -3]],
+"controle": {"rangees": 14, "joues": 176, "points": 234, "buts": 250}
+}

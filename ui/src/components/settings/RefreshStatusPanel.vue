@@ -18,6 +18,11 @@ import { controlesAntiFuiteDits } from '@/utils/controlesAntiFuite.js';
 import { texteAlerteSource365, texteAlerteControle365, exemplesControle365 } from '@/utils/controleQuotidien.js';
 import { texteAlerteStats365 } from '@/utils/alerteStats365.js';
 import { nomsInconnusDits } from '@/utils/simulation.js';
+// [365, séance 1 : ajout pur, début]
+// Lot D-2b (14/12/2026) : les textes de l'alerte durable `classements365` (étape D, classements officiels de 365Scores).
+// Lot D-2d (constat AA) : le titre est calculé (« pour information » quand toutes les compétitions le sont).
+import { texteAlerteClassements365, lignesAlerteClassements365, titreAlerteClassements365 } from '@/utils/alerteClassements365.js';
+// [365, séance 1 : ajout pur, fin]
 
 const props = defineProps({
   overview: { type: Object, default: null },
@@ -95,6 +100,15 @@ const exemples365 = computed(() => exemplesControle365(props.overview?.alerts?.c
 const autres365 = computed(() => Math.max(0, (Number(props.overview?.alerts?.controle365?.count) || 0) - exemples365.value.length));
 // Lot E2a (07/12/2026) : l'alerte durable `stats365` (statistiques d'équipe muettes), dite à côté de source365.
 const stats365 = computed(() => texteAlerteStats365(props.overview?.alerts?.stats365 ?? null));
+// [365, séance 1 : ajout pur, début]
+// Lot D-2b (14/12/2026) : l'alerte durable `classements365` (les lignes que l'étape D pose pour chaque compétition qu'elle
+// n'a pas pu mettre à jour, une par motif), dite à côté de stats365 ; le motif de chaque ligne en mots simples, devant le
+// texte du serveur (lot D-2c : pas devant celui d'une ligne « pas-relu », qui dit déjà tout).
+const classements365 = computed(() => texteAlerteClassements365(props.overview?.alerts?.classements365 ?? null));
+const lignesClassements365 = computed(() => lignesAlerteClassements365(props.overview?.alerts?.classements365 ?? null));
+// Lot D-2d (constat AA) : le titre calculé de la note.
+const titreClassements365 = computed(() => titreAlerteClassements365(props.overview?.alerts?.classements365 ?? null));
+// [365, séance 1 : ajout pur, fin]
 const autreProcessus = computed(() => props.overview?.lockedByOther ?? null);
 // Étape 27 (vérification du branchement, constat 4) : les contrôles anti-fuite de la nuit — la table du jour J et les
 // forces de buts — gardent leurs écarts en alertes durables ; dits ici en mots simples (utils/controlesAntiFuite.js),
@@ -233,6 +247,23 @@ const ageCotes = computed(() => {
           <p class="cm-note__text refresh-panel__note-text">{{ stats365 }}</p>
         </div>
       </div>
+      <!-- [365, séance 1 : ajout pur, début] -->
+      <!-- Lot D-2b (14/12/2026) : les classements officiels repris de 365Scores, les lignes d'alerte (compétition et motif). -->
+      <!-- Lot D-2c : le libellé (avec son point) seulement s'il existe ; plus de libellé redit devant un texte « pas-relu ». -->
+      <!-- Lot D-2d (constat AA) : le titre calculé (« pour information » quand toutes les compétitions le sont). -->
+      <div v-if="classements365 && !running" class="cm-note is-warning" data-alerte-classements365>
+        <span class="cm-icon-box is-warning"><AppIcon name="alert" :size="17" /></span>
+        <div class="refresh-panel__alert">
+          <p class="cm-note__title refresh-panel__note-title--warning">{{ titreClassements365 }}</p>
+          <p class="cm-note__text refresh-panel__note-text">{{ classements365 }}</p>
+          <ul v-if="lignesClassements365.length" class="refresh-panel__list">
+            <li v-for="(l, i) in lignesClassements365" :key="`${l.cle}-${i}`">
+              <strong>{{ l.league }}</strong> — <template v-if="l.libelle">{{ l.libelle }}. </template>{{ l.texte }}<template v-if="l.depuis"> (depuis le {{ l.depuis }})</template>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- [365, séance 1 : ajout pur, fin] -->
       <div v-if="controle365 && !running" class="cm-note is-warning" data-alerte-controle365>
         <span class="cm-icon-box is-warning"><AppIcon name="alert" :size="17" /></span>
         <div class="refresh-panel__alert">

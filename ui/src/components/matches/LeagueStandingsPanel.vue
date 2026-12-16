@@ -393,6 +393,8 @@ watch(finDeSaisonPossible, (possible) => {
       :league="league"
       :fetched-at="etat.data?.fetchedAt ?? null"
       :season-label="etat.data?.seasonLabel ?? null"
+      :source-label="etat.data?.sourceLabel ?? null"
+      :verified-at="etat.data?.verifiedAt ?? null"
       :postponed="etat.data?.postponed ?? []"
       :form-of="formeDe"
     />
@@ -403,6 +405,7 @@ watch(finDeSaisonPossible, (possible) => {
       :season="etat.data?.season ?? null"
       :standings-rows="rows"
       :official="etat.data?.official ?? false"
+      :source-label="etat.data?.sourceLabel ?? null"
       :table-name="etat.data?.table ?? null"
       :pending="etat.loading"
     />

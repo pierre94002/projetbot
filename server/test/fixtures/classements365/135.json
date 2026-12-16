@@ -1,0 +1,33 @@
+{
+"origine": "pistes/p-365/d/donnees/d-classements/brut/135.json (sonde du 05/12, Chili, générale)",
+"sha1": "18072cf3e19cc3f31106b5e91ba6e7cafb37008c",
+"regle": "RÉEL, extrait réduit (lot D-1, essais-tmp/d1/extraire.awk) : clés lues par classements365.js ; une rangée par ligne, dans l'ordre de « cles » ; matchs = nextMatch et detailedRecentForm (1re entrée) de la 1re rangée de chaque groupe qui en a, et toute entrée en cours ; un match = [competitionId, seasonNum, stageNum, startTime, statusGroup] ; controle revérifié au chargement.",
+"competitionId": 135, "seasonNum": 130, "stageNum": 1, "isCurrentStage": true, "displayName": "First Division",
+"groups": [],
+"destinations": [[1, "CONMEBOL Libertadores"], [2, "CONMEBOL Libertadores Play-offs"], [3, "CONMEBOL Sudamericana"], [4, "Relegation"]],
+"cles": ["competitor.id", "position", "gamePlayed", "gamesWon", "gamesEven", "gamesLost", "for", "against", "ratio", "points", "groupNum", "destinationNum", "hasPointsDeduction"],
+"rangees": [
+  [1239,1,29,20,5,4,64,32,32,65,null,1,false],
+  [8541,2,29,17,6,6,53,23,30,57,null,1,false],
+  [1245,3,29,16,4,9,58,41,17,52,null,2,false],
+  [8625,4,29,13,5,11,44,38,6,44,null,3,false],
+  [1230,5,29,11,8,10,46,39,7,41,null,3,false],
+  [1237,6,29,10,11,8,44,45,-1,41,null,3,false],
+  [1244,7,29,11,8,10,36,43,-7,41,null,null,false],
+  [51984,8,29,12,4,13,50,45,5,40,null,null,false],
+  [8629,9,29,11,6,12,31,35,-4,39,null,null,false],
+  [1238,10,29,11,5,13,40,41,-1,38,null,null,false],
+  [1232,11,29,10,7,12,36,43,-7,37,null,null,false],
+  [1229,12,29,8,9,12,32,40,-8,33,null,null,false],
+  [1234,13,29,9,5,15,34,45,-11,32,null,null,false],
+  [1231,14,29,8,6,15,42,54,-12,30,null,null,false],
+  [8409,15,29,8,6,15,27,44,-17,30,null,4,true],
+  [1247,16,29,7,5,17,25,54,-29,26,null,4,false]
+],
+"matchs": {
+  "0": {"nextMatch": [135,130,1,"2026-12-06T21:00:00+00:00",2], "detailedRecentForm": [[135,130,1,"2026-11-28T23:30:00+00:00",4]]}
+},
+"games": [],
+"pointsDeductions": [[8409, -6]],
+"controle": {"rangees": 16, "joues": 464, "points": 646, "buts": 662}
+}

@@ -55,6 +55,23 @@ import { estRelecture365, relecturePermise365, revisionEcrite365, revisionDesAtt
 // Lot Q6-b (13/12, relecture du lot Q6 : C1, la garde du client partagé ; C2, les « vide » / « refus » qui reviennent).
 import { REGLAGES_365 } from './client365.js';
 import { estRevenante365 } from './statistiques365.js';
+// [Lot D-2a (14/12/2026) : ajout, début] L'étape D, les classements officiels repris de 365Scores (conception D v2
+// § 1 et § 6.2, additif v3) : le module pur (il ne charge rien, B25 : l'étape lui passe l'annuaire, « ce match compte »
+// et le statut des matchs du mémo), le statut d'un match de liste, et countsForTable (déjà chargé par porteEspn.js).
+import {
+  CLASSEMENTS_365_EN_SERVICE, PLAFONDS_CLASSEMENTS_365, DELAIS_CLASSEMENTS_365, heureDeParis365, mardiRef365, finArretDuJour365,
+  arretParLaSante365, suivies365, lusReconstruits365, aLire365, sauteParLeMemo365, lignesPasRelu365, alerteClassements365,
+  statutClassements365, planDesClassements365, retardDe365,
+  // Lot D-2d (constat X) : la cause fixe d'une ligne « pas-relu » laissée par un arrêt.
+  causeDeLArret365,
+  // Lot D-3b (constat i-C) : celle des compétitions laissées par l'arrêt « magasin » des deux compétitions en erreur.
+  CAUSE_DEUX_ERREURS_MAGASIN_365
+} from './classements365.js';
+import { statutDe365 } from './client365.js';
+import { countsForTable } from '../db/matchStatsRead.js';
+// Lot D-2a-b (constat A) : reconnaître un verrou de la base (« database is locked », busy) ; module sans import.
+import { estVerrouille } from '../db/verrouEcriture.js';
+// [Lot D-2a (14/12/2026) : ajout, fin]
 
 // ---------------------------------------------------------------------------
 // Constantes (§ 10, G.3, H.5)
@@ -67,7 +84,8 @@ export const FEUILLES_PREMIERE_PASSE_365 = 330;
 export const PLAFOND_PREMIERE_PASSE_365 = 450;
 export const PLAFOND_JOUR_365 = 1200;
 /** Ce qu'un appel peut coûter au pire (redemande comprise) : un appel n'est lancé que si le reste le couvre. */
-export const COUT_MAX_365 = Object.freeze({ jour: 4, feuille: 2, calendrier: 10, statistiques: 2 });
+// Lot D-2a (14/12/2026) : + classement (2), le pire coût d'une générale ou d'une vue de l'étape D (une redemande sur 5xx).
+export const COUT_MAX_365 = Object.freeze({ jour: 4, feuille: 2, calendrier: 10, statistiques: 2, classement: 2 });
 export const TYPES_C_E1_365 = Object.freeze(['jour', 'calendrier', 'feuille']);
 export const PASSES_SOURCE_365 = 2;
 export const PASSES_ESPN_MUET = 2;
@@ -233,7 +251,8 @@ export function clientDeLaPasse365(client, budget) {
       throw error;
     }
   };
-  return { jour: garde('jour', client.jour), feuille: garde('feuille', client.feuille), calendrier: garde('calendrier', client.calendrier), statistiques: garde('statistiques', client.statistiques), etat: () => client.etat(), sante: () => client.sante?.() };
+  // Lot D-2a (14/12/2026) : + classement et classementVue (l'étape D), sous le même type de coût « classement ».
+  return { jour: garde('jour', client.jour), feuille: garde('feuille', client.feuille), calendrier: garde('calendrier', client.calendrier), statistiques: garde('statistiques', client.statistiques), classement: garde('classement', client.classement), classementVue: garde('classement', client.classementVue), etat: () => client.etat(), sante: () => client.sante?.() };
 }
 
 // ---------------------------------------------------------------------------
@@ -303,6 +322,14 @@ export function dependancesParDefaut365() {
       // Lot Q6 (D5) : + avecXg, les compétitions où l'étape a déjà écrit un expected_goals (une requête par passe au plus).
       return { liste: (o) => m.listeStatistiques365({ ...o, database }), completer: (entrees, o = {}) => m.completerStatistiques365(entrees, { ...o, database }), sans: (o) => m.rangeesSansStatistiques365({ ...o, database }), avecXg: (o) => m.competitionsAvecXg365({ ...o, database }) };
     },
+    // [Lot D-2a (14/12/2026) : ajout, début] Le magasin des classements officiels (étape D) : les compétitions qui ont une
+    // table, les tables récentes d'une compétition avec leurs marques, les matchs à score des 30 derniers jours, l'écrivain
+    // (une transaction par compétition, gardes rejouées). Absent → étape non due (T56).
+    classements365: async (database) => {
+      const m = await import('../db/matchStatsDb.js');
+      return { liste: () => m.listeDesClassements365({ database }), tables: (league) => m.lireTablesPourClassements365(league, { database }), matchs: (o) => m.matchsRecentsPourClassements365({ ...o, database }), ecrire: (plan, o = {}) => m.ecrireClassements365(plan, { ...o, database }) };
+    },
+    // [Lot D-2a (14/12/2026) : ajout, fin]
     version: versionDesEtapes365
   };
 }
@@ -1648,6 +1675,558 @@ async function lancerStatistiques365(ctx, deps) {
   };
 }
 
+// =====================================================================================================================
+// [Lot D-2a (14/12/2026) : ajout, début] L'étape classements365 (D) : les classements officiels repris de 365Scores
+// (conception D v2 § 1, § 2.6, § 4 et § 6.2 ; additif v3 A6, A9, A10, A12, A14, B17, B18, B25). Le module pur
+// (classements365.js) décide de tout ; l'étape lit (client de la passe, magasin `deps.classements365`), écrit par
+// l'écrivain du magasin (une transaction par compétition), et tient ses compteurs dans ses détails.
+// =====================================================================================================================
+
+/** Un jour AAAA-MM-JJ décalé de n jours. */
+const jourDecale365 = (jour, n) => new Date(Date.parse(`${jour}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const deuxChiffres365 = (n) => String(n).padStart(2, '0');
+/** « 13/12 à 5 h 40 » : un instant ISO à l'heure de Paris, pour les phrases. */
+function aLHeureDeParis365(instant) {
+  const h = heureDeParis365(Date.parse(instant));
+  return h ? `${h.jour.slice(8, 10)}/${h.jour.slice(5, 7)} à ${h.heure} h ${deuxChiffres365(h.minute)}` : String(instant);
+}
+/** Lot D-2d (constat Y) : « 11/12 » : un jour de Paris AAAA-MM-JJ en JJ/MM, pour les phrases qui restent affichées. */
+const jjmm365 = (jour) => `${String(jour).slice(8, 10)}/${String(jour).slice(5, 7)}`;
+/** Les compteurs « du jour de Paris » des détails d'avant ({ [league]: { jour, n } }) : seuls ceux du jour sont gardés. */
+function compteursDuJour365(o, jourParis) {
+  const sortie = {};
+  for (const [league, v] of Object.entries(o && typeof o === 'object' ? o : {})) {
+    if (v && v.jour === jourParis && Number.isInteger(v.n) && v.n > 0) sortie[league] = { jour: v.jour, n: v.n };
+  }
+  return sortie;
+}
+
+async function lancerClassements365(ctx, deps) {
+  // Le débranchement (A14, R2-11) : AVANT l'état de la passe ; aucune lecture, détails vidés, alerte effacée (T57).
+  if (!(deps.classementsEnService?.() ?? CLASSEMENTS_365_EN_SERVICE)) {
+    return { status: 'ok', summary: 'Débranchée (CLASSEMENTS_365_EN_SERVICE) : aucune lecture, alerte effacée.', details: {}, changed: false, alert: { key: 'classements365', value: null } };
+  }
+  const p = await etatDeLaPasse365(ctx, deps);
+  // L'heure est jugée UNE fois, quand D commence, à l'heure de Paris (m4, T54) : tout ce qui décide lit t0.
+  const t0 = deps.maintenant();
+  const maintenantIso = new Date(t0).toISOString();
+  const paris = heureDeParis365(t0);
+  const jourParis = paris.jour;
+  const mardiRef = mardiRef365(t0);
+  const avant = ctx.derniersDetails?.('classements365') ?? null;
+  const magasin = await deps.classements365(p.database);
+  const clubDe = typeof deps.clubDe365 === 'function' ? deps.clubDe365 : clubDe365; // l'annuaire (B25) ; FABRIQUÉ dans les essais
+  const P = PLAFONDS_CLASSEMENTS_365;
+  const jourDuClient = () => {
+    try {
+      return p.client.etat?.()?.jourUtc ?? maintenantIso.slice(0, 10);
+    } catch {
+      return maintenantIso.slice(0, 10);
+    }
+  };
+  // Le plafond du jour (jour UTC) est lu dans la santé du client : il survit aux détails perdus (T20c). Lot D-2g (constat
+  // f-L) : `faitsLe(jour)`, le compteur « classement » d'un jour UTC DONNÉ (la santé garde les jours un par un), pour un
+  // appel à cheval sur minuit UTC (demander, plus bas).
+  const faitsLe = (jour) => {
+    try {
+      return Number(p.client.sante?.()?.parJour?.[jour]?.parType?.classement) || 0;
+    } catch {
+      return 0;
+    }
+  };
+  const faitsDuJour = () => faitsLe(jourDuClient());
+  const faitsAuDebut = faitsDuJour();
+
+  // --- 1. L'arrêt du jour (A12, m2) : celui des détails d'avant s'il court encore, sinon celui de la santé du client ---
+  let arretDuJour = null;
+  const adAvant = avant?.arretDuJour;
+  if (adAvant && typeof adAvant.jusqua === 'string' && t0 < Date.parse(adAvant.jusqua)) arretDuJour = { ...adAvant };
+  else {
+    let s = null;
+    try {
+      s = arretParLaSante365(p.client.sante?.(), t0);
+    } catch {
+      s = null;
+    }
+    if (s) arretDuJour = { jour: heureDeParis365(Date.parse(s.le))?.jour ?? jourParis, nature: s.nature, statut: s.statut ?? null, le: s.le, jusqua: s.jusqua };
+  }
+
+  // --- 2. Les compétitions suivies, les matchs à score du magasin (J − 30 à J, jour de Paris), et les compteurs ---
+  // Lot D-2d (constat W) : la liste du magasin est gardée : une ligne d'alerte d'une compétition qui n'est plus suivie ne
+  // part que si la compétition n'a plus aucune table au magasin (sinon l'appli peut encore la montrer).
+  const listeDuMagasin = await magasin.liste();
+  const auMagasin = (Array.isArray(listeDuMagasin) ? listeDuMagasin : []).map((x) => x?.league).filter((x) => typeof x === 'string');
+  const suivies = suivies365(listeDuMagasin, t0);
+  // Lot D-2a-b (constat L) : seulement les compétitions suivies (la requête ne lit plus que les champs utiles de `meta`).
+  const bruts = await magasin.matchs({ depuis: jourDecale365(jourParis, -DELAIS_CLASSEMENTS_365.horsSaisonJours), avant: jourDecale365(jourParis, 1), ligues: suivies.map((s) => s.league) });
+  const matchs = (Array.isArray(bruts) ? bruts : []).filter((x) => x && typeof x.league === 'string')
+    .map((x) => ({ league: x.league, date: x.date, kickoff: x.meta?.kickoff ?? null, compte: countsForTable(x.meta ?? {}) }));
+  const lus = {};
+  for (const s of suivies) {
+    const v = avant?.lus?.[s.league];
+    if (v && typeof v === 'object') lus[s.league] = { le: v.le ?? null, issue: v.issue ?? null, phaseFinie: v.phaseFinie === true };
+  }
+  const lusPourLire = {};
+  for (const s of suivies) lusPourLire[s.league] = lus[s.league] ?? lusReconstruits365(await magasin.tables(s.league)); // A9 : détails perdus
+  const essaisVides = compteursDuJour365(avant?.essaisVides, jourParis);
+  const relusEnDirect = compteursDuJour365(avant?.relusEnDirect, jourParis);
+  // Lot D-2a-b : les échecs du jour (constat A) et les relectures « 365Scores en retard » du jour (constat E), par compétition.
+  const essaisEnEchec = compteursDuJour365(avant?.essaisEnEchec, jourParis);
+  const relusEnRetard = compteursDuJour365(avant?.relusEnRetard, jourParis);
+  const notesDites = new Set(Array.isArray(avant?.notesDites) ? avant.notesDites.filter((x) => typeof x === 'string') : []);
+  const aLire = aLire365({ ms: t0, suivies, matchs, lus: lusPourLire, essaisVides, relusEnDirect, essaisEnEchec, relusEnRetard });
+  // Lot D-2a-b (constat D) : les compétitions retenues jusqu'à demain (2 essais du jour) restent dans le calcul de
+  // « pas-relu » : leur ligne ne disparaît pas pendant la retenue et garde son `depuis` (elle ne renaît pas chaque jour).
+  const retenues = aLire365({ ms: t0, suivies, matchs, lus: lusPourLire }).filter((x) => !aLire.some((y) => y.league === x.league));
+
+  // --- 3. Le mémo des journées de la passe (A10) : TOUTES les listes lues (J − 1 comprise), par compétition ---
+  const memo = new Map();
+  for (const [, promesse] of memoDesJours365(ctx)) {
+    let l = null;
+    try {
+      l = await promesse;
+    } catch {
+      l = null;
+    }
+    if (!l?.ok || !Array.isArray(l.games)) continue;
+    for (const g of l.games) {
+      const comp = competitionDe365(g?.competitionId);
+      if (!comp) continue;
+      if (!memo.has(comp.league)) memo.set(comp.league, []);
+      memo.get(comp.league).push({ debut: g.startTime, statut: statutDe365(g) });
+    }
+  }
+
+  // --- 4. La lecture, compétition par compétition, dans l'ordre d'aLire365 ---
+  const faites = {};
+  const notes = [];
+  const refus = [];
+  const reste = [];
+  let requetes = 0;
+  let arret = arretDuJour
+    ? { raison: 'arret-du-jour', nature: arretDuJour.nature, statut: arretDuJour.statut ?? null, detail: `365Scores a refusé une requête de classement (${arretDuJour.nature}${arretDuJour.statut ? `, HTTP ${arretDuJour.statut}` : ''}) le ${aLHeureDeParis365(arretDuJour.le)} : aucune requête de D avant le ${aLHeureDeParis365(arretDuJour.jusqua)}.` }
+    : null;
+  let deSuite = { famille: null, n: 0 };
+  const c = { lues: 0, ecrites: 0, identiques: 0, verifiees: 0, refusees: 0, tablesEcrites: 0, tablesNeuves: 0, tetesDeplacees: 0, zonesInconnues: 0 };
+  const compter = (famille) => {
+    deSuite = deSuite.famille === famille ? { famille, n: deSuite.n + 1 } : { famille, n: 1 };
+    return deSuite.n;
+  };
+  // L lue : lus[L] avance (A9 : la phase d'avant est gardée quand la lecture n'en dit rien).
+  const lue = (L, issue, phaseFinie = null) => {
+    c.lues += 1;
+    lus[L] = { le: maintenantIso, issue, phaseFinie: typeof phaseFinie === 'boolean' ? phaseFinie : lusPourLire[L]?.phaseFinie === true };
+  };
+  // Les notes et les lignes à clé d'une compétition lue sont dites une fois (notesDites : jamais redites).
+  // Lot D-2d (constat AC) : une clé n'est notée « dite » que si le plan FINIT écrit, identique ou vérifié (`reussie`) ;
+  // sur un refus, les notes restent au résumé de la passe, mais rien n'est noté : elles seront dites quand la table passera.
+  const dire = (L, ns, ls, reussie) => {
+    for (const n of ns) {
+      notes.push({ league: L, code: n.code, detail: n.detail });
+      if (n.code === 'zone-inconnue') c.zonesInconnues += 1;
+      if (reussie === true && n.cle) notesDites.add(n.cle);
+    }
+    if (reussie === true) for (const l of ls) if (l?.cle) notesDites.add(l.cle);
+  };
+  // Lot D-2d (constat AC) : sur un refus, les lignes « pour information » (posées par `ligner`, les seules qui ont une clé :
+  // « table mise à jour, à vérifier une fois ») ne sont pas gardées : la table n'a pas été écrite.
+  const sansLesLignesDInformation = (ls) => ls.filter((l) => !l?.cle);
+  const ligne = (L, motif, detail) => ({ league: L, motif, detail });
+  // Une erreur du client (§ 1.6) : la conduite de sa nature ; vrai si D s'arrête.
+  const erreurDuClient = (a, e, quoi) => {
+    const L = a.league;
+    const nature = e.nature;
+    const ou = `${L}, ${quoi}`;
+    if (nature === 'acces-refuse' || nature === 'limite') {
+      const le = new Date(deps.maintenant()).toISOString();
+      arretDuJour = { jour: heureDeParis365(Date.parse(le)).jour, nature, statut: e.statut ?? null, le, jusqua: finArretDuJour365(le) };
+      arret = { raison: nature, nature, statut: e.statut ?? null, detail: `${nature === 'limite' ? 'Trop de requêtes' : 'Accès refusé'}${e.statut ? ` (HTTP ${e.statut})` : ''} (${ou}) : rien d'écrit pour elle, aucune requête de D avant le ${aLHeureDeParis365(arretDuJour.jusqua)}.` };
+      faites[L] = { issue: nature, lue: false, lignes: [] };
+      return true;
+    }
+    if (nature === 'ferme' || nature === 'budget') {
+      arret = { raison: nature, nature, statut: null, detail: `${nature === 'ferme' ? 'Client 365Scores fermé' : 'Budget du client 365Scores épuisé'} (${ou}) : reprise à la passe suivante.` };
+      faites[L] = { issue: nature, lue: false, lignes: [] };
+      return true;
+    }
+    if (nature === 'introuvable') {
+      const n = compter('introuvables');
+      faites[L] = { issue: 'introuvable', lue: true, lignes: [ligne(L, 'introuvable', `Classement introuvable chez 365Scores (${quoi}, compétition ${a.id365}).`)] };
+      lue(L, 'introuvable');
+      if (n >= P.introuvables) {
+        arret = { raison: 'introuvables', nature: 'introuvables', statut: e.statut ?? null, detail: `${n} classements introuvables de suite : arrêt de D pour la passe.` };
+        return true;
+      }
+      return false;
+    }
+    if (nature === 'parametre') {
+      faites[L] = { issue: 'parametre', lue: true, lignes: [ligne(L, 'parametre', `Demande mal formée par D (${quoi}) : ${String(e.message ?? '').slice(0, 200)}`)] };
+      lue(L, 'parametre');
+      return false;
+    }
+    if (nature === 'vide') {
+      if (quoi !== 'générale' && !matchs.some((x) => x.league === L)) {
+        // Lot D-2a-b (constat G) : une VUE vide quand la générale est remplie n'est jamais « hors saison » : c'est une vue
+        // qui ne passe pas les contrôles (v2 § 2.6) : refus « vues-incoherentes », une ligne, L lue, rien d'écrit.
+        const lr = [ligne(L, 'vues-incoherentes', `Classement vide chez 365Scores (${quoi}) alors que la générale est remplie : rien d'écrit.`)];
+        c.refusees += 1;
+        faites[L] = { issue: 'refusee', motif: 'vues-incoherentes', lue: true, lignes: lr };
+        lue(L, 'refusee');
+        return false;
+      }
+      if (!matchs.some((x) => x.league === L)) {
+        // Hors saison (R2-9) : aucun match de L au magasin depuis 30 jours ; rien à écrire, aucune ligne, L lue.
+        faites[L] = { issue: 'vide-hors-saison', lue: true, lignes: [] };
+        lue(L, 'vide-hors-saison');
+        return false;
+      }
+      // Une compétition qui joue (A9) : une ligne, 2 essais par jour de Paris, lus[L] n'avance jamais.
+      essaisVides[L] = { jour: jourParis, n: (essaisVides[L]?.n ?? 0) + 1 };
+      faites[L] = { issue: 'vide', lue: false, lignes: [ligne(L, 'vide', `Classement vide chez 365Scores (${quoi}) alors que la compétition joue.`)] };
+      const n = compter('vides');
+      if (n >= P.vides) {
+        arret = { raison: 'vides', nature: 'vides', statut: null, detail: `${n} classements vides de suite : arrêt de D pour la passe.` };
+        return true;
+      }
+      return false;
+    }
+    // Les pannes (serveur, reseau, illisible, refus, autre, forme ; une nature inconnue aussi) : 2 de suite → arrêt.
+    const n = compter('pannes');
+    if (nature === 'forme') {
+      // T81 : une ligne « forme », L lue, et une panne, comme pour le client (client365.js:154, :554).
+      faites[L] = { issue: 'forme', lue: true, lignes: [ligne(L, 'forme', `Réponse illisible de 365Scores (${quoi}) : ${String(e.message ?? '').slice(0, 200)}`)] };
+      lue(L, 'forme');
+    } else faites[L] = { issue: 'panne', nature, lue: false, lignes: [] };
+    if (n >= P.pannes) {
+      arret = { raison: 'pannes', nature: 'pannes', statut: e.statut ?? null, detail: `${n} pannes de suite (la dernière : ${nature}${e.statut ? `, HTTP ${e.statut}` : ''}, ${ou}) : arrêt de D pour la passe.` };
+      return true;
+    }
+    return false;
+  };
+  // Un appel du client de la passe : { ok: true, donnees } ou { ok: false, erreur } (une Erreur365 : erreurDuClient).
+  // Lot D-2f (constat V, décision du § 1 de la consigne D-2f) : une erreur HORS Erreur365 (un bogue du client, une écriture
+  // de sa santé qui lève…) n'est plus levée : { ok: false, erreur, inattendue: true }, un ÉCHEC de LA compétition (enEchec,
+  // plus bas), et l'étape rend son alerte et les détails des compétitions déjà traitées. Les requêtes parties avant elle
+  // COMPTENT, pour D et pour le budget de la passe : celles que la santé du client a notées pendant l'appel (il note chaque
+  // requête AVANT de l'envoyer), au moins une (si sa santé ne se lit pas, on ne sait pas : elle est comptée) ; le budget de
+  // la passe ne reçoit que ce que clientDeLaPasse365 n'y a pas déjà mis (les `requetes` portées par l'erreur).
+  // Lot D-2g (constat f-L) : le jour UTC du client noté avec son compteur au début de l'appel ; si le jour a changé pendant
+  // l'appel (une redemande après minuit UTC), les requêtes notées sont la somme des deux jours : celles du jour d'avant
+  // depuis le début de l'appel, et tout le compteur du jour neuf (il commençait à zéro). Avant, seul le jour neuf était lu
+  // (une requête sous-comptée au plus, ramenée à une par le « au moins une »).
+  const demander = async (appel) => {
+    const jourAvant = jourDuClient();
+    const faitsAvant = faitsLe(jourAvant);
+    try {
+      const r = await appel();
+      requetes += Number(r?.requetes) || 0;
+      return { ok: true, donnees: r?.donnees };
+    } catch (error) {
+      if (error instanceof Erreur365) {
+        requetes += Number(error.requetes) || 0;
+        return { ok: false, erreur: error };
+      }
+      const dejaNotees = Number(error?.requetes) || 0;
+      const jourApres = jourDuClient();
+      const notees = faitsLe(jourAvant) - faitsAvant + (jourApres !== jourAvant ? faitsLe(jourApres) : 0);
+      const parties = Math.max(dejaNotees, notees, 1);
+      requetes += parties;
+      p.budget.noter('classement', parties - dejaNotees);
+      return { ok: false, erreur: error, inattendue: true };
+    }
+  };
+  // Lot D-2a-b (constat A) : une exception pendant le traitement de L (tables, plan, écriture). Un verrou de la base arrête D
+  // tout de suite pour la passe (comme avant) ; une autre erreur est un ÉCHEC de L : une ligne « echec », un essai du jour de
+  // plus (2 par jour de Paris, puis retenue jusqu'à demain), et D passe à la suivante ; deux compétitions en erreur, sans
+  // réussite entre elles (lot D-2h, plus bas), arrêtent D pour la passe. Rien n'est écrit pour L.
+  // Lot D-2f (constat V) : `duClient` vrai pour une erreur inconnue du client (demander) : le même échec de L ; deux
+  // compétitions en erreur, sans réussite entre elles, la dernière du client, arrêtent D pour la passe sous la raison
+  // « inattendue » (CAUSES_D_ARRET_CLASSEMENTS_365, sérieuse : « warn »), le client nommé au lieu de la base.
+  // Lot D-3 (h-C : ces commentaires disent la règle prudente du lot D-2h ; f-4 : les textes) : l'arrêt « magasin » ne dit
+  // plus « la base est sans doute en cause » : « la dernière des deux erreurs venait de la base », et « la première venait
+  // de 365Scores » quand c'est le cas (`echecPrecedent` garde d'où venait l'erreur : 'client' ou 'base') ; la cause
+  // « pas-relu » d'une ligne « echec » venue du client dit « réponse inattendue de 365Scores » (`echecsDuClient`, causeDe).
+  // Lot D-2h (constat g-A, règle prudente de la consigne D-2h ; elle remplace le « de suite » des lots D-2a-b et D-2f et la
+  // remise à zéro du lot D-2g, f-B) : DEUX compétitions en erreur, SANS RÉUSSITE entre elles, arrêtent D pour la passe. `echecPrecedent` prend sur un ÉCHEC
+  // (enEchec) la valeur 'client' (une erreur inconnue du client) ou 'base' (une erreur de la base hors verrou, ou de D :
+  // lot D-3, f-4 ; lot D-3b, constat i-I) ; il ne repasse à faux (false) que sur une RÉUSSITE : toutes les
+  // demandes faites au client ont répondu (la générale, et les deux vues si elles sont demandées) ET le passage au magasin
+  // (tables, plan, écriture s'il y en a une) a fini sans lever, quelle qu'en soit l'issue (écrite, identique, vérifiée,
+  // refusée, forme, en cours, en retard, retard-365, table changée, refus de l'écrivain). Une Erreur365 connue (sur la
+  // générale ou sur une vue) et une compétition sautée sans appel (mémo, retenue) ne la changent pas. La raison de l'arrêt
+  // suit la DERNIÈRE des deux erreurs : du client → « inattendue », de D ou de la base → « magasin ».
+  // Lot D-3 (f-4) : vrai = 'client' ou 'base' (d'où venait l'erreur), faux = false.
+  let echecPrecedent = false;
+  // Lot D-3 (f-4) : les compétitions dont l'échec de cette passe vient du client (pour leur cause « pas-relu »). À part de
+  // `faites[L]`, dont la forme d'un échec ne change pas.
+  const echecsDuClient = new Set();
+  // Lot D-3b (constat i-C) : vrai quand l'arrêt de la passe est l'arrêt « magasin » des deux compétitions en erreur (la
+  // dernière venue de D ou de la base) : les compétitions qu'il laisse disent CAUSE_DEUX_ERREURS_MAGASIN_365 (causeDe,
+  // plus bas). L'arrêt « magasin » d'un verrou (même raison, même nature) garde « base occupée ou en erreur ».
+  let arretDesDeuxErreurs = false;
+  const enEchec = (L, error, ou, echecJusteAvant, duClient = false) => {
+    // Lot D-2c (constat X) : le point final du message retiré (le texte en ajoute un : plus de « .. »).
+    const message = String(error?.message ?? error).slice(0, 200).trim().replace(/\.+$/, '');
+    if (estVerrouille(error)) {
+      arret = { raison: 'magasin', nature: 'magasin', statut: null, detail: `Base verrouillée pendant ${ou} (${L}) : ${message}. Arrêt de D pour la passe.` };
+      faites[L] = { issue: 'magasin', lue: false, lignes: [] };
+      return;
+    }
+    echecPrecedent = duClient ? 'client' : 'base';
+    if (duClient) echecsDuClient.add(L);
+    const n = (essaisEnEchec[L]?.n ?? 0) + 1;
+    essaisEnEchec[L] = { jour: jourParis, n };
+    // Lot D-2c (constat U) : au dernier essai du jour, le texte dit la retenue, plus « nouvel essai à la passe suivante ».
+    // Lot D-2d (constat Y) : des DATES de Paris, plus « demain » ni « aujourd’hui » (la ligne peut rester affichée le
+    // lendemain, tant que la compétition n'est pas relue) : « retenue jusqu’au 11/12 (2 échecs le 10/12) ».
+    const suite = n >= P.echecs ? `retenue jusqu’au ${jjmm365(jourDecale365(jourParis, 1))} (${pluriel(n, 'échec', 'échecs')} le ${jjmm365(jourParis)})` : `nouvel essai à la passe suivante (${P.echecs} par jour)`;
+    faites[L] = { issue: 'echec', lue: false, lignes: [ligne(L, 'echec', `Erreur pendant ${ou} : ${message}. Rien d'écrit pour elle ; ${suite}.`)] };
+    if (echecJusteAvant && duClient) {
+      arret = { raison: 'inattendue', nature: 'inattendue', statut: null, detail: `Deux compétitions en erreur, sans réussite entre elles (la dernière : ${L}, pendant ${ou} : ${message}) : le client 365Scores est sans doute en cause. Arrêt de D pour la passe.` };
+    } else if (echecJusteAvant) {
+      // Lot D-3 (f-4) : la dernière erreur venait de la base (ou de D) ; la première est nommée si elle venait du client.
+      // Lot D-3b (constat i-C) : le texte dit « de D ou de la base » (la lecture des tables, le plan ou l'écriture : une
+      // erreur du plan vient de D, pas de la base), et les compétitions laissées le disent aussi (arretDesDeuxErreurs).
+      const premiere = echecJusteAvant === 'client' ? ' ; la première venait de 365Scores' : '';
+      arretDesDeuxErreurs = true;
+      arret = { raison: 'magasin', nature: 'magasin', statut: null, detail: `Deux compétitions en erreur, sans réussite entre elles (la dernière : ${L}, pendant ${ou} : ${message}) : la dernière des deux erreurs venait de D ou de la base${premiere}. Arrêt de D pour la passe.` };
+    }
+  };
+  // Lot D-2f (constat V) : une erreur inconnue du client pendant la demande de `quoi` (générale, vue domicile, vue extérieur).
+  const echecDuClient = (L, erreur, quoi, echecJusteAvant) => enEchec(L, erreur, `la demande de la ${quoi} au client 365Scores`, echecJusteAvant, true);
+
+  for (const a of aLire) {
+    const L = a.league;
+    if (arret) {
+      reste.push(L);
+      continue;
+    }
+    // Les plafonds, AVANT toute requête de L : 6 réservées (la générale et ses deux vues, 2 au pire chacune : T65).
+    const restant = p.budget.restant();
+    if (restant < P.reserve) {
+      arret = { raison: 'budget', nature: 'budget', statut: null, detail: `Budget de la passe : ${restant} requête(s) restante(s), il en faut ${P.reserve} pour une compétition : reprise à la passe suivante.` };
+      reste.push(L);
+      continue;
+    }
+    if (requetes + P.reserve > P.passe) {
+      arret = { raison: 'plafond-passe', nature: 'plafond-passe', statut: null, detail: `Plafond de D pour la passe : ${requetes} requêtes faites, ${P.passe} au plus : la suite à la passe suivante.` };
+      reste.push(L);
+      continue;
+    }
+    const faits = faitsDuJour();
+    if (faits + P.reserve > P.jour) {
+      arret = { raison: 'plafond-jour', nature: 'plafond-jour', statut: null, detail: `Plafond du jour : ${faits} requêtes de classement ce jour (UTC), ${P.jour} au plus : la suite demain.` };
+      reste.push(L);
+      continue;
+    }
+    // Un match de L en cours, commencé depuis moins de 3 h, ou qui commence dans 15 min, sur TOUT le mémo (A10, T63b).
+    const saut = sauteParLeMemo365(memo.get(L) ?? [], t0);
+    if (saut) {
+      faites[L] = { issue: 'sautee', raison: saut.raison, lue: false, lignes: [] };
+      continue;
+    }
+    const gen = await demander(() => p.client.classement(a.id365));
+    if (!gen.ok) {
+      // Lot D-2f (constat V) : L n'est pas arrivée au magasin : « juste avant » = un échec d'avant, sans réussite depuis.
+      // Lot D-2h (constat g-A) : une Erreur365 connue de la générale (introuvable, vide hors saison, panne seule…) n'est pas
+      // une réussite : la série ne change pas (la remise à zéro du lot D-2g, f-B, est ôtée), comme pour une compétition
+      // SAUTÉE sans appel (mémo du jour, plus haut ; retenue, hors de la liste).
+      if (gen.inattendue) echecDuClient(L, gen.erreur, 'générale', echecPrecedent);
+      else erreurDuClient(a, gen.erreur, 'générale');
+      continue;
+    }
+    // Lot D-2a-b (constat A) : L arrive au magasin. Ses tables, son plan et son écriture sont sous try : une exception devient
+    // un échec de L (enEchec). Lot D-2h (constat g-A) : `echecJusteAvant` = un échec avant L, sans réussite depuis ; la
+    // générale seule lue n'est pas une réussite (la remise « dès la générale lue » est ôtée) : la série ne repart de zéro
+    // que plus bas, une fois les vues répondues (la seule remise à zéro).
+    const echecJusteAvant = echecPrecedent;
+    let entree;
+    let plan;
+    try {
+      const lu = await magasin.tables(L);
+      entree = { league: L, id365: a.id365, reponses: { generale: gen.donnees }, tables: lu?.tables ?? [], marques: lu?.marques ?? [], matchs: matchs.filter((x) => x.league === L), ms: t0, clubDe, notesDites: [...notesDites] };
+      plan = planDesClassements365(entree);
+    } catch (error) {
+      enEchec(L, error, 'la lecture des tables ou le plan', echecJusteAvant);
+      continue;
+    }
+    if (plan.issue === 'vues-requises') {
+      // Une vue manque (R2-3, I4) : rien d'écrit pour L ; un refus sur une vue arrête D pour le jour (T66).
+      const dom = await demander(() => p.client.classementVue(a.id365, 2));
+      if (!dom.ok) {
+        if (dom.inattendue) echecDuClient(L, dom.erreur, 'vue domicile', echecJusteAvant); // lot D-2f (constat V)
+        else erreurDuClient(a, dom.erreur, 'vue domicile');
+        continue;
+      }
+      const ext = await demander(() => p.client.classementVue(a.id365, 3));
+      if (!ext.ok) {
+        if (ext.inattendue) echecDuClient(L, ext.erreur, 'vue extérieur', echecJusteAvant); // lot D-2f (constat V)
+        else erreurDuClient(a, ext.erreur, 'vue extérieur');
+        continue;
+      }
+      try {
+        plan = planDesClassements365({ ...entree, reponses: { generale: gen.donnees, domicile: dom.donnees, exterieur: ext.donnees } });
+      } catch (error) {
+        enEchec(L, error, 'le plan avec les vues', echecJusteAvant);
+        continue;
+      }
+    }
+    // Lot D-2a-b (constat B) : la générale ET les vues ont répondu : les « de suite » repartent de zéro ici, pas après la
+    // seule générale (une panne de vue compte avec celles d'avant : 2 de suite → arrêt « pannes »).
+    deSuite = { famille: null, n: 0 }; // la générale et les vues ont répondu
+    // Lot D-2h (constat g-A) : la SEULE remise à zéro de la série « deux en erreur » : toutes les demandes ont répondu, les
+    // tables et le plan n'ont pas levé : une réussite, quelle que soit l'issue qui suit (en cours, refusée, en retard,
+    // retard-365, table changée, refus de l'écrivain, écrite…). Si l'écriture lève plus bas, enEchec remet la série à
+    // 'base' (lot D-3b, constat i-I : la série vaut 'client' ou 'base', pas « vrai »)
+    // et juge avec `echecJusteAvant` (la série d'avant L).
+    echecPrecedent = false;
+    const ns = Array.isArray(plan.notes) ? plan.notes : [];
+    const ls = Array.isArray(plan.lignes) ? plan.lignes : [];
+    if (plan.issue === 'en-cours') {
+      // Un match en cours dans l'une des trois réponses : L pas lue, une relecture « en direct » de plus (2 par jour, T64).
+      relusEnDirect[L] = { jour: jourParis, n: (relusEnDirect[L]?.n ?? 0) + 1 };
+      faites[L] = { issue: 'en-cours', lue: false, lignes: [] };
+      continue;
+    }
+    if (plan.issue === 'refusee' || plan.issue === 'en-retard') {
+      if (plan.issue === 'refusee') c.refusees += 1;
+      // Lot D-2d (constat AC) : rien d'écrit → ni ligne « pour information » gardée, ni clé notée « dite ».
+      const lr = sansLesLignesDInformation(ls);
+      faites[L] = { issue: plan.issue, motif: plan.motif ?? null, lue: true, lignes: lr };
+      lue(L, plan.issue, plan.phaseFinie);
+      dire(L, ns, lr, false);
+      continue;
+    }
+    if (plan.issue !== 'identique' && plan.issue !== 'verifiee' && plan.issue !== 'ecrite') {
+      // Une issue inattendue (des vues qui ne suffisent pas) : rien d'écrit, une ligne « forme », L lue.
+      const lf = [...sansLesLignesDInformation(ls), ligne(L, 'forme', `Lecture inattendue (issue « ${plan.issue} ») : rien d'écrit.`)];
+      c.refusees += 1;
+      faites[L] = { issue: 'refusee', motif: 'forme', lue: true, lignes: lf };
+      lue(L, 'refusee', plan.phaseFinie);
+      dire(L, ns, lf, false);
+      continue;
+    }
+    // Lot D-2a-b (constat E) : « identique » alors qu'un match fini du magasin, qui compte, a commencé après le relevé gardé :
+    // 365Scores ne l'a pas encore compté. Rien d'écrit (pas même la vérification), L pas lue (lus[L] n'avance pas), une
+    // relecture « en retard » de plus : 2 par jour de Paris, puis retenue jusqu'à demain.
+    const enRetard = retardDe365({ resultat: plan, matchs: entree.matchs, ms: t0 });
+    if (enRetard) {
+      relusEnRetard[L] = { jour: jourParis, n: (relusEnRetard[L]?.n ?? 0) + 1 };
+      faites[L] = { issue: 'retard-365', match: enRetard, lue: false, lignes: [] };
+      continue;
+    }
+    const lePlan = plan.plan;
+    const aEcrire = Boolean(lePlan) && (lePlan.ecritures?.length ?? 0) + (lePlan.ordres?.length ?? 0) + (lePlan.verifiees?.length ?? 0) > 0;
+    let bilan = { refus: null, ecrites: 0, ordres: 0, verifiees: 0 };
+    if (aEcrire) {
+      try {
+        bilan = (await magasin.ecrire(lePlan, { maintenant: new Date(deps.maintenant()).toISOString() })) ?? bilan;
+      } catch (error) {
+        // Erreur de base : rien d'écrit à moitié (une transaction, T27). Lot D-2a-b (constat A) : un verrou arrête D pour la
+        // passe ; une autre erreur (table des marques absente, H ; source inconnue, I e) est un échec de L.
+        enEchec(L, error, 'l’écriture', echecJusteAvant);
+        continue;
+      }
+    }
+    if (bilan.refus) {
+      refus.push({ league: L, motif: bilan.refus.motif, detail: bilan.refus.detail ?? null });
+      if (bilan.refus.motif === 'table-changee') {
+        // La porte (T26) : une table a bougé depuis la lecture ; rien d'écrit, L relue à la passe suivante.
+        faites[L] = { issue: 'table-changee', lue: false, lignes: [] };
+        continue;
+      }
+      // Lot D-2d (constat AC) : l'écrivain a refusé : ni ligne « pour information » gardée, ni clé notée « dite ».
+      const lr = [...sansLesLignesDInformation(ls), ligne(L, bilan.refus.motif, bilan.refus.detail ?? bilan.refus.motif)];
+      c.refusees += 1;
+      faites[L] = { issue: 'refusee', motif: bilan.refus.motif, lue: true, lignes: lr };
+      lue(L, 'refusee', plan.phaseFinie);
+      dire(L, ns, lr, false);
+      continue;
+    }
+    if (plan.issue === 'ecrite') c.ecrites += 1;
+    else if (plan.issue === 'identique') c.identiques += 1;
+    else c.verifiees += 1;
+    c.tablesEcrites += Number(bilan.ecrites) || 0;
+    c.tablesNeuves += (lePlan?.ecritures ?? []).filter((x) => x?.nouvelle === true).length;
+    c.tetesDeplacees += Number(bilan.ordres) || 0;
+    faites[L] = { issue: plan.issue, lue: true, lignes: ls };
+    lue(L, plan.issue, plan.phaseFinie);
+    dire(L, ns, ls, true); // Lot D-2d (constat AC) : écrite, identique ou vérifiée : les clés sont notées « dites »
+  }
+
+  // --- 5. L'alerte (§ 1.8), le statut et le résumé ---
+  // Lot D-2a-b (constat F) : la cause de chaque ligne « pas-relu » est celle de SA compétition (faites[L].issue) ; une
+  // compétition laissée par un arrêt reçoit le texte de l'arrêt ; une compétition retenue (constat D), ses essais du jour.
+  const retenueEnMots = (L) => {
+    const raisons = [
+      (essaisVides[L]?.n ?? 0) >= P.essaisVides ? `${essaisVides[L].n} classements vides` : null,
+      (relusEnDirect[L]?.n ?? 0) >= P.enDirect ? `${relusEnDirect[L].n} relectures « match en cours »` : null,
+      (essaisEnEchec[L]?.n ?? 0) >= P.echecs ? `${essaisEnEchec[L].n} échecs` : null,
+      (relusEnRetard[L]?.n ?? 0) >= P.enRetard ? `${relusEnRetard[L].n} relectures « 365Scores en retard »` : null
+    ].filter(Boolean);
+    // Lot D-2d (constat Y) : des dates de Paris, plus « demain » ni « aujourd’hui » : « retenue jusqu’au 11/12 (2 échecs le 10/12) ».
+    const le = jjmm365(jourParis);
+    return `retenue jusqu’au ${jjmm365(jourDecale365(jourParis, 1))} (${raisons.length ? `${raisons.join(', ')} le ${le}` : `essais épuisés le ${le}`})`;
+  };
+  const SAUTS = { 'en-cours': 'match en cours (liste du jour de 365Scores)', 'pas-fini': 'match commencé depuis moins de 3 h', bientot: 'match sur le point de commencer' };
+  // Lot D-2d (constat X) : la cause d'une compétition laissée par un arrêt est un texte FIXE par nature d'arrêt
+  // (causeDeLArret365, sans nombre de requêtes) ; les chiffres de l'arrêt restent dans le résumé de l'étape (arret.detail).
+  // Lot D-3b (constat i-C) : l'arrêt « magasin » des deux compétitions en erreur a son texte fixe à lui
+  // (CAUSE_DEUX_ERREURS_MAGASIN_365 : « …, ou erreur de D ») ; celui d'un verrou garde « base occupée ou en erreur ».
+  const causeDeCetArret = () => (arretDesDeuxErreurs ? CAUSE_DEUX_ERREURS_MAGASIN_365 : causeDeLArret365(arret));
+  const causeDe = (x) => {
+    const L = x.league;
+    const f = faites[L];
+    if (!f) return reste.includes(L) && arret ? causeDeCetArret() : retenueEnMots(L);
+    if (f.issue === 'sautee') return SAUTS[f.raison] ?? `compétition sautée (${f.raison})`;
+    if (f.issue === 'en-cours') return 'match en cours dans la réponse de 365Scores';
+    if (f.issue === 'vide') return 'classement vide chez 365Scores alors que la compétition joue';
+    if (f.issue === 'panne') return `panne de 365Scores (${f.nature})`;
+    if (f.issue === 'table-changee') return 'table changée pendant la lecture';
+    // Lot D-3 (f-4) : l'échec venu du client (une erreur inconnue de sa demande) n'est plus dit « de D ou de la base ».
+    if (f.issue === 'echec') return echecsDuClient.has(L) ? 'réponse inattendue de 365Scores pour cette compétition (ligne « echec »)' : 'erreur de D ou de la base pour cette compétition (ligne « echec »)';
+    if (f.issue === 'retard-365') return `365Scores n’a pas encore compté le match commencé le ${aLHeureDeParis365(f.match)}`;
+    return arret ? causeDeCetArret() : `issue « ${f.issue} »`; // accès refusé, limite, client fermé, budget, verrou : l'arrêt
+  };
+  const pasRelus = lignesPasRelu365({ aLire: [...aLire, ...retenues], faites, ms: t0, cause: causeDe });
+  // Lot D-2c (constat Y a) : les compétitions suivies, pour retirer les lignes de celles qui ne le sont plus. Lot D-2d
+  // (constat W) : + la liste du magasin (une ligne ne part que si sa compétition n'y a plus aucune table) ; les compétitions
+  // dont les lignes partent, et une liste des suivies vide alors que l'alerte avait des lignes, sont dites au résumé.
+  const { value: valeur, lignesNeuves, retirees, suiviesManquantes } = alerteClassements365({ avant: avant?.alerte ?? null, faites, pasRelus, ms: t0, suivies: suivies.map((s) => s.league), auMagasin });
+  const bilanEnMots = [
+    c.ecrites ? pluriel(c.ecrites, 'écrite', 'écrites') : null,
+    c.identiques ? pluriel(c.identiques, 'identique', 'identiques') : null,
+    c.verifiees ? pluriel(c.verifiees, 'vérifiée', 'vérifiées') : null,
+    c.refusees ? pluriel(c.refusees, 'refusée', 'refusées') : null
+  ].filter(Boolean).join(', ');
+  // Lot D-2d (constat W) : la compétition dont les lignes d'alerte partent est nommée une fois, à la passe qui les retire ;
+  // une liste des suivies vide alors que l'alerte avait des lignes : rien n'est retiré, et c'est dit (l'étape en « warn »).
+  // Lot D-2e (constat T, décision du § 1 de la consigne) : aucune compétition suivie MÊME SANS ligne d'avant (magasin des
+  // classements vide, ou aucune table assez récente) : rien n'est lu, et c'est dit, l'étape en « warn » (avant : « ok » et
+  // « 0 compétition lue sur 0 à lire », à chaque passe, sans un mot).
+  const aucuneSuivie = suivies.length === 0;
+  const ditW = [
+    retirees.length ? ` Ligne(s) d’alerte retirée(s), compétition plus suivie et sans table au magasin : ${retirees.join(', ')}.` : '',
+    suiviesManquantes ? ' Aucune compétition suivie alors que l’alerte avait des lignes : rien n’est retiré de l’alerte, à regarder (la liste du magasin des classements a-t-elle été lue ?).'
+      : aucuneSuivie ? ' Aucune compétition suivie : rien lu, à regarder (la liste du magasin des classements a-t-elle été lue ?).' : ''
+  ].join('');
+  const summary = `${pluriel(c.lues, 'compétition lue', 'compétitions lues')} sur ${aLire.length} à lire${bilanEnMots ? ` (${bilanEnMots})` : ''}, ${pluriel(requetes, 'requête', 'requêtes')}`
+    + `${reste.length ? `, ${reste.length} pour la passe suivante` : ''}${arret ? `. ${arret.detail}` : '.'}${ditW}`;
+  return {
+    status: statutClassements365({ lignesNeuves, arret, suiviesManquantes: suiviesManquantes || aucuneSuivie }),
+    summary,
+    details: {
+      passe: p.id, jourParis, heureParis: `${deuxChiffres365(paris.heure)}:${deuxChiffres365(paris.minute)}`, mardiRef, aLire, faites, lus, arret, arretDuJour,
+      requetes, faitsAuDebut, faitsDuJour: faitsDuJour(), plafonds: { ...P }, relusEnDirect, essaisVides, essaisEnEchec, relusEnRetard,
+      retenues: retenues.map((x) => x.league), refus, notes, notesDites: [...notesDites],
+      compte: c, tablesNeuves: c.tablesNeuves, tetesDeplacees: c.tetesDeplacees, zonesInconnues: c.zonesInconnues, reste, alerte: valeur
+    },
+    changed: c.tablesEcrites > 0 || c.tetesDeplacees > 0,
+    alert: { key: 'classements365', value: valeur }
+  };
+}
+// [Lot D-2a (14/12/2026) : ajout, fin]
+
 // ---------------------------------------------------------------------------
 // Les étapes
 // ---------------------------------------------------------------------------
@@ -1684,7 +2263,11 @@ export function creerEtapes365(deps = dependancesParDefaut365()) {
     { key: 'calendrier365', label: 'Calendrier (365Scores)', due, pourquoiPasDue, run: sansPerteSurException365('calendrier365', (ctx) => lancerCalendrier365(ctx, deps)) },
     { key: 'resultats365', label: 'Résultats (365Scores, contrôlés par ESPN)', due, pourquoiPasDue, run: sansPerteSurException365('resultats365', (ctx) => lancerResultats365(ctx, deps)) },
     // Lot E2a (07/12) : due seulement si le magasin des statistiques est branché (les essais d'avant ne le fabriquent pas).
-    { key: 'statistiques365', label: 'Statistiques d’équipe (365Scores)', due: () => due() && typeof deps.statistiques365 === 'function', pourquoiPasDue: () => (fotmobOuvert() ? RAISON_FOTMOB_OUVERT : typeof deps.statistiques365 !== 'function' ? 'Magasin des statistiques non branché : étape sautée.' : 'Pas due à cette passe.'), run: sansPerteSurException365('statistiques365', (ctx) => lancerStatistiques365(ctx, deps)) }
+    { key: 'statistiques365', label: 'Statistiques d’équipe (365Scores)', due: () => due() && typeof deps.statistiques365 === 'function', pourquoiPasDue: () => (fotmobOuvert() ? RAISON_FOTMOB_OUVERT : typeof deps.statistiques365 !== 'function' ? 'Magasin des statistiques non branché : étape sautée.' : 'Pas due à cette passe.'), run: sansPerteSurException365('statistiques365', (ctx) => lancerStatistiques365(ctx, deps)) },
+    // [Lot D-2a (14/12/2026) : ajout, début] L'étape D, APRÈS les résultats et les statistiques (R2-1 : E2a ne voit pas
+    // ses requêtes, T55) ; due seulement si le magasin des classements est branché (T56).
+    { key: 'classements365', label: 'Classements officiels (365Scores)', due: () => due() && typeof deps.classements365 === 'function', pourquoiPasDue: () => (fotmobOuvert() ? RAISON_FOTMOB_OUVERT : typeof deps.classements365 !== 'function' ? 'Magasin des classements non branché : étape sautée.' : 'Pas due à cette passe.'), run: sansPerteSurException365('classements365', (ctx) => lancerClassements365(ctx, deps)) }
+    // [Lot D-2a (14/12/2026) : ajout, fin]
   ];
 }
 

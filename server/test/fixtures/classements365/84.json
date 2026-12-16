@@ -1,0 +1,31 @@
+{
+"origine": "pistes/p-365/d/donnees/d-classements/brut/84.json (sonde du 05/12, Grèce, générale)",
+"sha1": "60bf11f862fa14bbac3ccdf7fbaa4c488f18c77e",
+"regle": "RÉEL, extrait réduit (lot D-1, essais-tmp/d1/extraire.awk) : clés lues par classements365.js ; une rangée par ligne, dans l'ordre de « cles » ; matchs = nextMatch et detailedRecentForm (1re entrée) de la 1re rangée de chaque groupe qui en a, et toute entrée en cours ; un match = [competitionId, seasonNum, stageNum, startTime, statusGroup] ; controle revérifié au chargement.",
+"competitionId": 84, "seasonNum": 92, "stageNum": 1, "isCurrentStage": true, "displayName": "Super League",
+"groups": [],
+"destinations": [[1, "Championship Group"], [2, "UEFA Conference League Play-offs"], [3, "Relegation Round"]],
+"cles": ["competitor.id", "position", "gamePlayed", "gamesWon", "gamesEven", "gamesLost", "for", "against", "ratio", "points", "groupNum", "destinationNum", "hasPointsDeduction"],
+"rangees": [
+  [1022,1,12,11,0,1,28,5,23,33,null,1,false],
+  [1023,2,12,9,2,1,24,7,17,29,null,1,false],
+  [1024,3,11,8,2,1,27,8,19,26,null,1,false],
+  [1029,4,12,7,1,4,25,16,9,22,null,1,false],
+  [1025,5,12,7,1,4,17,19,-2,22,null,2,false],
+  [1032,6,12,6,2,4,15,14,1,20,null,2,false],
+  [15266,7,12,4,3,5,17,21,-4,15,null,2,false],
+  [1033,8,12,3,4,5,16,20,-4,13,null,2,false],
+  [1066,9,12,3,4,5,17,22,-5,13,null,3,false],
+  [6206,10,12,4,0,8,9,23,-14,12,null,3,false],
+  [1026,11,12,1,5,6,9,19,-10,8,null,3,false],
+  [1031,12,11,1,4,6,10,17,-7,7,null,3,false],
+  [1034,13,12,1,4,7,5,15,-10,7,null,3,false],
+  [54421,14,12,0,4,8,7,20,-13,1,null,3,false]
+],
+"matchs": {
+  "0": {"nextMatch": [84,92,1,"2026-12-06T15:30:00+00:00",2], "detailedRecentForm": [[84,92,1,"2026-11-29T15:00:00+00:00",4]]}
+},
+"games": [],
+"pointsDeductions": [],
+"controle": {"rangees": 14, "joues": 166, "points": 228, "buts": 226}
+}

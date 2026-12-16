@@ -203,7 +203,7 @@ async function passer(m, heures = 0) {
 const marques = (m) => Object.fromEntries(m.rangees.map((r) => [r.gameId, r.marque ? `${r.marque.etat}${r.marque.motif ? `:${r.marque.motif}` : ''}#${r.marque.essais}` : null]));
 
 test('1. Budget : 20 par passe au plus (19 requêtes d’une), rien si la passe a déjà dépensé plus de 100 requêtes, le reste du budget de la passe après resultats365 (sans requête : neutre), 300 par jour lus dans la santé du client ; jamais dans TYPES_C_E1_365', async () => {
-  assert.deepEqual({ ...COUT_MAX_365 }, { jour: 4, feuille: 2, calendrier: 10, statistiques: 2 });
+  assert.deepEqual({ ...COUT_MAX_365 }, { jour: 4, feuille: 2, calendrier: 10, statistiques: 2, classement: 2 });
   assert.deepEqual([...TYPES_C_E1_365], ['jour', 'calendrier', 'feuille']);
   assert.equal(STATS_PAR_PASSE_365, 20, 'I5 : 20 par passe au départ');
   assert.equal(STATS_PAR_JOUR_365, 300);

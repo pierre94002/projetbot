@@ -238,6 +238,30 @@ const REGISTRY_DDL = [
   rows TEXT NOT NULL,
   PRIMARY KEY (league, season, table_name)
 ) WITHOUT ROWID;`,
+  // [365, séance 1 : ajout pur, début]
+  // Lot D-2a (14/12/2026), conception D v2 § 4.4 : la MARQUE DE SOURCE d'un
+  // classement officiel. Une ligne par table que l'étape D (classements de
+  // 365Scores) a écrite, redatée ou trouvée identique. La table
+  // `standings_official` ne change pas de forme : ses lecteurs font des
+  // SELECT à colonnes nommées. Une marque ne vaut que si son `fetched_at` est
+  // celui de la table : une table réécrite ensuite par FotMob redevient
+  // « FotMob » d'elle-même (marque périmée, jamais mensongère).
+  `CREATE TABLE IF NOT EXISTS standings_official_sources (
+  league TEXT NOT NULL,
+  season INTEGER NOT NULL,
+  table_name TEXT NOT NULL,
+  source TEXT NOT NULL,              -- '365scores' (écrite ou redatée par D) ; 'fotmob' (table FotMob trouvée identique, non réécrite)
+  fetched_at TEXT NOT NULL,          -- le fetched_at de la table au moment de la marque
+  verifie_le TEXT,                   -- dernière lecture 365Scores qui l'a trouvée identique
+  competition_365 INTEGER NOT NULL,
+  season_365 INTEGER NOT NULL,
+  stage_365 INTEGER NOT NULL,
+  group_365 INTEGER,                 -- NULL sans groupe
+  nom_365 TEXT NOT NULL,             -- « displayName — groupe »
+  phase_courante_365 INTEGER NOT NULL CHECK (phase_courante_365 IN (0, 1)),  -- isCurrentStage de la dernière lecture
+  PRIMARY KEY (league, season, table_name)
+) WITHOUT ROWID;`,
+  // [365, séance 1 : ajout pur, fin]
   // Cotes d'AVANT-MATCH d'une rencontre du magasin (1X2, plus ou moins 2,5
   // buts). FotMob n'en publie pas : elles viennent de football-data.co.uk,
   // rattachées à la rencontre FotMob dont le score fait foi (voir
@@ -3437,5 +3461,253 @@ export function rangeesSansStatistiques365({ depuis = '2026-11-30', database = o
 export function competitionsAvecXg365({ depuis = '2026-11-30', revision, database = openDb() } = {}) {
   if (!Number.isInteger(revision) || revision < 1) throw new TypeError('competitionsAvecXg365 : révision entière attendue');
   return database.prepare(SQL_STATS_365.avecXg).all(depuis, revision).map((r) => r.league);
+}
+// [365, séance 1 : ajout pur, fin]
+// [365, séance 1 : ajout pur, début]
+
+/**
+ * -----------------------------------------------------------------------
+ * LOT D-2a (14/12/2026) : les classements officiels de 365Scores au magasin
+ * (conception D v2, § 4 ; additif v3, § 3 et B18). Bloc marqué comme ceux
+ * de la séance 1 : le témoin d'ajout pur (ajouts365.test.mjs) ne connaît
+ * que cette marque. La table des marques, `standings_official_sources`,
+ * est créée plus haut (bloc du DDL, juste après `standings_official`).
+ *   listeDesClassements365 — les compétitions qui ont une table, et leurs
+ *     saisons : l'étape D en tire les compétitions suivies.
+ *   lireTablesPourClassements365 — les tables des trois saisons les plus
+ *     récentes d'une compétition (texte `rows` tel quel, son sha1, `ord`,
+ *     `fetched_at`) et leurs marques : ce que lit le plan, et ce que la
+ *     porte de l'écrivain revérifie.
+ *   matchsRecentsPourClassements365 — les matchs à score d'une plage de
+ *     jours (la nuit, le hors-saison, la phase d'avant incomplète) ; lot
+ *     D-2a-b (constat L) : les quatre champs lus de `meta` seulement, et
+ *     les compétitions suivies seulement quand l'étape les donne.
+ *   ecrireClassements365 — UNE transaction par compétition, dans l'ordre :
+ *     la porte (le `fetched_at`, le sha1 de `rows` et l'`ord` de la lecture,
+ *     sinon refus « table-changee »), les gardes rejouées (gardes365), les
+ *     réécritures (UPDATE à une ligne, jamais l'INSERT … ON CONFLICT de
+ *     upsertOfficialStandings, qui réécrirait fotmob_league_id et
+ *     fotmob_season), le passage en tête, les tables neuves (clé déjà
+ *     prise : refus « nom-deja-pris »), puis les marques, toutes au même
+ *     `maintenant`. Toute autre erreur : ROLLBACK, rien d'écrit, l'erreur
+ *     remonte. Lot D-2a-b (constat A) : l'étape en fait un échec de LA
+ *     compétition ; un verrou, ou deux compétitions en erreur, sans réussite entre elles (lot D-2h),
+ *     l'arrêtent pour la passe (« magasin »). Avant le BEGIN : TypeError
+ *     sur un `maintenant` qui n'est pas l'ISO canonique (constat J), erreur
+ *     claire sans la table des marques (constat H).
+ *   provenanceDesClassements — la source et la date d'UNE table, pour
+ *     l'écran : celles de sa marque si la marque est de ce relevé, sinon
+ *     « FotMob » (et toujours « FotMob » sur une base sans la table des
+ *     marques).
+ * Aucune autre table n'est touchée ; rien n'est jamais supprimé.
+ * -----------------------------------------------------------------------
+ */
+import { createHash as createHashClassements365 } from 'node:crypto';
+import { gardes365 as gardesClassements365 } from '../sources365/classements365.js';
+
+/** Les sources d'un classement officiel et leur libellé (provenance, écran). */
+const LIBELLES_CLASSEMENTS_365 = Object.freeze({ '365scores': '365Scores', fotmob: 'FotMob' });
+/** Les colonnes d'une marque, dans l'ordre de la table `standings_official_sources`. */
+const COLONNES_MARQUES_365 = 'league, season, table_name, source, fetched_at, verifie_le, competition_365, season_365, stage_365, group_365, nom_365, phase_courante_365';
+
+/** Le sha1 du texte `rows` d'une table, tel que la base le garde : la lecture le donne au plan, la porte le recalcule. */
+const sha1Classement365 = (texte) => createHashClassements365('sha1').update(String(texte), 'utf8').digest('hex');
+
+/** La table des marques existe-t-elle ? Une base d'avant D (ou jamais ouverte en écriture depuis) ne l'a pas (T46). */
+const tableDesMarques365 = (database) => Boolean(database.prepare("SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'standings_official_sources'").get());
+
+/** Le `meta` d'une rencontre, lu en objet (null s'il est absent ou illisible). */
+function metaDuClassement365(texte) {
+  if (typeof texte !== 'string' || texte === '') return null;
+  try {
+    const v = JSON.parse(texte);
+    return v && typeof v === 'object' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Les compétitions qui ont au moins une table officielle : [{ league, saisons }], saisons croissantes. */
+export function listeDesClassements365({ database = openDb() } = {}) {
+  const parLigue = new Map();
+  for (const r of database.prepare('SELECT league, season FROM standings_official GROUP BY league, season ORDER BY league, season').all()) {
+    if (!parLigue.has(r.league)) parLigue.set(r.league, []);
+    parLigue.get(r.league).push(Number(r.season));
+  }
+  return [...parLigue].map(([league, saisons]) => ({ league, saisons }));
+}
+
+/**
+ * Les tables d'une compétition pour le plan (v2 § 4.1) : celles de ses trois saisons les plus récentes au magasin (S − 1,
+ * S et S + 1 quand D a déjà ouvert S + 1 ; sinon S − 2, S − 1 et S), avec leurs marques. Rend { tables: [{ season,
+ * tableName, ord, fetchedAt, rowsTexte, sha1 }], marques: [lignes de standings_official_sources] } ; marques [] sans la
+ * table des marques.
+ */
+export function lireTablesPourClassements365(league, { database = openDb() } = {}) {
+  const L = String(league ?? '');
+  const saisons = database.prepare('SELECT DISTINCT season FROM standings_official WHERE league = ? ORDER BY season DESC LIMIT 3').all(L).map((r) => Number(r.season));
+  if (saisons.length === 0) return { tables: [], marques: [] };
+  const liste = JSON.stringify(saisons);
+  const tables = database
+    .prepare('SELECT season, table_name, ord, fetched_at, rows FROM standings_official WHERE league = ? AND season IN (SELECT value FROM json_each(?)) ORDER BY season, ord, table_name')
+    .all(L, liste)
+    .map((r) => ({ season: Number(r.season), tableName: r.table_name, ord: Number(r.ord), fetchedAt: r.fetched_at, rowsTexte: r.rows, sha1: sha1Classement365(r.rows) }));
+  const marques = tableDesMarques365(database)
+    ? database.prepare(`SELECT ${COLONNES_MARQUES_365} FROM standings_official_sources WHERE league = ? AND season IN (SELECT value FROM json_each(?)) ORDER BY season, table_name`).all(L, liste).map((r) => ({ ...r }))
+    : [];
+  return { tables, marques };
+}
+
+/**
+ * Les matchs à score du magasin datés de `depuis` (compris) à `avant` (exclu), en jours AAAA-MM-JJ : [{ league, date, meta }].
+ * Lot D-2a-b (constat L) : `meta` ne porte plus que les quatre champs que l'étape lit (kickoff, reason, leagueKey, round :
+ * le coup d'envoi et countsForTable), tirés par json_extract dans la base (un champ absent → null ; un `meta` absent,
+ * illisible ou qui n'est pas un objet → meta null) ; `ligues` (facultatif, la liste des compétitions suivies) restreint la
+ * lecture à ces compétitions ([] → aucune).
+ */
+export function matchsRecentsPourClassements365({ depuis, avant, ligues, database = openDb() } = {}) {
+  const jour = /^\d{4}-\d{2}-\d{2}$/;
+  if (!jour.test(String(depuis)) || !jour.test(String(avant))) throw new TypeError('matchsRecentsPourClassements365 : `depuis` et `avant` attendus (AAAA-MM-JJ)');
+  if (ligues !== undefined && ligues !== null && (!Array.isArray(ligues) || !ligues.every((x) => typeof x === 'string'))) {
+    throw new TypeError('matchsRecentsPourClassements365 : `ligues` attendu (liste de noms de compétition)');
+  }
+  const parLigue = Array.isArray(ligues);
+  if (parLigue && ligues.length === 0) return [];
+  // Un CASE imbriqué : json_type n'est jamais appelé sur un texte illisible (il lèverait « malformed JSON »).
+  const champs = "CASE WHEN json_valid(meta) THEN CASE WHEN json_type(meta) = 'object' THEN json_extract(meta, '$.kickoff', '$.reason', '$.leagueKey', '$.round') END END AS champs";
+  const filtre = parLigue ? ' AND league IN (SELECT value FROM json_each(?))' : '';
+  const parametres = parLigue ? [depuis, avant, JSON.stringify(ligues)] : [depuis, avant];
+  return database
+    .prepare(`SELECT league, date, ${champs} FROM matches WHERE date >= ? AND date < ? AND home_goals IS NOT NULL AND away_goals IS NOT NULL${filtre} ORDER BY league, date`)
+    .all(...parametres)
+    .map((r) => {
+      // json_extract à plusieurs chemins rend un tableau JSON, dans l'ordre des chemins (null pour un champ absent).
+      const v = metaDuClassement365(r.champs);
+      const meta = Array.isArray(v) && v.length === 4 ? { kickoff: v[0], reason: v[1], leagueKey: v[2], round: v[3] } : null;
+      return { league: r.league, date: r.date, meta };
+    });
+}
+
+/**
+ * L'écrivain de l'étape D (v2 § 4.1, § 4.4, § 4.5) : le plan d'UNE compétition (planDesClassements365), en UNE transaction.
+ * `plan` = { league, season, ecritures: [{ tableName, rowsTexte, nouvelle, avant: { fetchedAt, sha1, ord } | null, ord,
+ * marque }], ordres: [{ tableName, avant, ord }], verifiees: [{ tableName, avant, marque }] } ; `maintenant` (ISO) : la
+ * même heure pour toute la phase (I9) et pour les marques. Rend { refus, ecrites, ordres, verifiees } ; `refus` = null,
+ * ou { motif, detail } : « table-changee » (la porte, T26), un motif de gardes365 (moins-de-joues, saut-de-joues,
+ * penalite-disparue) ou « nom-deja-pris » (la course à l'INSERT, T41b) — ROLLBACK, rien d'écrit. Toute autre erreur :
+ * ROLLBACK, rien d'écrit, l'erreur remonte (T27 ; une source de marque inconnue : TypeError, T123). Lot D-2a-b : AVANT le
+ * BEGIN, TypeError si `maintenant` n'est pas l'ISO canonique (constat J, T122) et erreur claire si la table des marques
+ * manque (constat H, T46).
+ */
+export function ecrireClassements365(plan, { maintenant = new Date().toISOString(), database = openDb() } = {}) {
+  if (!plan || typeof plan !== 'object' || typeof plan.league !== 'string' || plan.league === '' || !Number.isInteger(plan.season)) {
+    throw new TypeError('ecrireClassements365 : plan illisible (league et season attendus)');
+  }
+  // Lot D-2a-b (constat J) : `maintenant` est écrit tel quel (relevé, vérification) : seule la forme canonique de
+  // toISOString est acceptée (« 2026-12-10T00:30:00.000Z »), sinon TypeError avant le BEGIN.
+  const ms = typeof maintenant === 'string' ? Date.parse(maintenant) : NaN;
+  if (!Number.isFinite(ms) || new Date(ms).toISOString() !== maintenant) throw new TypeError('ecrireClassements365 : `maintenant` attendu (ISO canonique, celui de toISOString)');
+  const { league, season } = plan;
+  const ecritures = Array.isArray(plan.ecritures) ? plan.ecritures : [];
+  const ordres = Array.isArray(plan.ordres) ? plan.ordres : [];
+  const verifiees = Array.isArray(plan.verifiees) ? plan.verifiees : [];
+  const bilan = { refus: null, ecrites: 0, ordres: 0, verifiees: 0 };
+  if (ecritures.length + ordres.length + verifiees.length === 0) return bilan;
+  // Lot D-2a-b (constat H) : sans la table des marques (base d'avant D, ou jamais ouverte en écriture depuis), rien ne
+  // pourrait être marqué : une erreur claire AVANT le BEGIN, rien d'écrit (l'étape en fait un échec de la compétition, A).
+  if (!tableDesMarques365(database)) {
+    throw new Error("ecrireClassements365 : table des marques (standings_official_sources) absente : base d'avant D ou jamais ouverte en écriture depuis ; rien d'écrit");
+  }
+  const lire = database.prepare('SELECT ord, fetched_at, rows FROM standings_official WHERE league = ? AND season = ? AND table_name = ?');
+  const refuser = (motif, detail) => {
+    database.exec('ROLLBACK');
+    return { ...bilan, refus: { motif, detail } };
+  };
+  database.exec('BEGIN IMMEDIATE');
+  try {
+    // 1. La porte (T26) : chaque table touchée est encore celle de la lecture qui a servi au plan. Une table neuve n'a pas
+    //    de lecture : l'INSERT dira si sa clé a été prise entre-temps (5.).
+    for (const e of [...ecritures, ...ordres, ...verifiees]) {
+      if (!e?.avant) continue;
+      const t = lire.get(league, season, String(e.tableName));
+      if (!t || t.fetched_at !== e.avant.fetchedAt || Number(t.ord) !== e.avant.ord || sha1Classement365(t.rows) !== e.avant.sha1) {
+        const vu = t ? `relevé ${t.fetched_at}, ord ${t.ord}` : 'table disparue';
+        return refuser('table-changee', `« ${e.tableName} » a changé depuis la lecture (${vu}) : rien d'écrit, la compétition est relue à la passe suivante.`);
+      }
+    }
+    // 2. Les gardes (v2 § 4.2), rejouées sur la table lue DANS la transaction.
+    for (const e of ecritures) {
+      if (!e.avant) continue;
+      const t = lire.get(league, season, String(e.tableName));
+      const r = gardesClassements365({ gardee: { tableName: e.tableName, fetchedAt: t.fetched_at, rowsTexte: t.rows }, nouvelle: e.rowsTexte, ms, league, season, tableName: e.tableName });
+      if (r) return refuser(r.motif, r.detail);
+    }
+    // 3. Les réécritures : une ligne exactement chacune, toutes au même `maintenant` (I9) ; une table sans changement
+    //    reçoit son texte lu, à l'octet : seule sa date change.
+    const reecrire = database.prepare('UPDATE standings_official SET rows = ?, fetched_at = ?, ord = ? WHERE league = ? AND season = ? AND table_name = ? AND fetched_at = ? AND ord = ?');
+    for (const e of ecritures) {
+      if (!e.avant) continue;
+      const r = reecrire.run(String(e.rowsTexte), maintenant, e.ord, league, season, String(e.tableName), e.avant.fetchedAt, e.avant.ord);
+      if (Number(r.changes) !== 1) throw new Error(`ecrireClassements365 : « ${e.tableName} » : ${r.changes} ligne(s) réécrite(s) au lieu d'une`);
+    }
+    // 4. Le passage en tête sans réécriture (v2 § 4.5) : l'`ord` seul, une ligne exactement.
+    const ordonner = database.prepare('UPDATE standings_official SET ord = ? WHERE league = ? AND season = ? AND table_name = ? AND fetched_at = ? AND ord = ?');
+    for (const o of ordres) {
+      const r = ordonner.run(o.ord, league, season, String(o.tableName), o.avant.fetchedAt, o.avant.ord);
+      if (Number(r.changes) !== 1) throw new Error(`ecrireClassements365 : « ${o.tableName} » : ${r.changes} ligne(s) passée(s) en tête au lieu d'une`);
+    }
+    // 5. Les tables neuves (v2 § 3.6) : le fotmob_league_id des autres tables de la compétition, fotmob_season NULL.
+    const neuves = ecritures.filter((e) => !e.avant);
+    if (neuves.length > 0) {
+      const idFotmob = database.prepare('SELECT fotmob_league_id AS id FROM standings_official WHERE league = ? AND fotmob_league_id IS NOT NULL ORDER BY season DESC, ord, table_name LIMIT 1').get(league)?.id ?? null;
+      const inserer = database.prepare('INSERT INTO standings_official (league, season, table_name, ord, fotmob_league_id, fotmob_season, fetched_at, rows) VALUES (?, ?, ?, ?, ?, NULL, ?, ?)');
+      for (const e of neuves) {
+        try {
+          inserer.run(league, season, String(e.tableName), e.ord, idFotmob, maintenant, String(e.rowsTexte));
+        } catch (error) {
+          // La course (I7, T41b) : la clé a été prise entre la lecture et l'écriture. Rien d'écrit pour la compétition.
+          if (lire.get(league, season, String(e.tableName))) {
+            return refuser('nom-deja-pris', `« ${e.tableName} » existe déjà dans la saison ${season} (posée entre la lecture et l'écriture) : rien d'écrit pour la compétition.`);
+          }
+          throw error;
+        }
+      }
+    }
+    // 6. Les marques (v2 § 4.4), au même `maintenant` : une table écrite → « 365scores », relevée maintenant ; une table
+    //    vérifiée → la source de sa marque valide (sinon « fotmob »), son relevé inchangé, vérifiée maintenant.
+    const marquer = database.prepare(`INSERT INTO standings_official_sources (${COLONNES_MARQUES_365}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (league, season, table_name) DO UPDATE SET source = excluded.source, fetched_at = excluded.fetched_at,
+        verifie_le = excluded.verifie_le, competition_365 = excluded.competition_365, season_365 = excluded.season_365,
+        stage_365 = excluded.stage_365, group_365 = excluded.group_365, nom_365 = excluded.nom_365,
+        phase_courante_365 = excluded.phase_courante_365`);
+    const poser = (tableName, source, m, fetchedAt, verifieLe) => {
+      if (!Object.hasOwn(LIBELLES_CLASSEMENTS_365, String(source))) throw new TypeError(`ecrireClassements365 : source « ${source} » inconnue`);
+      marquer.run(league, season, String(tableName), source, fetchedAt, verifieLe, m.competition_365, m.season_365, m.stage_365, m.group_365 ?? null, m.nom_365, m.phase_courante_365);
+    };
+    for (const e of ecritures) poser(e.tableName, '365scores', e.marque, maintenant, null);
+    for (const v of verifiees) poser(v.tableName, v.marque?.source, v.marque, v.avant.fetchedAt, maintenant);
+    database.exec('COMMIT');
+    return { refus: null, ecrites: ecritures.length, ordres: ordres.length, verifiees: verifiees.length };
+  } catch (error) {
+    try { database.exec('ROLLBACK'); } catch { /* déjà annulée */ }
+    throw error;
+  }
+}
+
+/**
+ * La provenance d'UNE table officielle, pour l'écran (v2 § 4.6, B20) : { source, libelle, releveLe, verifieLe }, ou null
+ * si la table n'existe pas. La source est celle de la marque si la marque est de CE relevé (marque.fetched_at =
+ * table.fetched_at) ; sinon « fotmob » (marque périmée ou absente, base sans la table des marques : T46). `releveLe` est
+ * le relevé de CETTE table, jamais la date la plus récente de la compétition (T25, T83).
+ */
+export function provenanceDesClassements({ league, season, table } = {}, { database = openDb() } = {}) {
+  const cle = [String(league ?? ''), Number(season), String(table ?? '')];
+  const t = database.prepare('SELECT fetched_at FROM standings_official WHERE league = ? AND season = ? AND table_name = ?').get(...cle);
+  if (!t) return null;
+  const fotmob = { source: 'fotmob', libelle: LIBELLES_CLASSEMENTS_365.fotmob, releveLe: t.fetched_at, verifieLe: null };
+  if (!tableDesMarques365(database)) return fotmob;
+  const m = database.prepare('SELECT source, fetched_at, verifie_le FROM standings_official_sources WHERE league = ? AND season = ? AND table_name = ?').get(...cle);
+  if (!m || m.fetched_at !== t.fetched_at || !Object.hasOwn(LIBELLES_CLASSEMENTS_365, String(m.source))) return fotmob;
+  return { source: m.source, libelle: LIBELLES_CLASSEMENTS_365[m.source], releveLe: t.fetched_at, verifieLe: m.verifie_le ?? null };
 }
 // [365, séance 1 : ajout pur, fin]

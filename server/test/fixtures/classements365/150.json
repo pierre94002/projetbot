@@ -1,0 +1,33 @@
+{
+"origine": "pistes/p-365/d/donnees/d-classements/brut/150.json (sonde du 05/12, Chine, générale)",
+"sha1": "d0c2d69f1ad95c511fe66e9e2d12cdda262b9812",
+"regle": "RÉEL, extrait réduit (lot D-1, essais-tmp/d1/extraire.awk) : clés lues par classements365.js ; une rangée par ligne, dans l'ordre de « cles » ; matchs = nextMatch et detailedRecentForm (1re entrée) de la 1re rangée de chaque groupe qui en a, et toute entrée en cours ; un match = [competitionId, seasonNum, stageNum, startTime, statusGroup] ; controle revérifié au chargement.",
+"competitionId": 150, "seasonNum": 31, "stageNum": 1, "isCurrentStage": true, "displayName": "Super League",
+"groups": [],
+"destinations": [[1, "AFC Champions League Elite"], [2, "AFC Champions League 2"], [3, "Relegation"]],
+"cles": ["competitor.id", "position", "gamePlayed", "gamesWon", "gamesEven", "gamesLost", "for", "against", "ratio", "points", "groupNum", "destinationNum", "hasPointsDeduction"],
+"rangees": [
+  [74486,1,30,16,4,10,49,44,5,52,null,1,false],
+  [29675,2,30,15,7,8,53,38,15,52,null,2,false],
+  [2182,3,30,15,10,5,58,36,22,50,null,null,true],
+  [2181,4,30,16,5,9,60,49,11,47,null,null,true],
+  [10300,5,30,14,8,8,56,37,19,45,null,null,true],
+  [74489,6,30,12,7,11,59,61,-2,43,null,null,false],
+  [2179,7,30,15,5,10,67,50,17,40,null,null,true],
+  [70845,8,30,8,15,7,32,42,-10,39,null,null,false],
+  [10218,9,30,12,6,12,55,54,1,37,null,null,true],
+  [74477,10,30,8,12,10,31,35,-4,36,null,null,false],
+  [51711,11,30,9,6,15,41,53,-12,33,null,null,false],
+  [2180,12,30,11,8,11,40,38,2,31,null,null,true],
+  [47227,13,30,8,5,17,42,58,-16,29,null,null,false],
+  [2185,14,30,8,10,12,38,46,-8,28,null,null,true],
+  [56334,15,30,5,12,13,45,57,-12,22,null,3,true],
+  [2195,16,30,6,4,20,36,64,-28,15,null,3,true]
+],
+"matchs": {
+  "0": {"nextMatch": null, "detailedRecentForm": [[150,31,1,"2026-11-08T07:30:00+00:00",4]]}
+},
+"games": [],
+"pointsDeductions": [[2179, -10], [2180, -10], [2181, -6], [2182, -5], [2185, -6], [2195, -7], [10218, -5], [10300, -5], [56334, -5]],
+"controle": {"rangees": 16, "joues": 480, "points": 599, "buts": 762}
+}

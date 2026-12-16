@@ -257,6 +257,9 @@ async function handleViewStandings(league, { season = null, table = null } = {})
     official: false,
     fetchedAt: null,
     seasonLabel: null,
+    // Lot D-2b (B20) : la source de la table montrée et son jour de vérification (nuls tant que rien n'est lu).
+    sourceLabel: null,
+    verifiedAt: null,
     postponed: []
   };
   try {
@@ -277,6 +280,9 @@ async function handleViewStandings(league, { season = null, table = null } = {})
       table: result.table ?? null,
       official: Boolean(result.official),
       fetchedAt: result.fetchedAt ?? null,
+      // Lot D-2b (B20) : rendus par le contrôleur pour la table montrée ; absents → nuls (jamais « FotMob » par défaut).
+      sourceLabel: result.sourceLabel ?? null,
+      verifiedAt: result.verifiedAt ?? null,
       postponed: result.postponed ?? []
     };
   } catch (error) {
@@ -455,6 +461,8 @@ onMounted(() => {
           :official="standings.official"
           :fetched-at="standings.fetchedAt"
           :season-label="standings.seasonLabel"
+          :source-label="standings.sourceLabel"
+          :verified-at="standings.verifiedAt"
           :postponed="standings.postponed"
         />
       </template>

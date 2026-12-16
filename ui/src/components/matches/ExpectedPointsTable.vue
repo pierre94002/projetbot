@@ -8,6 +8,7 @@ import TeamCrest from './TeamCrest.vue';
 import { matchStatsApi } from '@/services/matchStatsApi.js';
 import { useFavoritesStore } from '@/stores/favoritesStore.js';
 import { nomNormalise } from '@/utils/favoris.js';
+import { noteDuRangOfficiel } from '@/utils/provenanceClassement.js';
 
 /**
  * Le classement corrigé par les xG (04/10/2026) : la même compétition,
@@ -30,10 +31,14 @@ const props = defineProps({
   // Année de début de la saison du classement affiché (2026 pour 2026-27) ;
   // absente, le serveur prend la plus récente du magasin.
   season: { type: [Number, String], default: null },
-  // Les lignes du classement affiché (officiel FotMob ou calculé) : elles
-  // donnent le VRAI rang de chaque équipe.
+  // Les lignes du classement affiché (officiel ou calculé) : elles donnent le
+  // VRAI rang de chaque équipe.
   standingsRows: { type: Array, default: () => [] },
   official: { type: Boolean, default: false },
+  // Lot D-2b (B20) : la source de la table officielle affichée (« 365Scores »,
+  // « FotMob »), rendue par le contrôleur ; nulle par défaut, la note n'en dit
+  // alors aucune (jamais « FotMob » en dur).
+  sourceLabel: { type: String, default: null },
   // La table affichée, quand la compétition en publie plusieurs (conférence, groupe).
   tableName: { type: String, default: null },
   // Le classement se charge encore : sa saison n'est pas sûre, on attend
@@ -221,8 +226,9 @@ const noteMatchs = computed(() => {
 
 const noteRang = computed(() => {
   if (rattachement.value.rangsOfficiels) {
+    // Lot D-2b (B20) : la source de la table officielle affichée, jamais « FotMob » en dur.
     return props.official
-      ? 'Rang réel : celui du classement officiel FotMob.'
+      ? noteDuRangOfficiel(props.sourceLabel)
       : 'Rang réel : celui du classement calculé sur les résultats du magasin (sans pénalités ni départages du règlement).';
   }
   const calcul = 'Rang réel calculé sur les mêmes résultats (points, différence de buts, buts marqués)';

@@ -1,0 +1,37 @@
+{
+"origine": "pistes/p-365/d/donnees/d-classements/brut/7.json (sonde du 05/12, EPL, générale)",
+"sha1": "3c3cf866a3ed5be5ce07c50f7382157a32312317",
+"regle": "RÉEL, extrait réduit (lot D-1, essais-tmp/d1/extraire.awk) : clés lues par classements365.js ; une rangée par ligne, dans l'ordre de « cles » ; matchs = nextMatch et detailedRecentForm (1re entrée) de la 1re rangée de chaque groupe qui en a, et toute entrée en cours ; un match = [competitionId, seasonNum, stageNum, startTime, statusGroup] ; controle revérifié au chargement.",
+"competitionId": 7, "seasonNum": 132, "stageNum": 1, "isCurrentStage": true, "displayName": "Premier League",
+"groups": [],
+"destinations": [[1, "UEFA Champions League"], [2, "UEFA Europa League"], [3, "Relegation"]],
+"cles": ["competitor.id", "position", "gamePlayed", "gamesWon", "gamesEven", "gamesLost", "for", "against", "ratio", "points", "groupNum", "destinationNum", "hasPointsDeduction"],
+"rangees": [
+  [104,1,13,9,3,1,20,10,10,30,null,1,false],
+  [110,2,13,8,2,3,26,16,10,26,null,1,false],
+  [108,3,14,7,4,3,21,15,6,25,null,1,false],
+  [38,4,14,7,3,4,26,10,16,24,null,1,false],
+  [36,5,14,6,5,3,19,12,7,23,null,2,false],
+  [106,6,14,7,1,6,27,24,3,22,null,null,false],
+  [50,7,14,6,4,4,20,17,3,22,null,null,false],
+  [63,8,13,5,6,2,25,12,13,21,null,null,false],
+  [11,9,14,5,6,3,19,14,5,21,null,null,false],
+  [114,10,13,5,4,4,15,12,3,19,null,null,false],
+  [116,11,13,5,4,4,18,19,-1,19,null,null,false],
+  [109,12,14,4,7,3,21,23,-2,19,null,null,false],
+  [107,13,13,4,5,4,14,17,-3,17,null,null,false],
+  [24,14,14,5,0,9,15,27,-12,15,null,null,false],
+  [29,15,14,3,5,6,13,18,-5,14,null,null,false],
+  [120,16,13,2,6,5,13,16,-3,12,null,null,false],
+  [9,17,14,3,3,8,18,28,-10,12,null,null,false],
+  [105,18,14,2,5,7,18,29,-11,11,null,3,false],
+  [117,19,13,2,3,8,9,21,-12,9,null,3,false],
+  [10,20,14,2,2,10,18,35,-17,8,null,3,false]
+],
+"matchs": {
+  "0": {"nextMatch": [7,132,1,"2026-12-06T16:30:00+00:00",2], "detailedRecentForm": [[7,132,1,"2026-12-02T20:15:00+00:00",4]]}
+},
+"games": [[7,132,1,"2026-12-05T17:30:00+00:00",3], [7,132,1,"2026-12-05T16:35:00+00:00",3]],
+"pointsDeductions": [],
+"controle": {"rangees": 20, "joues": 272, "points": 369, "buts": 375}
+}
