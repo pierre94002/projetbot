@@ -20,7 +20,10 @@
  * data/enregistreurs/etat.js, data/recette/classerLesEvenements.js et data/recette/journalDeLaRecette.js.
  */
 
-/** Les fichiers que la séance 1 retouche par blocs d'ajout pur (chemins depuis server/src/, « / ») : 4 gelés, puis 4 du lot C-6. */
+/**
+ * Les fichiers que la séance 1 retouche par blocs d'ajout pur (chemins depuis server/src/, « / ») : 4 gelés, puis 4 du lot
+ * C-6, puis (9) client365.js, gelé, pour les trois blocs de `classementVue` de l'étape D (lot D-2a, 14/12/2026, additif B19).
+ */
 export const FICHIERS_AJOUTS_365 = Object.freeze([
   'data/providers/fotMobProvider.js',
   'jobs/matchStatsAutoRefresh.js',
@@ -29,7 +32,8 @@ export const FICHIERS_AJOUTS_365 = Object.freeze([
   'api/controllers/matchResults.controller.js',
   'data/enregistreurs/etat.js',
   'data/recette/classerLesEvenements.js',
-  'data/recette/journalDeLaRecette.js'
+  'data/recette/journalDeLaRecette.js',
+  'data/sources365/client365.js' // 9 : lot D-2a (classementVue, conception D v2 § 2.6)
 ]);
 
 export const MARQUE_DEBUT_365 = '// [365, séance 1 : ajout pur, début]';

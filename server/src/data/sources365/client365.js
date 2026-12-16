@@ -272,6 +272,10 @@ export const urls365 = Object.freeze({
   aVenir: (competitionId) => `${BASE}/games/fixtures/?${PARAMETRES_365}&competitions=${competitionId}`,
   feuille: (gameId) => `${BASE}/game/?${PARAMETRES_365}&gameId=${gameId}`,
   statistiques: (gameId) => `${BASE}/game/stats/?${PARAMETRES_365}&games=${gameId}`,
+  // [365, séance 1 : ajout pur, début]
+  // Lot D-2a (14/12/2026, conception D v2 § 2.6) : une vue du classement, 2 = domicile, 3 = extérieur.
+  classementVue: (competitionId, type) => `${BASE}/standings/?${PARAMETRES_365}&competitions=${competitionId}&type=${type}`,
+  // [365, séance 1 : ajout pur, fin]
   classement: (competitionId) => `${BASE}/standings/?${PARAMETRES_365}&competitions=${competitionId}`
 });
 
@@ -1064,6 +1068,31 @@ export function creerClient365(options = {}) {
     });
     return { competitionId: Number(competitionId), url, requetes: lu.requetes, donnees: lu.payload };
   }
+  // [365, séance 1 : ajout pur, début]
+
+  /**
+   * Lot D-2a (14/12/2026, conception D v2 § 2.6) : une VUE du classement (`standings/?competitions=…&type=`), 2 = domicile,
+   * 3 = extérieur. Même type de santé (« classement » : le plafond du jour de l'étape D la compte) et même contrôle que la
+   * générale. Rend { competitionId, type, url, requetes, donnees } ; vide → « vide ». Un identifiant illisible, ou un type
+   * autre que 2 ou 3 : « parametre », SANS requête.
+   */
+  async function classementVue(competitionId, type) {
+    if (!idValide(competitionId)) throw mauvais('classementVue', `competitionId illisible : ${competitionId}`);
+    if (type !== 2 && type !== 3) throw mauvais('classementVue', `type de vue illisible : ${type} (2 domicile, 3 extérieur)`);
+    const url = urls365.classementVue(competitionId, type);
+    const lu = await echange({
+      type: 'classement',
+      url,
+      valider: (p) => {
+        if (!estObjet(p)) return { nature: 'forme', message: `classement ${competitionId} (vue ${type}) : la réponse n’est pas un objet JSON` };
+        const tables = Array.isArray(p.standings) ? p.standings : [];
+        if (!tables.some((s) => Array.isArray(s?.rows) && s.rows.length)) return { nature: 'vide', message: `classement ${competitionId} (vue ${type}) : aucune rangée` };
+        return null;
+      }
+    });
+    return { competitionId: Number(competitionId), type, url, requetes: lu.requetes, donnees: lu.payload };
+  }
+  // [365, séance 1 : ajout pur, fin]
 
   // --------------------------------------------------------------- cotes (lot A2)
 
@@ -1126,6 +1155,9 @@ export function creerClient365(options = {}) {
     feuille,
     statistiques,
     classement,
+    // [365, séance 1 : ajout pur, début]
+    classementVue,
+    // [365, séance 1 : ajout pur, fin]
     cotes,
     etat,
     sante: aEcrire,

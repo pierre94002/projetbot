@@ -3,9 +3,9 @@
  *   node --test server/test/ajouts365.test.mjs        (depuis le dossier du code)
  * Sans réseau, sans base, sans rien écrire : des fichiers lus et des sha1.
  *   A1 sha1-depart-365.txt (racine du dossier du code, posé avant tout lot) est bien formé et nomme les fichiers à blocs ;
- *   A2 les 8 fichiers à blocs (fotMobProvider.js, matchStatsAutoRefresh.js, matchStatsDb.js, sourceHealth.js ; puis, lot C-6,
- *      matchResults.controller.js, enregistreurs/etat.js, recette/classerLesEvenements.js et journalDeLaRecette.js) : sans
- *      leurs blocs « [365, séance 1 : ajout pur] », le sha1 égale celui de départ, à l'octet ; marques bien formées ;
+ *   A2 les 9 fichiers à blocs (fotMobProvider.js, matchStatsAutoRefresh.js, matchStatsDb.js, sourceHealth.js ; puis, lot C-6,
+ *      matchResults.controller.js, enregistreurs/etat.js, recette/classerLesEvenements.js et journalDeLaRecette.js ; puis, lot
+ *      D-2a, sources365/client365.js) : sans leurs blocs « [365, séance 1 : ajout pur] », le sha1 de départ, à l'octet ; marques bien formées ;
  *   A3 fotMobCommentaire.js (hors des listes de gel, blocs marqués de la même façon) : même contrôle ;
  *   A4 le rouge connu, rejoué sur le texte du jour : un octet changé HORS bloc fait tomber l'égalité ; changé DANS un bloc,
  *      non ; des marques mal formées (bloc jamais fermé, fin sans début, début dans un bloc) laissent le texte tel quel.
@@ -30,10 +30,10 @@ const departs = () => {
   return lireSha1Depart365(fs.readFileSync(DEPART, 'utf8'));
 };
 
-// Lot C-6 (03/12/2026) : 8 fichiers à blocs (les 4 gelés, puis matchResults.controller.js, etat.js et les deux de la recette).
-test('A1 — sha1-depart-365.txt : bien formé ; il nomme les 8 fichiers à blocs et fotMobCommentaire.js', () => {
+// Lot C-6 (03/12/2026) : 8 fichiers à blocs (les 4 gelés, puis matchResults.controller.js, etat.js et les deux de la recette) ; lot D-2a (14/12/2026) : 9, avec client365.js.
+test('A1 — sha1-depart-365.txt : bien formé ; il nomme les 9 fichiers à blocs et fotMobCommentaire.js', () => {
   const d = departs();
-  assert.equal(FICHIERS_AJOUTS_365.length, 8);
+  assert.equal(FICHIERS_AJOUTS_365.length, 9);
   for (const f of [...FICHIERS_AJOUTS_365, COMMENTAIRE]) assert.ok(d.has(depuisCode(f)), `${depuisCode(f)} absent de sha1-depart-365.txt`);
 });
 
