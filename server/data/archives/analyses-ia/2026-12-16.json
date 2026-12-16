@@ -14043,5 +14043,1250 @@
     },
     "updatedAt": "2026-12-14T21:20:48.735Z",
     "createdAt": "2026-12-14T21:20:48.735Z"
+  },
+  {
+    "matchId": "7f00a749999bf02702be44a1facd4e93",
+    "homeName": "Manchester City",
+    "awayName": "Bradford City",
+    "league": "EFL Cup",
+    "commenceTime": "2026-12-16T20:00:00Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Manchester City vs Bradford City",
+      "expectedGoals": {
+        "home": 3.486,
+        "away": 0.8,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.1,
+        "draw": 16.9,
+        "away": 34.49
+      },
+      "market": {
+        "odds1": 1.08,
+        "oddsDraw": 10.25,
+        "odds2": 18.5
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.56,
+          "away": 5.67,
+          "total": 11.23
+        },
+        "shots": {
+          "home": 15.46,
+          "away": 11.03,
+          "total": 26.48
+        },
+        "shotsOnTarget": {
+          "home": 4.57,
+          "away": 3.87,
+          "total": 8.44
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.87,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 2.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Manchester City & Plus de 2.5 buts",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Buts — Manchester City",
+          "predictedOutcome": "over",
+          "predictedLabel": "Manchester City — Plus de 2.5 buts",
+          "predictedOdds": 1.48,
+          "probability": 68,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Bradford City",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bradford City — Moins de 1.5 buts",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 14.5 corners",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Manchester City",
+          "predictedOutcome": "under",
+          "predictedLabel": "Manchester City — Moins de 7.5 corners",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — Bradford City",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bradford City — Moins de 8.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 31.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 31.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 20.5,
+            "side": "under"
+          },
+          "market": "Tirs — Manchester City",
+          "predictedOutcome": "under",
+          "predictedLabel": "Manchester City — Moins de 20.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Tirs — Bradford City",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bradford City — Moins de 14.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Manchester City",
+          "predictedOutcome": "over",
+          "predictedLabel": "Manchester City — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Bradford City",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bradford City — Moins de 5.5 tirs cadrés",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 290.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10047,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2867,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10047,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2867,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10047,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10047
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.068862,
+    "analysedAt": "2026-12-16T03:54:30.000Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 393,
+      "tokens": 1214,
+      "lecons": [
+        "cal-2026-10-24-aston-villa-man-city|result"
+      ],
+      "dossiersDu": "2026-12-16T00:48:17.522Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8456",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8484",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "EFL Cup",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Manchester City",
+        "teamId": "fotmob-8456",
+        "formation": "4-2-3-1",
+        "coach": "Enzo Maresca",
+        "statsSince": "2026-07-01",
+        "teamMatches": 24,
+        "startXI": [
+          {
+            "id": "fotmob-618878",
+            "name": "Gianluigi Donnarumma",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 27,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1530,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-737066",
+            "name": "Erling Haaland",
+            "number": 9,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "NOR",
+            "countryName": "Norway",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1430,
+              "goals": 15,
+              "assists": 0,
+              "xg": 11.67,
+              "rating": 7.74
+            }
+          },
+          {
+            "id": "fotmob-844425",
+            "name": "Marc Guéhi",
+            "number": 6,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1350,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.05,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-942368",
+            "name": "Jérémy Doku",
+            "number": 11,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 12,
+              "starts": 7,
+              "minutes": 688,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.12,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-955529",
+            "name": "Matheus Nunes",
+            "number": 27,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 908,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.47,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-965764",
+            "name": "Iliman Ndiaye",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "SEN",
+            "countryName": "Senegal",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 17,
+              "starts": 13,
+              "minutes": 1190,
+              "goals": 0,
+              "assists": 6,
+              "xg": 2.77,
+              "rating": 7.34
+            }
+          },
+          {
+            "id": "fotmob-1070712",
+            "name": "Joško Gvardiol",
+            "number": 24,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 13,
+              "minutes": 1104,
+              "goals": 1,
+              "assists": 4,
+              "xg": 1.79,
+              "rating": 7.15
+            }
+          },
+          {
+            "id": "fotmob-1089691",
+            "name": "Elliot Anderson",
+            "number": 5,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1349,
+              "goals": 2,
+              "assists": 2,
+              "xg": 2.31,
+              "rating": 7.55
+            }
+          },
+          {
+            "id": "fotmob-1137705",
+            "name": "Enzo Fernández",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 13,
+              "minutes": 1097,
+              "goals": 3,
+              "assists": 1,
+              "xg": 2.7,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-1362998",
+            "name": "Abdukodir Khusanov",
+            "number": 45,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "UZB",
+            "countryName": "Uzbekistan",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 1149,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-1561552",
+            "name": "Ayyoub Bouaddi",
+            "number": 32,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "MAR",
+            "countryName": "Morocco",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 13,
+              "starts": 8,
+              "minutes": 704,
+              "goals": 1,
+              "assists": 3,
+              "xg": 0.26,
+              "rating": 7.21
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-239219",
+            "name": "Mateo Kovačić",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 307,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.04,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-245555",
+            "name": "Gerónimo Rulli",
+            "number": 28,
+            "position": "Goalkeeper",
+            "age": 34,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.28
+            }
+          },
+          {
+            "id": "fotmob-614006",
+            "name": "Rúben Dias",
+            "number": 3,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1219,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.93,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-815006",
+            "name": "Phil Foden",
+            "number": 47,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 14,
+              "starts": 9,
+              "minutes": 776,
+              "goals": 4,
+              "assists": 4,
+              "xg": 3.93,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1288450",
+            "name": "Rico Lewis",
+            "number": 82,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 5,
+              "starts": 4,
+              "minutes": 358,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.33,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-1300526",
+            "name": "Nico O'Reilly",
+            "number": 33,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 15,
+              "starts": 9,
+              "minutes": 822,
+              "goals": 0,
+              "assists": 1,
+              "xg": 2.05,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-1580952",
+            "name": "Vitor Reis",
+            "number": 22,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 199,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-1721789",
+            "name": "Allan",
+            "number": 37,
+            "position": "Forward",
+            "age": 22,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 16,
+              "starts": 11,
+              "minutes": 896,
+              "goals": 1,
+              "assists": 3,
+              "xg": 0.97,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-1726962",
+            "name": "Floyd Samba",
+            "number": 75,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 197,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 7.12
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-614006",
+            "age": 29,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "name": "Rúben Dias",
+            "position": "Defender",
+            "starts": 14,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1104053",
+            "age": 23,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "name": "Rayan Cherki",
+            "position": "Midfielder",
+            "starts": 14,
+            "goals": 8,
+            "assists": 3,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "EPL",
+          "home": "Arsenal",
+          "away": "Manchester City",
+          "homeGoals": 2,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Bradford City",
+        "teamId": "fotmob-8484",
+        "formation": "3-4-2-1",
+        "coach": "Michael Duff",
+        "statsSince": "2026-07-01",
+        "teamMatches": 25,
+        "startXI": [
+          {
+            "id": "fotmob-203866",
+            "name": "Antoni Sarcevic",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.625,
+            "stats": {
+              "apps": 18,
+              "starts": 17,
+              "minutes": 1471,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.76,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-210797",
+            "name": "Nick Powell",
+            "number": 25,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 3,
+              "minutes": 627,
+              "goals": 5,
+              "assists": 1,
+              "xg": 3.37,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-516273",
+            "name": "Matthew Pennington",
+            "number": 28,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.79,
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1653,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.27,
+              "rating": 7.33
+            }
+          },
+          {
+            "id": "fotmob-612180",
+            "name": "Kayden Jackson",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.7,
+            "stats": {
+              "apps": 21,
+              "starts": 16,
+              "minutes": 1339,
+              "goals": 0,
+              "assists": 5,
+              "xg": 1.41,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-662373",
+            "name": "Aden Baldwin",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 18,
+              "minutes": 1647,
+              "goals": 4,
+              "assists": 0,
+              "xg": 1.11,
+              "rating": 7.44
+            }
+          },
+          {
+            "id": "fotmob-729449",
+            "name": "Callum Connolly",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.375,
+            "stats": {
+              "apps": 20,
+              "starts": 18,
+              "minutes": 1672,
+              "goals": 0,
+              "assists": 5,
+              "xg": 0.87,
+              "rating": 7.24
+            }
+          },
+          {
+            "id": "fotmob-815772",
+            "name": "Corey O'Keeffe",
+            "number": 27,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.125,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 658,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.43,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-817096",
+            "name": "Stephen Humphrys",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.3,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 323,
+              "goals": 4,
+              "assists": 1,
+              "xg": 2.14,
+              "rating": 7.4
+            }
+          },
+          {
+            "id": "fotmob-886140",
+            "name": "Josh Neufville",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.875,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 884,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1185792",
+            "name": "Jon McCracken",
+            "number": 21,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1800,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-1683733",
+            "name": "George Pratt",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.21,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 993,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 7.15
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-488623",
+            "name": "Cameron Dawson",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-562592",
+            "name": "Adam Phillips",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 20,
+              "starts": 9,
+              "minutes": 867,
+              "goals": 3,
+              "assists": 2,
+              "xg": 3.85,
+              "rating": 6.45
+            }
+          },
+          {
+            "id": "fotmob-679315",
+            "name": "Macaulay Gillesphey",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 890,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.07,
+              "rating": 7.4
+            }
+          },
+          {
+            "id": "fotmob-807742",
+            "name": "George Lapslie",
+            "number": 32,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 4,
+              "minutes": 401,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.46,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-1123945",
+            "name": "Will Swan",
+            "number": 24,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 9,
+              "minutes": 805,
+              "goals": 4,
+              "assists": 2,
+              "xg": 3.81,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1574548",
+            "name": "Hayden Matthews",
+            "number": 14,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 93,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-1621135",
+            "name": "Henry Cartwright",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 224,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.32
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-581517",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Ibou Touray",
+            "position": "Midfielder",
+            "starts": 18,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-534394",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Jake Beesley",
+            "position": "Forward",
+            "starts": 15,
+            "goals": 2,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "League 1",
+          "home": "Wycombe Wanderers",
+          "away": "Bradford City",
+          "homeGoals": 2,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Man City (2e de Premier League, Maresca) reçoit Bradford (1er du classement affiché, 6e de League 1 selon le dossier, Duff). City a battu Bradford 5-0 hier (15/12) selon la forme, ce qui est étrange pour une revanche si proche : à lire avec prudence. City produit 14 tirs et 6,4 corners par match sur 10 matchs, 16 tirs et 10 corners à domicile. Bradford produit 13 tirs et 6 corners, mais seulement 6 tirs à l'extérieur. Compositions : dernier onze connu seulement, donc probable. Haaland, Donnarumma et Guéhi y figurent, Cherki est absent de la feuille. Chez Bradford, Beesley et Touray manquaient.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "City est stable. Bradford est solide mais vient de perdre lourdement.",
+          "evidence": "City 10 matchs : 3V 5N 2D. Bradford : 5V 3N 2D. Dernier duel : City 5-0 le 15/12."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "City domine à domicile, Bradford produit peu en déplacement.",
+          "evidence": "City à domicile 16 tirs, 10 corners, 63 % de possession. Bradford à l'extérieur 6 tirs concédés, 13 tirs produits."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onzes probables issus du dernier match, pas officiels. Une rotation de coupe est possible.",
+          "evidence": "City : Rúben Dias remplaçant, Cherki absent de la feuille. Bradford : Beesley et Touray absents."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Aucun edge, pas de mise (trop peu de bookmakers). Marchés de buts non commentés.",
+          "evidence": "City 3,49 xG attendus contre 0,8 pour Bradford."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : match à faible volume pour Bradford, City dominant. L'incertitude vient de la rotation possible en coupe et d'un échantillon de matchs domestiques très différent.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. City alignait Donnarumma, Haaland (15 buts en 16 matchs), Guéhi, Doku, Ndiaye. Rúben Dias était remplaçant et Cherki (8+3) absent de la feuille. Une rotation en coupe réduirait peut-être l'intensité offensive de City. Bradford alignait Sarcevic, Pennington, Baldwin, McCracken. Beesley (2+2) et Touray étaient absents de la feuille, ce qui affaiblit son attaque et son volume de tirs.",
+      "marketViews": [
+        {
+          "market": "Total corners",
+          "pick": "Moins de 14.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 11,23 corners (5,56 + 5,67), loin de 14,5, mais City fait 10 corners par match à domicile.",
+          "reasoning": "Le total attendu laisse une marge confortable. Le risque est un City dominant à domicile (10 corners par match) qui pousse le total vers le haut.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — Manchester City",
+          "pick": "Manchester City — Moins de 7.5 corners",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "77 % : le moteur attend 5,56 corners pour City, et 6,4 par match sur 10 matchs, mais 10 à domicile.",
+          "reasoning": "Les 10 corners à domicile sur 5 matchs contredisent le pronostic. La moyenne de 6,4 sur 10 matchs le soutient. Le contexte nuance donc.",
+          "probability": 77
+        },
+        {
+          "market": "Corners — Bradford City",
+          "pick": "Bradford City — Moins de 8.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 5,67 corners pour Bradford, qui en fait 6 par match et 6 à l'extérieur.",
+          "reasoning": "Bradford est loin de 8,5 corners dans toutes ses moyennes, et City domine la possession. Le pronostic est cohérent.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 31.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : le moteur attend 26,48 tirs (15,46 + 11,03), et City n'en fait que 14 par match sur 10 matchs.",
+          "reasoning": "Le total attendu est bien sous 31,5. Un City offensif à domicile (16 tirs) reste loin du seuil, vu les 6 tirs que Bradford produit à l'extérieur.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Manchester City",
+          "pick": "Manchester City — Moins de 20.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 15,46 tirs pour City, qui en fait 14 par match et 16 à domicile.",
+          "reasoning": "Même à domicile, City reste à 16 tirs, sous 20,5. Un score fleuve peut gonfler le volume, d'où un risque limité.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Bradford City",
+          "pick": "Bradford City — Moins de 14.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : le moteur attend 11,03 tirs pour Bradford, qui en fait 13 par match mais seulement 6 concédés par City à domicile.",
+          "reasoning": "Bradford est à 13 tirs de moyenne, proche du seuil. Mais City concède 7 tirs à domicile et domine la possession, ce qui soutient le pronostic.",
+          "probability": 80
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 8,44 tirs cadrés (4,57 + 3,87), et City et Bradford en font 5,4 et 5,2 par match.",
+          "reasoning": "Le total attendu dépasse nettement 5,5, et chaque équipe tourne autour de 5 tirs cadrés par match. Le pronostic est cohérent.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Manchester City",
+          "pick": "Manchester City — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 4,57 tirs cadrés pour City, qui en fait 5,4 par match et 5,3 à domicile.",
+          "reasoning": "City est bien au-dessus de 2,5 dans toutes ses moyennes. Haaland probablement titulaire renforce le pronostic. Le risque est une rotation de coupe.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs cadrés — Bradford City",
+          "pick": "Bradford City — Moins de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 3,87 tirs cadrés pour Bradford, qui en fait 5,2 par match et 6 à l'extérieur.",
+          "reasoning": "Bradford fait 6 tirs cadrés par match à l'extérieur sur 3 matchs, un petit échantillon proche du seuil. City en concède 3,3 à domicile, ce qui soutient le pronostic.",
+          "probability": 79
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin (derniers onzes alignés), pas du match. La forme montre un City-Bradford 5-0 le 15/12, la veille de ce match : donnée à vérifier. Les moyennes à l'extérieur de Bradford portent sur 3 matchs seulement. Le changement d'entraîneur de Bradford (Duff) est récent. Le classement City ne porte que sur 2 matchs et est peu représentatif."
+    },
+    "updatedAt": "2026-12-16T03:54:30.000Z",
+    "createdAt": "2026-12-16T03:54:30.000Z"
   }
 ]
