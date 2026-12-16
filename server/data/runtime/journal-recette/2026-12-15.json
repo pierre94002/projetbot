@@ -4,12 +4,13 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1114,
+    "minutesObservees": 1384,
     "minutesDeVeille": 0,
     "minutesArret": 60,
     "minutesEnErreur": 0,
-    "tours": 112,
-    "toursReussis": 112
+    "tours": 139,
+    "toursReussis": 139,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [
@@ -25,8 +26,8 @@
     "trous": []
   },
   "passes": {
-    "total": 7,
-    "ok": 5,
+    "total": 8,
+    "ok": 6,
     "partielles": 2,
     "enEchec": 0,
     "nuit": null,
@@ -116,6 +117,15 @@
         "dureeS": 154,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-12-15T21:14:27.345Z",
+        "raison": "périodique",
+        "debut": "2026-12-15T21:14:27.345Z",
+        "fin": "2026-12-15T21:25:32.170Z",
+        "dureeS": 665,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -130,7 +140,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-15T18:14:24.368Z",
+    "releves": "2026-12-15T21:25:28.878Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -166,14 +176,14 @@
     "dureeMs": 165968
   },
   "ia": {
-    "appels": 17,
-    "ok": 17,
+    "appels": 37,
+    "ok": 37,
     "echecs": 0,
-    "tokens": 259227
+    "tokens": 560950
   },
   "direct": {
     "suspensions": 1,
-    "minutesSuspendu": 1040
+    "minutesSuspendu": 1310
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -677,7 +687,8 @@
       "2026-12-15T09:59:09.847Z",
       "2026-12-15T13:01:09.443Z",
       "2026-12-15T16:05:32.972Z",
-      "2026-12-15T18:11:53.162Z"
+      "2026-12-15T18:11:53.162Z",
+      "2026-12-15T21:14:27.345Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
