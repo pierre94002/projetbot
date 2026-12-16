@@ -67,6 +67,8 @@ import { lireResume, REQUETES_PAR_PASSE, ECART_MS } from './providers/footballDa
 import { fotmobOuvert, FOTMOB_FERME_DEPUIS } from './sources365/interrupteur.js';
 import { FICHIER_SANTE_365, etatDeLaSante365 } from './sources365/client365.js';
 import { FICHIER_SANTE_ESPN, etatDeLaSanteEspn } from './sources365/hoteEspn.js';
+// Lot D-2c (constats G, Q2 et W) : la constante de D et ses plafonds (module pur : ni base, ni réseau, ni fichier ; T82).
+import { CLASSEMENTS_365_EN_SERVICE, PLAFONDS_CLASSEMENTS_365 } from './sources365/classements365.js';
 // [365, séance 1 : ajout pur, fin]
 
 /** Les six lignes, dans l'ordre de la carte « Santé des sources ». */
@@ -74,7 +76,8 @@ export const SOURCES = Object.freeze([
   Object.freeze({ cle: 'fotmob', nom: 'FotMob', role: 'Calendrier, résultats, statistiques, compositions et classements', payant: false }),
   // [365, séance 1 : ajout pur, début]
   // Lot C-6 (§ 8.2) : deux lignes de plus, juste sous FotMob qu'elles remplacent (décisions 75 et 76) ; huit en tout.
-  // La date de bascule (bascule-365.json) s'ajoute au rôle de 365Scores dans sa ligne : « (depuis le …) ».
+  // La date de bascule (bascule-365.json) s'ajoute au rôle de 365Scores dans sa ligne : « (depuis le …) ». Lot D-2c
+  // (constat G) : la bascule ne date que le calendrier ; « ; classements officiels » s'ajoute APRÈS, seulement D en service.
   Object.freeze({ cle: '365scores', nom: '365Scores', role: 'Calendrier, résultats et heures de coup d’envoi', payant: false }),
   Object.freeze({ cle: 'espn-controle', nom: 'ESPN (contrôle)', role: 'ESPN (contrôle des résultats) : second avis sur le score et la fin de match', payant: false }),
   // [365, séance 1 : ajout pur, fin]
@@ -322,6 +325,11 @@ export const PLAFOND_JOUR_365_SANTE = 1200;
 const TYPES_DU_PLAFOND_365 = Object.freeze(['jour', 'calendrier', 'feuille']);
 /** Le budget ESPN : BUDGET_ESPN_PAR_PASSE et BUDGET_ESPN_PAR_JOUR (lectureEspn.js:44-45, non importé : il importe espnOdds.js). */
 export const BUDGET_ESPN_SANTE = Object.freeze({ passe: 20, jour: 80 });
+/**
+ * Lot D-2c (constats G, Q2, W) : l'étape D (classements officiels de 365Scores) est-elle en service ? Les essais la disent
+ * par `config.classements365EnService` ; sinon la constante CLASSEMENTS_365_EN_SERVICE (classements365.js) décide.
+ */
+const classementsEnServicePour = (c) => (c && Object.hasOwn(c, 'classements365EnService') ? Boolean(c.classements365EnService) : CLASSEMENTS_365_EN_SERVICE);
 /** Les fermetures sur refus (401/403 et 429) du client 365Scores. */
 const REFUS_365 = new Set(['acces-refuse', 'limite']);
 /** La nature d'un échec 365Scores, en peu de mots (le texte long : NATURES_365, client365.js). */
@@ -450,7 +458,10 @@ function ligneFotmobFermee({ c }) {
     limite: { texte: 'aucune requête : interrupteur fermé jusqu’à l’étape F', valeur: 0, max: null },
     details: [
       'interrupteur fermé (data/sources365/interrupteur.js, décision 75) : les 6 étapes FotMob et la boucle du direct ne demandent plus rien',
-      'calendrier, résultats et heures de coup d’envoi : 365Scores ; contrôle des résultats : ESPN (décision 76)',
+      // Lot D-2c (question 2 du lot D-2b, constat Q2) : les classements aussi, quand l'étape D est en service.
+      classementsEnServicePour(c)
+        ? 'calendrier, résultats, heures de coup d’envoi et classements : 365Scores ; contrôle des résultats : ESPN (décision 76)'
+        : 'calendrier, résultats et heures de coup d’envoi : 365Scores ; contrôle des résultats : ESPN (décision 76)',
       avant?.derniereErreur ? `dernier échec noté avant la fermeture le ${quand(avant.derniereErreur.le)} : ${NATURES_ERREUR_FOTMOB[avant.derniereErreur.nature] ?? 'échec'}` : null
     ],
     provenance: { quoi: 'l’interrupteur du serveur (décision 75) et la date de bascule écrite par la première passe 365Scores', fichiers: [FICHIER_BASCULE_365, FICHIER_SANTE_FOTMOB] }
@@ -466,6 +477,8 @@ function ligne365({ maintenant, refresh, c }) {
   const duJour = s?.parJour?.[jourUtc365(maintenant)] ?? null;
   const lectures = TYPES_DU_PLAFOND_365.reduce((n, k) => n + (Number(duJour?.parType?.[k]) || 0), 0);
   const toutes = Number(duJour?.requetes) || 0;
+  const dEnService = classementsEnServicePour(c);
+  const classements = Number(duJour?.parType?.classement) || 0;
   const ouvert = fotmobOuvertPour(c);
   const coupure = ouvert ? 'FotMob ouvert : les étapes 365Scores ne tournent pas (décision 75).' : !c.actualisation ? `Actualisation automatique coupée ${c.bac ? 'dans le bac à sable' : '(MATCH_STATS_AUTO_REFRESH=false)'} : ce serveur n’interroge pas 365Scores.` : null;
   const compte = `${pluriel(lectures, 'requête', 'requêtes')} aujourd’hui (plafond ${nombre(PLAFOND_JOUR_365_SANTE)})`;
@@ -486,6 +499,8 @@ function ligne365({ maintenant, refresh, c }) {
     limite: { texte: `${compte} ; ${pluriel(toutes, 'requête', 'requêtes')} de toutes sortes (cotes comprises) sur ${nombre(s?.budgetParJour ?? 3000)} pour le client`, valeur: lectures, max: PLAFOND_JOUR_365_SANTE },
     details: [
       s ? `notes enregistrées à la fin de la passe du ${quand(s.enregistreLe)} : ${pluriel(s.requetes ?? 0, 'réponse', 'réponses')}, ${pluriel(s.echecs ?? 0, 'échec', 'échecs')} depuis le ${quand(s.depuis)}` : 'aucune note : sante-365.json pas encore écrit',
+      // Lot D-2c (constat W) : les requêtes de classement du jour (étape D), hors du plafond des lectures, avec le plafond de D.
+      dEnService ? `classements : ${pluriel(classements, 'requête', 'requêtes')} aujourd’hui (plafond ${nombre(PLAFONDS_CLASSEMENTS_365.jour)})` : null,
       s?.derniereErreur ? `dernier échec le ${quand(s.derniereErreur.le)} : ${natureCourte365(s.derniereErreur.nature)}${s.derniereErreur.statut ? ` (${s.derniereErreur.statut})` : ''}` : 'aucun échec noté',
       s?.ferme ? `client fermé le ${quand(s.ferme.le)} (${natureCourte365(s.ferme.raison)})${s.ferme.pasAvant ? ` ; pas de réouverture avant le ${quand(s.ferme.pasAvant)}` : ''}` : null,
       p.alerte ? `${texteSource365(p.alerte)} Levée après 2 passes réussies de suite (${nombre(p.alerte.passesReussies ?? 0)}/2).` : null,
@@ -495,6 +510,8 @@ function ligne365({ maintenant, refresh, c }) {
     provenance: { quoi: 'chaque réponse que les étapes 365Scores reçoivent, notée par le client (aucune requête de plus)', fichiers: [FICHIER_SANTE_365, FICHIER_BASCULE_365, REFRESH_STATUS_FILE] }
   });
   if (basculeLe) l.role = `${l.role} (depuis le ${jourHeureCourt(basculeLe)})`;
+  // Lot D-2c (constat G) : les classements APRÈS la date de bascule (elle ne les date pas), seulement D en service.
+  if (dEnService) l.role = `${l.role} ; classements officiels`;
   return l;
 }
 

@@ -11,6 +11,8 @@
  *   S4 la carte : FotMob « Coupée », 365Scores et ESPN (contrôle) aux textes d'E.2 ; 365Scores en panne ; ESPN muet ;
  *   S5 les huit lignes de SOURCES, et l'ordre de la carte dans etatDesSources (lecture du code) ;
  *   S6 les valeurs recopiées (plafond du jour, budget ESPN, texte « espn-muet ») égalent leurs modules.
+ * Lot D-2c (14/12/2026) : S4 (le rôle de 365Scores, constat G) ; T158 (G), T159 (Q2 du lot D-2b), T160 (W), avec
+ * `config.classements365EnService` (sinon CLASSEMENTS_365_EN_SERVICE de classements365.js).
  * Rouges connus (lot-C6.md) : `enPanne` fondé sur erreursDeSuite (S2) ; la comparaison à la dernière réussite ôtée (S3) ;
  * l'alerte ignorée (S3) ; le texte gelé non traduit à l'écran (S1) ; la branche « fermé » de ligneFotmob ôtée (S4).
  */
@@ -25,6 +27,7 @@ import { BUDGET_ESPN_PAR_PASSE, BUDGET_ESPN_PAR_JOUR } from '../src/data/sources
 import { texteAlerte } from '../src/data/sources365/resultatsRetenus.js';
 import { FICHIER_SANTE_365 } from '../src/data/sources365/client365.js';
 import { aVerifierDuMatch } from '../src/data/db/dailyChecks.js';
+import { CLASSEMENTS_365_EN_SERVICE, PLAFONDS_CLASSEMENTS_365 } from '../src/data/sources365/classements365.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const U = await import(pathToFileURL(path.resolve(ICI, '..', '..', 'ui', 'src', 'utils', 'controleQuotidien.js')).href);
@@ -131,7 +134,8 @@ test('S4 — la carte : FotMob « Coupée », 365Scores et ESPN (contrôle) aux 
   assert.equal(path.dirname(FICHIER_BASCULE_365), path.dirname(FICHIER_SANTE_365));
   assert.deepEqual([l.s365.cle, l.s365.etat, l.s365.libelleEtat, l.s365.payant], ['365scores', 'ok', 'En bon état', false]);
   assert.equal(l.s365.resume, `212 requêtes aujourd’hui (plafond ${n(1200)}) ; dernière réussite à 21:41.`);
-  assert.equal(l.s365.role, 'Calendrier, résultats et heures de coup d’envoi (depuis le 03/12 à 20:40)');
+  // Lot D-2c (constat G) : la date de bascule ne date plus les classements ; ceux-ci viennent après, D en service (défaut).
+  assert.equal(l.s365.role, 'Calendrier, résultats et heures de coup d’envoi (depuis le 03/12 à 20:40) ; classements officiels');
   assert.deepEqual([l.espn.cle, l.espn.nom, l.espn.etat, l.espn.payant], ['espn-controle', 'ESPN (contrôle)', 'ok', false]);
   assert.equal(l.espn.resume, '18 requêtes ; 41 résultats confirmés sur 43 aujourd’hui.');
   // 365Scores refuse l'appli : la ligne le dit, et dit que rien n'est écrit à sa place.
@@ -182,6 +186,44 @@ test('S7 — l’écran dit les alertes avec les textes du serveur (E.2) et gard
   assert.ok(sortes.length >= 20);
   for (const s of sortes) assert.doesNotMatch(U.texteAlerteControle365({ count: 1, parSorte: { [s]: 1 } }), /autre point/, `sorte sans mot : ${s}`);
   assert.deepEqual(U.SOURCES_DE_LA_CARTE_365.map((s) => s.cle), SOURCES.map((s) => s.cle));
+});
+
+// Lot D-2c (14/12/2026, corrections de la relecture Fable du lot D-2b) : constats G, Q2 (question 2 du lot D-2b) et W.
+const CONFIG_D = Object.freeze({ ...FERME, sante365: sante(), santeEspn: null, santeFotmob: null, bascule365: { basculeLe: T('19:40') } });
+
+test('T158. (G) Le rôle de 365Scores : la bascule date le calendrier, pas les classements ; les classements seulement D en service ; jumeau : D coupée → sans classements', () => {
+  const enService = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, classements365EnService: true } });
+  assert.equal(enService.s365.role, 'Calendrier, résultats et heures de coup d’envoi (depuis le 03/12 à 20:40) ; classements officiels');
+  // Jumeau : D débranchée (retour arrière, niveau 1) → la carte ne revendique plus les classements.
+  const coupee = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, classements365EnService: false } });
+  assert.equal(coupee.s365.role, 'Calendrier, résultats et heures de coup d’envoi (depuis le 03/12 à 20:40)');
+  assert.doesNotMatch(coupee.s365.role, /classement/);
+  // Sans bascule notée : aucune date ; D en service : les classements quand même.
+  const sansBascule = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, bascule365: null, classements365EnService: true } });
+  assert.equal(sansBascule.s365.role, 'Calendrier, résultats et heures de coup d’envoi ; classements officiels');
+  // Par défaut, la constante de D (classements365.js) décide ; le rôle fixe de SOURCES ne revendique pas les classements.
+  const parDefaut = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: CONFIG_D });
+  assert.equal(parDefaut.s365.role, CLASSEMENTS_365_EN_SERVICE ? enService.s365.role : coupee.s365.role);
+  assert.equal(SOURCES.find((s) => s.cle === '365scores').role, 'Calendrier, résultats et heures de coup d’envoi');
+});
+
+test('T159. (Q2) La ligne FotMob coupée : « … et classements : 365Scores » dans son détail quand D est en service ; jumeau : D coupée → sans classements', () => {
+  const detail = (enService) => lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, classements365EnService: enService } }).fotmob.details.find((d) => d.endsWith('ESPN (décision 76)'));
+  assert.equal(detail(true), 'calendrier, résultats, heures de coup d’envoi et classements : 365Scores ; contrôle des résultats : ESPN (décision 76)');
+  assert.equal(detail(false), 'calendrier, résultats et heures de coup d’envoi : 365Scores ; contrôle des résultats : ESPN (décision 76)');
+});
+
+test('T160. (W) La ligne 365Scores dit les requêtes de classement du jour (plafond de D) quand D est en service ; elles restent hors du plafond des lectures ; jumeau : D coupée → rien', () => {
+  const s = sante({ parJour: { '2026-12-03': { requetes: 267, redemandes: 0, reussites: 257, echecs: 10, refus: {}, parType: { jour: 12, calendrier: 0, feuille: 200, cotes: 48, classement: 7 } } } });
+  const l = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, sante365: s, classements365EnService: true } });
+  assert.ok(l.s365.details.includes(`classements : 7 requêtes aujourd’hui (plafond ${PLAFONDS_CLASSEMENTS_365.jour})`), l.s365.details.join(' | '));
+  assert.equal(l.s365.resume, `212 requêtes aujourd’hui (plafond ${n(1200)}) ; dernière réussite à 21:41.`, 'les classements restent hors du plafond des lectures');
+  // Aucune requête de classement aujourd'hui : « 0 requête ».
+  const zero = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, classements365EnService: true } });
+  assert.ok(zero.s365.details.includes(`classements : 0 requête aujourd’hui (plafond ${PLAFONDS_CLASSEMENTS_365.jour})`), zero.s365.details.join(' | '));
+  // Jumeau : D coupée → aucun détail des classements.
+  const coupee = lignesDe365({ maintenant: MAINTENANT, refresh: {}, config: { ...CONFIG_D, sante365: s, classements365EnService: false } });
+  assert.ok(!coupee.s365.details.some((d) => d.startsWith('classements')), coupee.s365.details.join(' | '));
 });
 
 test('S8 (reprise 1) — la fiche du pronostic et le verdict par marché disent la raison « à vérifier » avec les mots de 365Scores', async () => {
