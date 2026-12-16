@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 120,
+    "minutesObservees": 490,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 12,
-    "toursReussis": 12
+    "tours": 49,
+    "toursReussis": 49
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 3,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 3,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -47,6 +47,36 @@
             "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-16T03:52:32.254Z",
+        "raison": "périodique",
+        "debut": "2026-12-16T03:52:32.254Z",
+        "fin": "2026-12-16T03:55:27.997Z",
+        "dureeS": 176,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 2,9 s sur 1 613 rencontres des 30 derniers jours (le serveur jamais tenu plus de 286 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
+          }
+        ]
+      },
+      {
+        "id": "2026-12-16T06:55:28.263Z",
+        "raison": "périodique",
+        "debut": "2026-12-16T06:55:28.263Z",
+        "fin": "2026-12-16T06:59:22.144Z",
+        "dureeS": 234,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 2,5 s sur 1 613 rencontres des 30 derniers jours (le serveur jamais tenu plus de 250 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
+          }
+        ]
       }
     ]
   },
@@ -58,9 +88,11 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-16T00:52:29.571Z",
-    "pire": "orange",
-    "rouges": [],
+    "releves": "2026-12-16T06:59:19.608Z",
+    "pire": "rouge",
+    "rouges": [
+      "chiffres-equipe"
+    ],
     "oranges": [
       "buteurs-score",
       "mauvaise-competition",
@@ -85,14 +117,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 7,
-    "ok": 7,
+    "appels": 9,
+    "ok": 9,
     "echecs": 0,
-    "tokens": 113333
+    "tokens": 130427
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 120
+    "minutesSuspendu": 490
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -296,6 +328,107 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-16|etape-en-alerte|controleQuotidien|03:55:27",
+      "le": "2026-12-16T03:55:27.997Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 2,9 s sur 1 613 rencontres des 30 derniers jours (le serveur jamais tenu plus de 286 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-16T03:52:32.254Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|controle-couleur|chiffres-equipe|04:05:00",
+      "le": "2026-12-16T04:05:00.511Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "chiffres-equipe",
+      "texte": "Contrôle « Chiffres d’équipe impossibles » : vert → rouge.",
+      "details": {
+        "de": "vert",
+        "vers": "rouge",
+        "constat": "1 constat : Manchester United – Coventry City du 05/12/2026 (3-1) — Manchester United : 15 tirs dans la surface + 10 hors de la surface ≠ 24 tirs"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|chiffres-equipe:impossible:equipe:2026-12-05-manchester-united-coventry-city|03:55:25",
+      "le": "2026-12-16T03:55:25.020Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "chiffres-equipe:impossible:equipe:2026-12-05-manchester-united-coventry-city",
+      "texte": "Constat nouveau (chiffres-equipe) : Manchester United – Coventry City du 05/12/2026 (3-1) — Manchester United : 15 tirs dans la surface + 10 hors de la surface ≠ 24 tirs",
+      "details": {
+        "controle": "chiffres-equipe",
+        "classe": "rouge",
+        "trouveLe": "2026-12-16T03:55:25.020Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|etape-en-alerte|controleQuotidien|06:59:22",
+      "le": "2026-12-16T06:59:22.144Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 2,5 s sur 1 613 rencontres des 30 derniers jours (le serveur jamais tenu plus de 250 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-16T06:55:28.263Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|chiffres-equipe:impossible:equipe:2026-12-05-chesterfield-cheltenham-town|06:59:19",
+      "le": "2026-12-16T06:59:19.608Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "chiffres-equipe:impossible:equipe:2026-12-05-chesterfield-cheltenham-town",
+      "texte": "Constat nouveau (chiffres-equipe) : Chesterfield – Cheltenham Town du 05/12/2026 (3-1) — Cheltenham Town : 5 tirs dans la surface + 1 hors de la surface ≠ 7 tirs",
+      "details": {
+        "controle": "chiffres-equipe",
+        "classe": "rouge",
+        "trouveLe": "2026-12-16T06:59:19.608Z",
+        "league": "FA Cup - England"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|chiffres-equipe:impossible:equipe:2026-12-05-grimsby-town-oldham-athletic|06:59:19",
+      "le": "2026-12-16T06:59:19.608Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "chiffres-equipe:impossible:equipe:2026-12-05-grimsby-town-oldham-athletic",
+      "texte": "Constat nouveau (chiffres-equipe) : Grimsby Town – Oldham Athletic du 05/12/2026 (3-2) — Grimsby Town : 4 cadrés + 2 non cadrés + 2 contrés ≠ 6 tirs ; Oldham Athletic : 5 tirs dans la surface + 3 hors de la surface ≠ 9 tirs",
+      "details": {
+        "controle": "chiffres-equipe",
+        "classe": "rouge",
+        "trouveLe": "2026-12-16T06:59:19.608Z",
+        "league": "FA Cup - England"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -479,7 +612,9 @@
       "2026-12-15T16:05:32.972Z",
       "2026-12-15T18:11:53.162Z",
       "2026-12-15T21:14:27.345Z",
-      "2026-12-16T00:25:32.372Z"
+      "2026-12-16T00:25:32.372Z",
+      "2026-12-16T03:52:32.254Z",
+      "2026-12-16T06:55:28.263Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -501,7 +636,7 @@
       "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
       "rencontres-sans-identifiant": "orange",
-      "chiffres-equipe": "vert",
+      "chiffres-equipe": "rouge",
       "chiffres-joueurs": "vert",
       "classement-officiel": "orange",
       "jaunes-non-releves": "vert",
@@ -1160,7 +1295,10 @@
       "rencontres-sans-identifiant:2026-12-15-doncaster-rovers-oxford-united",
       "rencontres-sans-identifiant:2026-12-15-manchester-city-bradford-city",
       "rencontres-sans-identifiant:2026-12-15-peterborough-united-notts-county",
-      "rencontres-sans-identifiant:2026-12-15-real-zaragoza-barcelona"
+      "rencontres-sans-identifiant:2026-12-15-real-zaragoza-barcelona",
+      "chiffres-equipe:impossible:equipe:2026-12-05-manchester-united-coventry-city",
+      "chiffres-equipe:impossible:equipe:2026-12-05-chesterfield-cheltenham-town",
+      "chiffres-equipe:impossible:equipe:2026-12-05-grimsby-town-oldham-athletic"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-16T00:47:06.029Z",
