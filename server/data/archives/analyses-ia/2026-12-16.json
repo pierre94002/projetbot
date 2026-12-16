@@ -12745,6 +12745,1414 @@
     "createdAt": "2026-12-14T21:19:56.348Z"
   },
   {
+    "matchId": "e45828357c52d8ee17b9c1d1ddb82106",
+    "homeName": "Crystal Palace",
+    "awayName": "Sunderland",
+    "league": "EFL Cup",
+    "commenceTime": "2026-12-16T19:30:00Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Crystal Palace vs Sunderland",
+      "expectedGoals": {
+        "home": 1.715,
+        "away": 1.216,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.08,
+        "draw": 3.8,
+        "away": 3.91
+      },
+      "market": {
+        "odds1": 1.95,
+        "oddsDraw": 3.48,
+        "odds2": 3.58
+      },
+      "edgePercent": -9.46,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "pas_de_value",
+        "candidates": [
+          {
+            "outcome": "home",
+            "label": "Crystal Palace gagne",
+            "odds": 1.88,
+            "displayedOdds": 1.88,
+            "bookmaker": "winamax_fr",
+            "bookmakerTitle": "Winamax (FR)",
+            "fairOdds": 2.08,
+            "ev": -0.0946,
+            "exclusion": "sous_le_seuil",
+            "releveAt": "2026-11-09T16:42:13.050Z",
+            "origineReleve": "archive",
+            "fraicheur": {
+              "etat": "a-rafraichir",
+              "code": "trop-vieille",
+              "raison": "Relevée il y a 37 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+              "ageMinutes": 53422,
+              "releveAt": "2026-11-09T16:42:13.050Z",
+              "coupDEnvoi": "2026-12-16T19:30:00.000Z",
+              "heureSure": true,
+              "composAnnonceesA": "2026-12-16T18:30:00.000Z",
+              "limiteMinutes": 60,
+              "reglage": {
+                "maxAgeMinutes": 60,
+                "avantCompos": true
+              },
+              "evalueeLe": "2026-12-16T19:04:29.528Z"
+            }
+          },
+          {
+            "outcome": "draw",
+            "label": "Match nul",
+            "odds": 3.35,
+            "displayedOdds": 3.35,
+            "bookmaker": "pmu_fr",
+            "bookmakerTitle": "PMU (FR)",
+            "fairOdds": 3.8,
+            "ev": -0.1191,
+            "exclusion": "sous_le_seuil",
+            "releveAt": "2026-11-09T16:42:13.050Z",
+            "origineReleve": "archive",
+            "fraicheur": {
+              "etat": "a-rafraichir",
+              "code": "trop-vieille",
+              "raison": "Relevée il y a 37 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+              "ageMinutes": 53422,
+              "releveAt": "2026-11-09T16:42:13.050Z",
+              "coupDEnvoi": "2026-12-16T19:30:00.000Z",
+              "heureSure": true,
+              "composAnnonceesA": "2026-12-16T18:30:00.000Z",
+              "limiteMinutes": 60,
+              "reglage": {
+                "maxAgeMinutes": 60,
+                "avantCompos": true
+              },
+              "evalueeLe": "2026-12-16T19:04:29.528Z"
+            }
+          },
+          {
+            "outcome": "away",
+            "label": "Sunderland gagne",
+            "odds": 3.5,
+            "displayedOdds": 3.5,
+            "bookmaker": "pmu_fr",
+            "bookmakerTitle": "PMU (FR)",
+            "fairOdds": 3.91,
+            "ev": -0.106,
+            "exclusion": "sous_le_seuil",
+            "releveAt": "2026-11-09T16:42:13.050Z",
+            "origineReleve": "archive",
+            "fraicheur": {
+              "etat": "a-rafraichir",
+              "code": "trop-vieille",
+              "raison": "Relevée il y a 37 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+              "ageMinutes": 53422,
+              "releveAt": "2026-11-09T16:42:13.050Z",
+              "coupDEnvoi": "2026-12-16T19:30:00.000Z",
+              "heureSure": true,
+              "composAnnonceesA": "2026-12-16T18:30:00.000Z",
+              "limiteMinutes": 60,
+              "reglage": {
+                "maxAgeMinutes": 60,
+                "avantCompos": true
+              },
+              "evalueeLe": "2026-12-16T19:04:29.528Z"
+            }
+          }
+        ],
+        "limits": {
+          "edgeThresholdMin": 0.02,
+          "edgeThresholdMax": 0.25,
+          "maxValueOdds": 5
+        }
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.02,
+          "away": 4.95,
+          "total": 8.96
+        },
+        "shots": {
+          "home": 12.93,
+          "away": 12.87,
+          "total": 25.8
+        },
+        "shotsOnTarget": {
+          "home": 5.06,
+          "away": 4.32,
+          "total": 9.38
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Crystal Palace gagne",
+          "predictedOdds": 2.08,
+          "probability": 48,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.72,
+          "probability": 58,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Crystal Palace & Plus de 1.5 buts",
+          "predictedOdds": 2.52,
+          "probability": 40,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Crystal Palace",
+          "predictedOutcome": "over",
+          "predictedLabel": "Crystal Palace — Plus de 0.5 buts",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Sunderland",
+          "predictedOutcome": "over",
+          "predictedLabel": "Sunderland — Plus de 0.5 buts",
+          "predictedOdds": 1.42,
+          "probability": 70,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Crystal Palace",
+          "predictedOutcome": "under",
+          "predictedLabel": "Crystal Palace — Moins de 5.5 corners",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Sunderland",
+          "predictedOutcome": "under",
+          "predictedLabel": "Sunderland — Moins de 7.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 31.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 31.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 17.5,
+            "side": "under"
+          },
+          "market": "Tirs — Crystal Palace",
+          "predictedOutcome": "under",
+          "predictedLabel": "Crystal Palace — Moins de 17.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Sunderland",
+          "predictedOutcome": "over",
+          "predictedLabel": "Sunderland — Plus de 8.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Crystal Palace",
+          "predictedOutcome": "under",
+          "predictedLabel": "Crystal Palace — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.35,
+          "probability": 74,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Sunderland",
+          "predictedOutcome": "under",
+          "predictedLabel": "Sunderland — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 290.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11415,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2937,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11415,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2937,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 11415,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11415
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.075034,
+    "analysedAt": "2026-12-16T19:04:53.019Z",
+    "timing": "coup-d-envoi",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 408,
+      "tokens": 1244,
+      "lecons": [
+        "09bb0ba9a9025d64fed410375c0c8f80|totalCorners"
+      ],
+      "dossiersDu": "2026-12-16T00:48:17.522Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9826",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8472",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "EFL Cup",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Crystal Palace",
+        "teamId": "fotmob-9826",
+        "formation": "4-2-3-1",
+        "coach": "Thomas Frank",
+        "statsSince": "2026-07-01",
+        "teamMatches": 23,
+        "startXI": [
+          {
+            "id": "fotmob-466672",
+            "name": "Jefferson Lerma",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 421,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.02,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-621515",
+            "name": "Daichi Kamada",
+            "number": 18,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "JPN",
+            "countryName": "Japan",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 19,
+              "starts": 16,
+              "minutes": 1459,
+              "goals": 4,
+              "assists": 3,
+              "xg": 3.04,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-696646",
+            "name": "Axel Disasi",
+            "number": 5,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 1023,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.61,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-719330",
+            "name": "Dean Henderson",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 29,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 900,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-821100",
+            "name": "Jørgen Strand Larsen",
+            "number": 22,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "NOR",
+            "countryName": "Norway",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 929,
+              "goals": 6,
+              "assists": 3,
+              "xg": 5.67,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-939542",
+            "name": "Dwight McNeil",
+            "number": 11,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 16,
+              "starts": 6,
+              "minutes": 612,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.84,
+              "rating": 6.56
+            }
+          },
+          {
+            "id": "fotmob-950829",
+            "name": "Chris Richards",
+            "number": 26,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "USA",
+            "countryName": "USA",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1604,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.5,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-952095",
+            "name": "Óscar Mingueza",
+            "number": 30,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 552,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.02,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-1087966",
+            "name": "Evann Guessand",
+            "number": 29,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 224,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-1120224",
+            "name": "Tyrick Mitchell",
+            "number": 3,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 18,
+              "starts": 16,
+              "minutes": 1450,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.86,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-1296650",
+            "name": "Adam Wharton",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 18,
+              "starts": 16,
+              "minutes": 1472,
+              "goals": 1,
+              "assists": 3,
+              "xg": 0.52,
+              "rating": 6.94
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-295067",
+            "name": "Will Hughes",
+            "number": 19,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 300,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-448897",
+            "name": "Walter Benítez",
+            "number": 44,
+            "position": "Goalkeeper",
+            "age": 33,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 9,
+              "starts": 9,
+              "minutes": 810,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-672469",
+            "name": "Ben Chilwell",
+            "number": 33,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 5,
+              "starts": 3,
+              "minutes": 260,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.29,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-860920",
+            "name": "Edward Nketiah",
+            "number": 9,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 17,
+              "starts": 5,
+              "minutes": 529,
+              "goals": 3,
+              "assists": 1,
+              "xg": 2.59,
+              "rating": 6.4
+            }
+          },
+          {
+            "id": "fotmob-970563",
+            "name": "Quinten Timber",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 964,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.58,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1329007",
+            "name": "Darío Osorio",
+            "number": 24,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "CHI",
+            "countryName": "Chile",
+            "stats": {
+              "apps": 23,
+              "starts": 11,
+              "minutes": 1105,
+              "goals": 2,
+              "assists": 3,
+              "xg": 1.17,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1455818",
+            "name": "Zavier Gozo",
+            "number": 12,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "USA",
+            "countryName": "USA",
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 233,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.5,
+              "rating": 6.49
+            }
+          },
+          {
+            "id": "fotmob-1477878",
+            "name": "Anan Khalaili",
+            "number": 25,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ISR",
+            "countryName": "Israel",
+            "stats": {
+              "apps": 18,
+              "starts": 12,
+              "minutes": 1098,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.39,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1664722",
+            "name": "Jaydee Canvot",
+            "number": 6,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 1102,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.58
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1047676",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "name": "Yéremy Pino",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 5,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-970563",
+            "age": 25,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "name": "Quinten Timber",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 0,
+            "assists": 2,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1664722",
+            "age": 20,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "name": "Jaydee Canvot",
+            "position": "Defender",
+            "starts": 12,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "EPL",
+          "home": "Crystal Palace",
+          "away": "Hull City",
+          "homeGoals": 2,
+          "awayGoals": 3
+        }
+      },
+      "away": {
+        "team": "Sunderland",
+        "teamId": "fotmob-8472",
+        "formation": "4-2-3-1",
+        "coach": "Régis Le Bris",
+        "statsSince": "2026-07-01",
+        "teamMatches": 23,
+        "startXI": [
+          {
+            "id": "fotmob-277771",
+            "name": "Thomas Meunier",
+            "number": 12,
+            "position": "Defender",
+            "age": 35,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 808,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.59,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-480253",
+            "name": "Luke O'Nien",
+            "number": 13,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 899,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-600524",
+            "name": "Reinildo",
+            "number": 17,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "MOZ",
+            "countryName": "Mozambique",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 13,
+              "minutes": 1234,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.62,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-602304",
+            "name": "Nordi Mukiele",
+            "number": 20,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 1046,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.55,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-887703",
+            "name": "Wilson Isidor",
+            "number": 18,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "HAI",
+            "countryName": "Haiti",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 6,
+              "minutes": 639,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.86,
+              "rating": 6.25
+            }
+          },
+          {
+            "id": "fotmob-1049999",
+            "name": "Enzo Le Fée",
+            "number": 28,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 14,
+              "minutes": 1285,
+              "goals": 4,
+              "assists": 2,
+              "xg": 5.43,
+              "rating": 7.23
+            }
+          },
+          {
+            "id": "fotmob-1067763",
+            "name": "Trai Hume",
+            "number": 32,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "NIR",
+            "countryName": "Northern Ireland",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 17,
+              "starts": 13,
+              "minutes": 1155,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.1,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1125720",
+            "name": "Robin Roefs",
+            "number": 22,
+            "position": "Goalkeeper",
+            "age": 23,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1530,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1359649",
+            "name": "Noah Sadiki",
+            "number": 27,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "COD",
+            "countryName": "DR Congo",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1316,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.67,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-1368654",
+            "name": "Chemsdine Talbi",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "MAR",
+            "countryName": "Morocco",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 520,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.85,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1811265",
+            "name": "Jules Ahoka",
+            "number": 29,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "COD",
+            "countryName": "DR Congo",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 921,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.44,
+              "rating": 7.26
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1186615",
+            "name": "Melker Ellborg",
+            "number": 31,
+            "position": "Goalkeeper",
+            "age": 23,
+            "countryCode": "SWE",
+            "countryName": "Sweden",
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1287010",
+            "name": "Nilson Angulo",
+            "number": 10,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 880,
+              "goals": 1,
+              "assists": 2,
+              "xg": 2.05,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1327319",
+            "name": "Chris Rigg",
+            "number": 11,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 645,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.81,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1364069",
+            "name": "Malick Fofana",
+            "number": 39,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "stats": {
+              "apps": 19,
+              "starts": 10,
+              "minutes": 1044,
+              "goals": 3,
+              "assists": 0,
+              "xg": 3.28,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1421003",
+            "name": "Timur Tuterov",
+            "number": 57,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 407,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.36,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1664716",
+            "name": "Dayann Méthalie",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 456,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.22,
+              "rating": 6.4
+            }
+          },
+          {
+            "id": "fotmob-1690655",
+            "name": "Jocelin Ta Bi",
+            "number": 37,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 204,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.14,
+              "rating": 7.38
+            }
+          },
+          {
+            "id": "fotmob-1720859",
+            "name": "Tom Proctor",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 14,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.72
+            }
+          },
+          {
+            "id": "fotmob-1829355",
+            "name": "Juan Riquelme Angulo",
+            "number": 50,
+            "position": "Forward",
+            "age": 18,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "stats": {
+              "apps": 12,
+              "starts": 7,
+              "minutes": 594,
+              "goals": 4,
+              "assists": 3,
+              "xg": null,
+              "rating": 7.11
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-207236",
+            "age": 34,
+            "countryCode": "SUI",
+            "countryName": "Switzerland",
+            "name": "Granit Xhaka",
+            "position": "Midfielder",
+            "starts": 13,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1287010",
+            "age": 23,
+            "countryCode": "ECU",
+            "countryName": "Ecuador",
+            "name": "Nilson Angulo",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 1,
+            "assists": 2,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "EPL",
+          "home": "Sunderland",
+          "away": "Tottenham Hotspur",
+          "homeGoals": 0,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Crystal Palace (20e de Premier League, 7 pts en 12 matchs, nouvel entraîneur Thomas Frank) reçoit Sunderland (18e, 9 pts). Les deux équipes sont en difficulté : 2 V, 3 N, 5 D sur 10 matchs chacune. Palace produit 10,7 tirs et 2,7 corners par match, Sunderland 11 tirs et 3,2 corners, avec peu de volume offensif des deux côtés. Les compositions sont celles du dernier match aligné (29/11), pas celles du match. En coupe, une rotation est probable.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Deux équipes en méforme en championnat, avec des résultats de coupe positifs.",
+          "evidence": "Palace : VNNDDVDDND sur 10 matchs, 1,6 but marqué / 2,1 encaissé. Sunderland : NDVDDNNVDD, 0,7 / 1,5. En EFL Cup, 2 victoires chacune (classement de coupe : 6 pts)."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Peu de volume de tirs et de corners produits des deux côtés.",
+          "evidence": "Tirs produits 10,7 (Palace) et 11 (Sunderland). Corners produits 2,7 et 3,2. Attendus du moteur : 25,8 tirs, 8,96 corners, 9,38 tirs cadrés au total."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onzes issus du 29/11, donc indicatifs. Yéremy Pino est absent de la feuille de match côté Palace, Granit Xhaka côté Sunderland.",
+          "evidence": "Pino 16 titularisations, 5+1. Xhaka 13 titularisations. Aucun absent annoncé par FotMob."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le marché ne laisse pas de value sur le résultat.",
+          "evidence": "Edge -9,46 %, mise PASS. Cotes relevées il y a 37 jours."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur. Les profils de faible volume, côté tirs et corners, soutiennent les « moins de ». L'avantage de Palace sur le résultat reste mince, car les deux équipes sont fragiles.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée (29/11), pas celle du match. Côté Palace, le onze compte Strand Larsen (6+3), Kamada (4+3) et Wharton. Pino est absent de la feuille de match, Timber et Canvot étaient remplaçants. Côté Sunderland, Le Fée (4+2) et Roefs sont présents. Xhaka est absent de la feuille de match et Nilson Angulo remplaçant. Une rotation de coupe est possible, ce qui plaide pour la prudence sur les volumes de tirs.",
+      "caveats": "Compositions non officielles (source magasin). Cotes archivées, vieilles de 37 jours. Le classement de coupe ne compte que 2 matchs. La forme FotMob mélange des matchs espacés. Palace a changé d'entraîneur le 21/11 (3 matchs seulement). Les marchés de buts sont retirés.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Crystal Palace gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "48 % : Palace a 1,715 but attendu contre 1,216 pour Sunderland, qui marque 0,6 but par match à l'extérieur, mais Palace en encaisse 2,1.",
+          "reasoning": "L'avantage du domicile joue pour Palace, mais les deux équipes sont dans la zone de relégation et la forme est comparable. Le match est ouvert, d'autant qu'une rotation de coupe est possible.",
+          "probability": 48
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 11.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : 8,96 corners attendus au total, avec 2,7 produits par Palace et 3,2 par Sunderland sur 10 matchs.",
+          "reasoning": "Le seuil de 11,5 est très au-dessus des moyennes de production des deux équipes. Le risque est surtout un match à sens unique.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Crystal Palace",
+          "pick": "Crystal Palace — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "76 % : 4,02 corners attendus pour Palace, qui en produit 2,7 sur 10 matchs et 3,2 à domicile.",
+          "reasoning": "Palace produit peu de corners. Sunderland en concède 7,3 à l'extérieur, ce qui laisse un risque de dépassement.",
+          "probability": 76
+        },
+        {
+          "market": "Corners — Sunderland",
+          "pick": "Sunderland — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 4,95 corners attendus pour Sunderland, qui en produit 3,2 par match et 2,5 à l'extérieur.",
+          "reasoning": "Le seuil de 7,5 est très élevé par rapport à ses moyennes, avec 40,9 % de possession.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 31.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 25,8 tirs attendus au total, avec 10,7 tirs produits par Palace et 11 par Sunderland.",
+          "reasoning": "Le total est loin du seuil de 31,5. Le volume des deux équipes reste modeste, même si Palace concède 18,4 tirs.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Crystal Palace",
+          "pick": "Crystal Palace — Moins de 17.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 12,93 tirs attendus pour Palace, qui en produit 10,7 sur 10 matchs et 13,2 à domicile.",
+          "reasoning": "Le seuil de 17,5 est bien au-dessus de ses moyennes, même à domicile.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Sunderland",
+          "pick": "Sunderland — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : 12,87 tirs attendus pour Sunderland, qui en produit 11 par match mais 9,3 à l'extérieur.",
+          "reasoning": "La moyenne à l'extérieur (9,3) est proche du seuil, mais Palace concède 18,4 tirs par match. Une marge existe, sans être large.",
+          "probability": 82
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 9,38 tirs cadrés attendus au total, avec 4,1 produits par Palace et 3,3 par Sunderland.",
+          "reasoning": "Les moyennes de production sont faibles des deux côtés, bien sous le seuil de 12,5.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Crystal Palace",
+          "pick": "Crystal Palace — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "74 % : 5,06 tirs cadrés attendus pour Palace, qui en produit 4,1 sur 10 matchs et 4,8 à domicile.",
+          "reasoning": "Palace est à 4,8 à domicile. Sunderland concède 5,8 tirs cadrés à l'extérieur, donc la marge est plus mince qu'ailleurs.",
+          "probability": 74
+        },
+        {
+          "market": "Tirs cadrés — Sunderland",
+          "pick": "Sunderland — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 4,32 tirs cadrés attendus pour Sunderland, qui en produit 3,3 par match et 2,5 à l'extérieur.",
+          "reasoning": "Sunderland tire très peu cadré à l'extérieur (2,5), loin du seuil de 6,5.",
+          "probability": 83
+        }
+      ]
+    },
+    "kickoffRuns": 1,
+    "updatedAt": "2026-12-16T19:04:53.020Z",
+    "createdAt": "2026-12-16T19:04:53.020Z"
+  },
+  {
     "matchId": "cal-2026-12-16-napoli-fiorentina",
     "homeName": "Napoli",
     "awayName": "Fiorentina",
