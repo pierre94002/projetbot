@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1220,
+    "minutesObservees": 1440,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 122,
-    "toursReussis": 122
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -137,6 +138,21 @@
             "resume": "Feu rouge : 35 contrôles en 2,6 s sur 1 613 rencontres des 30 derniers jours (le serveur jamais tenu plus de 278 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
           }
         ]
+      },
+      {
+        "id": "2026-12-16T22:14:58.430Z",
+        "raison": "périodique",
+        "debut": "2026-12-16T22:14:58.430Z",
+        "fin": "2026-12-16T22:25:54.246Z",
+        "dureeS": 656,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3,3 s sur 1 623 rencontres des 30 derniers jours (le serveur jamais tenu plus de 488 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
+          }
+        ]
       }
     ]
   },
@@ -148,7 +164,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-16T19:14:55.583Z",
+    "releves": "2026-12-16T22:25:50.837Z",
     "pire": "rouge",
     "rouges": [
       "chiffres-equipe"
@@ -177,14 +193,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 21,
-    "ok": 21,
+    "appels": 41,
+    "ok": 41,
     "echecs": 0,
-    "tokens": 399186
+    "tokens": 752832
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1220
+    "minutesSuspendu": 1440
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -557,6 +573,193 @@
       "cause": null,
       "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
       "rodage": true
+    },
+    {
+      "id": "2026-12-16|etape-en-alerte|controleQuotidien|22:25:54",
+      "le": "2026-12-16T22:25:54.246Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3,3 s sur 1 623 rencontres des 30 derniers jours (le serveur jamais tenu plus de 488 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-16T22:14:58.430Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-atromitos-aek-athens|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-atromitos-aek-athens",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Atromitos – AEK Athens du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "Super League - Greece"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-castellon-albacete|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-castellon-albacete",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Castellón – Albacete du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-crystal-palace-sunderland|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-crystal-palace-sunderland",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Crystal Palace – Sunderland du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "EFL Cup"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-girona-deportivo-alaves|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-girona-deportivo-alaves",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Girona – Deportivo Alavés du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-gvvv-veenendaal-feyenoord|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-gvvv-veenendaal-feyenoord",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : GVVV Veenendaal – Feyenoord du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "KNVB Cup - Netherlands"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-hoek-az-alkmaar|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-hoek-az-alkmaar",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hoek – AZ Alkmaar du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "KNVB Cup - Netherlands"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-jagiellonia-bia-ystok-pogon-szczecin|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-jagiellonia-bia-ystok-pogon-szczecin",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Jagiellonia Białystok – Pogoń Szczecin du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-liverpool-afc-bournemouth|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-liverpool-afc-bournemouth",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Liverpool – AFC Bournemouth du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "EFL Cup"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-maritimo-lusitania-lourosa|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-maritimo-lusitania-lourosa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Marítimo – Lusitânia Lourosa du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "Taça de Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-16|constat-nouveau|rencontres-sans-identifiant:2026-12-16-psv-eindhoven-vitesse|22:25:50",
+      "le": "2026-12-16T22:25:50.837Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-16-psv-eindhoven-vitesse",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : PSV Eindhoven – Vitesse du 16/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-16T22:25:50.837Z",
+        "league": "KNVB Cup - Netherlands"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -746,7 +949,8 @@
       "2026-12-16T09:59:22.337Z",
       "2026-12-16T13:01:36.937Z",
       "2026-12-16T16:04:25.051Z",
-      "2026-12-16T19:07:20.974Z"
+      "2026-12-16T19:07:20.974Z",
+      "2026-12-16T22:14:58.430Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1430,7 +1634,17 @@
       "rencontres-sans-identifiant:2026-12-15-real-zaragoza-barcelona",
       "chiffres-equipe:impossible:equipe:2026-12-05-manchester-united-coventry-city",
       "chiffres-equipe:impossible:equipe:2026-12-05-chesterfield-cheltenham-town",
-      "chiffres-equipe:impossible:equipe:2026-12-05-grimsby-town-oldham-athletic"
+      "chiffres-equipe:impossible:equipe:2026-12-05-grimsby-town-oldham-athletic",
+      "rencontres-sans-identifiant:2026-12-16-atromitos-aek-athens",
+      "rencontres-sans-identifiant:2026-12-16-castellon-albacete",
+      "rencontres-sans-identifiant:2026-12-16-crystal-palace-sunderland",
+      "rencontres-sans-identifiant:2026-12-16-girona-deportivo-alaves",
+      "rencontres-sans-identifiant:2026-12-16-gvvv-veenendaal-feyenoord",
+      "rencontres-sans-identifiant:2026-12-16-hoek-az-alkmaar",
+      "rencontres-sans-identifiant:2026-12-16-jagiellonia-bia-ystok-pogon-szczecin",
+      "rencontres-sans-identifiant:2026-12-16-liverpool-afc-bournemouth",
+      "rencontres-sans-identifiant:2026-12-16-maritimo-lusitania-lourosa",
+      "rencontres-sans-identifiant:2026-12-16-psv-eindhoven-vitesse"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-16T00:47:06.029Z",
