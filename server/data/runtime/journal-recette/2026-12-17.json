@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 940,
+    "minutesObservees": 1320,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 94,
-    "toursReussis": 94
+    "tours": 132,
+    "toursReussis": 132
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
-    "ok": 0,
+    "total": 7,
+    "ok": 2,
     "partielles": 5,
     "enEchec": 0,
     "nuit": null,
@@ -167,6 +167,24 @@
             "resume": "Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 0 journée en échec. 2 matchs rapprochés par le calendrier attendent la porte ESPN (non écrit au calendrier) ; 5 matchs « Final Result Only » comptés à venir ; 365Scores ne répond plus depuis 3 actualisations (pannes-de-suit"
           }
         ]
+      },
+      {
+        "id": "2026-12-17T17:33:29.878Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T17:33:29.878Z",
+        "fin": "2026-12-17T17:48:25.798Z",
+        "dureeS": 896,
+        "issue": "ok",
+        "etapes": []
+      },
+      {
+        "id": "2026-12-17T20:48:25.947Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T20:48:25.947Z",
+        "fin": "2026-12-17T20:52:42.950Z",
+        "dureeS": 257,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -176,7 +194,8 @@
       "stats365"
     ],
     "levees": [
-      "stats365"
+      "stats365",
+      "source365"
     ],
     "changees": [
       "sauvegarde",
@@ -187,7 +206,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-17T14:33:26.923Z",
+    "releves": "2026-12-17T20:52:39.750Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -216,14 +235,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 39,
-    "ok": 33,
+    "appels": 69,
+    "ok": 63,
     "echecs": 6,
-    "tokens": 537220
+    "tokens": 1129059
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 940
+    "minutesSuspendu": 1320
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -852,6 +871,37 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-levee|source365|17:55:21",
+      "le": "2026-12-17T17:55:21.664Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "source365",
+      "texte": "Alerte « source365 » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|constat-nouveau|rencontres-sans-identifiant:2026-12-17-excelsior-31-nec-nijmegen|20:52:39",
+      "le": "2026-12-17T20:52:39.750Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-excelsior-31-nec-nijmegen",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Excelsior '31 – NEC Nijmegen du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-17T20:52:39.750Z",
+        "league": "KNVB Cup - Netherlands"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "s365": {
@@ -1063,14 +1113,15 @@
       "2026-12-17T04:49:03.574Z",
       "2026-12-17T07:57:57.235Z",
       "2026-12-17T11:08:58.524Z",
-      "2026-12-17T14:17:41.096Z"
+      "2026-12-17T14:17:41.096Z",
+      "2026-12-17T17:33:29.878Z",
+      "2026-12-17T20:48:25.947Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
       "controle365": "{\"autres\":12,\"count\":22,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,5 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}",
-      "source365": "{\"nature\":\"pannes-de-suite\",\"passes\":3,\"passesReussies\":1,\"statut\":null}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,5 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1762,7 +1813,8 @@
       "rencontres-sans-identifiant:2026-12-16-cd-mirandes-deportivo-a-coruna",
       "rencontres-sans-identifiant:2026-12-16-napoli-fiorentina",
       "rencontres-sans-identifiant:2026-12-16-sporting-cp-atletico",
-      "rencontres-sans-identifiant:2026-12-17-bucaramanga-santa-fe"
+      "rencontres-sans-identifiant:2026-12-17-bucaramanga-santa-fe",
+      "rencontres-sans-identifiant:2026-12-17-excelsior-31-nec-nijmegen"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-17T01:43:27.484Z",

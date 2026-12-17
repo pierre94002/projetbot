@@ -9293,8 +9293,120 @@
       "caveats": "Aucun pronostic du moteur et aucune statistique attendue (pas assez de relevés). Excelsior n'a qu'un match connu, et plusieurs de ses joueurs sont inconnus du magasin. Le classement de NEC est absent. Les compositions ne sont pas celles du match. L'historique d'entraîneur d'Excelsior est inconnu. Les marchés de buts ne sont pas commentés, car le moteur les a retirés.",
       "marketViews": []
     },
-    "updatedAt": "2026-12-15T18:13:39.292Z",
-    "createdAt": "2026-12-15T18:13:39.292Z"
+    "updatedAt": "2026-12-17T20:50:58.856Z",
+    "createdAt": "2026-12-15T18:13:39.292Z",
+    "postMatchReview": {
+      "summary": "NEC Nijmegen a gagné 4-3 à Excelsior '31. Ma lecture désignait NEC comme nettement supérieur, et le résultat va dans ce sens. L'écart est pourtant bien plus mince que ne le suggérait le moteur (3,658 contre 0,831 de buts attendus): Excelsior a marqué trois fois. Aucun marché n'était joué, donc aucun avis n'est à noter.",
+      "whatWasRight": "Le vainqueur est celui que j'avais désigné: NEC, favori à l'extérieur, a gagné. Ma remarque sur la supériorité de NEC sur le papier est confirmée par le score final de 4-3. NEC a aussi marqué plus que ses 1,9 but de moyenne (4 buts), ce qui va dans le sens de sa forme offensive.",
+      "whatWasMissed": "Le moteur donnait Excelsior à 0,831 but attendu, et j'avais suivi ce signal. Le match a été bien plus ouvert: trois buts pour Excelsior et sept au total. Je disais l'échantillon d'Excelsior trop mince, mais je n'en ai pas tiré assez de prudence sur la fiabilité de ces xG extrêmes. Un match de coupe contre un adversaire de division inférieure peut aussi être très ouvert, et je ne l'avais pas envisagé. Faute de déroulé, je ne peux pas dire si NEC a fait tourner son équipe ou si le score a basculé tard.",
+      "outcomeVsEngine": "Le résultat suit le moteur sur le vainqueur (NEC archi-favori). Il le contredit sur l'ampleur: Excelsior a marqué trois fois alors que le moteur ne lui en attribuait qu'environ 0,8, et NEC n'a gagné que d'un but. Les cotes très déséquilibrées (1,08 pour NEC) étaient donc plus fragiles qu'elles n'en avaient l'air. Il n'y avait ni pronostic ni edge à valider.",
+      "marketReviews": [
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "NEC Nijmegen & Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Excelsior '31",
+          "marketId": "teamGoals",
+          "pick": "Excelsior '31 — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — NEC Nijmegen",
+          "marketId": "teamGoals",
+          "pick": "NEC Nijmegen — Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "caveats": "Un seul match. Le déroulé (minutes des buts, cartons, remplacements) et les statistiques (xG, tirs, possession) ne sont pas publiés, donc je ne peux pas expliquer comment le score s'est construit. Aucun marché n'était joué. Je ne tire aucune conclusion de ces absences.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4306,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 951,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4306,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 951,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 4306,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 4306
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.026738,
+      "createdAt": "2026-12-17T20:50:58.855Z"
+    }
   },
   {
     "matchId": "cal-2026-12-17-wis-a-p-ock-lech-poznan",
@@ -34798,8 +34910,8 @@
     "engineSnapshot": {
       "label": "Fleetwood Town vs Everton",
       "expectedGoals": {
-        "home": 0.653,
-        "away": 2.328,
+        "home": 0.625,
+        "away": 2.267,
         "source": "fotmob"
       },
       "trueOdds": {
@@ -34833,8 +34945,8 @@
             "fraicheur": {
               "etat": "a-rafraichir",
               "code": "trop-vieille",
-              "raison": "Relevée il y a 36 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
-              "ageMinutes": 52114,
+              "raison": "Relevée il y a 38 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+              "ageMinutes": 54892,
               "releveAt": "2026-11-09T16:42:13.050Z",
               "coupDEnvoi": "2026-12-17T20:00:00.000Z",
               "heureSure": true,
@@ -34844,7 +34956,7 @@
                 "maxAgeMinutes": 60,
                 "avantCompos": true
               },
-              "evalueeLe": "2026-12-15T21:16:39.828Z"
+              "evalueeLe": "2026-12-17T19:34:42.168Z"
             }
           },
           {
@@ -34862,8 +34974,8 @@
             "fraicheur": {
               "etat": "a-rafraichir",
               "code": "trop-vieille",
-              "raison": "Relevée il y a 36 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
-              "ageMinutes": 52114,
+              "raison": "Relevée il y a 38 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+              "ageMinutes": 54892,
               "releveAt": "2026-11-09T16:42:13.050Z",
               "coupDEnvoi": "2026-12-17T20:00:00.000Z",
               "heureSure": true,
@@ -34873,7 +34985,7 @@
                 "maxAgeMinutes": 60,
                 "avantCompos": true
               },
-              "evalueeLe": "2026-12-15T21:16:39.828Z"
+              "evalueeLe": "2026-12-17T19:34:42.168Z"
             }
           },
           {
@@ -34891,8 +35003,8 @@
             "fraicheur": {
               "etat": "a-rafraichir",
               "code": "trop-vieille",
-              "raison": "Relevée il y a 36 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
-              "ageMinutes": 52114,
+              "raison": "Relevée il y a 38 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+              "ageMinutes": 54892,
               "releveAt": "2026-11-09T16:42:13.050Z",
               "coupDEnvoi": "2026-12-17T20:00:00.000Z",
               "heureSure": true,
@@ -34902,7 +35014,7 @@
                 "maxAgeMinutes": 60,
                 "avantCompos": true
               },
-              "evalueeLe": "2026-12-15T21:16:39.828Z"
+              "evalueeLe": "2026-12-17T19:34:42.168Z"
             }
           }
         ],
@@ -34914,19 +35026,19 @@
       },
       "statExpectations": {
         "corners": {
-          "home": 6.71,
+          "home": 6.82,
           "away": 4.05,
-          "total": 10.76
+          "total": 10.87
         },
         "shots": {
-          "home": 18.32,
-          "away": 10.44,
-          "total": 28.76
+          "home": 18.59,
+          "away": 10.4,
+          "total": 28.98
         },
         "shotsOnTarget": {
-          "home": 5.56,
-          "away": 3.38,
-          "total": 8.93
+          "home": 5.5,
+          "away": 3.19,
+          "total": 8.7
         }
       },
       "marketPredictions": [
@@ -34951,8 +35063,8 @@
           "market": "Total buts",
           "predictedOutcome": "over",
           "predictedLabel": "Plus de 1.5 buts",
-          "predictedOdds": 1.25,
-          "probability": 80,
+          "predictedOdds": 1.27,
+          "probability": 79,
           "minOdds": 1.2
         },
         {
@@ -34963,8 +35075,8 @@
           "market": "Les 2 équipes marquent",
           "predictedOutcome": "no",
           "predictedLabel": "Non",
-          "predictedOdds": 1.77,
-          "probability": 56,
+          "predictedOdds": 1.73,
+          "probability": 58,
           "minOdds": 1.2
         },
         {
@@ -34976,8 +35088,8 @@
           "market": "Résultat + Total buts",
           "predictedOutcome": "awayOver",
           "predictedLabel": "Everton & Plus de 1.5 buts",
-          "predictedOdds": 1.49,
-          "probability": 67,
+          "predictedOdds": 1.51,
+          "probability": 66,
           "minOdds": 1.2
         },
         {
@@ -34990,8 +35102,8 @@
           "market": "Buts — Fleetwood Town",
           "predictedOutcome": "under",
           "predictedLabel": "Fleetwood Town — Moins de 0.5 buts",
-          "predictedOdds": 1.92,
-          "probability": 52,
+          "predictedOdds": 1.87,
+          "probability": 53,
           "minOdds": 1.2
         },
         {
@@ -35004,8 +35116,8 @@
           "market": "Buts — Everton",
           "predictedOutcome": "under",
           "predictedLabel": "Everton — Moins de 3.5 buts",
-          "predictedOdds": 1.26,
-          "probability": 79,
+          "predictedOdds": 1.24,
+          "probability": 81,
           "minOdds": 1.2
         },
         {
@@ -35017,22 +35129,22 @@
           "market": "Total corners",
           "predictedOutcome": "over",
           "predictedLabel": "Plus de 7.5 corners",
-          "predictedOdds": 1.23,
-          "probability": 81,
+          "predictedOdds": 1.22,
+          "probability": 82,
           "minOdds": 1.2
         },
         {
           "marketId": "teamCorners",
           "params": {
             "team": "home",
-            "line": 3.5,
-            "side": "over"
+            "line": 9.5,
+            "side": "under"
           },
           "market": "Corners — Fleetwood Town",
-          "predictedOutcome": "over",
-          "predictedLabel": "Fleetwood Town — Plus de 3.5 corners",
-          "predictedOdds": 1.2,
-          "probability": 83,
+          "predictedOutcome": "under",
+          "predictedLabel": "Fleetwood Town — Moins de 9.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
           "minOdds": 1.2
         },
         {
@@ -35058,8 +35170,8 @@
           "market": "Total tirs",
           "predictedOutcome": "under",
           "predictedLabel": "Moins de 34.5 tirs",
-          "predictedOdds": 1.22,
-          "probability": 82,
+          "predictedOdds": 1.23,
+          "probability": 81,
           "minOdds": 1.2
         },
         {
@@ -35072,7 +35184,7 @@
           "market": "Tirs — Fleetwood Town",
           "predictedOutcome": "over",
           "predictedLabel": "Fleetwood Town — Plus de 12.5 tirs",
-          "predictedOdds": 1.21,
+          "predictedOdds": 1.2,
           "probability": 83,
           "minOdds": 1.2
         },
@@ -35086,7 +35198,7 @@
           "market": "Tirs — Everton",
           "predictedOutcome": "over",
           "predictedLabel": "Everton — Plus de 6.5 tirs",
-          "predictedOdds": 1.2,
+          "predictedOdds": 1.21,
           "probability": 83,
           "minOdds": 1.2
         },
@@ -35099,8 +35211,8 @@
           "market": "Total tirs cadrés",
           "predictedOutcome": "under",
           "predictedLabel": "Moins de 11.5 tirs cadrés",
-          "predictedOdds": 1.26,
-          "probability": 79,
+          "predictedOdds": 1.22,
+          "probability": 82,
           "minOdds": 1.2
         },
         {
@@ -35113,8 +35225,8 @@
           "market": "Tirs cadrés — Fleetwood Town",
           "predictedOutcome": "under",
           "predictedLabel": "Fleetwood Town — Moins de 7.5 tirs cadrés",
-          "predictedOdds": 1.28,
-          "probability": 78,
+          "predictedOdds": 1.27,
+          "probability": 79,
           "minOdds": 1.2
         },
         {
@@ -35127,22 +35239,22 @@
           "market": "Tirs cadrés — Everton",
           "predictedOutcome": "over",
           "predictedLabel": "Everton — Plus de 1.5 tirs cadrés",
-          "predictedOdds": 1.21,
-          "probability": 83,
+          "predictedOdds": 1.24,
+          "probability": 81,
           "minOdds": 1.2
         }
       ],
       "baseDuCalcul": {
-        "montant": 290.72,
+        "montant": 280.72,
         "origine": "capital-regle"
       },
       "engineVersion": 7
     },
     "usage": {
-      "input_tokens": 4,
-      "cache_creation_input_tokens": 9603,
-      "cache_read_input_tokens": 15569,
-      "output_tokens": 5278,
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11098,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2932,
       "output_tokens_details": {
         "thinking_tokens": 0
       },
@@ -35152,19 +35264,19 @@
       },
       "service_tier": "standard",
       "cache_creation": {
-        "ephemeral_1h_input_tokens": 9603,
+        "ephemeral_1h_input_tokens": 11098,
         "ephemeral_5m_input_tokens": 0
       },
       "inference_geo": "global",
       "iterations": [
         {
           "input_tokens": 2,
-          "output_tokens": 2918,
-          "cache_read_input_tokens": 11099,
-          "cache_creation_input_tokens": 2974,
+          "output_tokens": 2932,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 11098,
           "cache_creation": {
             "ephemeral_5m_input_tokens": 0,
-            "ephemeral_1h_input_tokens": 2974
+            "ephemeral_1h_input_tokens": 11098
           },
           "type": "message"
         }
@@ -35172,15 +35284,15 @@
       "speed": "standard",
       "fallback_credit": null
     },
-    "costUsd": 0.0943138,
-    "analysedAt": "2026-12-15T21:17:13.568Z",
-    "timing": "avance",
+    "costUsd": 0.073716,
+    "analysedAt": "2026-12-17T19:35:06.141Z",
+    "timing": "coup-d-envoi",
     "fiche": "compacte",
     "memoire": {
       "mots": 322,
-      "tokens": 962,
+      "tokens": 963,
       "lecons": [],
-      "dossiersDu": "2026-12-15T00:47:43.576Z",
+      "dossiersDu": "2026-12-17T01:44:39.146Z",
       "equipes": {
         "home": {
           "id": "fotmob-45723",
@@ -36059,40 +36171,39 @@
       "matchInfo": null
     },
     "analysis": {
-      "summary": "Fleetwood (League 2, 15e) est solide à domicile : 1,5 but marqué et 0,83 concédé sur 6 matchs, invaincu à domicile en championnat. Everton (10e de Premier League) est en méforme : sans victoire depuis 5 matchs, 0,6 but marqué et 2 concédés en 5 matchs à l'extérieur. L'écart de niveau garde Everton favori. Les compositions sont les derniers onzes alignés (source magasin), pas ceux de ce match.",
+      "summary": "Fleetwood (League 2, 15e) est correcte à domicile : 1,5 but marqué pour 0,83 concédé sur 6 matchs, 14,6 tirs par match. Everton (10e de Premier League) est en baisse, sans victoire sur 5 matchs et 5 défaites sur 5 à l'extérieur... sauf une victoire : DDDVD, avec 0,6 but marqué par match dehors. Les compositions sont celles du magasin, donc le dernier onze aligné et non celui du match. Everton aligne Pickford, Branthwaite, Dewsbury-Hall et Barry (10 buts), mais Tarkowski est absent de la feuille. Fleetwood se passe de Ched Evans, de Rooney et de Helm.",
       "keyFactors": [
         {
           "factor": "forme récente",
-          "observation": "Everton en baisse nette, Fleetwood stable.",
-          "evidence": "Everton : 0,4 pt/match sur les 5 derniers contre 1,8 sur les 5 d'avant ; Fleetwood : 1,4 pt/match stable."
+          "observation": "Fleetwood est invaincue à domicile en championnat depuis 5 matchs ; Everton est en baisse.",
+          "evidence": "Fleetwood : 10 derniers VVNDVDVNDD ; Everton : DNDNDVVVDD, 0,4 point par match sur les 5 derniers contre 1,8 sur les 5 d'avant."
         },
         {
           "factor": "statistiques et moyennes",
-          "observation": "Everton concède beaucoup de tirs en déplacement et en produit peu.",
-          "evidence": "Everton à l'extérieur : 10,3 tirs produits / 19 concédés, 4,3 corners / 5,8 ; Fleetwood à domicile : 14,6 tirs, 5 cadrés, 5,6 corners."
+          "observation": "Everton concède beaucoup à l'extérieur et produit peu ; Fleetwood tire plus que son adversaire.",
+          "evidence": "Everton dehors : 0,6 / 2 buts, 11 / 18 tirs, 4,6 corners ; Fleetwood à domicile : 14,6 tirs, 5 cadrés, 5,6 corners."
         },
         {
           "factor": "edge du modèle",
-          "observation": "Le moteur donne Everton gagnant, mais les cotes relevées sont anciennes.",
-          "evidence": "Edge -8,18 % ; relevé de cotes vieux de 36 jours ; mise PASS."
+          "observation": "Le moteur voit Everton gagner à 79 %, mais la cote de marché est trop courte et l'edge est négatif.",
+          "evidence": "Edge -8,18 % ; cotes relevées il y a 38 jours, donc périmées."
         },
         {
           "factor": "compositions",
-          "observation": "Everton aligne probablement ses cadres, avec Tarkowski absent de la feuille de match lors du dernier match.",
-          "evidence": "Barry 10+3 en 15 matchs, Pickford 15/15, Dewsbury-Hall 3+2."
+          "observation": "Onze probable d'Everton solide, avec Pickford et Barry (10 buts) ; Fleetwood privée de ses cadres offensifs.",
+          "evidence": "Ched Evans (6+2), Rooney et Helm absents de la feuille ; Tarkowski absent côté Everton."
         }
       ],
-      "lineupImpact": "C'est la dernière composition alignée, pas celle du match. Everton avait aligné Pickford, Branthwaite, Mykolenko, Dewsbury-Hall et Barry (10 buts) contre Liverpool. Une rotation est possible en coupe, et Tarkowski était absent de la feuille de match. Fleetwood avait aligné un onze sans Rooney, Helm ni Evans (6+2), absents de la feuille de match, ce qui réduit un peu sa force offensive. Aucun absent n'est annoncé par FotMob pour ce match.",
-      "alignmentWithModel": "Le contexte va dans le sens du moteur : Everton est plus fort, mais sa méforme extérieure et la solidité de Fleetwood à domicile nuancent la certitude. Le moteur voit Fleetwood dominer en volume (tirs, corners), ce que ses moyennes à domicile et celles d'Everton en déplacement appuient.",
-      "caveats": "Les cotes relevées datent de 36 jours. Les compositions sont celles du dernier match, pas celles de ce match. Les statistiques de Fleetwood mêlent des matchs de League 2 et de coupe, et le niveau des adversaires diffère de celui d'Everton. Les marchés de buts sont retirés et ne sont pas commentés.",
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : Everton est nettement supérieur sur le papier. Il le nuance toutefois : la forme dégradée d'Everton dehors et le risque de rotation en coupe appellent à la prudence. Les marchés de tirs et de corners sont plus cohérents avec les moyennes que le résultat sec.",
+      "lineupImpact": "Les compositions viennent du magasin : ce sont les dernières alignées (Fleetwood 1-1 Accrington le 28/11 ; Everton 1-1 Liverpool le 29/11), pas celles du match. En Coupe, Everton peut faire tourner : Armstrong, Röhl et George, habituels titulaires, étaient remplaçants. Tarkowski (13 titularisations) était absent de la feuille. Fleetwood sans Ched Evans (6 buts), Rooney et Helm affaiblit son attaque, mais Coughlan (6+1) et Loupalo-Bi (4+1) restent là. Aucun absent annoncé par FotMob.",
       "marketViews": [
         {
           "market": "Résultat",
           "pick": "Everton gagne",
           "verdict": "nuance",
           "confidence": "faible",
-          "explanation": "79 % : Everton domine par le niveau, mais il n'a pas gagné depuis 5 matchs et ne marque que 0,6 but par match à l'extérieur.",
-          "reasoning": "Everton reste supérieur, mais sa forme extérieure (4 défaites sur 5) et un Fleetwood invaincu à domicile en championnat tempèrent le pronostic. Mon bilan sur ce marché est fragile.",
+          "explanation": "79 % : Everton a un écart de niveau net (Premier League contre League 2) et 2,27 buts attendus contre 0,63, mais il est sans victoire sur 5 matchs et ne marque que 0,6 but dehors.",
+          "reasoning": "L'écart de division soutient Everton, mais sa forme dehors (DDDVD) et une rotation possible en coupe freinent. Le marché est aussi jugé trop court par le moteur lui-même.",
           "probability": 79
         },
         {
@@ -36100,44 +36211,44 @@
           "pick": "Plus de 7.5 corners",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "81 % : le moteur attend 10,76 corners, avec Fleetwood à 5,6 par match à domicile et Everton qui en concède 5,8 en déplacement.",
-          "reasoning": "Les moyennes des deux équipes dépassent largement le seuil, donc le contexte confirme le pronostic.",
-          "probability": 81
+          "explanation": "82 % : le moteur attend 10,87 corners au total (6,82 Fleetwood, 4,05 Everton), nettement au-dessus de 7,5.",
+          "reasoning": "Fleetwood produit 5,6 corners à domicile et Everton en concède 6,4 dehors, ce qui confirme un total élevé.",
+          "probability": 82
         },
         {
           "market": "Corners — Fleetwood Town",
-          "pick": "Fleetwood Town — Plus de 3.5 corners",
+          "pick": "Fleetwood Town — Moins de 9.5 corners",
           "verdict": "confirme",
           "confidence": "forte",
-          "explanation": "83 % : 6,71 corners attendus pour Fleetwood, qui en obtient 5,6 par match à domicile, et Everton en concède 5,8 à l'extérieur.",
-          "reasoning": "Fleetwood doit avoir le ballon dans le camp adverse, et ses moyennes sont nettement au-dessus du seuil.",
-          "probability": 83
+          "explanation": "80 % : 6,82 corners attendus pour Fleetwood, loin de 9,5, avec 5,6 de moyenne à domicile.",
+          "reasoning": "Même avec beaucoup de pression, atteindre 10 corners reste rare au vu des moyennes.",
+          "probability": 80
         },
         {
           "market": "Corners — Everton",
           "pick": "Everton — Moins de 5.5 corners",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "75 % : 4,05 corners attendus pour Everton, qui en obtient 4,3 par match à l'extérieur.",
-          "reasoning": "Everton produit peu en déplacement (43 % de possession), ce qui va dans le sens du pronostic. Une domination éventuelle en coupe laisse un risque.",
+          "explanation": "75 % : 4,05 corners attendus pour Everton, qui en produit 4,6 dehors et 5 sur 10 matchs.",
+          "reasoning": "Les moyennes sont proches du seuil mais en dessous, et Fleetwood concède 4,4 à domicile.",
           "probability": 75
         },
         {
           "market": "Total tirs",
           "pick": "Moins de 34.5 tirs",
           "verdict": "confirme",
-          "confidence": "moyenne",
-          "explanation": "82 % : 28,76 tirs attendus, soit bien moins que 34,5, avec Everton à 10,3 tirs produits à l'extérieur.",
-          "reasoning": "Les moyennes cumulées sont très en dessous du seuil, donc le pronostic est cohérent.",
-          "probability": 82
+          "confidence": "forte",
+          "explanation": "81 % : 28,98 tirs attendus au total, bien sous 34,5.",
+          "reasoning": "Les moyennes cumulées (14,6 Fleetwood et 11 Everton dehors) donnent environ 26 à 29 tirs.",
+          "probability": 81
         },
         {
           "market": "Tirs — Fleetwood Town",
           "pick": "Fleetwood Town — Plus de 12.5 tirs",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "83 % : 18,32 tirs attendus pour Fleetwood, qui en tire 14,6 à domicile alors qu'Everton en concède 19 à l'extérieur.",
-          "reasoning": "La défense d'Everton concède beaucoup de tirs en déplacement, ce qui soutient le pronostic.",
+          "explanation": "83 % : 18,59 tirs attendus pour Fleetwood, qui en tire 14,8 sur 10 matchs et que l'adversaire concède 18 dehors.",
+          "reasoning": "Everton concède 18 tirs par match dehors, ce qui soutient nettement ce seuil.",
           "probability": 83
         },
         {
@@ -36145,8 +36256,8 @@
           "pick": "Everton — Plus de 6.5 tirs",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "83 % : 10,44 tirs attendus pour Everton, qui en tire 10,3 à l'extérieur, au-dessus de 6,5.",
-          "reasoning": "Même en méforme, Everton tire plus de 10 fois par match en déplacement, donc le seuil est atteignable.",
+          "explanation": "83 % : 10,4 tirs attendus pour Everton, qui en tire 11 dehors.",
+          "reasoning": "Seuil bas et facile à atteindre, même avec une équipe remaniée.",
           "probability": 83
         },
         {
@@ -36154,31 +36265,499 @@
           "pick": "Moins de 11.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "79 % : 8,93 tirs cadrés attendus, avec 5 cadrés pour Fleetwood à domicile et 3,3 pour Everton à l'extérieur.",
-          "reasoning": "Le total attendu est bien sous le seuil, et le contexte va dans le même sens.",
-          "probability": 79
+          "explanation": "82 % : 8,7 tirs cadrés attendus (5,5 et 3,19), sous 11,5.",
+          "reasoning": "Les moyennes de cadrés (5 à domicile, 3,2 pour Everton dehors) restent loin du seuil.",
+          "probability": 82
         },
         {
           "market": "Tirs cadrés — Fleetwood Town",
           "pick": "Fleetwood Town — Moins de 7.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "78 % : 5,56 tirs cadrés attendus pour Fleetwood, qui en réalise 5 par match à domicile, loin de 7,5.",
-          "reasoning": "Fleetwood n'atteint 7,5 tirs cadrés que rarement, et Everton en concède 4,8 à l'extérieur, ce qui confirme le pronostic.",
-          "probability": 78
+          "explanation": "79 % : 5,5 cadrés attendus pour Fleetwood, qui en met 5 par match à domicile.",
+          "reasoning": "Dépasser 7 reste possible si le match est ouvert, mais la moyenne reste bien inférieure.",
+          "probability": 79
         },
         {
           "market": "Tirs cadrés — Everton",
           "pick": "Everton — Plus de 1.5 tirs cadrés",
           "verdict": "confirme",
           "confidence": "moyenne",
-          "explanation": "83 % : 3,38 tirs cadrés attendus pour Everton, qui en tire 3,3 par match à l'extérieur, avec Barry en attaque.",
-          "reasoning": "Avec Barry (10 buts) et une moyenne de 3,3 tirs cadrés en déplacement, le seuil de 1,5 paraît atteignable.",
-          "probability": 83
+          "explanation": "81 % : 3,19 cadrés attendus pour Everton, 3,2 de moyenne dehors.",
+          "reasoning": "Seuil bas, atteint presque chaque match avec la moyenne actuelle.",
+          "probability": 81
         }
-      ]
+      ],
+      "caveats": "Compositions du magasin (derniers onzes alignés), pas celles du match. Cotes de marché relevées il y a 38 jours, donc périmées. Classement partiel de coupe (3-4 matchs) peu représentatif. Marchés de buts non commentés (retirés). Forme FotMob mêlant des matchs de 2025 et 2026."
     },
-    "updatedAt": "2026-12-15T21:17:13.568Z",
-    "createdAt": "2026-12-15T21:17:13.568Z"
+    "updatedAt": "2026-12-17T19:35:06.141Z",
+    "createdAt": "2026-12-15T21:17:13.568Z",
+    "kickoffRuns": 1,
+    "earlierAnalysis": {
+      "analysis": {
+        "summary": "Fleetwood (League 2, 15e) est solide à domicile : 1,5 but marqué et 0,83 concédé sur 6 matchs, invaincu à domicile en championnat. Everton (10e de Premier League) est en méforme : sans victoire depuis 5 matchs, 0,6 but marqué et 2 concédés en 5 matchs à l'extérieur. L'écart de niveau garde Everton favori. Les compositions sont les derniers onzes alignés (source magasin), pas ceux de ce match.",
+        "keyFactors": [
+          {
+            "factor": "forme récente",
+            "observation": "Everton en baisse nette, Fleetwood stable.",
+            "evidence": "Everton : 0,4 pt/match sur les 5 derniers contre 1,8 sur les 5 d'avant ; Fleetwood : 1,4 pt/match stable."
+          },
+          {
+            "factor": "statistiques et moyennes",
+            "observation": "Everton concède beaucoup de tirs en déplacement et en produit peu.",
+            "evidence": "Everton à l'extérieur : 10,3 tirs produits / 19 concédés, 4,3 corners / 5,8 ; Fleetwood à domicile : 14,6 tirs, 5 cadrés, 5,6 corners."
+          },
+          {
+            "factor": "edge du modèle",
+            "observation": "Le moteur donne Everton gagnant, mais les cotes relevées sont anciennes.",
+            "evidence": "Edge -8,18 % ; relevé de cotes vieux de 36 jours ; mise PASS."
+          },
+          {
+            "factor": "compositions",
+            "observation": "Everton aligne probablement ses cadres, avec Tarkowski absent de la feuille de match lors du dernier match.",
+            "evidence": "Barry 10+3 en 15 matchs, Pickford 15/15, Dewsbury-Hall 3+2."
+          }
+        ],
+        "lineupImpact": "C'est la dernière composition alignée, pas celle du match. Everton avait aligné Pickford, Branthwaite, Mykolenko, Dewsbury-Hall et Barry (10 buts) contre Liverpool. Une rotation est possible en coupe, et Tarkowski était absent de la feuille de match. Fleetwood avait aligné un onze sans Rooney, Helm ni Evans (6+2), absents de la feuille de match, ce qui réduit un peu sa force offensive. Aucun absent n'est annoncé par FotMob pour ce match.",
+        "alignmentWithModel": "Le contexte va dans le sens du moteur : Everton est plus fort, mais sa méforme extérieure et la solidité de Fleetwood à domicile nuancent la certitude. Le moteur voit Fleetwood dominer en volume (tirs, corners), ce que ses moyennes à domicile et celles d'Everton en déplacement appuient.",
+        "caveats": "Les cotes relevées datent de 36 jours. Les compositions sont celles du dernier match, pas celles de ce match. Les statistiques de Fleetwood mêlent des matchs de League 2 et de coupe, et le niveau des adversaires diffère de celui d'Everton. Les marchés de buts sont retirés et ne sont pas commentés.",
+        "marketViews": [
+          {
+            "market": "Résultat",
+            "pick": "Everton gagne",
+            "verdict": "nuance",
+            "confidence": "faible",
+            "explanation": "79 % : Everton domine par le niveau, mais il n'a pas gagné depuis 5 matchs et ne marque que 0,6 but par match à l'extérieur.",
+            "reasoning": "Everton reste supérieur, mais sa forme extérieure (4 défaites sur 5) et un Fleetwood invaincu à domicile en championnat tempèrent le pronostic. Mon bilan sur ce marché est fragile.",
+            "probability": 79
+          },
+          {
+            "market": "Total corners",
+            "pick": "Plus de 7.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "81 % : le moteur attend 10,76 corners, avec Fleetwood à 5,6 par match à domicile et Everton qui en concède 5,8 en déplacement.",
+            "reasoning": "Les moyennes des deux équipes dépassent largement le seuil, donc le contexte confirme le pronostic.",
+            "probability": 81
+          },
+          {
+            "market": "Corners — Fleetwood Town",
+            "pick": "Fleetwood Town — Plus de 3.5 corners",
+            "verdict": "confirme",
+            "confidence": "forte",
+            "explanation": "83 % : 6,71 corners attendus pour Fleetwood, qui en obtient 5,6 par match à domicile, et Everton en concède 5,8 à l'extérieur.",
+            "reasoning": "Fleetwood doit avoir le ballon dans le camp adverse, et ses moyennes sont nettement au-dessus du seuil.",
+            "probability": 83
+          },
+          {
+            "market": "Corners — Everton",
+            "pick": "Everton — Moins de 5.5 corners",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "75 % : 4,05 corners attendus pour Everton, qui en obtient 4,3 par match à l'extérieur.",
+            "reasoning": "Everton produit peu en déplacement (43 % de possession), ce qui va dans le sens du pronostic. Une domination éventuelle en coupe laisse un risque.",
+            "probability": 75
+          },
+          {
+            "market": "Total tirs",
+            "pick": "Moins de 34.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "82 % : 28,76 tirs attendus, soit bien moins que 34,5, avec Everton à 10,3 tirs produits à l'extérieur.",
+            "reasoning": "Les moyennes cumulées sont très en dessous du seuil, donc le pronostic est cohérent.",
+            "probability": 82
+          },
+          {
+            "market": "Tirs — Fleetwood Town",
+            "pick": "Fleetwood Town — Plus de 12.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 18,32 tirs attendus pour Fleetwood, qui en tire 14,6 à domicile alors qu'Everton en concède 19 à l'extérieur.",
+            "reasoning": "La défense d'Everton concède beaucoup de tirs en déplacement, ce qui soutient le pronostic.",
+            "probability": 83
+          },
+          {
+            "market": "Tirs — Everton",
+            "pick": "Everton — Plus de 6.5 tirs",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 10,44 tirs attendus pour Everton, qui en tire 10,3 à l'extérieur, au-dessus de 6,5.",
+            "reasoning": "Même en méforme, Everton tire plus de 10 fois par match en déplacement, donc le seuil est atteignable.",
+            "probability": 83
+          },
+          {
+            "market": "Total tirs cadrés",
+            "pick": "Moins de 11.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "79 % : 8,93 tirs cadrés attendus, avec 5 cadrés pour Fleetwood à domicile et 3,3 pour Everton à l'extérieur.",
+            "reasoning": "Le total attendu est bien sous le seuil, et le contexte va dans le même sens.",
+            "probability": 79
+          },
+          {
+            "market": "Tirs cadrés — Fleetwood Town",
+            "pick": "Fleetwood Town — Moins de 7.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "78 % : 5,56 tirs cadrés attendus pour Fleetwood, qui en réalise 5 par match à domicile, loin de 7,5.",
+            "reasoning": "Fleetwood n'atteint 7,5 tirs cadrés que rarement, et Everton en concède 4,8 à l'extérieur, ce qui confirme le pronostic.",
+            "probability": 78
+          },
+          {
+            "market": "Tirs cadrés — Everton",
+            "pick": "Everton — Plus de 1.5 tirs cadrés",
+            "verdict": "confirme",
+            "confidence": "moyenne",
+            "explanation": "83 % : 3,38 tirs cadrés attendus pour Everton, qui en tire 3,3 par match à l'extérieur, avec Barry en attaque.",
+            "reasoning": "Avec Barry (10 buts) et une moyenne de 3,3 tirs cadrés en déplacement, le seuil de 1,5 paraît atteignable.",
+            "probability": 83
+          }
+        ]
+      },
+      "engineSnapshot": {
+        "label": "Fleetwood Town vs Everton",
+        "expectedGoals": {
+          "home": 0.653,
+          "away": 2.328,
+          "source": "fotmob"
+        },
+        "trueOdds": {
+          "home": 15.39,
+          "draw": 6.97,
+          "away": 1.26
+        },
+        "market": {
+          "odds1": 11.58,
+          "oddsDraw": 5.96,
+          "odds2": 1.21
+        },
+        "edgePercent": -8.18,
+        "staking": {
+          "action": "PASS",
+          "stake": null,
+          "reason": "pas_de_value",
+          "candidates": [
+            {
+              "outcome": "home",
+              "label": "Fleetwood Town gagne",
+              "odds": 8.5,
+              "displayedOdds": 8.5,
+              "bookmaker": "winamax_fr",
+              "bookmakerTitle": "Winamax (FR)",
+              "fairOdds": 15.39,
+              "ev": -0.4478,
+              "exclusion": "cote_trop_haute",
+              "releveAt": "2026-11-09T16:42:13.050Z",
+              "origineReleve": "archive",
+              "fraicheur": {
+                "etat": "a-rafraichir",
+                "code": "trop-vieille",
+                "raison": "Relevée il y a 36 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+                "ageMinutes": 52114,
+                "releveAt": "2026-11-09T16:42:13.050Z",
+                "coupDEnvoi": "2026-12-17T20:00:00.000Z",
+                "heureSure": true,
+                "composAnnonceesA": "2026-12-17T19:00:00.000Z",
+                "limiteMinutes": 60,
+                "reglage": {
+                  "maxAgeMinutes": 60,
+                  "avantCompos": true
+                },
+                "evalueeLe": "2026-12-15T21:16:39.828Z"
+              }
+            },
+            {
+              "outcome": "draw",
+              "label": "Match nul",
+              "odds": 5.3,
+              "displayedOdds": 5.3,
+              "bookmaker": "winamax_fr",
+              "bookmakerTitle": "Winamax (FR)",
+              "fairOdds": 6.97,
+              "ev": -0.2395,
+              "exclusion": "cote_trop_haute",
+              "releveAt": "2026-11-09T16:42:13.050Z",
+              "origineReleve": "archive",
+              "fraicheur": {
+                "etat": "a-rafraichir",
+                "code": "trop-vieille",
+                "raison": "Relevée il y a 36 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+                "ageMinutes": 52114,
+                "releveAt": "2026-11-09T16:42:13.050Z",
+                "coupDEnvoi": "2026-12-17T20:00:00.000Z",
+                "heureSure": true,
+                "composAnnonceesA": "2026-12-17T19:00:00.000Z",
+                "limiteMinutes": 60,
+                "reglage": {
+                  "maxAgeMinutes": 60,
+                  "avantCompos": true
+                },
+                "evalueeLe": "2026-12-15T21:16:39.828Z"
+              }
+            },
+            {
+              "outcome": "away",
+              "label": "Everton gagne",
+              "odds": 1.16,
+              "displayedOdds": 1.16,
+              "bookmaker": "winamax_fr",
+              "bookmakerTitle": "Winamax (FR)",
+              "fairOdds": 1.26,
+              "ev": -0.0818,
+              "exclusion": "sous_le_seuil",
+              "releveAt": "2026-11-09T16:42:13.050Z",
+              "origineReleve": "archive",
+              "fraicheur": {
+                "etat": "a-rafraichir",
+                "code": "trop-vieille",
+                "raison": "Relevée il y a 36 jours, au-delà du délai de 1 h : à relever de nouveau avant de parier.",
+                "ageMinutes": 52114,
+                "releveAt": "2026-11-09T16:42:13.050Z",
+                "coupDEnvoi": "2026-12-17T20:00:00.000Z",
+                "heureSure": true,
+                "composAnnonceesA": "2026-12-17T19:00:00.000Z",
+                "limiteMinutes": 60,
+                "reglage": {
+                  "maxAgeMinutes": 60,
+                  "avantCompos": true
+                },
+                "evalueeLe": "2026-12-15T21:16:39.828Z"
+              }
+            }
+          ],
+          "limits": {
+            "edgeThresholdMin": 0.02,
+            "edgeThresholdMax": 0.25,
+            "maxValueOdds": 5
+          }
+        },
+        "statExpectations": {
+          "corners": {
+            "home": 6.71,
+            "away": 4.05,
+            "total": 10.76
+          },
+          "shots": {
+            "home": 18.32,
+            "away": 10.44,
+            "total": 28.76
+          },
+          "shotsOnTarget": {
+            "home": 5.56,
+            "away": 3.38,
+            "total": 8.93
+          }
+        },
+        "marketPredictions": [
+          {
+            "marketId": "result",
+            "params": {
+              "outcome": "away"
+            },
+            "market": "Résultat",
+            "predictedOutcome": "away",
+            "predictedLabel": "Everton gagne",
+            "predictedOdds": 1.26,
+            "probability": 79,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalGoals",
+            "params": {
+              "line": 1.5,
+              "side": "over"
+            },
+            "market": "Total buts",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 1.5 buts",
+            "predictedOdds": 1.25,
+            "probability": 80,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "bothTeamsScore",
+            "params": {
+              "outcome": "no"
+            },
+            "market": "Les 2 équipes marquent",
+            "predictedOutcome": "no",
+            "predictedLabel": "Non",
+            "predictedOdds": 1.77,
+            "probability": 56,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "resultAndTotal",
+            "params": {
+              "line": 1.5,
+              "key": "awayOver"
+            },
+            "market": "Résultat + Total buts",
+            "predictedOutcome": "awayOver",
+            "predictedLabel": "Everton & Plus de 1.5 buts",
+            "predictedOdds": 1.49,
+            "probability": 67,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "home",
+              "line": 0.5,
+              "side": "under"
+            },
+            "market": "Buts — Fleetwood Town",
+            "predictedOutcome": "under",
+            "predictedLabel": "Fleetwood Town — Moins de 0.5 buts",
+            "predictedOdds": 1.92,
+            "probability": 52,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamGoals",
+            "params": {
+              "team": "away",
+              "line": 3.5,
+              "side": "under"
+            },
+            "market": "Buts — Everton",
+            "predictedOutcome": "under",
+            "predictedLabel": "Everton — Moins de 3.5 buts",
+            "predictedOdds": 1.26,
+            "probability": 79,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalCorners",
+            "params": {
+              "line": 7.5,
+              "side": "over"
+            },
+            "market": "Total corners",
+            "predictedOutcome": "over",
+            "predictedLabel": "Plus de 7.5 corners",
+            "predictedOdds": 1.23,
+            "probability": 81,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamCorners",
+            "params": {
+              "team": "home",
+              "line": 3.5,
+              "side": "over"
+            },
+            "market": "Corners — Fleetwood Town",
+            "predictedOutcome": "over",
+            "predictedLabel": "Fleetwood Town — Plus de 3.5 corners",
+            "predictedOdds": 1.2,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamCorners",
+            "params": {
+              "team": "away",
+              "line": 5.5,
+              "side": "under"
+            },
+            "market": "Corners — Everton",
+            "predictedOutcome": "under",
+            "predictedLabel": "Everton — Moins de 5.5 corners",
+            "predictedOdds": 1.33,
+            "probability": 75,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalShots",
+            "params": {
+              "line": 34.5,
+              "side": "under"
+            },
+            "market": "Total tirs",
+            "predictedOutcome": "under",
+            "predictedLabel": "Moins de 34.5 tirs",
+            "predictedOdds": 1.22,
+            "probability": 82,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShots",
+            "params": {
+              "team": "home",
+              "line": 12.5,
+              "side": "over"
+            },
+            "market": "Tirs — Fleetwood Town",
+            "predictedOutcome": "over",
+            "predictedLabel": "Fleetwood Town — Plus de 12.5 tirs",
+            "predictedOdds": 1.21,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShots",
+            "params": {
+              "team": "away",
+              "line": 6.5,
+              "side": "over"
+            },
+            "market": "Tirs — Everton",
+            "predictedOutcome": "over",
+            "predictedLabel": "Everton — Plus de 6.5 tirs",
+            "predictedOdds": 1.2,
+            "probability": 83,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "totalShotsOnTarget",
+            "params": {
+              "line": 11.5,
+              "side": "under"
+            },
+            "market": "Total tirs cadrés",
+            "predictedOutcome": "under",
+            "predictedLabel": "Moins de 11.5 tirs cadrés",
+            "predictedOdds": 1.26,
+            "probability": 79,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShotsOnTarget",
+            "params": {
+              "team": "home",
+              "line": 7.5,
+              "side": "under"
+            },
+            "market": "Tirs cadrés — Fleetwood Town",
+            "predictedOutcome": "under",
+            "predictedLabel": "Fleetwood Town — Moins de 7.5 tirs cadrés",
+            "predictedOdds": 1.28,
+            "probability": 78,
+            "minOdds": 1.2
+          },
+          {
+            "marketId": "teamShotsOnTarget",
+            "params": {
+              "team": "away",
+              "line": 1.5,
+              "side": "over"
+            },
+            "market": "Tirs cadrés — Everton",
+            "predictedOutcome": "over",
+            "predictedLabel": "Everton — Plus de 1.5 tirs cadrés",
+            "predictedOdds": 1.21,
+            "probability": 83,
+            "minOdds": 1.2
+          }
+        ],
+        "baseDuCalcul": {
+          "montant": 290.72,
+          "origine": "capital-regle"
+        },
+        "engineVersion": 7
+      },
+      "analysedAt": "2026-12-15T21:17:13.568Z"
+    }
   }
 ]
