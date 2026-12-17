@@ -2,34 +2,62 @@
   "version": 1,
   "jour": "2026-12-17",
   "canal": "claude-code",
-  "majLe": "2026-12-17T01:31:10.950Z",
+  "majLe": "2026-12-17T14:33:26.821Z",
   "totaux": {
-    "appels": 3,
-    "ok": 3,
-    "echecs": 0,
-    "sansTokens": 0,
+    "appels": 39,
+    "ok": 33,
+    "echecs": 6,
+    "sansTokens": 6,
     "tokens": {
-      "entree": 10,
-      "ecritureCache": 14876,
-      "lectureCache": 14754,
-      "sortie": 6635,
-      "total": 36275
+      "entree": 88,
+      "ecritureCache": 207864,
+      "lectureCache": 216825,
+      "sortie": 112443,
+      "total": 537220
     },
-    "equivalentApiUsd": 0.128826,
+    "equivalentApiUsd": 1.999426,
     "parType": {
       "revue": {
-        "appels": 3,
-        "ok": 3,
+        "appels": 4,
+        "ok": 4,
         "echecs": 0,
         "sansTokens": 0,
         "tokens": {
-          "entree": 10,
-          "ecritureCache": 14876,
-          "lectureCache": 14754,
-          "sortie": 6635,
-          "total": 36275
+          "entree": 14,
+          "ecritureCache": 22041,
+          "lectureCache": 20686,
+          "sortie": 9439,
+          "total": 52180
         },
-        "equivalentApiUsd": 0.128826
+        "equivalentApiUsd": 0.18672
+      },
+      "avance": {
+        "appels": 32,
+        "ok": 28,
+        "echecs": 4,
+        "sansTokens": 4,
+        "tokens": {
+          "entree": 70,
+          "ecritureCache": 180765,
+          "lectureCache": 192187,
+          "sortie": 101199,
+          "total": 474221
+        },
+        "equivalentApiUsd": 1.773626
+      },
+      "bulletin": {
+        "appels": 3,
+        "ok": 1,
+        "echecs": 2,
+        "sansTokens": 2,
+        "tokens": {
+          "entree": 4,
+          "ecritureCache": 5058,
+          "lectureCache": 3952,
+          "sortie": 1805,
+          "total": 10819
+        },
+        "equivalentApiUsd": 0.03908
       }
     }
   },
@@ -132,6 +160,1143 @@
         "total": 12007
       },
       "equivalentApiUsd": 0.033178
+    },
+    {
+      "id": "2026-12-17T04:53:53.609Z-6392-66-d00d68",
+      "at": "2026-12-17T04:53:53.609Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T04:51:53.489Z",
+      "dureeMs": 120120,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-vancouver-whitecaps-new-england-revolution",
+        "home": "Vancouver Whitecaps",
+        "away": "New England Revolution",
+        "league": "MLS"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9645
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "echec",
+      "erreur": "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"properties\":{\"summary\":{\"type\":\"string\",\"description\":\"Synthèse qualitative en 2-4 phrases : la forme",
+      "tokens": null,
+      "equivalentApiUsd": null
+    },
+    {
+      "id": "2026-12-17T08:00:58.964Z-6392-67-331acf",
+      "at": "2026-12-17T08:00:58.964Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T07:58:58.873Z",
+      "dureeMs": 120091,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-vancouver-whitecaps-new-england-revolution",
+        "home": "Vancouver Whitecaps",
+        "away": "New England Revolution",
+        "league": "MLS"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9645
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "echec",
+      "erreur": "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"properties\":{\"summary\":{\"type\":\"string\",\"description\":\"Synthèse qualitative en 2-4 phrases : la forme",
+      "tokens": null,
+      "equivalentApiUsd": null
+    },
+    {
+      "id": "2026-12-17T08:08:55.759Z-6392-68-f820c5",
+      "at": "2026-12-17T08:08:55.759Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T08:06:55.687Z",
+      "dureeMs": 120072,
+      "canal": "claude-code",
+      "type": "bulletin",
+      "detail": "bulletin du 2026-12-17",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2595,
+        "message": 3377
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "echec",
+      "erreur": "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"properties\":{\"titre\":{\"type\":\"string\",\"description\":\"Une ligne : le jour (ou la semaine) et l'essenti",
+      "tokens": null,
+      "equivalentApiUsd": null
+    },
+    {
+      "id": "2026-12-17T11:11:58.125Z-6392-69-d4d52f",
+      "at": "2026-12-17T11:11:58.125Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T11:09:58.072Z",
+      "dureeMs": 120053,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-vancouver-whitecaps-new-england-revolution",
+        "home": "Vancouver Whitecaps",
+        "away": "New England Revolution",
+        "league": "MLS"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9645
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "echec",
+      "erreur": "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"properties\":{\"summary\":{\"type\":\"string\",\"description\":\"Synthèse qualitative en 2-4 phrases : la forme",
+      "tokens": null,
+      "equivalentApiUsd": null
+    },
+    {
+      "id": "2026-12-17T11:14:00.111Z-6392-70-2be0a0",
+      "at": "2026-12-17T11:14:00.111Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T11:12:00.041Z",
+      "dureeMs": 120070,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-konyaspor-eyupspor",
+        "home": "Konyaspor",
+        "away": "Eyüpspor",
+        "league": "Turkey Super League"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9049
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "echec",
+      "erreur": "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"properties\":{\"summary\":{\"type\":\"string\",\"description\":\"Synthèse qualitative en 2-4 phrases : la forme",
+      "tokens": null,
+      "equivalentApiUsd": null
+    },
+    {
+      "id": "2026-12-17T11:17:38.705Z-6392-71-1b3622",
+      "at": "2026-12-17T11:17:38.705Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T11:15:38.629Z",
+      "dureeMs": 120076,
+      "canal": "claude-code",
+      "type": "bulletin",
+      "detail": "bulletin du 2026-12-17",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2595,
+        "message": 3379
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "echec",
+      "erreur": "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"properties\":{\"titre\":{\"type\":\"string\",\"description\":\"Une ligne : le jour (ou la semaine) et l'essenti",
+      "tokens": null,
+      "equivalentApiUsd": null
+    },
+    {
+      "id": "2026-12-17T14:19:20.648Z-6392-72-419965",
+      "at": "2026-12-17T14:19:20.648Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:19:01.281Z",
+      "dureeMs": 19367,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-vancouver-whitecaps-new-england-revolution",
+        "home": "Vancouver Whitecaps",
+        "away": "New England Revolution",
+        "league": "MLS"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9641
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 10359,
+        "lectureCache": 0,
+        "sortie": 2737,
+        "total": 13098
+      },
+      "equivalentApiUsd": 0.06881
+    },
+    {
+      "id": "2026-12-17T14:19:47.064Z-6392-73-838030",
+      "at": "2026-12-17T14:19:47.064Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:19:24.177Z",
+      "dureeMs": 22887,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-konyaspor-eyupspor",
+        "home": "Konyaspor",
+        "away": "Eyüpspor",
+        "league": "Turkey Super League"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9049
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5772,
+        "lectureCache": 4470,
+        "sortie": 3376,
+        "total": 13620
+      },
+      "equivalentApiUsd": 0.057746
+    },
+    {
+      "id": "2026-12-17T14:20:14.804Z-6392-74-baa1bb",
+      "at": "2026-12-17T14:20:14.804Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:19:49.978Z",
+      "dureeMs": 24826,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-rudes-hnk-gorica",
+        "home": "Rudeš",
+        "away": "HNK Gorica",
+        "league": "HNL - Croatia"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 8797
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 6544,
+        "lectureCache": 14606,
+        "sortie": 3710,
+        "total": 24864
+      },
+      "equivalentApiUsd": 0.066205
+    },
+    {
+      "id": "2026-12-17T14:20:37.370Z-6392-75-0cfff2",
+      "at": "2026-12-17T14:20:37.370Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:20:17.791Z",
+      "dureeMs": 19579,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-sepsi-osk-csikszereda-miercurea-ciuc",
+        "home": "Sepsi OSK",
+        "away": "Csikszereda Miercurea Ciuc",
+        "league": "Superliga - Romania"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9210
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5834,
+        "lectureCache": 4470,
+        "sortie": 3010,
+        "total": 13316
+      },
+      "equivalentApiUsd": 0.054334
+    },
+    {
+      "id": "2026-12-17T14:20:52.982Z-6392-76-55c701",
+      "at": "2026-12-17T14:20:52.982Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:20:41.046Z",
+      "dureeMs": 11936,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-vicenza-sudtirol",
+        "home": "Vicenza",
+        "away": "Sudtirol",
+        "league": "Serie B - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 6791
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 4344,
+        "lectureCache": 4470,
+        "sortie": 1453,
+        "total": 10269
+      },
+      "equivalentApiUsd": 0.032804
+    },
+    {
+      "id": "2026-12-17T14:21:14.094Z-6392-77-b94245",
+      "at": "2026-12-17T14:21:14.094Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:20:56.584Z",
+      "dureeMs": 17510,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-karlsruhe-dresden",
+        "home": "Karlsruhe",
+        "away": "Dresden",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9618
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5983,
+        "lectureCache": 4470,
+        "sortie": 2758,
+        "total": 13213
+      },
+      "equivalentApiUsd": 0.05241
+    },
+    {
+      "id": "2026-12-17T14:21:46.983Z-6392-78-c18a8e",
+      "at": "2026-12-17T14:21:46.983Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:21:17.472Z",
+      "dureeMs": 29511,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-st-pauli-hertha",
+        "home": "St Pauli",
+        "away": "Hertha",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9609
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 8703,
+        "lectureCache": 14861,
+        "sortie": 5233,
+        "total": 28801
+      },
+      "equivalentApiUsd": 0.090122
+    },
+    {
+      "id": "2026-12-17T14:22:06.734Z-6392-79-d83b89",
+      "at": "2026-12-17T14:22:06.734Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:21:50.046Z",
+      "dureeMs": 16688,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-wolfsburg-bielefeld",
+        "home": "Wolfsburg",
+        "away": "Bielefeld",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9557
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5991,
+        "lectureCache": 4470,
+        "sortie": 2606,
+        "total": 13069
+      },
+      "equivalentApiUsd": 0.050922
+    },
+    {
+      "id": "2026-12-17T14:22:29.720Z-6392-80-b18488",
+      "at": "2026-12-17T14:22:29.720Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:22:11.081Z",
+      "dureeMs": 18639,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-brentford-newcastle",
+        "home": "Brentford",
+        "away": "Newcastle",
+        "league": "EPL"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9761
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5963,
+        "lectureCache": 4470,
+        "sortie": 2887,
+        "total": 13322
+      },
+      "equivalentApiUsd": 0.05362
+    },
+    {
+      "id": "2026-12-17T14:22:53.628Z-6392-81-aa4256",
+      "at": "2026-12-17T14:22:53.628Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:22:34.624Z",
+      "dureeMs": 19004,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-birmingham-west-ham",
+        "home": "Birmingham",
+        "away": "West Ham",
+        "league": "Championship"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9850
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5987,
+        "lectureCache": 4470,
+        "sortie": 2898,
+        "total": 13357
+      },
+      "equivalentApiUsd": 0.053826
+    },
+    {
+      "id": "2026-12-17T14:23:16.699Z-6392-82-eb8d6a",
+      "at": "2026-12-17T14:23:16.699Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:22:57.302Z",
+      "dureeMs": 19397,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-bristol-city-cardiff",
+        "home": "Bristol City",
+        "away": "Cardiff",
+        "league": "Championship"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9645
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5827,
+        "lectureCache": 4470,
+        "sortie": 3002,
+        "total": 13301
+      },
+      "equivalentApiUsd": 0.054226
+    },
+    {
+      "id": "2026-12-17T14:23:40.662Z-6392-83-1f81f6",
+      "at": "2026-12-17T14:23:40.662Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:23:20.696Z",
+      "dureeMs": 19966,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-millwall-charlton",
+        "home": "Millwall",
+        "away": "Charlton",
+        "league": "Championship"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9756
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 6000,
+        "lectureCache": 4470,
+        "sortie": 2980,
+        "total": 13452
+      },
+      "equivalentApiUsd": 0.054698
+    },
+    {
+      "id": "2026-12-17T14:24:02.119Z-6392-84-387cc3",
+      "at": "2026-12-17T14:24:02.119Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:23:44.205Z",
+      "dureeMs": 17914,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-swansea-preston",
+        "home": "Swansea",
+        "away": "Preston",
+        "league": "Championship"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9136
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5661,
+        "lectureCache": 4470,
+        "sortie": 2829,
+        "total": 12962
+      },
+      "equivalentApiUsd": 0.051832
+    },
+    {
+      "id": "2026-12-17T14:24:43.717Z-6392-85-0b95e8",
+      "at": "2026-12-17T14:24:43.717Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:24:05.700Z",
+      "dureeMs": 38017,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-watford-bolton",
+        "home": "Watford",
+        "away": "Bolton",
+        "league": "Championship"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9123
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 7184,
+        "lectureCache": 14606,
+        "sortie": 6601,
+        "total": 28395
+      },
+      "equivalentApiUsd": 0.097675
+    },
+    {
+      "id": "2026-12-17T14:25:07.599Z-6392-86-27341c",
+      "at": "2026-12-17T14:25:07.599Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:24:47.556Z",
+      "dureeMs": 20043,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-barnsley-huddersfield-town",
+        "home": "Barnsley",
+        "away": "Huddersfield Town",
+        "league": "League 1"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9378
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5778,
+        "lectureCache": 4470,
+        "sortie": 3012,
+        "total": 13262
+      },
+      "equivalentApiUsd": 0.05413
+    },
+    {
+      "id": "2026-12-17T14:25:50.006Z-6392-87-d1cf39",
+      "at": "2026-12-17T14:25:50.006Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:25:11.009Z",
+      "dureeMs": 38997,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-sheffield-wednesday-luton-town",
+        "home": "Sheffield Wednesday",
+        "away": "Luton Town",
+        "league": "League 1"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9798
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 7561,
+        "lectureCache": 14941,
+        "sortie": 7001,
+        "total": 29507
+      },
+      "equivalentApiUsd": 0.10325
+    },
+    {
+      "id": "2026-12-17T14:26:13.186Z-6392-88-430b8c",
+      "at": "2026-12-17T14:26:13.186Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:25:53.575Z",
+      "dureeMs": 19611,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-northampton-town-exeter-city",
+        "home": "Northampton Town",
+        "away": "Exeter City",
+        "league": "League 2"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9604
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5794,
+        "lectureCache": 4470,
+        "sortie": 2954,
+        "total": 13220
+      },
+      "equivalentApiUsd": 0.053614
+    },
+    {
+      "id": "2026-12-17T14:26:36.179Z-6392-89-e5fda3",
+      "at": "2026-12-17T14:26:36.179Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:26:17.274Z",
+      "dureeMs": 18905,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-sevilla-racing-santander",
+        "home": "Sevilla",
+        "away": "Racing Santander",
+        "league": "La Liga - Spain"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9626
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5825,
+        "lectureCache": 4470,
+        "sortie": 3037,
+        "total": 13334
+      },
+      "equivalentApiUsd": 0.054568
+    },
+    {
+      "id": "2026-12-17T14:26:59.529Z-6392-90-727f32",
+      "at": "2026-12-17T14:26:59.529Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:26:39.465Z",
+      "dureeMs": 20064,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-sabadell-las-palmas",
+        "home": "Sabadell",
+        "away": "Las Palmas",
+        "league": "La Liga 2 - Spain"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9197
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5748,
+        "lectureCache": 4470,
+        "sortie": 3070,
+        "total": 13290
+      },
+      "equivalentApiUsd": 0.05459
+    },
+    {
+      "id": "2026-12-17T14:27:44.302Z-6392-91-7b7b68",
+      "at": "2026-12-17T14:27:44.302Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:27:02.430Z",
+      "dureeMs": 41872,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-basaksehir-erzurumspor-fk",
+        "home": "Başakşehir",
+        "away": "Erzurumspor FK",
+        "league": "Turkey Super League"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 8749
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 10648,
+        "lectureCache": 14556,
+        "sortie": 7221,
+        "total": 32429
+      },
+      "equivalentApiUsd": 0.117721
+    },
+    {
+      "id": "2026-12-17T14:28:08.300Z-6392-92-651ea9",
+      "at": "2026-12-17T14:28:08.300Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:27:46.985Z",
+      "dureeMs": 21315,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-hapoel-tel-aviv-hapoel-haifa",
+        "home": "Hapoel Tel Aviv",
+        "away": "Hapoel Haifa",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9720
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 6117,
+        "lectureCache": 4470,
+        "sortie": 3314,
+        "total": 13903
+      },
+      "equivalentApiUsd": 0.058506
+    },
+    {
+      "id": "2026-12-17T14:28:32.158Z-6392-93-682a5e",
+      "at": "2026-12-17T14:28:32.158Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:28:12.342Z",
+      "dureeMs": 19816,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-sassuolo-parma",
+        "home": "Sassuolo",
+        "away": "Parma",
+        "league": "Serie A - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9490
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 6050,
+        "lectureCache": 4470,
+        "sortie": 3115,
+        "total": 13637
+      },
+      "equivalentApiUsd": 0.056248
+    },
+    {
+      "id": "2026-12-17T14:28:52.823Z-6392-94-b229f5",
+      "at": "2026-12-17T14:28:52.823Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:28:34.932Z",
+      "dureeMs": 17891,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-benevento-pisa",
+        "home": "Benevento",
+        "away": "Pisa",
+        "league": "Serie B - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9896
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 6125,
+        "lectureCache": 4470,
+        "sortie": 2741,
+        "total": 13338
+      },
+      "equivalentApiUsd": 0.052808
+    },
+    {
+      "id": "2026-12-17T14:29:14.805Z-6392-95-cc9e1f",
+      "at": "2026-12-17T14:29:14.805Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:28:55.683Z",
+      "dureeMs": 19122,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-carrarese-avellino",
+        "home": "Carrarese",
+        "away": "Avellino",
+        "league": "Serie B - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 8702
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5513,
+        "lectureCache": 4470,
+        "sortie": 2980,
+        "total": 12965
+      },
+      "equivalentApiUsd": 0.05275
+    },
+    {
+      "id": "2026-12-17T14:29:39.129Z-6392-96-5801f1",
+      "at": "2026-12-17T14:29:39.129Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:29:17.469Z",
+      "dureeMs": 21660,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-juve-stabia-mantova",
+        "home": "Juve Stabia",
+        "away": "Mantova",
+        "league": "Serie B - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9076
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 6628,
+        "lectureCache": 14676,
+        "sortie": 3279,
+        "total": 24587
+      },
+      "equivalentApiUsd": 0.062245
+    },
+    {
+      "id": "2026-12-17T14:30:02.667Z-6392-97-fe4a34",
+      "at": "2026-12-17T14:30:02.667Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:29:41.968Z",
+      "dureeMs": 20699,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-padova-cesena",
+        "home": "Padova",
+        "away": "Cesena",
+        "league": "Serie B - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9337
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5816,
+        "lectureCache": 4470,
+        "sortie": 3076,
+        "total": 13364
+      },
+      "equivalentApiUsd": 0.054922
+    },
+    {
+      "id": "2026-12-17T14:30:46.127Z-6392-98-a7f5b6",
+      "at": "2026-12-17T14:30:46.127Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:30:05.452Z",
+      "dureeMs": 40675,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-nk-varazdin-nk-lokomotiva",
+        "home": "NK Varaždin",
+        "away": "NK Lokomotiva",
+        "league": "HNL - Croatia"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 8781
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 7201,
+        "lectureCache": 14541,
+        "sortie": 7173,
+        "total": 28919
+      },
+      "equivalentApiUsd": 0.10345
+    },
+    {
+      "id": "2026-12-17T14:31:09.089Z-6392-99-ed15eb",
+      "at": "2026-12-17T14:31:09.089Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:30:48.662Z",
+      "dureeMs": 20427,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-19-petrolul-ploiesti-fc-voluntari",
+        "home": "Petrolul Ploiești",
+        "away": "FC Voluntari",
+        "league": "Superliga - Romania"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9477
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5809,
+        "lectureCache": 4470,
+        "sortie": 3146,
+        "total": 13427
+      },
+      "equivalentApiUsd": 0.055594
+    },
+    {
+      "id": "2026-12-17T14:31:32.909Z-6392-100-e39a84",
+      "at": "2026-12-17T14:31:32.909Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:31:12.977Z",
+      "dureeMs": 19932,
+      "canal": "claude-code",
+      "type": "revue",
+      "detail": "après-match",
+      "match": {
+        "matchId": "cal-2026-12-17-bucaramanga-santa-fe",
+        "home": "Bucaramanga",
+        "away": "Santa Fe",
+        "league": "Primera A - Colombia"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 2466,
+        "message": 6832
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 7165,
+        "lectureCache": 5932,
+        "sortie": 2804,
+        "total": 15905
+      },
+      "equivalentApiUsd": 0.057894
+    },
+    {
+      "id": "2026-12-17T14:33:26.819Z-6392-101-4b75d1",
+      "at": "2026-12-17T14:33:26.819Z",
+      "jour": "2026-12-17",
+      "debut": "2026-12-17T14:33:14.995Z",
+      "dureeMs": 11824,
+      "canal": "claude-code",
+      "type": "bulletin",
+      "detail": "bulletin du 2026-12-17",
+      "match": null,
+      "mode": "normal",
+      "fiche": null,
+      "taille": {
+        "consignes": 2595,
+        "message": 3395
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 5058,
+        "lectureCache": 3952,
+        "sortie": 1805,
+        "total": 10819
+      },
+      "equivalentApiUsd": 0.03908
     }
   ]
 }

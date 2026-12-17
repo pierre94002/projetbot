@@ -3,52 +3,71 @@
   "source": "365scores",
   "depuis": "2026-12-15T18:11:53.286Z",
   "budgetParJour": 3000,
-  "requetes": 469,
-  "redemandes": 0,
-  "reussites": 469,
-  "echecs": 0,
+  "requetes": 539,
+  "redemandes": 15,
+  "reussites": 509,
+  "echecs": 15,
   "erreursDeSuite": 0,
   "pannesDeSuite": 0,
-  "derniereReussite": "2026-12-17T01:32:10.889Z",
-  "derniereErreur": null,
-  "dernierRefus": null,
-  "refus": {},
+  "derniereReussite": "2026-12-17T14:31:41.022Z",
+  "derniereErreur": {
+    "le": "2026-12-17T11:09:28.037Z",
+    "type": "jour",
+    "nature": "reseau",
+    "statut": null,
+    "message": "réseau : fetch failed"
+  },
+  "dernierRefus": {
+    "le": "2026-12-17T11:14:35.579Z",
+    "type": "cotes",
+    "nature": "ferme",
+    "message": "client 365Scores fermé depuis le 2026-12-17T11:09:28.037Z (pas de réponse (réseau, délai dépassé)) : aucune requête jusqu'à la passe suivante"
+  },
+  "refus": {
+    "ferme": 15
+  },
   "ferme": null,
   "parType": {
     "jour": {
-      "requetes": 167,
-      "redemandes": 0,
-      "reussites": 167,
-      "echecs": 0,
+      "requetes": 203,
+      "redemandes": 15,
+      "reussites": 173,
+      "echecs": 15,
       "erreursDeSuite": 0,
-      "derniereReussite": "2026-12-17T01:27:35.952Z",
-      "derniereErreur": null
+      "derniereReussite": "2026-12-17T14:18:02.943Z",
+      "derniereErreur": {
+        "le": "2026-12-17T11:09:28.037Z",
+        "type": "jour",
+        "nature": "reseau",
+        "statut": null,
+        "message": "réseau : fetch failed"
+      }
     },
     "statistiques": {
-      "requetes": 209,
+      "requetes": 228,
       "redemandes": 0,
-      "reussites": 209,
+      "reussites": 228,
       "echecs": 0,
       "erreursDeSuite": 0,
-      "derniereReussite": "2026-12-17T01:30:08.826Z",
+      "derniereReussite": "2026-12-17T14:18:55.242Z",
       "derniereErreur": null
     },
     "cotes": {
-      "requetes": 51,
+      "requetes": 65,
       "redemandes": 0,
-      "reussites": 51,
+      "reussites": 65,
       "echecs": 0,
       "erreursDeSuite": 0,
-      "derniereReussite": "2026-12-17T01:32:10.889Z",
+      "derniereReussite": "2026-12-17T14:31:41.022Z",
       "derniereErreur": null
     },
     "feuille": {
-      "requetes": 23,
+      "requetes": 24,
       "redemandes": 0,
-      "reussites": 23,
+      "reussites": 24,
       "echecs": 0,
       "erreursDeSuite": 0,
-      "derniereReussite": "2026-12-17T01:26:39.751Z",
+      "derniereReussite": "2026-12-17T14:18:04.172Z",
       "derniereErreur": null
     },
     "calendrier": {
@@ -234,17 +253,19 @@
       }
     },
     "2026-12-17": {
-      "requetes": 94,
-      "redemandes": 0,
-      "reussites": 94,
-      "echecs": 0,
-      "refus": {},
+      "requetes": 164,
+      "redemandes": 15,
+      "reussites": 134,
+      "echecs": 15,
+      "refus": {
+        "ferme": 15
+      },
       "parType": {
-        "jour": 58,
-        "feuille": 3,
+        "jour": 94,
+        "feuille": 4,
         "calendrier": 13,
-        "statistiques": 19,
-        "cotes": 1
+        "statistiques": 38,
+        "cotes": 15
       }
     }
   },
@@ -262,6 +283,6 @@
   },
   "etat": "ok",
   "raison": null,
-  "enregistreLe": "2026-12-17T01:32:10.891Z",
+  "enregistreLe": "2026-12-17T14:31:41.026Z",
   "pid": 6392
 }

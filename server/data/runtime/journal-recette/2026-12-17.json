@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 180,
+    "minutesObservees": 940,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 18,
-    "toursReussis": 18
+    "tours": 94,
+    "toursReussis": 94
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 5,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -57,32 +57,150 @@
             "resume": "Feu rouge : 35 contrôles en 2,4 s sur 1 622 rencontres des 30 derniers jours (le serveur jamais tenu plus de 277 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
           }
         ]
+      },
+      {
+        "id": "2026-12-17T04:49:03.574Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T04:49:03.574Z",
+        "fin": "2026-12-17T04:57:57.054Z",
+        "dureeS": 533,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier365",
+            "statut": "error",
+            "resume": "Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 5 journées en échec. journées en échec : 16/12, 17/12, 18/12, 19/12, 20/12 (relues à la prochaine actualisation)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 19 sur 300 aujourd’hui). 305 matchs restent à lire (client 365Scores fermé), lus aux passes suivantes ; 143 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 20 matchs commencés il y a moins de 48 h : aucune requête, lu"
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "1 rencontre à venir entre 3 h et 48 h sans analyse : 0 analysée, 1 échec."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 2,4 s sur 1 622 rencontres des 30 derniers jours (le serveur jamais tenu plus de 269 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
+          }
+        ]
+      },
+      {
+        "id": "2026-12-17T07:57:57.235Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T07:57:57.235Z",
+        "fin": "2026-12-17T08:08:58.343Z",
+        "dureeS": 661,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier365",
+            "statut": "error",
+            "resume": "Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 5 journées en échec. journées en échec : 16/12, 17/12, 18/12, 19/12, 20/12 (relues à la prochaine actualisation) ; 365Scores ne répond plus depuis 2 actualisations (pannes-de-suite)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 19 sur 300 aujourd’hui). 305 matchs restent à lire (client 365Scores fermé), lus aux passes suivantes ; 143 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 20 matchs commencés il y a moins de 48 h : aucune requête, lu"
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "1 rencontre à venir entre 3 h et 48 h sans analyse : 0 analysée, 1 échec."
+          },
+          {
+            "cle": "cotesPassees",
+            "statut": "warn",
+            "resume": "0 cote rattachée sur 0 ligne ; 51 fichiers en échec."
+          },
+          {
+            "cle": "bulletin",
+            "statut": "error",
+            "resume": "Panne de Claude Code (Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-forma) : rien d’écrit, essai 1 sur 3, nouvel essai à la passe suivante."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-17T11:08:58.524Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T11:08:58.524Z",
+        "fin": "2026-12-17T11:17:40.907Z",
+        "dureeS": 522,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier365",
+            "statut": "error",
+            "resume": "Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 5 journées en échec. journées en échec : 16/12, 17/12, 18/12, 19/12, 20/12 (relues à la prochaine actualisation) ; 365Scores ne répond plus depuis 3 actualisations (pannes-de-suite)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 19 sur 300 aujourd’hui). 305 matchs restent à lire (client 365Scores fermé), lus aux passes suivantes ; 143 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 20 matchs commencés il y a moins de 48 h : aucune requête, lu"
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "2 rencontres à venir entre 3 h et 48 h sans analyse : 0 analysée, 2 échecs."
+          },
+          {
+            "cle": "bulletin",
+            "statut": "error",
+            "resume": "Panne de Claude Code (Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-forma) : rien d’écrit, essai 2 sur 3, nouvel essai à la passe suivante."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-17T14:17:41.096Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T14:17:41.096Z",
+        "fin": "2026-12-17T14:33:29.656Z",
+        "dureeS": 949,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "calendrier365",
+            "statut": "warn",
+            "resume": "Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 0 journée en échec. 2 matchs rapprochés par le calendrier attendent la porte ESPN (non écrit au calendrier) ; 5 matchs « Final Result Only » comptés à venir ; 365Scores ne répond plus depuis 3 actualisations (pannes-de-suit"
+          }
+        ]
       }
     ]
   },
   "alertes": {
-    "posees": [],
-    "levees": [],
+    "posees": [
+      "source365",
+      "stats365"
+    ],
+    "levees": [
+      "stats365"
+    ],
     "changees": [
       "sauvegarde",
-      "controle365"
+      "controle365",
+      "source365",
+      "stats365",
+      "source365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-17T01:49:00.848Z",
-    "pire": "rouge",
-    "rouges": [
-      "chiffres-equipe"
-    ],
+    "releves": "2026-12-17T14:33:26.923Z",
+    "pire": "orange",
+    "rouges": [],
     "oranges": [
       "buteurs-score",
       "mauvaise-competition",
       "rencontres-sans-identifiant",
+      "chiffres-equipe",
       "classement-officiel",
       "zeros-non-releves",
       "hors-reperes-buts",
       "hors-reperes-statistiques",
-      "match-aberrant"
+      "match-aberrant",
+      "source-football-data"
     ],
     "presentsAuDepart": 6
   },
@@ -98,14 +216,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 3,
-    "ok": 3,
-    "echecs": 0,
-    "tokens": 36275
+    "appels": 39,
+    "ok": 33,
+    "echecs": 6,
+    "tokens": 537220
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 180
+    "minutesSuspendu": 940
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -290,8 +408,468 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-17|365scores|en-panne|04:55:17",
+      "le": "2026-12-17T04:55:17.283Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "en-panne",
+      "texte": "365Scores : ok → en-panne (client fermé le 2026-12-17T04:51:13.149Z : 5 pannes de suite, la dernière : pas de réponse (réseau, délai dépassé)).",
+      "details": {
+        "de": "ok",
+        "vers": "en-panne",
+        "raison": "client fermé le 2026-12-17T04:51:13.149Z : 5 pannes de suite, la dernière : pas de réponse (réseau, délai dépassé)",
+        "nature": "reseau"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-echec|calendrier365|04:57:57",
+      "le": "2026-12-17T04:57:57.054Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "calendrier365",
+      "texte": "calendrier365 : Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 5 journées en échec. journées en échec : 16/12, 17/12, 18/12, 19/12, 20/12 (relues à la prochaine actualisation).",
+      "details": {
+        "passe": "2026-12-17T04:49:03.574Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|statistiques365|04:57:57",
+      "le": "2026-12-17T04:57:57.054Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 19 sur 300 aujourd’hui). 305 matchs restent à lire (client 365Scores fermé), lus aux passes suivantes ; 143 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 20 matchs commencés il y a moins de 48 h : aucune requête, lu",
+      "details": {
+        "passe": "2026-12-17T04:49:03.574Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|iaAutoAvantMatch|04:57:57",
+      "le": "2026-12-17T04:57:57.054Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 1 rencontre à venir entre 3 h et 48 h sans analyse : 0 analysée, 1 échec.",
+      "details": {
+        "passe": "2026-12-17T04:49:03.574Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|controleQuotidien|04:57:57",
+      "le": "2026-12-17T04:57:57.054Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 2,4 s sur 1 622 rencontres des 30 derniers jours (le serveur jamais tenu plus de 269 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-17T04:49:03.574Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-echec|calendrier365|08:08:58",
+      "le": "2026-12-17T08:08:58.343Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "calendrier365",
+      "texte": "calendrier365 : Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 5 journées en échec. journées en échec : 16/12, 17/12, 18/12, 19/12, 20/12 (relues à la prochaine actualisation) ; 365Scores ne répond plus depuis 2 actualisations (pannes-de-suite).",
+      "details": {
+        "passe": "2026-12-17T07:57:57.235Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|statistiques365|08:08:58",
+      "le": "2026-12-17T08:08:58.343Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 19 sur 300 aujourd’hui). 305 matchs restent à lire (client 365Scores fermé), lus aux passes suivantes ; 143 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 20 matchs commencés il y a moins de 48 h : aucune requête, lu",
+      "details": {
+        "passe": "2026-12-17T07:57:57.235Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|iaAutoAvantMatch|08:08:58",
+      "le": "2026-12-17T08:08:58.343Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 1 rencontre à venir entre 3 h et 48 h sans analyse : 0 analysée, 1 échec.",
+      "details": {
+        "passe": "2026-12-17T07:57:57.235Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|cotesPassees|08:08:58",
+      "le": "2026-12-17T08:08:58.343Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "cotesPassees",
+      "texte": "cotesPassees : 0 cote rattachée sur 0 ligne ; 51 fichiers en échec.",
+      "details": {
+        "passe": "2026-12-17T07:57:57.235Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-echec|bulletin|08:08:58",
+      "le": "2026-12-17T08:08:58.343Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "bulletin",
+      "texte": "bulletin : Panne de Claude Code (Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-forma) : rien d’écrit, essai 1 sur 3, nouvel essai à la passe suivante.",
+      "details": {
+        "passe": "2026-12-17T07:57:57.235Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-posee|source365|08:15:17",
+      "le": "2026-12-17T08:15:17.497Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "source365",
+      "texte": "Alerte « source365 » posée.",
+      "details": {
+        "signature": "{\"nature\":\"pannes-de-suite\",\"passes\":2,\"passesReussies\":0,\"statut\":null}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-posee|stats365|08:15:17",
+      "le": "2026-12-17T08:15:17.497Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "stats365",
+      "texte": "Alerte « stats365 » posée.",
+      "details": {
+        "signature": "{\"enAttente\":157,\"passes\":2,\"pronosticsJ2\":0,\"raison\":\"ferme\"}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|controle-couleur|chiffres-equipe|08:15:17",
+      "le": "2026-12-17T08:15:17.497Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "chiffres-equipe",
+      "texte": "Contrôle « Chiffres d’équipe impossibles » : rouge → orange.",
+      "details": {
+        "de": "rouge",
+        "vers": "orange",
+        "constat": "3 constats, dont : Chesterfield – Cheltenham Town du 05/12/2026 (3-1) — Cheltenham Town : 5 tirs dans la surface + 1 hors de la surface ≠ 7 tirs"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|ia-echecs-de-suite|2026-12-17|11:15:17",
+      "le": "2026-12-17T11:15:17.724Z",
+      "type": "ia-echecs-de-suite",
+      "signal": "S9",
+      "cle": "2026-12-17",
+      "texte": "IA : 5 échecs de suite aujourd'hui.",
+      "details": {
+        "appels": 8,
+        "ok": 3,
+        "echecs": 5,
+        "tokens": 36275,
+        "echecsDeSuiteMax": 5,
+        "messagesDEchec": [
+          "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"p"
+        ]
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "messages d’échec qui ne parlent pas tous de limite",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-echec|calendrier365|11:17:40",
+      "le": "2026-12-17T11:17:40.907Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "calendrier365",
+      "texte": "calendrier365 : Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 5 journées en échec. journées en échec : 16/12, 17/12, 18/12, 19/12, 20/12 (relues à la prochaine actualisation) ; 365Scores ne répond plus depuis 3 actualisations (pannes-de-suite).",
+      "details": {
+        "passe": "2026-12-17T11:08:58.524Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|statistiques365|11:17:40",
+      "le": "2026-12-17T11:17:40.907Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 19 sur 300 aujourd’hui). 305 matchs restent à lire (client 365Scores fermé), lus aux passes suivantes ; 143 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 20 matchs commencés il y a moins de 48 h : aucune requête, lu",
+      "details": {
+        "passe": "2026-12-17T11:08:58.524Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|iaAutoAvantMatch|11:17:40",
+      "le": "2026-12-17T11:17:40.907Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 2 rencontres à venir entre 3 h et 48 h sans analyse : 0 analysée, 2 échecs.",
+      "details": {
+        "passe": "2026-12-17T11:08:58.524Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-echec|bulletin|11:17:40",
+      "le": "2026-12-17T11:17:40.907Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "bulletin",
+      "texte": "bulletin : Panne de Claude Code (Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-forma) : rien d’écrit, essai 2 sur 3, nouvel essai à la passe suivante.",
+      "details": {
+        "passe": "2026-12-17T11:08:58.524Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-changee|source365|11:25:17",
+      "le": "2026-12-17T11:25:17.737Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "source365",
+      "texte": "Alerte « source365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"nature\":\"pannes-de-suite\",\"passes\":3,\"passesReussies\":0,\"statut\":null}",
+        "avant": "{\"nature\":\"pannes-de-suite\",\"passes\":2,\"passesReussies\":0,\"statut\":null}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-changee|stats365|11:25:17",
+      "le": "2026-12-17T11:25:17.737Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "stats365",
+      "texte": "Alerte « stats365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"enAttente\":157,\"passes\":3,\"pronosticsJ2\":0,\"raison\":\"ferme\"}",
+        "avant": "{\"enAttente\":157,\"passes\":2,\"pronosticsJ2\":0,\"raison\":\"ferme\"}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|controle-couleur|source-football-data|11:25:17",
+      "le": "2026-12-17T11:25:17.737Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "source-football-data",
+      "texte": "Contrôle « football-data.co.uk » : vert → orange.",
+      "details": {
+        "de": "vert",
+        "vers": "orange",
+        "constat": "À surveiller — À surveiller : Cotes passées (football-data.co.uk) : 0 cote rattachée sur 0 ligne ; 51 fichiers en échec.."
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|365scores|ok|14:25:17",
+      "le": "2026-12-17T14:25:17.911Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "ok",
+      "texte": "365Scores : en-panne → ok.",
+      "details": {
+        "de": "en-panne",
+        "vers": "ok",
+        "raison": null,
+        "nature": "reseau"
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|ia-part-echecs|2026-12-17|14:25:17",
+      "le": "2026-12-17T14:25:17.911Z",
+      "type": "ia-part-echecs",
+      "signal": "S9",
+      "cle": "2026-12-17",
+      "texte": "IA : 6 échecs sur 24 appels aujourd'hui.",
+      "details": {
+        "appels": 24,
+        "ok": 18,
+        "echecs": 6,
+        "tokens": 274576,
+        "echecsDeSuiteMax": 6,
+        "messagesDEchec": [
+          "Claude Code (headless) n'a pas répondu : Command failed: C:\\Users\\PC\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe -p --output-format json --json-schema {\"type\":\"object\",\"p"
+        ]
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "messages d’échec qui ne parlent pas tous de limite",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|etape-en-alerte|calendrier365|14:33:29",
+      "le": "2026-12-17T14:33:29.656Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "calendrier365",
+      "texte": "calendrier365 : Du 16/12 à J+3 : 0 rencontre ajoutée, 0 reportée au calendrier (365Scores) ; 0 journée en échec. 2 matchs rapprochés par le calendrier attendent la porte ESPN (non écrit au calendrier) ; 5 matchs « Final Result Only » comptés à venir ; 365Scores ne répond plus depuis 3 actualisations (pannes-de-suit",
+      "details": {
+        "passe": "2026-12-17T14:17:41.096Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-changee|source365|14:35:17",
+      "le": "2026-12-17T14:35:17.934Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "source365",
+      "texte": "Alerte « source365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"nature\":\"pannes-de-suite\",\"passes\":3,\"passesReussies\":1,\"statut\":null}",
+        "avant": "{\"nature\":\"pannes-de-suite\",\"passes\":3,\"passesReussies\":0,\"statut\":null}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|alerte-levee|stats365|14:35:17",
+      "le": "2026-12-17T14:35:17.934Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "stats365",
+      "texte": "Alerte « stats365 » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-17|constat-nouveau|rencontres-sans-identifiant:2026-12-17-bucaramanga-santa-fe|14:33:26",
+      "le": "2026-12-17T14:33:26.923Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-bucaramanga-santa-fe",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bucaramanga – Santa Fe du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-17T14:33:26.923Z",
+        "league": "Primera A - Colombia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
+  "s365": {
+    "transitions": [
+      {
+        "le": "2026-12-17T04:55:17.283Z",
+        "de": "ok",
+        "vers": "en-panne",
+        "raison": "client fermé le 2026-12-17T04:51:13.149Z : 5 pannes de suite, la dernière : pas de réponse (réseau, délai dépassé)"
+      },
+      {
+        "le": "2026-12-17T14:25:17.911Z",
+        "de": "en-panne",
+        "vers": "ok",
+        "raison": null
+      }
+    ]
+  },
   "vus": {
     "passes": [
       "2026-11-15T21:02:28.565Z",
@@ -481,13 +1059,18 @@
       "2026-12-16T16:04:25.051Z",
       "2026-12-16T19:07:20.974Z",
       "2026-12-16T22:14:58.430Z",
-      "2026-12-17T01:25:54.476Z"
+      "2026-12-17T01:25:54.476Z",
+      "2026-12-17T04:49:03.574Z",
+      "2026-12-17T07:57:57.235Z",
+      "2026-12-17T11:08:58.524Z",
+      "2026-12-17T14:17:41.096Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
       "controle365": "{\"autres\":12,\"count\":22,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,5 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,5 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}",
+      "source365": "{\"nature\":\"pannes-de-suite\",\"passes\":3,\"passesReussies\":1,\"statut\":null}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -503,7 +1086,7 @@
       "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
       "rencontres-sans-identifiant": "orange",
-      "chiffres-equipe": "rouge",
+      "chiffres-equipe": "orange",
       "chiffres-joueurs": "vert",
       "classement-officiel": "orange",
       "jaunes-non-releves": "vert",
@@ -518,7 +1101,7 @@
       "hors-reperes-cartons": "vert",
       "match-aberrant": "orange",
       "source-fotmob": "vert",
-      "source-football-data": "vert",
+      "source-football-data": "orange",
       "source-odds-api": "vert",
       "source-api-football": "vert",
       "source-claude": "vert",
@@ -1178,7 +1761,8 @@
       "rencontres-sans-identifiant:2026-12-16-psv-eindhoven-vitesse",
       "rencontres-sans-identifiant:2026-12-16-cd-mirandes-deportivo-a-coruna",
       "rencontres-sans-identifiant:2026-12-16-napoli-fiorentina",
-      "rencontres-sans-identifiant:2026-12-16-sporting-cp-atletico"
+      "rencontres-sans-identifiant:2026-12-16-sporting-cp-atletico",
+      "rencontres-sans-identifiant:2026-12-17-bucaramanga-santa-fe"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-17T01:43:27.484Z",
@@ -1190,6 +1774,10 @@
         "part": true
       },
       "2026-12-02": {
+        "deSuite": true,
+        "part": true
+      },
+      "2026-12-17": {
         "deSuite": true,
         "part": true
       }
@@ -1269,7 +1857,8 @@
         "2026-11-25",
         "2026-11-29",
         "2026-12-07",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-17"
       ],
       "classement-officiel": [
         "2026-11-20",
