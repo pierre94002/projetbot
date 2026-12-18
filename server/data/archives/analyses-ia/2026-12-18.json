@@ -1266,8 +1266,240 @@
       ],
       "caveats": "Compositions de source magasin (dernier onze aligné, pas celui du match). Aucun marché de buts commenté, ces marchés étant retirés. Le bilan de mes avis sur ces deux équipes porte sur peu de matchs."
     },
-    "updatedAt": "2026-12-16T13:03:20.790Z",
-    "createdAt": "2026-12-16T13:03:20.790Z"
+    "updatedAt": "2026-12-18T16:02:01.661Z",
+    "createdAt": "2026-12-16T13:03:20.790Z",
+    "postMatchReview": {
+      "summary": "Petah Tikva a gagné 0-1 à l'extérieur, alors que le moteur favorisait légèrement Jérusalem (45 %) et que mon avis était nuancé. Seul le marché 1N2 est vérifiable : tous les autres marchés (corners, tirs, tirs cadrés) sont indéterminés, faute de statistiques relevées.",
+      "whatWasRight": "Mon avis nuancé et de faible confiance sur le résultat s'est révélé prudent : j'avais signalé la fragilité de Jérusalem (9 matchs sans victoire) et la fréquence des nuls. Le score serré, à un seul but (0-1), correspond à l'idée d'un match fermé entre deux attaques peu productives. Cela ne prouve rien sur les tirs ou les corners.",
+      "whatWasMissed": "J'ai sous-estimé la possibilité d'une victoire extérieure de Petah Tikva malgré ses 6 défaites de suite. Ma lecture misait sur sa faiblesse dehors (0-0-6) sans assez pondérer la fragilité de Jérusalem. Aucune donnée détaillée (minute du but, xG réel) n'est disponible pour aller plus loin.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2 : il donnait Jérusalem favori (1,325 xG contre 0,998, cote juste 2,24) et c'est l'outsider qui l'emporte. L'écart d'un but reste cohérent avec un match à faible xG, donc l'issue relève d'un aléa plausible plutôt que d'une erreur flagrante. Sans mise ni edge, il n'y avait aucun enjeu chiffré.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Hapoel Jerusalem FC gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Petah Tikva a gagné 0-1 à Jérusalem, donc le pronostic « Jérusalem gagne » est faux. Le déroulé (minute du but, tirs, xG) n'est pas publié, on ne sait pas comment le but est arrivé.",
+          "lesson": "Mon avis nuancé était justifié : Jérusalem à domicile, sans victoire depuis 9 matchs, n'était pas un favori fiable. Entre deux équipes de bas de tableau à faible xG, la série défavorable d'un favori léger pèse autant que le lieu. Un 1-0 d'un côté ou de l'autre est un scénario courant."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Hapoel Jerusalem FC & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hapoel Jerusalem FC",
+          "marketId": "teamGoals",
+          "pick": "Hapoel Jerusalem FC — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hapoel Petah Tikva",
+          "marketId": "teamGoals",
+          "pick": "Hapoel Petah Tikva — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners relevée, l'issue est indéterminée. On ne peut pas conclure.",
+          "lesson": "Ne rien en conclure. L'avis reposait sur des moyennes basses (3,1 et 3,8 par équipe), à retester quand les données existent."
+        },
+        {
+          "market": "Corners — Hapoel Jerusalem FC",
+          "marketId": "teamCorners",
+          "pick": "Hapoel Jerusalem FC — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners de Jérusalem non relevés, issue indéterminée. Pas de conclusion possible.",
+          "lesson": "Le seuil de 2,5 était proche de la moyenne produite (3,1) : marge mince, avis nuancé justifié. À revérifier avec des données."
+        },
+        {
+          "market": "Corners — Hapoel Petah Tikva",
+          "marketId": "teamCorners",
+          "pick": "Hapoel Petah Tikva — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée.",
+          "lesson": "Pas d'enseignement vérifiable. Garder l'idée que la production basse (3,8) limite le haut de fourchette, sans confirmation ici."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 30.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé, issue indéterminée. Le score de 0-1 n'informe pas sur le volume de tirs.",
+          "lesson": "Ne pas déduire le nombre de tirs du score. L'avis reste à valider."
+        },
+        {
+          "market": "Tirs — Hapoel Jerusalem FC",
+          "marketId": "teamShots",
+          "pick": "Hapoel Jerusalem FC — Moins de 20.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs de Jérusalem non relevés, indéterminé.",
+          "lesson": "Aucun enseignement vérifiable. Le seuil (20,5) était très au-dessus de la norme, donc peu risqué."
+        },
+        {
+          "market": "Tirs — Hapoel Petah Tikva",
+          "marketId": "teamShots",
+          "pick": "Hapoel Petah Tikva — Moins de 13.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs de Petah Tikva non relevés, indéterminé.",
+          "lesson": "Pas de conclusion. À conserver comme hypothèse fondée sur la faible production dehors (7,5)."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée.",
+          "lesson": "Pas d'enseignement. Un seul but marqué ne dit rien sur le total de tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Hapoel Jerusalem FC",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hapoel Jerusalem FC — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique absente, indéterminé.",
+          "lesson": "Non vérifiable. Le risque identifié (5,3 à 5,8 concédés par Petah Tikva) reste à tester."
+        },
+        {
+          "market": "Tirs cadrés — Hapoel Petah Tikva",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hapoel Petah Tikva — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique absente, indéterminé.",
+          "lesson": "Non vérifiable. L'avis fort s'appuyait sur une moyenne de 3,1, à confirmer avec des données."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni déroulé ni statistiques : 9 marchés sur 10 sont indéterminés, et le but et sa minute sont inconnus. Le résultat peut tenir à un aléa que le moteur ne modélise pas.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 8516,
+        "cache_read_input_tokens": 5911,
+        "output_tokens": 4007,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8516,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1991,
+            "cache_read_input_tokens": 5911,
+            "cache_creation_input_tokens": 2605,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2605
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.07532420000000001,
+      "createdAt": "2026-12-18T16:02:01.661Z"
+    }
   },
   {
     "matchId": "cal-2026-12-18-fcv-farul-constanta-fc-arges-pitesti",

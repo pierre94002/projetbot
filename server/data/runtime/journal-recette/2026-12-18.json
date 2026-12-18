@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 660,
+    "minutesObservees": 1030,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 66,
-    "toursReussis": 66
+    "tours": 103,
+    "toursReussis": 103
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 4,
-    "ok": 3,
+    "total": 6,
+    "ok": 5,
     "partielles": 1,
     "enEchec": 0,
     "nuit": null,
@@ -74,6 +74,24 @@
         "dureeS": 160,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-12-18T12:54:06.091Z",
+        "raison": "périodique",
+        "debut": "2026-12-18T12:54:06.091Z",
+        "fin": "2026-12-18T12:56:58.811Z",
+        "dureeS": 173,
+        "issue": "ok",
+        "etapes": []
+      },
+      {
+        "id": "2026-12-18T15:56:58.990Z",
+        "raison": "périodique",
+        "debut": "2026-12-18T15:56:58.990Z",
+        "fin": "2026-12-18T16:03:00.791Z",
+        "dureeS": 362,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -85,7 +103,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-18T09:54:03.367Z",
+    "releves": "2026-12-18T16:02:58.185Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -113,14 +131,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 69,
-    "ok": 69,
+    "appels": 79,
+    "ok": 79,
     "echecs": 0,
-    "tokens": 1182080
+    "tokens": 1347040
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 660
+    "minutesSuspendu": 1030
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -663,6 +681,23 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-hapoel-jerusalem-fc-hapoel-petah-tikva|16:02:58",
+      "le": "2026-12-18T16:02:58.185Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-hapoel-jerusalem-fc-hapoel-petah-tikva",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Jerusalem FC – Hapoel Petah Tikva du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T16:02:58.185Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
@@ -864,7 +899,9 @@
       "2026-12-17T23:52:43.134Z",
       "2026-12-18T03:46:37.198Z",
       "2026-12-18T06:48:37.586Z",
-      "2026-12-18T09:51:26.297Z"
+      "2026-12-18T09:51:26.297Z",
+      "2026-12-18T12:54:06.091Z",
+      "2026-12-18T15:56:58.990Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1589,7 +1626,8 @@
       "rencontres-sans-identifiant:2026-12-17-panathinaikos-brighton-hove-albion",
       "rencontres-sans-identifiant:2026-12-17-uniao-de-leiria-fc-porto",
       "rencontres-sans-identifiant:2026-12-17-universitatea-craiova-fc-k-benhavn",
-      "rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan"
+      "rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan",
+      "rencontres-sans-identifiant:2026-12-18-hapoel-jerusalem-fc-hapoel-petah-tikva"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-18T00:40:03.758Z",
