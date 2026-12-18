@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1030,
+    "minutesObservees": 1210,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 103,
-    "toursReussis": 103
+    "tours": 121,
+    "toursReussis": 121
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 5,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -92,6 +92,31 @@
         "dureeS": 362,
         "issue": "ok",
         "etapes": []
+      },
+      {
+        "id": "2026-12-18T19:03:00.969Z",
+        "raison": "périodique",
+        "debut": "2026-12-18T19:03:00.969Z",
+        "fin": "2026-12-18T19:05:21.552Z",
+        "dureeS": 141,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "error",
+            "resume": "45 rencontres à venir entre 3 h et 48 h sans analyse : 0 analysée, 3 échecs — arrêt après plusieurs pannes de Claude Code d'affilée (quota, jeton ou réseau), reprise à la passe suivante — Mode économe : 112,2 % du budget du jour (1 347 040 / 1 200 000 tokens)."
+          },
+          {
+            "cle": "iaAutoApresMatch",
+            "statut": "warn",
+            "resume": "1 rencontre terminée avec analyse avant-match, sans revue : 0 revue faite, 1 échec — Mode économe : 112,2 % du budget du jour (1 347 040 / 1 200 000 tokens)."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 2,8 s sur 1 652 rencontres des 30 derniers jours (le serveur jamais tenu plus de 281 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
+          }
+        ]
       }
     ]
   },
@@ -103,14 +128,15 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-18T16:02:58.185Z",
-    "pire": "orange",
-    "rouges": [],
+    "releves": "2026-12-18T19:05:18.723Z",
+    "pire": "rouge",
+    "rouges": [
+      "chiffres-equipe"
+    ],
     "oranges": [
       "buteurs-score",
       "mauvaise-competition",
       "rencontres-sans-identifiant",
-      "chiffres-equipe",
       "classement-officiel",
       "zeros-non-releves",
       "hors-reperes-buts",
@@ -131,14 +157,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 79,
+    "appels": 83,
     "ok": 79,
-    "echecs": 0,
+    "echecs": 4,
     "tokens": 1347040
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1030
+    "minutesSuspendu": 1210
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -698,11 +724,109 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-echec|iaAutoAvantMatch|19:05:21",
+      "le": "2026-12-18T19:05:21.552Z",
+      "type": "etape-en-echec",
+      "signal": "S1",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 45 rencontres à venir entre 3 h et 48 h sans analyse : 0 analysée, 3 échecs — arrêt après plusieurs pannes de Claude Code d'affilée (quota, jeton ou réseau), reprise à la passe suivante — Mode économe : 112,2 % du budget du jour (1 347 040 / 1 200 000 tokens).",
+      "details": {
+        "passe": "2026-12-18T19:03:00.969Z",
+        "statut": "error",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|iaAutoApresMatch|19:05:21",
+      "le": "2026-12-18T19:05:21.552Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoApresMatch",
+      "texte": "iaAutoApresMatch : 1 rencontre terminée avec analyse avant-match, sans revue : 0 revue faite, 1 échec — Mode économe : 112,2 % du budget du jour (1 347 040 / 1 200 000 tokens).",
+      "details": {
+        "passe": "2026-12-18T19:03:00.969Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|controleQuotidien|19:05:21",
+      "le": "2026-12-18T19:05:21.552Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 2,8 s sur 1 652 rencontres des 30 derniers jours (le serveur jamais tenu plus de 281 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-18T19:03:00.969Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|controle-couleur|chiffres-equipe|19:05:37",
+      "le": "2026-12-18T19:05:37.587Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "chiffres-equipe",
+      "texte": "Contrôle « Chiffres d’équipe impossibles » : orange → rouge.",
+      "details": {
+        "de": "orange",
+        "vers": "rouge",
+        "constat": "4 constats, dont : Marítimo – Lusitânia Lourosa du 16/12/2026 (4-1) — Marítimo : 7 cadrés + 9 non cadrés + 4 contrés ≠ 15 tirs"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-fcv-farul-constanta-fc-arges-pitesti|19:05:18",
+      "le": "2026-12-18T19:05:18.723Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-fcv-farul-constanta-fc-arges-pitesti",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FCV Farul Constanța – FC Argeș Pitesti du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T19:05:18.723Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|chiffres-equipe:impossible:equipe:2026-12-16-maritimo-lusitania-lourosa|19:05:18",
+      "le": "2026-12-18T19:05:18.723Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "chiffres-equipe:impossible:equipe:2026-12-16-maritimo-lusitania-lourosa",
+      "texte": "Constat nouveau (chiffres-equipe) : Marítimo – Lusitânia Lourosa du 16/12/2026 (4-1) — Marítimo : 7 cadrés + 9 non cadrés + 4 contrés ≠ 15 tirs",
+      "details": {
+        "controle": "chiffres-equipe",
+        "classe": "rouge",
+        "trouveLe": "2026-12-18T19:05:18.723Z",
+        "league": "Taça de Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-15T21:02:28.565Z",
       "2026-11-16T06:20:21.080Z",
       "2026-11-16T11:07:18.037Z",
       "2026-11-16T14:09:12.550Z",
@@ -901,7 +1025,8 @@
       "2026-12-18T06:48:37.586Z",
       "2026-12-18T09:51:26.297Z",
       "2026-12-18T12:54:06.091Z",
-      "2026-12-18T15:56:58.990Z"
+      "2026-12-18T15:56:58.990Z",
+      "2026-12-18T19:03:00.969Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -923,7 +1048,7 @@
       "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
       "rencontres-sans-identifiant": "orange",
-      "chiffres-equipe": "orange",
+      "chiffres-equipe": "rouge",
       "chiffres-joueurs": "vert",
       "classement-officiel": "orange",
       "jaunes-non-releves": "vert",
@@ -1627,7 +1752,9 @@
       "rencontres-sans-identifiant:2026-12-17-uniao-de-leiria-fc-porto",
       "rencontres-sans-identifiant:2026-12-17-universitatea-craiova-fc-k-benhavn",
       "rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan",
-      "rencontres-sans-identifiant:2026-12-18-hapoel-jerusalem-fc-hapoel-petah-tikva"
+      "rencontres-sans-identifiant:2026-12-18-hapoel-jerusalem-fc-hapoel-petah-tikva",
+      "rencontres-sans-identifiant:2026-12-18-fcv-farul-constanta-fc-arges-pitesti",
+      "chiffres-equipe:impossible:equipe:2026-12-16-maritimo-lusitania-lourosa"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-18T00:40:03.758Z",
@@ -1724,7 +1851,8 @@
         "2026-11-29",
         "2026-12-07",
         "2026-12-09",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "classement-officiel": [
         "2026-11-20",
