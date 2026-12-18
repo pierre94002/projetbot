@@ -1,0 +1,1367 @@
+[
+  {
+    "matchId": "cal-2026-12-20-fiorentina-bologna",
+    "homeName": "Fiorentina",
+    "awayName": "Bologna",
+    "league": "Serie A - Italy",
+    "commenceTime": "2026-12-20T11:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Fiorentina vs Bologna",
+      "expectedGoals": {
+        "home": 1.504,
+        "away": 1.198,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.34,
+        "draw": 3.53,
+        "away": 3.45
+      },
+      "market": {
+        "odds1": 2.23,
+        "oddsDraw": 3.27,
+        "odds2": 3.2
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.06,
+          "away": 4.41,
+          "total": 9.47
+        },
+        "shots": {
+          "home": 16.28,
+          "away": 12.74,
+          "total": 29.02
+        },
+        "shotsOnTarget": {
+          "home": 5.17,
+          "away": 4.68,
+          "total": 9.85
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Fiorentina gagne",
+          "predictedOdds": 2.34,
+          "probability": 43,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.82,
+          "probability": 55,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Fiorentina & Plus de 1.5 buts",
+          "predictedOdds": 2.99,
+          "probability": 33,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Fiorentina",
+          "predictedOutcome": "under",
+          "predictedLabel": "Fiorentina — Moins de 2.5 buts",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Bologna",
+          "predictedOutcome": "over",
+          "predictedLabel": "Bologna — Plus de 0.5 buts",
+          "predictedOdds": 1.43,
+          "probability": 70,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Fiorentina",
+          "predictedOutcome": "over",
+          "predictedLabel": "Fiorentina — Plus de 2.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Bologna",
+          "predictedOutcome": "under",
+          "predictedLabel": "Bologna — Moins de 6.5 corners",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 23.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 23.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 21.5,
+            "side": "under"
+          },
+          "market": "Tirs — Fiorentina",
+          "predictedOutcome": "under",
+          "predictedLabel": "Fiorentina — Moins de 21.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Bologna",
+          "predictedOutcome": "over",
+          "predictedLabel": "Bologna — Plus de 8.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Fiorentina",
+          "predictedOutcome": "under",
+          "predictedLabel": "Fiorentina — Moins de 7.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Bologna",
+          "predictedOutcome": "over",
+          "predictedLabel": "Bologna — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9990,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3125,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9990,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3125,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 9990,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9990
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.071214,
+    "analysedAt": "2026-12-18T12:55:57.517Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 359,
+      "tokens": 1085,
+      "lecons": [],
+      "dossiersDu": "2026-12-18T00:42:00.010Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8535",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-9857",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Serie A - Italy",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Fiorentina",
+        "teamId": "fotmob-8535",
+        "formation": "4-3-3",
+        "coach": "Paolo Vanoli",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-182917",
+            "name": "David de Gea",
+            "number": 43,
+            "position": "Goalkeeper",
+            "age": 36,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1304,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-935406",
+            "name": "Luca Ranieri",
+            "number": 6,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 552,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.53,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-950596",
+            "name": "Marco Brescianini",
+            "number": 4,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 625,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.19,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-951712",
+            "name": "Nicolò Fagioli",
+            "number": 44,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 911,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.75,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-958421",
+            "name": "João Mário",
+            "number": 17,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 11,
+              "starts": 9,
+              "minutes": 723,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.33,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1203661",
+            "name": "Radu Drăgușin",
+            "number": 3,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "ROU",
+            "countryName": "Romania",
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1302,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.44,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1224237",
+            "name": "Mateo Pellegrino",
+            "number": 32,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 1055,
+              "goals": 5,
+              "assists": 0,
+              "xg": 3.08,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1246009",
+            "name": "Cher Ndour",
+            "number": 27,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1287,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.38,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1526689",
+            "name": "Álex Jiménez",
+            "number": 20,
+            "position": "Defender",
+            "age": 21,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 984,
+              "goals": 2,
+              "assists": 3,
+              "xg": 0.43,
+              "rating": 7.17
+            }
+          },
+          {
+            "id": "fotmob-1607014",
+            "name": "Alieu Njie",
+            "number": 25,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "SWE",
+            "countryName": "Sweden",
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 13,
+              "starts": 9,
+              "minutes": 860,
+              "goals": 3,
+              "assists": 3,
+              "xg": 3.17,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-1607566",
+            "name": "Franco Mastantuono",
+            "number": 30,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1106,
+              "goals": 4,
+              "assists": 0,
+              "xg": 3.77,
+              "rating": 7.21
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-282059",
+            "name": "Luca Lezzerini",
+            "number": 19,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-750734",
+            "name": "Dodô",
+            "number": 2,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 181,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.01,
+              "rating": 6.1
+            }
+          },
+          {
+            "id": "fotmob-806972",
+            "name": "Oliver Christensen",
+            "number": 53,
+            "position": "Goalkeeper",
+            "age": 27,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 46,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.19
+            }
+          },
+          {
+            "id": "fotmob-875133",
+            "name": "Pote",
+            "number": 28,
+            "position": "Forward",
+            "age": 28,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 316,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.93,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1079485",
+            "name": "Beto",
+            "number": 23,
+            "position": "Forward",
+            "age": 28,
+            "countryCode": "GNB",
+            "countryName": "Guinea-Bissau",
+            "stats": {
+              "apps": 14,
+              "starts": 2,
+              "minutes": 282,
+              "goals": 0,
+              "assists": 1,
+              "xg": 2.35,
+              "rating": 6.11
+            }
+          },
+          {
+            "id": "fotmob-1107286",
+            "name": "Wilfried Gnonto",
+            "number": 29,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "ITA",
+            "countryName": "Italy",
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 416,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.8,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1428426",
+            "name": "Arthur Atta",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 410,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.37,
+              "rating": 6.4
+            }
+          },
+          {
+            "id": "fotmob-1666494",
+            "name": "Christ Inao Oulaï",
+            "number": 42,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 517,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1712399",
+            "name": "Valde",
+            "number": 21,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 673,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.58,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-1835436",
+            "name": "Brando Mazzeo",
+            "number": 72,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1838505",
+            "name": "Niccolò Turnone",
+            "number": 77,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Serie A - Italy",
+          "home": "Udinese",
+          "away": "Fiorentina",
+          "homeGoals": 1,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Bologna",
+        "teamId": "fotmob-9857",
+        "formation": "3-4-3",
+        "coach": "Raffaele Palladino",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-178732",
+            "name": "Łukasz Skorupski",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 990,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-414245",
+            "name": "Federico Bernardeschi",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 918,
+              "goals": 3,
+              "assists": 0,
+              "xg": 3.52,
+              "rating": 7.23
+            }
+          },
+          {
+            "id": "fotmob-689680",
+            "name": "Jens Odgaard",
+            "number": 21,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 9,
+              "minutes": 703,
+              "goals": 0,
+              "assists": 2,
+              "xg": 2.56,
+              "rating": 6.5
+            }
+          },
+          {
+            "id": "fotmob-790732",
+            "name": "Tommaso Pobega",
+            "number": 4,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 912,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.46,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-814398",
+            "name": "Nicolò Casale",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 678,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.51,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-888921",
+            "name": "Lewis Ferguson",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.69,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-1080669",
+            "name": "Nadir Zortea",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 813,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.8,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1173250",
+            "name": "Arthur Theate",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.21,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 853,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.03,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1198712",
+            "name": "Martin Vitík",
+            "number": 41,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.79,
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 183,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-1333066",
+            "name": "Rahim Alhassane",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 7,
+              "starts": 4,
+              "minutes": 353,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.32,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1402900",
+            "name": "Samuel Mbangula",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 306,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.13,
+              "rating": 7.11
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-46820",
+            "name": "Matteo Darmian",
+            "number": 36,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 558,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-641595",
+            "name": "Nikola Moro",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 106,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0,
+              "rating": 6.3
+            }
+          },
+          {
+            "id": "fotmob-655696",
+            "name": "Artem Dovbyk",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 105,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.74,
+              "rating": 6.27
+            }
+          },
+          {
+            "id": "fotmob-661761",
+            "name": "Riccardo Orsolini",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 301,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.08,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-935550",
+            "name": "Torbjørn Heggem",
+            "number": 14,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 6,
+              "minutes": 525,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1017401",
+            "name": "Roberto Piccoli",
+            "number": 91,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 7,
+              "minutes": 510,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.72,
+              "rating": 6.31
+            }
+          },
+          {
+            "id": "fotmob-1044029",
+            "name": "Nicolò Cambiaghi",
+            "number": 28,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 918,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.91,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-1503574",
+            "name": "Eivind Helland",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 342,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 6.56
+            }
+          },
+          {
+            "id": "fotmob-1661207",
+            "name": "Mikel Amondarain",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 212,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6.11
+            }
+          },
+          {
+            "id": "fotmob-1696050",
+            "name": "Massimo Pessina",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1923234",
+            "name": "Giacomo Giacomone",
+            "number": 75,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2008804",
+            "name": "Marco Libra",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 94,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.11,
+              "rating": 6.51
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1044029",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Nicolò Cambiaghi",
+            "position": "Midfielder",
+            "starts": 11,
+            "goals": 0,
+            "assists": 3,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-873956",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Juan Miranda",
+            "position": "Midfielder",
+            "starts": 8,
+            "goals": 0,
+            "assists": 5,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Serie A - Italy",
+          "home": "Venezia",
+          "away": "Bologna",
+          "homeGoals": 0,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Fiorentina (16e, 9 pts) est en grande difficulté : 1 victoire sur ses 5 derniers matchs (3-1 contre Cagliari), 0-1 à Parma, 0-1 à Udinese. À domicile, elle n'a aucune victoire en 6 matchs de championnat (0-3-3). Bologna (9e, 19 pts) est plus solide, avec 5 V, 3 N et 2 D sur 10 matchs, mais sa forme baisse : 1,2 point par match sur les 5 derniers, dont la défaite à Como (1-2). Les compositions sont celles du dernier match, donc un onze probable. Fiorentina est au complet. Chez Bologna, Cambiaghi (remplaçant) et Miranda (hors feuille de match) manquaient au onze du dernier match.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Écart net en faveur de Bologna, mais Fiorentina reste à domicile.",
+          "evidence": "Fiorentina 16e, 9 pts, diff -12 ; Bologna 9e, 19 pts, diff +2 ; Fiorentina à domicile 0-3-3."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Fiorentina irrégulière, Bologna en baisse récente.",
+          "evidence": "Fiorentina : DVDDN sur 5 matchs ; Bologna : DVNNV sur 5 matchs, 1,2 pt/match sur les 5 derniers contre 2,4 sur les 5 d'avant."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Fiorentina tire beaucoup à domicile, Bologna est efficace et solide à l'extérieur.",
+          "evidence": "Fiorentina à domicile : 23,5 tirs, 7,8 corners ; Bologna à l'extérieur : 1,8 / 1 but, 15,4 tirs, 6,6 corners."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Aucun avantage chiffré et pas de mise : le moteur reste prudent sur le résultat.",
+          "evidence": "Fiorentina 43 % (cote juste 2,34), marché 2,23, staking PASS faute de bookmakers."
+        }
+      ],
+      "alignmentWithModel": "Le contexte confirme en gros les lectures du moteur sur les corners et les tirs. Il nuance le favori à domicile : Fiorentina est fragile en championnat, même si ses volumes de tirs à domicile sont élevés.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée (Udinese 0-1 Fiorentina le 29/11 ; Venezia 0-0 Bologna le 27/11), pas celle du match. Fiorentina a de Gea au but et Mastantuono (4 buts, xG 3,77), Njie (3+3) et Pellegrino (5 buts) devant, sans titulaire habituel absent ni absence annoncée. Bologna aligne Skorupski, Bernardeschi (3 buts) et Mbangula (3 buts). Cambiaghi (0+3) était remplaçant et Miranda (0+5) hors feuille, ce qui peut atténuer la création de Bologna si cela se confirme.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Fiorentina gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "43 % : Fiorentina joue à domicile et produit 23,5 tirs, mais n'a gagné aucun de ses 6 matchs de championnat chez elle et Bologna est 9e.",
+          "reasoning": "Le facteur domicile et le volume de tirs soutiennent Fiorentina. Sa forme (2 V en 13 matchs) et un Bologna plus solide à l'extérieur (4 V en 7) rendent ce pronostic fragile.",
+          "probability": 43
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 12.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : le moteur attend 9,47 corners au total, et la moyenne du championnat est de 9,9 par match.",
+          "reasoning": "Les 5,4 et 5,2 corners par match produits par les deux équipes laissent une marge confortable sous la ligne. Mes avis forts sur ce marché tiennent bien (958/1182).",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Fiorentina",
+          "pick": "Fiorentina — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : Fiorentina est attendue à 5,06 corners, avec 7,8 par match à domicile sur 4 matchs.",
+          "reasoning": "Elle produit 5,4 corners par match sur 10 matchs, bien au-dessus de la ligne de 2,5.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Bologna",
+          "pick": "Bologna — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Bologna est attendu à 4,41 corners, pour 5,2 produits sur 10 matchs.",
+          "reasoning": "Sa moyenne à l'extérieur est plus haute (6,6), ce qui rend la ligne moins confortable. Fiorentina concède 4,8 corners par match, ce qui reste sous la ligne.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 23.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 29,02 tirs, avec 17,9 pour Fiorentina et 14,4 pour Bologna en moyenne.",
+          "reasoning": "Les deux équipes tirent assez pour dépasser la ligne : Fiorentina produit 23,5 tirs à domicile. Le total de tirs est un marché où mes avis tiennent bien.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Fiorentina",
+          "pick": "Fiorentina — Moins de 21.5 tirs",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "83 % : Fiorentina est attendue à 16,28 tirs, pour 17,9 sur 10 matchs.",
+          "reasoning": "Sa moyenne à domicile (23,5) dépasse la ligne, ce qui nuance le pronostic. L'échantillon est de seulement 4 matchs, d'où une confiance moyenne.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Bologna",
+          "pick": "Bologna — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : Bologna est attendu à 12,74 tirs, pour 14,4 produits sur 10 matchs.",
+          "reasoning": "Même sa moyenne la plus basse à l'extérieur (10,4 concédés en face, 15,4 produits) reste au-dessus de la ligne.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 9,85 tirs cadrés, pour 5,6 et 5,4 produits par match.",
+          "reasoning": "Le cumul des moyennes tourne autour de 11, sous la ligne, mais la marge est modeste. Mon bilan sur ce marché est le plus faible de la série (1425/1755).",
+          "probability": 79
+        },
+        {
+          "market": "Tirs cadrés — Fiorentina",
+          "pick": "Fiorentina — Moins de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Fiorentina est attendue à 5,17 tirs cadrés, pour 5,6 sur 10 matchs.",
+          "reasoning": "À domicile elle monte à 7 tirs cadrés, proche de la ligne, d'où une prudence moyenne.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Bologna",
+          "pick": "Bologna — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Bologna est attendu à 4,68 tirs cadrés, pour 5,8 par match à l'extérieur.",
+          "reasoning": "Il reste bien au-dessus de la ligne dans toutes les moyennes. Seule l'absence de Cambiaghi et de Miranda pourrait réduire un peu la création.",
+          "probability": 81
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin (dernier match aligné), pas du match. Le calendrier et les relevés de forme ne couvrent que 5 matchs. Les statistiques à domicile de Fiorentina portent sur 4 matchs seulement. Aucun relevé de teamNews ni de userNote n'est fourni. Les avis sur les marchés de buts sont volontairement exclus, car ces marchés ont été retirés."
+    },
+    "updatedAt": "2026-12-18T12:55:57.517Z",
+    "createdAt": "2026-12-18T12:55:57.517Z"
+  }
+]
