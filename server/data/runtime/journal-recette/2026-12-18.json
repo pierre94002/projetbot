@@ -4,33 +4,61 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 110,
+    "minutesObservees": 120,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 11,
-    "toursReussis": 11
+    "tours": 12,
+    "toursReussis": 12
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 0,
+    "total": 1,
     "ok": 0,
-    "partielles": 0,
+    "partielles": 1,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
-    "liste": []
+    "liste": [
+      {
+        "id": "2026-12-17T23:52:43.134Z",
+        "raison": "périodique",
+        "debut": "2026-12-17T23:52:43.134Z",
+        "fin": "2026-12-18T00:46:36.980Z",
+        "dureeS": 3234,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controle",
+            "statut": "warn",
+            "resume": "Depuis le 2026-11-18 : 773 rencontres contrôlées, 4 anomalies (buteurs : 4). Rien n'est corrigé automatiquement."
+          },
+          {
+            "cle": "sauvegarde",
+            "statut": "warn",
+            "resume": "Base de 3,33 Go copiée et compressée à 0,57 Go en 5 min 41 s (cotemaster-2026-12-18.db.gz, données de l'appli 34,3 Mo) ; gardées : 7 quotidiennes, 4 hebdomadaires, 4 mensuelles (12 copies en tout, 3 fichiers retirés) ; restauration d'essai pas due cette nuit ; hors disque : pas due cette nuit ; 11,6"
+          },
+          {
+            "cle": "simulationSaisons",
+            "statut": "warn",
+            "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag"
+          }
+        ]
+      }
+    ]
   },
   "alertes": {
     "posees": [],
     "levees": [],
-    "changees": []
+    "changees": [
+      "sauvegarde"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-17T20:52:39.750Z",
+    "releves": "2026-12-18T00:46:34.019Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -42,8 +70,7 @@
       "zeros-non-releves",
       "hors-reperes-buts",
       "hors-reperes-statistiques",
-      "match-aberrant",
-      "source-football-data"
+      "match-aberrant"
     ],
     "presentsAuDepart": 6
   },
@@ -66,7 +93,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 110
+    "minutesSuspendu": 120
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -85,6 +112,528 @@
         "octets": 606676160
       },
       "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|controle|00:46:36",
+      "le": "2026-12-18T00:46:36.980Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controle",
+      "texte": "controle : Depuis le 2026-11-18 : 773 rencontres contrôlées, 4 anomalies (buteurs : 4). Rien n'est corrigé automatiquement.",
+      "details": {
+        "passe": "2026-12-17T23:52:43.134Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "audit-buteurs-gardiens",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|sauvegarde|00:46:36",
+      "le": "2026-12-18T00:46:36.980Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "sauvegarde",
+      "texte": "sauvegarde : Base de 3,33 Go copiée et compressée à 0,57 Go en 5 min 41 s (cotemaster-2026-12-18.db.gz, données de l'appli 34,3 Mo) ; gardées : 7 quotidiennes, 4 hebdomadaires, 4 mensuelles (12 copies en tout, 3 fichiers retirés) ; restauration d'essai pas due cette nuit ; hors disque : pas due cette nuit ; 11,6",
+      "details": {
+        "passe": "2026-12-17T23:52:43.134Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|simulationSaisons|00:46:36",
+      "le": "2026-12-18T00:46:36.980Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "simulationSaisons",
+      "texte": "simulationSaisons : Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag",
+      "details": {
+        "passe": "2026-12-17T23:52:43.134Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "calendriers-incomplets",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|alerte-changee|sauvegarde|00:55:36",
+      "le": "2026-12-18T00:55:36.418Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "sauvegarde",
+      "texte": "Alerte « sauvegarde » : son contenu a changé.",
+      "details": {
+        "signature": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,7 Go libres ; la sauvegarde devient impossible sous 9,3 Go.\"}]}",
+        "avant": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,5 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|controle-couleur|source-football-data|00:55:36",
+      "le": "2026-12-18T00:55:36.418Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "source-football-data",
+      "texte": "Contrôle « football-data.co.uk » : orange → vert.",
+      "details": {
+        "de": "orange",
+        "vers": "vert",
+        "constat": "En bon état — Fichiers lus normalement ; dernier relevé le 17/12/2026 à 21:52."
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-ajax-getafe|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-ajax-getafe",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ajax – Getafe du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-atalanta-mjallby|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-atalanta-mjallby",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Atalanta – Mjällby du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-benfica-tondela|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-benfica-tondela",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Benfica – Tondela du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "Taça de Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-borac-banja-luka-riga-fc|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-borac-banja-luka-riga-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Borac Banja Luka – Riga FC du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-braga-egnatia|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-braga-egnatia",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Braga – Egnatia du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-cadiz-sporting-gijon|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-cadiz-sporting-gijon",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cádiz – Sporting Gijón du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-crewe-alexandra-salford-city|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-crewe-alexandra-salford-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Crewe Alexandra – Salford City du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-cska-sofia-thun|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-cska-sofia-thun",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : CSKA Sofia – Thun du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-fc-andorra-tenerife|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-fc-andorra-tenerife",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Andorra – Tenerife du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-fc-midtjylland-hajduk-split|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-fc-midtjylland-hajduk-split",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Midtjylland – Hajduk Split du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-fc-twente-kairat-almaty|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-fc-twente-kairat-almaty",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Twente – Kairat Almaty du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-fk-crvena-zvezda-trabzonspor|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-fk-crvena-zvezda-trabzonspor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FK Crvena Zvezda – Trabzonspor du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-fk-kauno-zalgiris-freiburg|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-fk-kauno-zalgiris-freiburg",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FK Kauno Žalgiris – Freiburg du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-fleetwood-town-everton|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-fleetwood-town-everton",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Fleetwood Town – Everton du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "EFL Cup"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-gent-brann|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-gent-brann",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Gent – Brann du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-granada-athletic-club|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-granada-athletic-club",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Granada – Athletic Club du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "Copa del Rey - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-inter-club-d-escaldes-agf|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-inter-club-d-escaldes-agf",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Inter Club d'Escaldes – AGF du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-jablonec-iberia-1999|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-jablonec-iberia-1999",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Jablonec – Iberia 1999 du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-lugano-st-truiden|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-lugano-st-truiden",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lugano – St.Truiden du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-monaco-lincoln-red-imps-fc|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-monaco-lincoln-red-imps-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Monaco – Lincoln Red Imps FC du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-nordsj-lland-kups|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-nordsj-lland-kups",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Nordsjælland – KuPS du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-pafos-fc-heart-of-midlothian|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-pafos-fc-heart-of-midlothian",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Pafos FC – Heart of Midlothian du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-panathinaikos-brighton-hove-albion|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-panathinaikos-brighton-hove-albion",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Panathinaikos – Brighton & Hove Albion du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-uniao-de-leiria-fc-porto|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-uniao-de-leiria-fc-porto",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : União de Leiria – FC Porto du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "Taça de Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-universitatea-craiova-fc-k-benhavn|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-universitatea-craiova-fc-k-benhavn",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Universitatea Craiova – FC København du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "UEFA Europa Conference League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan|00:46:34",
+      "le": "2026-12-18T00:46:34.019Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wisła Płock – Lech Poznań du 17/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T00:46:34.019Z",
+        "league": "Ekstraklasa - Poland"
+      },
+      "classe": "a-expliquer",
       "cause": null,
       "rodage": true
     }
@@ -284,13 +833,14 @@
       "2026-12-17T11:08:58.524Z",
       "2026-12-17T14:17:41.096Z",
       "2026-12-17T17:33:29.878Z",
-      "2026-12-17T20:48:25.947Z"
+      "2026-12-17T20:48:25.947Z",
+      "2026-12-17T23:52:43.134Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
       "controle365": "{\"autres\":12,\"count\":22,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,5 Go libres ; la sauvegarde devient impossible sous 9,2 Go.\"}]}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,7 Go libres ; la sauvegarde devient impossible sous 9,3 Go.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -321,7 +871,7 @@
       "hors-reperes-cartons": "vert",
       "match-aberrant": "orange",
       "source-fotmob": "vert",
-      "source-football-data": "orange",
+      "source-football-data": "vert",
       "source-odds-api": "vert",
       "source-api-football": "vert",
       "source-claude": "vert",
@@ -983,7 +1533,33 @@
       "rencontres-sans-identifiant:2026-12-16-napoli-fiorentina",
       "rencontres-sans-identifiant:2026-12-16-sporting-cp-atletico",
       "rencontres-sans-identifiant:2026-12-17-bucaramanga-santa-fe",
-      "rencontres-sans-identifiant:2026-12-17-excelsior-31-nec-nijmegen"
+      "rencontres-sans-identifiant:2026-12-17-excelsior-31-nec-nijmegen",
+      "rencontres-sans-identifiant:2026-12-17-ajax-getafe",
+      "rencontres-sans-identifiant:2026-12-17-atalanta-mjallby",
+      "rencontres-sans-identifiant:2026-12-17-benfica-tondela",
+      "rencontres-sans-identifiant:2026-12-17-borac-banja-luka-riga-fc",
+      "rencontres-sans-identifiant:2026-12-17-braga-egnatia",
+      "rencontres-sans-identifiant:2026-12-17-cadiz-sporting-gijon",
+      "rencontres-sans-identifiant:2026-12-17-crewe-alexandra-salford-city",
+      "rencontres-sans-identifiant:2026-12-17-cska-sofia-thun",
+      "rencontres-sans-identifiant:2026-12-17-fc-andorra-tenerife",
+      "rencontres-sans-identifiant:2026-12-17-fc-midtjylland-hajduk-split",
+      "rencontres-sans-identifiant:2026-12-17-fc-twente-kairat-almaty",
+      "rencontres-sans-identifiant:2026-12-17-fk-crvena-zvezda-trabzonspor",
+      "rencontres-sans-identifiant:2026-12-17-fk-kauno-zalgiris-freiburg",
+      "rencontres-sans-identifiant:2026-12-17-fleetwood-town-everton",
+      "rencontres-sans-identifiant:2026-12-17-gent-brann",
+      "rencontres-sans-identifiant:2026-12-17-granada-athletic-club",
+      "rencontres-sans-identifiant:2026-12-17-inter-club-d-escaldes-agf",
+      "rencontres-sans-identifiant:2026-12-17-jablonec-iberia-1999",
+      "rencontres-sans-identifiant:2026-12-17-lugano-st-truiden",
+      "rencontres-sans-identifiant:2026-12-17-monaco-lincoln-red-imps-fc",
+      "rencontres-sans-identifiant:2026-12-17-nordsj-lland-kups",
+      "rencontres-sans-identifiant:2026-12-17-pafos-fc-heart-of-midlothian",
+      "rencontres-sans-identifiant:2026-12-17-panathinaikos-brighton-hove-albion",
+      "rencontres-sans-identifiant:2026-12-17-uniao-de-leiria-fc-porto",
+      "rencontres-sans-identifiant:2026-12-17-universitatea-craiova-fc-k-benhavn",
+      "rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-18T00:40:03.758Z",
@@ -1034,10 +1610,10 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "calendriers-incomplets": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -1066,7 +1642,8 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
       "controle-du-jour": [
         "2026-11-16",
