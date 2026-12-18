@@ -4,20 +4,20 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 120,
+    "minutesObservees": 480,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 12,
-    "toursReussis": 12
+    "tours": 48,
+    "toursReussis": 48
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
-    "ok": 0,
+    "total": 3,
+    "ok": 2,
     "partielles": 1,
     "enEchec": 0,
     "nuit": null,
@@ -47,6 +47,24 @@
             "resume": "Fins de saison : 5 championnats simulés 10 000 fois, 43 non calculés (EPL : table et magasin en désaccord : Arsenal (table 12, magasin 15), Manchester City (table 12, ; Championship : table et magasin en désaccord : Middlesbrough (table 18, magasin 21), Wolverhampton Wander ; League 1 : table et mag"
           }
         ]
+      },
+      {
+        "id": "2026-12-18T03:46:37.198Z",
+        "raison": "périodique",
+        "debut": "2026-12-18T03:46:37.198Z",
+        "fin": "2026-12-18T03:48:37.397Z",
+        "dureeS": 120,
+        "issue": "ok",
+        "etapes": []
+      },
+      {
+        "id": "2026-12-18T06:48:37.586Z",
+        "raison": "périodique",
+        "debut": "2026-12-18T06:48:37.586Z",
+        "fin": "2026-12-18T06:51:26.076Z",
+        "dureeS": 168,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -58,7 +76,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-18T00:46:34.019Z",
+    "releves": "2026-12-18T06:51:23.637Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -86,14 +104,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 68,
-    "ok": 68,
+    "appels": 69,
+    "ok": 69,
     "echecs": 0,
-    "tokens": 1177843
+    "tokens": 1182080
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 120
+    "minutesSuspendu": 480
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -834,7 +852,9 @@
       "2026-12-17T14:17:41.096Z",
       "2026-12-17T17:33:29.878Z",
       "2026-12-17T20:48:25.947Z",
-      "2026-12-17T23:52:43.134Z"
+      "2026-12-17T23:52:43.134Z",
+      "2026-12-18T03:46:37.198Z",
+      "2026-12-18T06:48:37.586Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
