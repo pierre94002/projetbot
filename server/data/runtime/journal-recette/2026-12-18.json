@@ -4,21 +4,31 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1210,
+    "minutesObservees": 1424,
     "minutesDeVeille": 0,
-    "minutesArret": 0,
+    "minutesArret": 17,
     "minutesEnErreur": 0,
-    "tours": 121,
-    "toursReussis": 121
+    "tours": 143,
+    "toursReussis": 143,
+    "minutesNonObservees": 0
   },
   "serveur": {
-    "demarrages": [],
+    "demarrages": [
+      {
+        "le": "2026-12-18T19:52:57.827Z",
+        "pid": 4888,
+        "commit": "8be52de8f3a4baea6b56dd42de0f2b3ab6db772c",
+        "type": "arret-du-serveur",
+        "id": "2026-12-18|arret-du-serveur|4888|19:52:57",
+        "empreinteDesCauses": "e63436e62cc37f4729eeaa77ad4e6cf73958ed4d"
+      }
+    ],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 5,
-    "partielles": 2,
+    "partielles": 3,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -117,27 +127,49 @@
             "resume": "Feu rouge : 35 contrôles en 2,8 s sur 1 652 rencontres des 30 derniers jours (le serveur jamais tenu plus de 281 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, autres zéros « non relevé "
           }
         ]
+      },
+      {
+        "id": "2026-12-18T19:53:57.875Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-18T19:53:57.875Z",
+        "fin": "2026-12-18T20:04:20.625Z",
+        "dureeS": 623,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "20 compétitions lues sur 54 à lire (12 écrites, 2 vérifiées, 6 refusées), 56 requêtes, 32 pour la passe suivante. Plafond de D pour la passe : 56 requêtes faites, 60 au plus : la suite à la passe suivante."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 2,7 s sur 1 659 rencontres des 30 derniers jours (le serveur jamais tenu plus de 291 ms d'affilée) — rouge : chiffres d’équipe impossibles, classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, autres zéros « non relevé "
+          }
+        ]
       }
     ]
   },
   "alertes": {
-    "posees": [],
+    "posees": [
+      "classements365"
+    ],
     "levees": [],
     "changees": [
       "sauvegarde"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-18T19:05:18.723Z",
+    "releves": "2026-12-18T20:04:17.822Z",
     "pire": "rouge",
     "rouges": [
-      "chiffres-equipe"
+      "chiffres-equipe",
+      "classement-officiel"
     ],
     "oranges": [
       "buteurs-score",
       "mauvaise-competition",
       "rencontres-sans-identifiant",
-      "classement-officiel",
       "zeros-non-releves",
       "hors-reperes-buts",
       "hors-reperes-statistiques",
@@ -157,14 +189,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 83,
-    "ok": 79,
+    "appels": 98,
+    "ok": 94,
     "echecs": 4,
-    "tokens": 1347040
+    "tokens": 1591348
   },
   "direct": {
-    "suspensions": 0,
-    "minutesSuspendu": 1210
+    "suspensions": 1,
+    "minutesSuspendu": 1380
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -823,11 +855,346 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-18|arret-du-serveur|4888|19:52:57",
+      "le": "2026-12-18T19:52:57.827Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "4888",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 6392,
+        "commitAvant": "b6349799d8dab84f6ed549a875d55e0c6599f6f7",
+        "commit": "8be52de8f3a4baea6b56dd42de0f2b3ab6db772c",
+        "code": "change",
+        "ecartMin": 17,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|direct-repris|direct|19:56:57",
+      "le": "2026-12-18T19:56:57.851Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 2
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|classements365|20:04:20",
+      "le": "2026-12-18T20:04:20.625Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 20 compétitions lues sur 54 à lire (12 écrites, 2 vérifiées, 6 refusées), 56 requêtes, 32 pour la passe suivante. Plafond de D pour la passe : 56 requêtes faites, 60 au plus : la suite à la passe suivante.",
+      "details": {
+        "passe": "2026-12-18T19:53:57.875Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|etape-en-alerte|controleQuotidien|20:04:20",
+      "le": "2026-12-18T20:04:20.625Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 2,7 s sur 1 659 rencontres des 30 derniers jours (le serveur jamais tenu plus de 291 ms d'affilée) — rouge : chiffres d’équipe impossibles, classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-18T19:53:57.875Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|alerte-posee|classements365|20:06:57",
+      "le": "2026-12-18T20:06:57.860Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "classements365",
+      "texte": "Alerte « classements365 » posée.",
+      "details": {
+        "signature": "{\"lignes\":[{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Belgium First Div\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 11/12 à 20 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Bundesliga - Germany\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Championship\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 21 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Denmark Superliga\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 17 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"División Profesional - Paraguay\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8548 : gamePlayed domicile 22 + extérieur 22 ≠ générale 22\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Dutch Eredivisie\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 14 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 1\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 01/12 à 20 h 00. Cause : match en cours (liste du jour de 365Scores).\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 2\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 7196 : against domicile 8 + extérieur 19 ≠ générale 26\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Liga 1 - Peru\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 2 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 3 + extérieur 2 ≠ générale 6\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligue 1 - France\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligue 2 - France\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Nike Liga - Slovakia\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 15 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 753 : gamePlayed domicile 17 + extérieur 17 ≠ générale 17\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primeira Liga - Portugal\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 21 h 15. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Argentina\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 06/12 à 23 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Chile\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 22 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Venezuela\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 23 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 20 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Serie A - Italy\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Serie B - Italy\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Super League - Greece\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 06/12 à 14 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Super Liga - Serbia\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 16 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Superliga - Romania\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 19 h 00. Cause : match en cours (liste du jour de 365Scores).\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Swiss Superleague\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 18 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"UEFA Champions League\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 08/12 à 18 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"UEFA Europa Conference League\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 10/12 à 16 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"UEFA Europa League\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 10/12 à 18 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|controle-couleur|classement-officiel|20:06:57",
+      "le": "2026-12-18T20:06:57.860Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "classement-officiel",
+      "texte": "Contrôle « Classement officiel » : orange → rouge.",
+      "details": {
+        "de": "orange",
+        "vers": "rouge",
+        "constat": "540 constats, dont : América de Cali · classement officiel — América de Cali : bilan différent à matchs égaux — officiel 44 J 21V 12N 11D 63-38, magasin 44 J 22V 12N 10D 65-35 : un score faux ?"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-1-fc-nurnberg-vfl-osnabruck|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-1-fc-nurnberg-vfl-osnabruck",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : 1. FC Nürnberg – VfL Osnabrück du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-amed-sportif-goztepe|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-amed-sportif-goztepe",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Amed Sportif – Göztepe du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-energie-cottbus-holstein-kiel|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-energie-cottbus-holstein-kiel",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Energie Cottbus – Holstein Kiel du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-frosinone-lazio|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-frosinone-lazio",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Frosinone – Lazio du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-kas-mpasa-fenerbahce|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-kas-mpasa-fenerbahce",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kasımpaşa – Fenerbahçe du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-nice-toulouse|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-nice-toulouse",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Nice – Toulouse du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "Coupe de France"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|constat-nouveau|rencontres-sans-identifiant:2026-12-18-nk-istra-1961-osijek|20:04:17",
+      "le": "2026-12-18T20:04:17.822Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-18-nk-istra-1961-osijek",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : NK Istra 1961 – Osijek du 18/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-18T20:04:17.822Z",
+        "league": "HNL - Croatia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-10269|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-10269",
+      "texte": "Constat nouveau (classement-officiel) : VfB Stuttgart · classement officiel — VfB Stuttgart : 13 matchs au magasin pour 11 au classement officiel — 2 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-8232|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-8232",
+      "texte": "Constat nouveau (classement-officiel) : Elversberg · classement officiel — Elversberg : 13 matchs au magasin pour 11 au classement officiel — 2 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-10189|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-10189",
+      "texte": "Constat nouveau (classement-officiel) : Schalke 04 · classement officiel — Schalke 04 : 13 matchs au magasin pour 11 au classement officiel — 2 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "Bundesliga - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8602|18:20:37",
+      "le": "2026-12-05T18:20:37.735Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8602",
+      "texte": "Constat nouveau (classement-officiel) : Wolverhampton Wanderers · classement officiel — Wolverhampton Wanderers : 21 matchs au magasin pour 18 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T18:20:37.735Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8659|18:20:37",
+      "le": "2026-12-05T18:20:37.735Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8659",
+      "texte": "Constat nouveau (classement-officiel) : West Bromwich Albion · classement officiel — West Bromwich Albion : 21 matchs au magasin pour 18 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T18:20:37.735Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-10194|18:20:37",
+      "le": "2026-12-05T18:20:37.735Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-10194",
+      "texte": "Constat nouveau (classement-officiel) : Stoke City · classement officiel — Stoke City : 21 matchs au magasin pour 18 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T18:20:37.735Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-18|direct-suspendu|direct|20:06:57",
+      "le": "2026-12-18T20:06:57.860Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-18T20:29:02.852Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-18T20:29:02.852Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-16T06:20:21.080Z",
       "2026-11-16T11:07:18.037Z",
       "2026-11-16T14:09:12.550Z",
       "2026-11-16T17:10:12.011Z",
@@ -1026,13 +1393,15 @@
       "2026-12-18T09:51:26.297Z",
       "2026-12-18T12:54:06.091Z",
       "2026-12-18T15:56:58.990Z",
-      "2026-12-18T19:03:00.969Z"
+      "2026-12-18T19:03:00.969Z",
+      "2026-12-18T19:53:57.875Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
       "controle365": "{\"autres\":12,\"count\":22,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":2,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"phase-inconnue\":4,\"trou-prolongation\":9},\"paris\":[]}",
-      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,7 Go libres ; la sauvegarde devient impossible sous 9,3 Go.\"}]}"
+      "sauvegarde": "{\"alertes\":[{\"code\":\"disque-se-remplit\",\"niveau\":\"warning\",\"texte\":\"Le disque se remplit : 11,7 Go libres ; la sauvegarde devient impossible sous 9,3 Go.\"}]}",
+      "classements365": "{\"lignes\":[{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Belgium First Div\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 11/12 à 20 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Bundesliga - Germany\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Championship\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 21 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Denmark Superliga\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 17 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"División Profesional - Paraguay\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8548 : gamePlayed domicile 22 + extérieur 22 ≠ générale 22\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Dutch Eredivisie\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 14 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 1\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 01/12 à 20 h 00. Cause : match en cours (liste du jour de 365Scores).\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 2\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 7196 : against domicile 8 + extérieur 19 ≠ générale 26\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Liga 1 - Peru\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 2 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 3 + extérieur 2 ≠ générale 6\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligue 1 - France\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligue 2 - France\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Nike Liga - Slovakia\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 15 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 753 : gamePlayed domicile 17 + extérieur 17 ≠ générale 17\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primeira Liga - Portugal\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 21 h 15. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Argentina\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 06/12 à 23 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Chile\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 22 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Venezuela\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 23 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 20 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Serie A - Italy\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Serie B - Italy\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 20 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Super League - Greece\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 06/12 à 14 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Super Liga - Serbia\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 16 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Superliga - Romania\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 04/12 à 19 h 00. Cause : match en cours (liste du jour de 365Scores).\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Swiss Superleague\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 05/12 à 18 h 00. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"UEFA Champions League\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 08/12 à 18 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"UEFA Europa Conference League\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 10/12 à 16 h 30. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"UEFA Europa League\",\"motif\":\"pas-relu\",\"texte\":\"Pas relue depuis plus de 48 h : plus vieux match non lu le 10/12 à 18 h 45. Cause : plafond de requêtes de D pour la passe atteint : reprise à la passe suivante.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1050,7 +1419,7 @@
       "rencontres-sans-identifiant": "orange",
       "chiffres-equipe": "rouge",
       "chiffres-joueurs": "vert",
-      "classement-officiel": "orange",
+      "classement-officiel": "rouge",
       "jaunes-non-releves": "vert",
       "corners-non-releves": "vert",
       "tirs-non-releves": "vert",
@@ -1754,7 +2123,20 @@
       "rencontres-sans-identifiant:2026-12-17-wis-a-p-ock-lech-poznan",
       "rencontres-sans-identifiant:2026-12-18-hapoel-jerusalem-fc-hapoel-petah-tikva",
       "rencontres-sans-identifiant:2026-12-18-fcv-farul-constanta-fc-arges-pitesti",
-      "chiffres-equipe:impossible:equipe:2026-12-16-maritimo-lusitania-lourosa"
+      "chiffres-equipe:impossible:equipe:2026-12-16-maritimo-lusitania-lourosa",
+      "rencontres-sans-identifiant:2026-12-18-1-fc-nurnberg-vfl-osnabruck",
+      "rencontres-sans-identifiant:2026-12-18-amed-sportif-goztepe",
+      "rencontres-sans-identifiant:2026-12-18-energie-cottbus-holstein-kiel",
+      "rencontres-sans-identifiant:2026-12-18-frosinone-lazio",
+      "rencontres-sans-identifiant:2026-12-18-kas-mpasa-fenerbahce",
+      "rencontres-sans-identifiant:2026-12-18-nice-toulouse",
+      "rencontres-sans-identifiant:2026-12-18-nk-istra-1961-osijek",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-10269",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-8232",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga - Germany|2026|fotmob-10189",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8602",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8659",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-10194"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-18T00:40:03.758Z",
@@ -1901,7 +2283,8 @@
         "2026-12-09",
         "2026-12-12",
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-18"
       ]
     },
     "fotmobPanne": null,
