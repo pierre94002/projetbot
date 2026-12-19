@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 770,
+    "minutesObservees": 960,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 77,
-    "toursReussis": 77
+    "tours": 96,
+    "toursReussis": 96
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 6,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 6,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -142,6 +142,31 @@
             "resume": "Feu rouge : 35 contrôles en 2,5 s sur 1 658 rencontres des 30 derniers jours (le serveur jamais tenu plus de 274 ms d'affilée) — rouge : chiffres d’équipe impossibles, classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, autres zéros « non relevé "
           }
         ]
+      },
+      {
+        "id": "2026-12-19T14:44:21.321Z",
+        "raison": "périodique",
+        "debut": "2026-12-19T14:44:21.321Z",
+        "fin": "2026-12-19T14:52:55.244Z",
+        "dureeS": 514,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "19 matchs complétés (114 chiffres écrits) ; 19 matchs avec leurs xG de 365Scores ; 19 requêtes (20 au plus par passe ; 95 sur 300 aujourd’hui). 25 matchs restent à lire (plafond de 20 requêtes par passe), lus aux passes suivantes ; 58 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 59 ma"
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 0 à lire, 0 requête."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 4,2 s sur 1 671 rencontres des 30 derniers jours (le serveur jamais tenu plus de 603 ms d'affilée) — rouge : chiffres d’équipe impossibles, classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, autres zéros « non relevé "
+          }
+        ]
       }
     ]
   },
@@ -158,7 +183,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-19T11:44:18.559Z",
+    "releves": "2026-12-19T14:52:50.836Z",
     "pire": "rouge",
     "rouges": [
       "chiffres-equipe",
@@ -187,14 +212,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 12,
-    "ok": 12,
+    "appels": 25,
+    "ok": 25,
     "echecs": 0,
-    "tokens": 202453
+    "tokens": 411609
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 770
+    "minutesSuspendu": 960
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1273,11 +1298,467 @@
       "cause": null,
       "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
       "rodage": true
+    },
+    {
+      "id": "2026-12-19|etape-en-alerte|statistiques365|14:52:55",
+      "le": "2026-12-19T14:52:55.244Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 19 matchs complétés (114 chiffres écrits) ; 19 matchs avec leurs xG de 365Scores ; 19 requêtes (20 au plus par passe ; 95 sur 300 aujourd’hui). 25 matchs restent à lire (plafond de 20 requêtes par passe), lus aux passes suivantes ; 58 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 59 ma",
+      "details": {
+        "passe": "2026-12-19T14:44:21.321Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|etape-en-alerte|classements365|14:52:55",
+      "le": "2026-12-19T14:52:55.244Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 0 à lire, 0 requête.",
+      "details": {
+        "passe": "2026-12-19T14:44:21.321Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|etape-en-alerte|controleQuotidien|14:52:55",
+      "le": "2026-12-19T14:52:55.244Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 4,2 s sur 1 671 rencontres des 30 derniers jours (le serveur jamais tenu plus de 603 ms d'affilée) — rouge : chiffres d’équipe impossibles, classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-19T14:44:21.321Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-birmingham-city-west-ham-united|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-birmingham-city-west-ham-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Birmingham City – West Ham United du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-bristol-city-cardiff-city|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-bristol-city-cardiff-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bristol City – Cardiff City du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-karlsruher-sc-dynamo-dresden|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-karlsruher-sc-dynamo-dresden",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Karlsruher SC – Dynamo Dresden du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-konyaspor-eyupspor|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-konyaspor-eyupspor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Konyaspor – Eyüpspor du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-millwall-charlton-athletic|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-millwall-charlton-athletic",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Millwall – Charlton Athletic du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-northampton-town-exeter-city|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-northampton-town-exeter-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Northampton Town – Exeter City du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-rudes-hnk-gorica|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-rudes-hnk-gorica",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rudeš – HNK Gorica du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "HNL - Croatia"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-sepsi-osk-csikszereda-miercurea-ciuc|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-sepsi-osk-csikszereda-miercurea-ciuc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sepsi OSK – Csikszereda Miercurea Ciuc du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-sheffield-wednesday-luton-town|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-sheffield-wednesday-luton-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sheffield Wednesday – Luton Town du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-st-pauli-hertha-bsc|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-st-pauli-hertha-bsc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : St. Pauli – Hertha BSC du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-swansea-city-preston-north-end|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-swansea-city-preston-north-end",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Swansea City – Preston North End du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-watford-bolton-wanderers|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-watford-bolton-wanderers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Watford – Bolton Wanderers du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|rencontres-sans-identifiant:2026-12-19-wolfsburg-arminia-bielefeld|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-19-wolfsburg-arminia-bielefeld",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wolfsburg – Arminia Bielefeld du 19/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8177|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8177",
+      "texte": "Constat nouveau (classement-officiel) : Hertha BSC · classement officiel — Hertha BSC : 16 matchs au magasin pour 15 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8721|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8721",
+      "texte": "Constat nouveau (classement-officiel) : Wolfsburg · classement officiel — Wolfsburg : 16 matchs au magasin pour 15 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8152|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8152",
+      "texte": "Constat nouveau (classement-officiel) : St. Pauli · classement officiel — St. Pauli : 16 matchs au magasin pour 15 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Bundesliga 2 - Germany"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8658|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8658",
+      "texte": "Constat nouveau (classement-officiel) : Birmingham City · classement officiel — Birmingham City : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8559|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8559",
+      "texte": "Constat nouveau (classement-officiel) : Bolton Wanderers · classement officiel — Bolton Wanderers : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8344|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8344",
+      "texte": "Constat nouveau (classement-officiel) : Cardiff City · classement officiel — Cardiff City : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8451|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8451",
+      "texte": "Constat nouveau (classement-officiel) : Charlton Athletic · classement officiel — Charlton Athletic : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-10004|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-10004",
+      "texte": "Constat nouveau (classement-officiel) : Millwall · classement officiel — Millwall : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8427|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8427",
+      "texte": "Constat nouveau (classement-officiel) : Bristol City · classement officiel — Bristol City : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-9817|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-9817",
+      "texte": "Constat nouveau (classement-officiel) : Watford · classement officiel — Watford : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-19|constat-nouveau|classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8411|14:52:50",
+      "le": "2026-12-19T14:52:50.836Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8411",
+      "texte": "Constat nouveau (classement-officiel) : Preston North End · classement officiel — Preston North End : 22 matchs au magasin pour 21 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-19T14:52:50.836Z",
+        "league": "Championship"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-17T02:36:50.369Z",
       "2026-11-17T05:39:05.493Z",
       "2026-11-17T08:41:44.023Z",
       "2026-11-17T11:42:34.417Z",
@@ -1476,7 +1957,8 @@
       "2026-12-19T02:33:47.516Z",
       "2026-12-19T05:36:21.165Z",
       "2026-12-19T08:39:51.215Z",
-      "2026-12-19T11:41:45.067Z"
+      "2026-12-19T11:41:45.067Z",
+      "2026-12-19T14:44:21.321Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -2261,7 +2743,31 @@
       "classement-officiel:doublon:classement-en-trop:First League - Czechia|2026|fotmob-6362",
       "classement-officiel:doublon:classement-en-trop:First League - Czechia|2026|fotmob-2021",
       "classement-officiel:doublon:classement-en-trop:First League - Czechia|2026|fotmob-1860",
-      "rencontres-sans-identifiant:2026-12-19-vancouver-whitecaps-new-england-revolution"
+      "rencontres-sans-identifiant:2026-12-19-vancouver-whitecaps-new-england-revolution",
+      "rencontres-sans-identifiant:2026-12-19-birmingham-city-west-ham-united",
+      "rencontres-sans-identifiant:2026-12-19-bristol-city-cardiff-city",
+      "rencontres-sans-identifiant:2026-12-19-karlsruher-sc-dynamo-dresden",
+      "rencontres-sans-identifiant:2026-12-19-konyaspor-eyupspor",
+      "rencontres-sans-identifiant:2026-12-19-millwall-charlton-athletic",
+      "rencontres-sans-identifiant:2026-12-19-northampton-town-exeter-city",
+      "rencontres-sans-identifiant:2026-12-19-rudes-hnk-gorica",
+      "rencontres-sans-identifiant:2026-12-19-sepsi-osk-csikszereda-miercurea-ciuc",
+      "rencontres-sans-identifiant:2026-12-19-sheffield-wednesday-luton-town",
+      "rencontres-sans-identifiant:2026-12-19-st-pauli-hertha-bsc",
+      "rencontres-sans-identifiant:2026-12-19-swansea-city-preston-north-end",
+      "rencontres-sans-identifiant:2026-12-19-watford-bolton-wanderers",
+      "rencontres-sans-identifiant:2026-12-19-wolfsburg-arminia-bielefeld",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8177",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8721",
+      "classement-officiel:doublon:classement-en-trop:Bundesliga 2 - Germany|2026|fotmob-8152",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8658",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8559",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8344",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8451",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-10004",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8427",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-9817",
+      "classement-officiel:doublon:classement-en-trop:Championship|2026|fotmob-8411"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-18T23:26:59.977Z",
@@ -2376,7 +2882,8 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-19"
       ],
       "chiffres-non-publies": [
         "2026-11-20",
