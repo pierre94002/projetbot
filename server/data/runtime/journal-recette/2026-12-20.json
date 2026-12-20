@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 670,
+    "minutesObservees": 850,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 67,
-    "toursReussis": 67
+    "tours": 85,
+    "toursReussis": 85
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 4,
+    "total": 5,
     "ok": 0,
-    "partielles": 4,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -97,6 +97,21 @@
             "resume": "Feu rouge : 35 contrôles en 2,6 s sur 1 750 rencontres des 30 derniers jours (le serveur jamais tenu plus de 253 ms d'affilée) — rouge : classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, chiffres d’équipe impossibles, autres zéros « non relevé "
           }
         ]
+      },
+      {
+        "id": "2026-12-20T13:04:42.685Z",
+        "raison": "périodique",
+        "debut": "2026-12-20T13:04:42.685Z",
+        "fin": "2026-12-20T13:06:44.718Z",
+        "dureeS": 122,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 2,6 s sur 1 751 rencontres des 30 derniers jours (le serveur jamais tenu plus de 288 ms d'affilée) — rouge : classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, chiffres d’équipe impossibles, autres zéros « non relevé "
+          }
+        ]
       }
     ]
   },
@@ -109,7 +124,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-20T10:04:39.802Z",
+    "releves": "2026-12-20T13:06:42.001Z",
     "pire": "rouge",
     "rouges": [
       "classement-officiel"
@@ -145,7 +160,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 670
+    "minutesSuspendu": 850
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -433,11 +448,44 @@
       "cause": null,
       "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
       "rodage": true
+    },
+    {
+      "id": "2026-12-20|etape-en-alerte|controleQuotidien|13:06:44",
+      "le": "2026-12-20T13:06:44.718Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 2,6 s sur 1 751 rencontres des 30 derniers jours (le serveur jamais tenu plus de 288 ms d'affilée) — rouge : classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, chiffres d’équipe impossibles, autres zéros « non relevé ",
+      "details": {
+        "passe": "2026-12-20T13:04:42.685Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-genclerbirligi-corum-fk|13:06:42",
+      "le": "2026-12-20T13:06:42.001Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-genclerbirligi-corum-fk",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Gençlerbirliği – Çorum FK du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T13:06:42.001Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-17T23:46:41.389Z",
       "2026-11-18T03:09:45.485Z",
       "2026-11-18T06:12:10.247Z",
       "2026-11-18T09:15:36.393Z",
@@ -636,7 +684,8 @@
       "2026-12-20T00:32:30.175Z",
       "2026-12-20T03:59:45.077Z",
       "2026-12-20T07:01:09.774Z",
-      "2026-12-20T10:03:11.764Z"
+      "2026-12-20T10:03:11.764Z",
+      "2026-12-20T13:04:42.685Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1507,7 +1556,8 @@
       "rencontres-sans-identifiant:2026-12-19-bochum-magdeburg",
       "rencontres-sans-identifiant:2026-12-19-fc-utrecht-sc-heerenveen",
       "classement-officiel:impossible:classement-bilan:EPL|2026|fotmob-8456",
-      "classement-officiel:impossible:classement-bilan:EPL|2026|fotmob-8667"
+      "classement-officiel:impossible:classement-bilan:EPL|2026|fotmob-8667",
+      "rencontres-sans-identifiant:2026-12-20-genclerbirligi-corum-fk"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-20T00:53:38.952Z",
