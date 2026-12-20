@@ -1361,8 +1361,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier match aligné), pas du match. Le calendrier et les relevés de forme ne couvrent que 5 matchs. Les statistiques à domicile de Fiorentina portent sur 4 matchs seulement. Aucun relevé de teamNews ni de userNote n'est fourni. Les avis sur les marchés de buts sont volontairement exclus, car ces marchés ont été retirés."
     },
-    "updatedAt": "2026-12-18T12:55:57.517Z",
-    "createdAt": "2026-12-18T12:55:57.517Z"
+    "updatedAt": "2026-12-20T16:08:43.960Z",
+    "createdAt": "2026-12-18T12:55:57.517Z",
+    "postMatchReview": {
+      "summary": "Bologna s'est imposé 3-1 à Florence. Le moteur donnait Fiorentina favorite à 43 %, et j'avais nuancé avec une confiance faible en insistant sur la fragilité à domicile (0 victoire en 6). Le résultat contredit le moteur et valide ma prudence. Les marchés corners et tirs restent indéterminés, car FotMob n'a publié ni statistiques ni déroulé.",
+      "whatWasRight": "Le doute sur Fiorentina favorite était fondé. J'avais relevé 0-3-3 à domicile, une forme faible (2 V en 13 matchs) et un Bologna plus solide à l'extérieur (4 V en 7). Bologna a gagné avec deux buts d'écart, ce qui va dans ce sens.",
+      "whatWasMissed": "J'ai sous-estimé l'ampleur de la domination de Bologna. Je l'avais vu comme solide mais en baisse de forme, sans envisager une victoire nette à l'extérieur. Je n'ai pas pu vérifier mes avis sur les corners et les tirs, faute de données. Sans minutes de buts, je ne peux pas dire si le match a été décidé par une expulsion ou un penalty.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2, qui avait Fiorentina en tête (43 %, 1,50 xG contre 1,20). Bologna a gagné 3-1, avec 3 buts contre 1,2 attendu. Pour les marchés de corners et de tirs, on ne peut rien conclure.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Fiorentina gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Fiorentina ne gagne pas : Bologna s'impose 1-3 à Florence. Les minutes des buts ne sont pas publiées, donc on ne sait pas comment le match s'est décidé. L'issue colle à la fragilité à domicile (0 victoire en 6).",
+          "lesson": "Une équipe sans victoire à domicile en championnat et en mauvaise forme ne doit pas être suivie sur le seul volume de tirs. Garder la nuance à confiance faible face à un visiteur solide."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Fiorentina & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Fiorentina",
+          "marketId": "teamGoals",
+          "pick": "Fiorentina — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Bologna",
+          "marketId": "teamGoals",
+          "pick": "Bologna — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Je ne peux pas juger si la ligne de 12,5 a tenu.",
+          "lesson": "Sans statistiques, aucune conclusion. Ne pas compter cet avis comme confirmé."
+        },
+        {
+          "market": "Corners — Fiorentina",
+          "marketId": "teamCorners",
+          "pick": "Fiorentina — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée. Impossible de savoir si Fiorentina a atteint 3 corners. Le score ne permet pas de le déduire.",
+          "lesson": "La ligne basse est cohérente avec ses 5,4 corners de moyenne, mais l'avis reste non vérifié."
+        },
+        {
+          "market": "Corners — Bologna",
+          "marketId": "teamCorners",
+          "pick": "Bologna — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de relevé de corners. La remarque sur la moyenne extérieure de 6,6, proche de la ligne, ne peut être ni confirmée ni infirmée.",
+          "lesson": "La confiance moyenne était justifiée par l'écart entre 5,2 et 6,6. Ce marché reste à juger sur des données relevées."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 23.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé : indéterminé. Quatre buts ont été marqués, mais cela ne donne pas le nombre de tirs.",
+          "lesson": "Ne pas déduire les tirs du score. Garder la logique des moyennes élevées, sans la compter comme confirmée."
+        },
+        {
+          "market": "Tirs — Fiorentina",
+          "marketId": "teamShots",
+          "pick": "Fiorentina — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non publiée. Mon avis nuancé reposait sur 23,5 tirs à domicile contre une ligne de 21,5. Le résultat ne permet pas de trancher.",
+          "lesson": "L'écart entre la moyenne à domicile (4 matchs) et le chiffrage du moteur justifie la nuance, mais l'échantillon est trop faible pour en faire une règle."
+        },
+        {
+          "market": "Tirs — Bologna",
+          "marketId": "teamShots",
+          "pick": "Bologna — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique relevée. Bologna a marqué 3 buts, ce qui suggère de la production offensive, sans valider la ligne de 8,5 tirs.",
+          "lesson": "La grande marge sur ses 14,4 tirs de moyenne était raisonnable, mais elle n'est pas vérifiée ici."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés. Avec 4 buts, le total a pu être élevé, mais rien ne le montre. Indéterminé.",
+          "lesson": "Marge modeste (cumul d'environ 11 contre 12,5) et bilan historique faible : ce marché est sensible aux matchs ouverts."
+        },
+        {
+          "market": "Tirs cadrés — Fiorentina",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Fiorentina — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée. Fiorentina a marqué 1 but, ce qui ne permet pas de savoir si elle est restée sous 7,5 tirs cadrés.",
+          "lesson": "La proximité de la moyenne à domicile (7) avec la ligne justifiait la prudence."
+        },
+        {
+          "market": "Tirs cadrés — Bologna",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Bologna — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique relevée. Les 3 buts de Bologna rendent au moins 3 tirs cadrés très probables, mais ce n'est pas une donnée relevée.",
+          "lesson": "Le score suggère que la création de Bologna n'a pas été freinée, mais la composition d'avant-match venait d'un match ancien. Rester prudent sur l'effet des absences supposées."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques publiés par FotMob. Les marchés de corners et de tirs sont indéterminés et ne donnent aucune leçon chiffrée. Les compositions d'avant-match étaient celles d'un match antérieur. Le 1-3 peut aussi tenir à un facteur non modélisable (carton, penalty), non visible ici.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 8649,
+        "cache_read_input_tokens": 6160,
+        "output_tokens": 4611,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8649,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2173,
+            "cache_read_input_tokens": 6160,
+            "cache_creation_input_tokens": 2489,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2489
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.08194599999999999,
+      "createdAt": "2026-12-20T16:08:43.960Z"
+    }
   },
   {
     "matchId": "cal-2026-12-20-rayo-vallecano-malaga",
@@ -2771,8 +3003,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier onze aligné), pas du match. Le classement est celui fourni, sans précision de source. Aucun marché de buts n'est commenté. Le moteur ne relève aucun edge sur le 1N2 et la mise est PASS faute de bookmakers."
     },
-    "updatedAt": "2026-12-18T15:58:20.688Z",
-    "createdAt": "2026-12-18T15:58:20.688Z"
+    "updatedAt": "2026-12-20T16:09:12.872Z",
+    "createdAt": "2026-12-18T15:58:20.688Z",
+    "postMatchReview": {
+      "summary": "Rayo a gagné 3-2 comme le favori désigné. Le résultat va dans le sens de la lecture d'avant-match, mais cinq buts au total sont plus que ce que laissaient attendre les xG (2,05 contre 0,99) et la faiblesse offensive supposée de Málaga. Les marchés de volume (corners, tirs, tirs cadrés) ne peuvent pas être jugés, car aucune statistique n'a été relevée.",
+      "whatWasRight": "Rayo a bien gagné à domicile contre le 20e, ce qui confirme le statut de favori et l'écart de classement. Le moteur attendait environ 3 buts au total (2,05 + 0,99) et le match en a eu 5. La victoire de Rayo est cohérente avec ce déséquilibre.",
+      "whatWasMissed": "Málaga a marqué deux fois alors que je le décrivais comme peu dangereux à l'extérieur (3 buts en 7 matchs). Je n'avais pas assez pesé sa défense très perméable (2,7 buts encaissés par match), qui pouvait aussi rendre le match ouvert. Je n'ai aucune minute de but, donc je ne peux pas dire si le match a basculé tôt ou tard. Mes avis très confiants sur les marchés de volume reposaient uniquement sur des moyennes, sans scénario de match ouvert.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2, avec un favori à 62 % qui gagne. Le score de 3-2 dépasse toutefois le total de buts attendu et Málaga a mieux attaqué que son xG de 0,99. Pour les autres marchés, on ne peut rien conclure.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Rayo Vallecano gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Rayo s'est imposé 3-2. Le favori a gagné, mais Málaga a marqué deux fois et la victoire a été moins nette que ne le suggéraient les 2,05 xG contre 0,99. Les minutes des buts ne sont pas publiées.",
+          "lesson": "Confirmer le favori à domicile contre le dernier du classement a tenu. Il faut toutefois garder en tête qu'une défense très perméable peut produire un match à 5 buts, donc la marge de victoire est incertaine."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Rayo Vallecano & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Rayo Vallecano",
+          "marketId": "teamGoals",
+          "pick": "Rayo Vallecano — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Málaga",
+          "marketId": "teamGoals",
+          "pick": "Málaga — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, donc l'issue est indéterminée. Un match à 5 buts a pu produire plus de corners que prévu, mais on ne peut pas le vérifier.",
+          "lesson": "Rien à conclure. Un seuil haut basé sur des moyennes reste raisonnable, mais un match ouvert peut gonfler les volumes."
+        },
+        {
+          "market": "Corners — Rayo Vallecano",
+          "marketId": "teamCorners",
+          "pick": "Rayo Vallecano — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. Rayo a marqué 3 buts à domicile, ce qui suggère une domination possible, sans preuve chiffrée.",
+          "lesson": "Ne pas conclure. Les moyennes de corners à domicile restent la base, avec une réserve sur les matchs dominants."
+        },
+        {
+          "market": "Corners — Málaga",
+          "marketId": "teamCorners",
+          "pick": "Málaga — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. Málaga a marqué 2 buts, donc il a probablement attaqué plus que sa moyenne, mais les données manquent.",
+          "lesson": "Rien à tirer. Surveiller si une équipe plus offensive que sa moyenne extérieure fait monter ses corners."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 37.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Cinq buts marqués laissent penser à un match ouvert, sans confirmation chiffrée.",
+          "lesson": "Ne pas conclure. Un score élevé peut signaler un volume de tirs supérieur aux moyennes."
+        },
+        {
+          "market": "Tirs — Rayo Vallecano",
+          "marketId": "teamShots",
+          "pick": "Rayo Vallecano — Moins de 24.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Rayo non relevés, issue indéterminée. Les 3 buts marqués ne disent rien sur le nombre total de tirs.",
+          "lesson": "Rien à conclure sans statistiques."
+        },
+        {
+          "market": "Tirs — Málaga",
+          "marketId": "teamShots",
+          "pick": "Málaga — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Málaga non relevés, issue indéterminée. Deux buts marqués ne permettent pas de déduire le volume de tirs.",
+          "lesson": "Rien à conclure. La moyenne extérieure de 12 tirs reste la seule base disponible."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 13.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Cinq buts impliquent au moins 5 tirs cadrés (hors but contre son camp), bien en dessous du seuil de 13,5, ce qui ne tranche donc pas.",
+          "lesson": "Le seuil restait large. Ne pas conclure sans les statistiques."
+        },
+        {
+          "market": "Tirs cadrés — Rayo Vallecano",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Rayo Vallecano — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Rayo non relevés, issue indéterminée. Avec 3 buts, Rayo en a cadré au moins 3, sans plus de précision.",
+          "lesson": "Rien à conclure. Le risque évoqué d'une défense de Málaga qui concède beaucoup reste valable."
+        },
+        {
+          "market": "Tirs cadrés — Málaga",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Málaga — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés de Málaga non relevés, issue indéterminée. Avec 2 buts, Málaga en a cadré au moins 2, ce qui reste sous le seuil de 5,5, mais ce n'est pas démontré.",
+          "lesson": "Rien à conclure sans statistiques."
+        }
+      ],
+      "caveats": "Il n'y a ni déroulé, ni minute de but, ni statistique de match. Neuf marchés sur dix sont donc indéterminés. Un seul match ne valide pas la méthode.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6019,
+        "cache_read_input_tokens": 7981,
+        "output_tokens": 4230,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6019,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2108,
+            "cache_read_input_tokens": 5893,
+            "cache_creation_input_tokens": 2214,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2214
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0679802,
+      "createdAt": "2026-12-20T16:09:12.871Z"
+    }
   },
   {
     "matchId": "cal-2026-12-20-brighton-ipswich",
