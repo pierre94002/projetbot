@@ -20456,8 +20456,240 @@
       ],
       "caveats": "Compositions issues du magasin (dernier onze), pas celles du match. Échantillon à domicile d'Alavés réduit (3 matchs). Marchés de buts non commentés (retirés). Le classement du dossier d'Alavés (19 pts en 14 matchs) date d'avant la fiche (21 pts en 16)."
     },
-    "updatedAt": "2026-12-18T19:58:21.989Z",
-    "createdAt": "2026-12-18T19:58:21.989Z"
+    "updatedAt": "2026-12-20T22:19:39.872Z",
+    "createdAt": "2026-12-18T19:58:21.989Z",
+    "postMatchReview": {
+      "summary": "Alavés a battu Elche 2-0, ce qui va dans le sens de ma lecture d'avant-match (Alavés favori, Elche relégable en méforme). Les marchés de corners, de tirs et de tirs cadrés ne peuvent pas être jugés, car aucune statistique n'a été relevée. Seul le 1N2 est vérifiable.",
+      "whatWasRight": "Le 1N2 était juste : Alavés (9e) a gagné face à Elche (19e), comme le laissaient attendre le classement, la forme et les xG de FotMob (1,76 contre 0,99). Le score de 2-0 est cohérent avec cet écart d'xG.",
+      "whatWasMissed": "Rien de démontrable sur le fond. Je n'ai ni minutes de buts ni statistiques, donc je ne peux pas vérifier si le scénario correspondait à mes hypothèses sur les tirs et les corners. Ma prudence sur les nuls d'Alavés ne s'est pas confirmée sur ce match, mais un seul match ne suffit pas pour conclure.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Alavés à 55 %. Il n'y avait ni edge ni mise (PASS), donc rien à valider ou à contredire en termes de valeur. Le score confirme seulement la direction.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Alavés gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Alavés a gagné 2-0. Le déroulé est non publié, donc je ne connais ni les minutes des buts ni les statistiques. L'issue est cohérente avec l'avantage d'xG (1,76 contre 0,99) et l'écart de classement.",
+          "lesson": "Confirmer le favori à domicile contre un relégable en méforme était justifié. Garder le poids donné au classement et à la forme, tout en gardant en tête que les nuls restent fréquents pour Alavés (6 en 16 matchs)."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Alavés & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Alavés",
+          "marketId": "teamGoals",
+          "pick": "Alavés — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Elche",
+          "marketId": "teamGoals",
+          "pick": "Elche — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : aucune statistique de corners n'a été relevée. Le 2-0 ne dit rien du nombre de corners.",
+          "lesson": "Aucune conclusion possible. Garder l'hypothèse du moteur (9,16 attendus) comme non testée sur ce match."
+        },
+        {
+          "market": "Corners — Alavés",
+          "marketId": "teamCorners",
+          "pick": "Alavés — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée, faute de statistiques de corners.",
+          "lesson": "Aucune leçon ne peut être tirée. L'échantillon à domicile d'Alavés reste petit (3 matchs) et à surveiller."
+        },
+        {
+          "market": "Corners — Elche",
+          "marketId": "teamCorners",
+          "pick": "Elche — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée, faute de statistiques de corners. Menée 2-0, Elche a pu pousser, mais je n'ai aucun chiffre pour le dire.",
+          "lesson": "Aucune leçon ne peut être tirée de ce match."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : aucun tir n'a été relevé.",
+          "lesson": "Aucune conclusion. L'hypothèse reste non vérifiée."
+        },
+        {
+          "market": "Tirs — Alavés",
+          "marketId": "teamShots",
+          "pick": "Alavés — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée, faute de statistiques de tirs.",
+          "lesson": "Aucune leçon ne peut être tirée. Il faudra revérifier sur des matchs avec statistiques."
+        },
+        {
+          "market": "Tirs — Elche",
+          "marketId": "teamShots",
+          "pick": "Elche — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée, faute de statistiques de tirs.",
+          "lesson": "Aucune leçon ne peut être tirée. Ma nuance sur les 16,8 tirs d'Elche à l'extérieur reste à tester."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : aucun tir cadré n'a été relevé.",
+          "lesson": "Aucune conclusion possible sur ce match."
+        },
+        {
+          "market": "Tirs cadrés — Alavés",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Alavés — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée, faute de statistiques. Deux buts marqués n'indiquent pas le nombre de tirs cadrés.",
+          "lesson": "Aucune leçon ne peut être tirée."
+        },
+        {
+          "market": "Tirs cadrés — Elche",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Elche — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée, faute de statistiques. Elche n'a pas marqué, mais cela ne dit rien sur ses tirs cadrés.",
+          "lesson": "Aucune leçon ne peut être tirée. La nuance sur les 6,3 tirs cadrés d'Elche à l'extérieur reste non testée."
+        }
+      ],
+      "caveats": "Un seul match. Déroulé et statistiques non publiés : neuf marchés sur dix sont indéterminés. Seul le score final (2-0) est connu, sans minutes de buts, cartons ni xG réel.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4806,
+        "cache_read_input_tokens": 7860,
+        "output_tokens": 2586,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4806,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1738,
+            "cache_read_input_tokens": 5772,
+            "cache_creation_input_tokens": 1122,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1122
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.046664,
+      "createdAt": "2026-12-20T22:19:39.871Z"
+    }
   },
   {
     "matchId": "cal-2026-12-20-getafe-levante",
@@ -21855,8 +22087,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier onze aligné), pas du match. L'échantillon à domicile de Getafe est petit (4 matchs). Le classement et le dossier des deux équipes s'arrêtent à 14 ou 16 matchs. L'historique des changements d'entraîneur peut être incomplet."
     },
-    "updatedAt": "2026-12-18T19:58:47.705Z",
-    "createdAt": "2026-12-18T19:58:47.705Z"
+    "updatedAt": "2026-12-20T22:20:04.394Z",
+    "createdAt": "2026-12-18T19:58:47.705Z",
+    "postMatchReview": {
+      "summary": "Getafe a gagné 1-0 à domicile, dans le sens du léger favori du moteur et de ma lecture nuancée. Le déroulé et les statistiques n'ont pas été publiés. Les neuf marchés de corners, tirs et tirs cadrés restent donc invérifiables.",
+      "whatWasRight": "Le léger avantage de Getafe à domicile s'est confirmé avec la victoire 1-0. Un match fermé à faible score cadre avec mon constat de volumes modestes et de deux équipes peu efficaces.",
+      "whatWasMissed": "Je n'avais pas anticipé que la série de 0 but de Getafe prendrait fin, même sur un seul but. Sans minute du but ni statistiques, je ne peux pas dire comment le match s'est joué. Je ne peux rien prouver sur les volumes de tirs et de corners.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Getafe favori à 39 % (cote juste 2,54), sans edge. Un score de 1-0 est aussi cohérent avec des xG faibles (1,30 contre 1,12). Une seule rencontre ne valide pas le moteur.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Getafe gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Getafe a gagné 1-0, ce qui valide le pick à 39 %. Les minutes et l'auteur du but ne sont pas publiés.",
+          "lesson": "Mon avis nuancé était prudent et le résultat l'a respecté. À domicile, un favori mince peut gagner malgré une série sans but. Ne pas surpondérer la forme offensive récente dans un duel de relégables."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Getafe & Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Getafe",
+          "marketId": "teamGoals",
+          "pick": "Getafe — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Levante",
+          "marketId": "teamGoals",
+          "pick": "Levante — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est inconnue. Le 1-0 ne permet aucune déduction.",
+          "lesson": "Sans statistiques, ne rien conclure. Garder le raisonnement par moyennes cumulées (près de 10), à revalider avec des données."
+        },
+        {
+          "market": "Corners — Getafe",
+          "marketId": "teamCorners",
+          "pick": "Getafe — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner relevé pour ce match. Le résultat ne dit rien du volume.",
+          "lesson": "Le seuil 2,5 reste très bas par rapport aux moyennes, mais ce match ne le confirme pas."
+        },
+        {
+          "market": "Corners — Levante",
+          "marketId": "teamCorners",
+          "pick": "Levante — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de données de corners. Un Levante mené 1-0 a pu pousser, mais rien ne le prouve.",
+          "lesson": "Prudence maintenue : un retard au score peut augmenter les corners d'une équipe, à vérifier quand les données existent."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé, issue indéterminée. Un 1-0 n'implique pas un faible nombre de tirs.",
+          "lesson": "Ne pas déduire les tirs du score. Attendre les statistiques pour juger ce marché."
+        },
+        {
+          "market": "Tirs — Getafe",
+          "marketId": "teamShots",
+          "pick": "Getafe — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Getafe non relevés. Sa moyenne à domicile (19,5) restait proche du seuil.",
+          "lesson": "L'échantillon domicile de 4 matchs reste fragile. Garder la nuance."
+        },
+        {
+          "market": "Tirs — Levante",
+          "marketId": "teamShots",
+          "pick": "Levante — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs de Levante non relevés. L'issue est inconnue.",
+          "lesson": "Le seuil reste cohérent avec les moyennes, mais il n'est pas vérifié ici."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré relevé. Un seul but marqué va dans le sens de peu de tirs cadrés, sans preuve.",
+          "lesson": "Le score faible est compatible avec le pronostic, mais ce n'est pas une confirmation."
+        },
+        {
+          "market": "Tirs cadrés — Getafe",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Getafe — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique de tirs cadrés. Le seuil de 6,5 était proche de sa moyenne à domicile (6,5).",
+          "lesson": "Le seuil proche de la moyenne domicile justifiait la prudence. Il faut des données pour conclure."
+        },
+        {
+          "market": "Tirs cadrés — Levante",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Levante — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique. Levante n'a pas marqué, ce qui est compatible avec une production basse, sans preuve.",
+          "lesson": "Ne pas confondre l'absence de but et un faible nombre de tirs cadrés. Attendre les données."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni le déroulé (buts, minutes, cartons) ni aucune statistique. Les neuf marchés indéterminés ne permettent aucune conclusion, et « non publié » ne signifie pas zéro.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5519,
+        "cache_read_input_tokens": 7917,
+        "output_tokens": 3438,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5519,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1711,
+            "cache_read_input_tokens": 5829,
+            "cache_creation_input_tokens": 1778,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1778
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0580474,
+      "createdAt": "2026-12-20T22:20:04.393Z"
+    }
   },
   {
     "matchId": "cal-2026-12-20-schalke-04-borussia-monchengladbach",
@@ -23182,8 +23646,240 @@
       "lineupImpact": "Les compositions sont celles du dernier match de chaque équipe (source magasin), pas celles de ce match. Schalke : onze 4-3-2-1 de Muslić avec Džeko, Aouchiche (2 buts) et Adamu (2+1) ; Tanaka (9 titularisations) était remplaçant. Gladbach : 3-4-2-1 de Blessin ; Ullrich, Bolin (4+1) et Hack, titulaires habituels, étaient absents de la feuille de match, ce qui affaiblit sa production offensive. FotMob n'annonce aucun absent pour ce match.",
       "caveats": "Les compositions ne sont pas officielles. Gladbach a changé d'entraîneur le 11/10 (Blessin), avec un échantillon de 8 matchs. Les marchés de buts sont retirés et ne sont pas commentés. Le classement porte sur seulement 11 journées."
     },
-    "updatedAt": "2026-12-18T19:59:11.857Z",
-    "createdAt": "2026-12-18T19:59:11.857Z"
+    "updatedAt": "2026-12-20T22:20:24.392Z",
+    "createdAt": "2026-12-18T19:59:11.857Z",
+    "postMatchReview": {
+      "summary": "Schalke s'impose 2-1 à domicile, ce qui va dans le sens du léger favori du moteur et de ma lecture nuancée. Aucune donnée de déroulé ni de statistique n'a été relevée. Les marchés de corners et de tirs restent donc indéterminés.",
+      "whatWasRight": "Le léger avantage de Schalke (16e contre 18e, forme en hausse contre forme en baisse) s'est confirmé par le score de 2-1. J'avais gardé de la prudence à cause de la faible production offensive de Schalke. Le score montre toutefois que Schalke a su marquer deux fois.",
+      "whatWasMissed": "Je doutais de la capacité offensive de Schalke (0 but en 4 matchs à domicile), mais l'équipe en a marqué deux. Le score seul ne permet pas de dire si le volume de tirs a suivi. Je ne peux pas évaluer les autres marchés faute de statistiques.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Schalke favori à 45 % avec un xG de 1,74 contre 1,41. Il n'y avait pas d'edge chiffré et la mise était PASS. Le score réel de 2-1 reste proche des buts attendus.",
+      "caveats": "Un seul match. Buts, minutes, cartons et statistiques n'ont pas été publiés, donc tous les marchés de corners, de tirs et de tirs cadrés sont indéterminés. On ne peut rien conclure sur eux. Un favori à 45 % qui gagne ne valide pas fortement le modèle.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Schalke 04 gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Schalke a gagné 2-1, donc le pick du moteur est juste. Les minutes des buts ne sont pas connues, donc je ne peux pas décrire le scénario. Mon avis nuancé avec faible confiance était prudent à juste titre, vu la probabilité de 45 %.",
+          "lesson": "Face à un adversaire en crise (Gladbach, sans victoire depuis 7 matchs), l'avantage du domicile et de la forme a pesé plus que la série domicile négative de Schalke. Cette série sans victoire à domicile pesait moins que je ne le pensais. Il faut pondérer plus fortement la forme de l'adversaire."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Schalke 04 & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Schalke 04",
+          "marketId": "teamGoals",
+          "pick": "Schalke 04 — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Borussia Mönchengladbach",
+          "marketId": "teamGoals",
+          "pick": "Borussia Mönchengladbach — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, l'issue est indéterminée. Je ne peux pas dire si le total a dépassé 6,5.",
+          "lesson": "Rien à conclure. Avant de juger ce type de marché, il faut attendre que les statistiques soient publiées. Mon raisonnement sur la moyenne du championnat (10,5 corners) reste à vérifier."
+        },
+        {
+          "market": "Corners — Schalke 04",
+          "marketId": "teamCorners",
+          "pick": "Schalke 04 — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners de Schalke n'ont pas été relevés, l'issue est indéterminée.",
+          "lesson": "Aucune leçon possible. L'appui sur la moyenne réelle de Schalke (3,2 corners) reste à tester sur un match avec données."
+        },
+        {
+          "market": "Corners — Borussia Mönchengladbach",
+          "marketId": "teamCorners",
+          "pick": "Borussia Mönchengladbach — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners de Gladbach n'ont pas été relevés, l'issue est indéterminée.",
+          "lesson": "Aucune leçon possible. L'hypothèse d'une faible possession de Gladbach à l'extérieur reste non vérifiée."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, l'issue est indéterminée. J'étais resté nuancé, ce qui était prudent.",
+          "lesson": "Aucune leçon sur la ligne. La prudence reste justifiée tant que le volume de tirs de Schalke (11,2) est loin du chiffre du moteur (15,35)."
+        },
+        {
+          "market": "Tirs — Schalke 04",
+          "marketId": "teamShots",
+          "pick": "Schalke 04 — Moins de 20.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Schalke n'ont pas été relevés, l'issue est indéterminée. Les deux buts marqués ne disent rien sur le volume de tirs.",
+          "lesson": "Aucune leçon sur la ligne. Les deux buts ne prouvent pas un volume de tirs élevé, il faut attendre les chiffres."
+        },
+        {
+          "market": "Tirs — Borussia Mönchengladbach",
+          "marketId": "teamShots",
+          "pick": "Borussia Mönchengladbach — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Gladbach n'ont pas été relevés, l'issue est indéterminée. Mener au score ne dit rien sur leur nombre de tirs.",
+          "lesson": "Aucune leçon possible. Le seuil de 8,5 était très bas par rapport à la moyenne de Gladbach, mais cela reste non vérifié."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés, l'issue est indéterminée. Trois buts au total ne suffisent pas pour conclure.",
+          "lesson": "Aucune leçon possible. Trois buts dans le match ne permettent pas d'estimer le total de tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Schalke 04",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Schalke 04 — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Schalke n'ont pas été relevés, l'issue est indéterminée. Deux buts sont compatibles avec un nombre modéré de tirs cadrés.",
+          "lesson": "Aucune leçon possible. L'hypothèse d'une production basse (3,2 cadrés) reste non testée."
+        },
+        {
+          "market": "Tirs cadrés — Borussia Mönchengladbach",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Borussia Mönchengladbach — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Gladbach n'ont pas été relevés, l'issue est indéterminée. Gladbach a marqué une fois.",
+          "lesson": "Aucune leçon possible. L'effet des absences supposées de Bolin et Hack reste non vérifié."
+        }
+      ],
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3987,
+        "cache_read_input_tokens": 2088,
+        "output_tokens": 2092,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3987,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2092,
+            "cache_read_input_tokens": 2088,
+            "cache_creation_input_tokens": 3987,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 3987
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.037289600000000006,
+      "createdAt": "2026-12-20T22:20:24.391Z"
+    }
   },
   {
     "matchId": "cal-2026-12-20-atalanta-napoli",
@@ -24512,8 +25208,240 @@
       ],
       "caveats": "Compositions issues du magasin (dernier onze aligné), non officielles. Aucun absent annoncé par FotMob. Napoli a un nouvel entraîneur, Allegri, depuis le 04/11 : l'échantillon est de 5 matchs. Les marchés de buts sont retirés du moteur et ne sont pas commentés."
     },
-    "updatedAt": "2026-12-18T19:59:37.541Z",
-    "createdAt": "2026-12-18T19:59:37.541Z"
+    "updatedAt": "2026-12-20T22:18:59.689Z",
+    "createdAt": "2026-12-18T19:59:37.541Z",
+    "postMatchReview": {
+      "summary": "Le 2-2 contredit le pick du moteur (Atalanta gagne à 38 %) mais confirme ma lecture nuancée : un match très ouvert, sans favori net. Aucune statistique ni aucun déroulé n'a été relevé, donc les marchés de corners, tirs et tirs cadrés ne peuvent pas être jugés.",
+      "whatWasRight": "J'avais classé le résultat comme très incertain (confiance faible, nuance, mise PASS). Le nul 2-2 est cohérent avec cela, avec des xG proches (1,74 contre 1,65) et un nul à 4,06 en cote juste. Les deux équipes ont marqué deux fois, ce qui va dans le sens d'un match ouvert, comme j'avais évoqué pour le côté Atalanta.",
+      "whatWasMissed": "J'ai supposé un Napoli peu prolifique (0,9 but par match) et solide défensivement (1,3 but concédé). Il a pourtant marqué deux fois à l'extérieur. Atalanta a aussi concédé deux buts malgré sa bonne dynamique. Sans les minutes ni les stats, je ne peux pas dire si cela tient à la composition, aux tirs ou à des événements ponctuels.",
+      "outcomeVsEngine": "Le moteur donnait Atalanta légèrement favori (38 %) sans edge. Le nul le contredit sur le pick. Il reste dans la zone d'incertitude que le moteur et moi reconnaissions. Les marchés de volume ne peuvent pas être confrontés au résultat faute de données.",
+      "caveats": "Un seul match. FotMob n'a publié ni déroulé, ni statistiques, ni composition réelle. Les marchés de corners, tirs et tirs cadrés sont indéterminés, ce qui ne veut pas dire qu'ils sont faux. Le 2-2 seul ne dit rien du volume de tirs.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Atalanta gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Atalanta ne gagne pas : 2-2. Les minutes des buts ne sont pas connues, donc je ne peux pas décrire le scénario. Le nul reste dans l'incertitude annoncée, avec des xG quasi égaux.",
+          "lesson": "Entre deux équipes proches au classement, avec un nul à environ 4,06 en cote juste, ne pas donner trop de poids à la forme récente de l'une. Garder une confiance faible et la mise PASS. Cet avis nuancé a bien tenu."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Atalanta & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Atalanta",
+          "marketId": "teamGoals",
+          "pick": "Atalanta — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Napoli",
+          "marketId": "teamGoals",
+          "pick": "Napoli — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés. Je ne peux pas dire si le seuil de 7,5 a été dépassé. Deux buts de chaque côté suggèrent un match ouvert, mais ce n'est pas une preuve.",
+          "lesson": "Sans donnée relevée, ne pas conclure. L'avis reposait sur les moyennes (10,65 attendus, 9,9 en championnat), à revérifier quand la statistique existe."
+        },
+        {
+          "market": "Corners — Atalanta",
+          "marketId": "teamCorners",
+          "pick": "Atalanta — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. La marge était mince (6,8 à domicile contre un seuil de 7,5).",
+          "lesson": "Le risque d'un match à sens unique, que j'avais noté, ne s'est pas visiblement produit (2-2). Les seuils proches de la moyenne à domicile restent fragiles."
+        },
+        {
+          "market": "Corners — Napoli",
+          "marketId": "teamCorners",
+          "pick": "Napoli — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. Napoli a marqué deux buts, donc il n'a pas été passif offensivement.",
+          "lesson": "Un seuil très bas par rapport aux moyennes est un avis raisonnable. Il reste invérifiable ici."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 36.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Le seuil de 36,5 était large par rapport aux 30,43 attendus.",
+          "lesson": "Aucune leçon chiffrée possible. Garder l'approche fondée sur les moyennes, mais noter qu'un match à 2-2 peut gonfler le volume."
+        },
+        {
+          "market": "Tirs — Atalanta",
+          "marketId": "teamShots",
+          "pick": "Atalanta — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Le seuil de 21,5 était loin des 17,8 à domicile.",
+          "lesson": "Raisonnement par moyennes à domicile conservé, sans confirmation ici."
+        },
+        {
+          "market": "Tirs — Napoli",
+          "marketId": "teamShots",
+          "pick": "Napoli — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Napoli a pourtant marqué deux fois à l'extérieur, ce qui peut indiquer plus d'efficacité ou de volume que sa moyenne de 12,3.",
+          "lesson": "Ne pas déduire un faible volume de tirs d'une faible moyenne de buts : l'efficacité peut varier. À vérifier avec les stats quand elles sont disponibles."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 14.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Quatre buts au total vont plutôt vers un volume de cadrés élevé, mais sans chiffres je ne conclus rien.",
+          "lesson": "La marge était qualifiée de modeste (13,3 de moyenne contre 14,5). Ce type de seuil est sensible aux matchs à quatre buts."
+        },
+        {
+          "market": "Tirs cadrés — Atalanta",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Atalanta — Moins de 9.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Atalanta a marqué deux buts, ce qui est compatible avec le seuil de 9,5, mais sans stat on ne sait pas.",
+          "lesson": "Le risque d'un match ouvert que j'avais signalé s'est partiellement matérialisé (2-2). Il reste à confronter aux chiffres."
+        },
+        {
+          "market": "Tirs cadrés — Napoli",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Napoli — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Deux buts marqués rendent plausible le dépassement de 2,5 cadrés, sans preuve.",
+          "lesson": "Napoli, avec deux buts à l'extérieur, appuie plutôt l'avis, mais il ne faut pas le valider sans la statistique."
+        }
+      ],
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5904,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2231,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5904,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2231,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 5904,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5904
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.04593,
+      "createdAt": "2026-12-20T22:18:59.688Z"
+    }
   },
   {
     "matchId": "cal-2026-12-20-deportivo-a-coruna-real-madrid",
@@ -25904,7 +26832,239 @@
       ],
       "caveats": "Compositions issues du magasin (derniers matchs), non officielles pour ce match. Aucun edge chiffré (mise PASS, trop peu de bookmakers). Échantillons de 10 matchs, seulement 3 à domicile pour le Depor. Marchés de buts non commentés, car retirés."
     },
-    "updatedAt": "2026-12-18T23:10:17.160Z",
-    "createdAt": "2026-12-18T23:10:17.160Z"
+    "updatedAt": "2026-12-20T22:19:19.434Z",
+    "createdAt": "2026-12-18T23:10:17.160Z",
+    "postMatchReview": {
+      "summary": "Madrid a gagné 0-3 à A Coruña, ce qui confirme la lecture d'avant-match d'un favori net. Seul le marché du résultat est vérifiable, car aucune statistique ni déroulé n'a été publié.",
+      "whatWasRight": "La victoire de Madrid, confirmée avec une confiance moyenne, s'est réalisée sur le score de 0-3.",
+      "whatWasMissed": "Rien n'est démontrable sur les marchés de volume, faute de données.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur (Madrid environ 80 %, xG 2,86 contre 0,88).",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Real Madrid gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Madrid a gagné 0-3, conformément au favori du moteur et à l'écart de production (xG 2,86 contre 0,88). Les minutes des buts ne sont pas publiées.",
+          "lesson": "Garder le favori Madrid contre une équipe de milieu de tableau fragile à domicile. Le revers contre Alavés reste un risque ponctuel."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Real Madrid & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Deportivo A Coruña",
+          "marketId": "teamGoals",
+          "pick": "Deportivo A Coruña — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Real Madrid",
+          "marketId": "teamGoals",
+          "pick": "Real Madrid — Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, l'issue est indéterminée. Un Madrid dominant a pu en produire beaucoup, mais rien ne le prouve.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée. Le seuil bas de 7,5 reste cohérent avec les moyennes."
+        },
+        {
+          "market": "Corners — Deportivo A Coruña",
+          "marketId": "teamCorners",
+          "pick": "Deportivo A Coruña — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été publiée. Un Depor mené 0-3 a pu chercher plus de corners, mais ce n'est pas établi.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée."
+        },
+        {
+          "market": "Corners — Real Madrid",
+          "marketId": "teamCorners",
+          "pick": "Real Madrid — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été publiée, l'issue est indéterminée.",
+          "lesson": "Aucune leçon fiable. Le risque de pic de corners en cas de domination restait la bonne réserve."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 34.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés. Un 0-3 ne dit rien de précis sur le volume total.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée."
+        },
+        {
+          "market": "Tirs — Deportivo A Coruña",
+          "marketId": "teamShots",
+          "pick": "Deportivo A Coruña — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de tirs n'a été publiée, l'issue est indéterminée.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée."
+        },
+        {
+          "market": "Tirs — Real Madrid",
+          "marketId": "teamShots",
+          "pick": "Real Madrid — Moins de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Madrid ne sont pas relevés. Mon avis nuancé, avec un seuil proche de la moyenne, ne peut être vérifié.",
+          "lesson": "Aucune leçon fiable. La prudence face à un seuil proche de la moyenne restait justifiée."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés. Les 3 buts de Madrid impliquent au moins 3 tirs cadrés pour lui, sans suffire à trancher.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée."
+        },
+        {
+          "market": "Tirs cadrés — Deportivo A Coruña",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Deportivo A Coruña — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique n'a été publiée, l'issue est indéterminée. Le Depor n'a pas marqué, ce qui est compatible avec peu de tirs cadrés sans le prouver.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée."
+        },
+        {
+          "market": "Tirs cadrés — Real Madrid",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Real Madrid — Plus de 3.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Madrid a marqué 3 fois, donc au moins 3 tirs cadrés. Le seuil de 3,5 n'est pas tranché, faute de statistique.",
+          "lesson": "Aucune leçon fiable. Ne pas conclure sans donnée. Le risque d'un match plié tôt restait théorique."
+        }
+      ],
+      "caveats": "Un seul match. Ni déroulé ni statistiques n'ont été publiés, donc neuf marchés sur dix sont indéterminés. Le seul fait établi est le score de 0-3. Les compositions réelles ne sont pas connues.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3890,
+        "cache_read_input_tokens": 2088,
+        "output_tokens": 2429,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3890,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2429,
+            "cache_read_input_tokens": 2088,
+            "cache_creation_input_tokens": 3890,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 3890
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.040271600000000005,
+      "createdAt": "2026-12-20T22:19:19.433Z"
+    }
   }
 ]
