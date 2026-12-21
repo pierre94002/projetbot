@@ -2,34 +2,34 @@
   "version": 1,
   "jour": "2026-12-21",
   "canal": "claude-code",
-  "majLe": "2026-12-21T13:55:56.724Z",
+  "majLe": "2026-12-21T20:01:14.547Z",
   "totaux": {
-    "appels": 16,
-    "ok": 16,
+    "appels": 18,
+    "ok": 18,
     "echecs": 0,
     "sansTokens": 0,
     "tokens": {
-      "entree": 40,
-      "ecritureCache": 100366,
-      "lectureCache": 94423,
-      "sortie": 44830,
-      "total": 239659
+      "entree": 46,
+      "ecritureCache": 118913,
+      "lectureCache": 100361,
+      "sortie": 51908,
+      "total": 271228
     },
-    "equivalentApiUsd": 0.868729,
+    "equivalentApiUsd": 1.014897,
     "parType": {
       "avance": {
-        "appels": 14,
-        "ok": 14,
+        "appels": 15,
+        "ok": 15,
         "echecs": 0,
         "sansTokens": 0,
         "tokens": {
-          "entree": 36,
-          "ecritureCache": 92358,
+          "entree": 38,
+          "ecritureCache": 102837,
           "lectureCache": 94423,
-          "sortie": 42360,
-          "total": 229177
+          "sortie": 45296,
+          "total": 242594
         },
-        "equivalentApiUsd": 0.811989
+        "equivalentApiUsd": 0.883269
       },
       "bulletin": {
         "appels": 1,
@@ -58,6 +58,20 @@
           "total": 6100
         },
         "equivalentApiUsd": 0.032844
+      },
+      "revue": {
+        "appels": 1,
+        "ok": 1,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 4,
+          "ecritureCache": 8068,
+          "lectureCache": 5938,
+          "sortie": 4142,
+          "total": 18152
+        },
+        "equivalentApiUsd": 0.074888
       }
     }
   },
@@ -579,6 +593,72 @@
         "total": 23650
       },
       "equivalentApiUsd": 0.061055
+    },
+    {
+      "id": "2026-12-21T20:00:44.793Z-4888-160-f01582",
+      "at": "2026-12-21T20:00:44.793Z",
+      "jour": "2026-12-21",
+      "debut": "2026-12-21T20:00:24.038Z",
+      "dureeMs": 20755,
+      "canal": "claude-code",
+      "type": "avance",
+      "detail": "avant-match (avance)",
+      "match": {
+        "matchId": "cal-2026-12-23-olympiacos-aek-athens",
+        "home": "Olympiacos",
+        "away": "AEK Athens",
+        "league": "Super League - Greece"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9696
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 10479,
+        "lectureCache": 0,
+        "sortie": 2936,
+        "total": 13417
+      },
+      "equivalentApiUsd": 0.07128
+    },
+    {
+      "id": "2026-12-21T20:01:14.546Z-4888-161-c7b964",
+      "at": "2026-12-21T20:01:14.546Z",
+      "jour": "2026-12-21",
+      "debut": "2026-12-21T20:00:49.215Z",
+      "dureeMs": 25331,
+      "canal": "claude-code",
+      "type": "revue",
+      "detail": "après-match",
+      "match": {
+        "matchId": "cal-2026-12-21-trabzonspor-kocaelispor",
+        "home": "Trabzonspor",
+        "away": "Kocaelispor",
+        "league": "Turkey Super League"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 2466,
+        "message": 6821
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 8068,
+        "lectureCache": 5938,
+        "sortie": 4142,
+        "total": 18152
+      },
+      "equivalentApiUsd": 0.074888
     }
   ]
 }

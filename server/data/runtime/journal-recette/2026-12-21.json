@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 900,
+    "minutesObservees": 1270,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 90,
-    "toursReussis": 90
+    "tours": 127,
+    "toursReussis": 127
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 7,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -132,6 +132,46 @@
             "resume": "0 compétition lue sur 0 à lire, 0 requête."
           }
         ]
+      },
+      {
+        "id": "2026-12-21T16:57:07.434Z",
+        "raison": "périodique",
+        "debut": "2026-12-21T16:57:07.434Z",
+        "fin": "2026-12-21T16:59:02.437Z",
+        "dureeS": 115,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 0 à lire, 0 requête."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-21T19:59:02.633Z",
+        "raison": "périodique",
+        "debut": "2026-12-21T19:59:02.633Z",
+        "fin": "2026-12-21T20:01:50.689Z",
+        "dureeS": 168,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 0 à lire, 0 requête."
+          }
+        ]
       }
     ]
   },
@@ -144,7 +184,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-21T13:57:04.662Z",
+    "releves": "2026-12-21T20:01:47.089Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -171,14 +211,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 16,
-    "ok": 16,
+    "appels": 18,
+    "ok": 18,
     "echecs": 0,
-    "tokens": 239659
+    "tokens": 271228
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 900
+    "minutesSuspendu": 1270
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -523,12 +563,91 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-21|etape-en-alerte|resultats365|16:59:02",
+      "le": "2026-12-21T16:59:02.437Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-21T16:57:07.434Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-21|etape-en-alerte|classements365|16:59:02",
+      "le": "2026-12-21T16:59:02.437Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 0 à lire, 0 requête.",
+      "details": {
+        "passe": "2026-12-21T16:57:07.434Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-21|etape-en-alerte|resultats365|20:01:50",
+      "le": "2026-12-21T20:01:50.689Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-21T19:59:02.633Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-21|etape-en-alerte|classements365|20:01:50",
+      "le": "2026-12-21T20:01:50.689Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 0 à lire, 0 requête.",
+      "details": {
+        "passe": "2026-12-21T19:59:02.633Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-21|constat-nouveau|rencontres-sans-identifiant:2026-12-21-trabzonspor-kocaelispor|20:01:47",
+      "le": "2026-12-21T20:01:47.089Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-trabzonspor-kocaelispor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Trabzonspor – Kocaelispor du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T20:01:47.089Z",
+        "league": "Turkey Super League"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-18T22:36:03.760Z",
-      "2026-11-19T09:02:25.135Z",
       "2026-11-19T12:32:15.573Z",
       "2026-11-19T15:45:19.913Z",
       "2026-11-19T18:57:41.930Z",
@@ -726,7 +845,9 @@
       "2026-12-21T04:47:41.611Z",
       "2026-12-21T07:48:59.666Z",
       "2026-12-21T10:51:10.144Z",
-      "2026-12-21T13:52:47.027Z"
+      "2026-12-21T13:52:47.027Z",
+      "2026-12-21T16:57:07.434Z",
+      "2026-12-21T19:59:02.633Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1662,7 +1783,8 @@
       "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8472",
       "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9902",
       "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10260",
-      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9826"
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9826",
+      "rencontres-sans-identifiant:2026-12-21-trabzonspor-kocaelispor"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-21T01:42:07.648Z",
