@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 180,
+    "minutesObservees": 360,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 18,
-    "toursReussis": 18
+    "tours": 36,
+    "toursReussis": 36
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -52,6 +52,26 @@
             "resume": "Fins de saison : 25 championnats simulés 10 000 fois, 23 non calculés (EPL : table et magasin en désaccord : Arsenal (table 15, magasin 16), Brighton & Hove Albion (ta ; League 2 : table et magasin en désaccord : Salford City (table 17, magasin 20), Barnet (table 16, mag ; La Liga 2 - Spain : table "
           }
         ]
+      },
+      {
+        "id": "2026-12-21T04:47:41.611Z",
+        "raison": "périodique",
+        "debut": "2026-12-21T04:47:41.611Z",
+        "fin": "2026-12-21T04:48:59.449Z",
+        "dureeS": 78,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 2 à lire, 2 requêtes."
+          }
+        ]
       }
     ]
   },
@@ -64,7 +84,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-21T01:47:38.800Z",
+    "releves": "2026-12-21T04:48:56.747Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -98,7 +118,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 180
+    "minutesSuspendu": 360
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -315,11 +335,42 @@
       "classe": "connue",
       "cause": "classement-officiel",
       "rodage": true
+    },
+    {
+      "id": "2026-12-21|etape-en-alerte|resultats365|04:48:59",
+      "le": "2026-12-21T04:48:59.449Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-21T04:47:41.611Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-21|etape-en-alerte|classements365|04:48:59",
+      "le": "2026-12-21T04:48:59.449Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 2 à lire, 2 requêtes.",
+      "details": {
+        "passe": "2026-12-21T04:47:41.611Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-18T11:38:51.966Z",
       "2026-11-18T13:21:00.375Z",
       "2026-11-18T16:25:03.767Z",
       "2026-11-18T19:26:38.533Z",
@@ -518,7 +569,8 @@
       "2026-12-20T16:06:44.916Z",
       "2026-12-20T19:09:56.250Z",
       "2026-12-20T22:17:02.272Z",
-      "2026-12-21T01:20:59.458Z"
+      "2026-12-21T01:20:59.458Z",
+      "2026-12-21T04:47:41.611Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
