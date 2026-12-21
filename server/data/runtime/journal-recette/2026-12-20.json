@@ -4,21 +4,22 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1220,
+    "minutesObservees": 1440,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 122,
-    "toursReussis": 122
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 0
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -152,6 +153,26 @@
             "resume": "Feu rouge : 35 contrôles en 4,2 s sur 1 791 rencontres des 30 derniers jours (le serveur jamais tenu plus de 580 ms d'affilée) — rouge : classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, chiffres d’équipe impossibles, autres zéros « non relevé "
           }
         ]
+      },
+      {
+        "id": "2026-12-20T22:17:02.272Z",
+        "raison": "périodique",
+        "debut": "2026-12-20T22:17:02.272Z",
+        "fin": "2026-12-20T22:20:59.189Z",
+        "dureeS": 237,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "15 résultats écrits (13 contrôlés par ESPN, 2 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 15 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3 s sur 1 806 rencontres des 30 derniers jours (le serveur jamais tenu plus de 308 ms d'affilée) — rouge : classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, chiffres d’équipe impossibles, autres zéros « non relevé »,"
+          }
+        ]
       }
     ]
   },
@@ -166,7 +187,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-20T19:16:57.728Z",
+    "releves": "2026-12-20T22:20:56.067Z",
     "pire": "rouge",
     "rouges": [
       "classement-officiel"
@@ -195,14 +216,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 21,
-    "ok": 21,
+    "appels": 26,
+    "ok": 26,
     "echecs": 0,
-    "tokens": 338735
+    "tokens": 395584
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1220
+    "minutesSuspendu": 1440
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1455,11 +1476,230 @@
       "classe": "connue",
       "cause": "classement-officiel",
       "rodage": true
+    },
+    {
+      "id": "2026-12-20|etape-en-alerte|resultats365|22:20:59",
+      "le": "2026-12-20T22:20:59.189Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 15 résultats écrits (13 contrôlés par ESPN, 2 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 15 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-20T22:17:02.272Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|etape-en-alerte|controleQuotidien|22:20:59",
+      "le": "2026-12-20T22:20:59.189Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3 s sur 1 806 rencontres des 30 derniers jours (le serveur jamais tenu plus de 308 ms d'affilée) — rouge : classement officiel — orange : buteurs et score, rencontre mal rangée, rencontre sans identifiant fotmob, chiffres d’équipe impossibles, autres zéros « non relevé »,",
+      "details": {
+        "passe": "2026-12-20T22:17:02.272Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-aris-thessaloniki-aek-athens|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-aris-thessaloniki-aek-athens",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Aris Thessaloniki – AEK Athens du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "Super League - Greece"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-atalanta-napoli|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-atalanta-napoli",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Atalanta – Napoli du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "Serie A - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-castellon-granada|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-castellon-granada",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Castellón – Granada du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-deportivo-a-coruna-real-madrid|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-deportivo-a-coruna-real-madrid",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Deportivo A Coruña – Real Madrid du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-deportivo-alaves-elche|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-deportivo-alaves-elche",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Deportivo Alavés – Elche du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-dinamo-bucuresti-rapid-bucuresti|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-dinamo-bucuresti-rapid-bucuresti",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Dinamo București – Rapid București du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-estrela-da-amadora-maritimo|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-estrela-da-amadora-maritimo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Estrela da Amadora – Marítimo du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-fc-andorra-cadiz|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-fc-andorra-cadiz",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : FC Andorra – Cádiz du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-getafe-levante|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-getafe-levante",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Getafe – Levante du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-hapoel-beer-sheva-hapoel-ramat-gan|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-hapoel-beer-sheva-hapoel-ramat-gan",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Beer Sheva – Hapoel Ramat Gan du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-20|constat-nouveau|rencontres-sans-identifiant:2026-12-20-psv-eindhoven-pec-zwolle|22:20:56",
+      "le": "2026-12-20T22:20:56.067Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-20-psv-eindhoven-pec-zwolle",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : PSV Eindhoven – PEC Zwolle du 20/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-20T22:20:56.067Z",
+        "league": "Dutch Eredivisie"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-18T09:15:36.393Z",
       "2026-11-18T11:08:04.425Z",
       "2026-11-18T11:38:51.966Z",
       "2026-11-18T13:21:00.375Z",
@@ -1658,7 +1898,8 @@
       "2026-12-20T10:03:11.764Z",
       "2026-12-20T13:04:42.685Z",
       "2026-12-20T16:06:44.916Z",
-      "2026-12-20T19:09:56.250Z"
+      "2026-12-20T19:09:56.250Z",
+      "2026-12-20T22:17:02.272Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -2579,7 +2820,18 @@
       "rencontres-sans-identifiant:2026-12-20-torino-cagliari",
       "rencontres-sans-identifiant:2026-12-20-union-berlin-hoffenheim",
       "rencontres-sans-identifiant:2026-12-20-uta-arad-universitatea-cluj",
-      "classement-officiel:doublon:classement-en-trop:Dutch Eredivisie|2026|fotmob-8593"
+      "classement-officiel:doublon:classement-en-trop:Dutch Eredivisie|2026|fotmob-8593",
+      "rencontres-sans-identifiant:2026-12-20-aris-thessaloniki-aek-athens",
+      "rencontres-sans-identifiant:2026-12-20-atalanta-napoli",
+      "rencontres-sans-identifiant:2026-12-20-castellon-granada",
+      "rencontres-sans-identifiant:2026-12-20-deportivo-a-coruna-real-madrid",
+      "rencontres-sans-identifiant:2026-12-20-deportivo-alaves-elche",
+      "rencontres-sans-identifiant:2026-12-20-dinamo-bucuresti-rapid-bucuresti",
+      "rencontres-sans-identifiant:2026-12-20-estrela-da-amadora-maritimo",
+      "rencontres-sans-identifiant:2026-12-20-fc-andorra-cadiz",
+      "rencontres-sans-identifiant:2026-12-20-getafe-levante",
+      "rencontres-sans-identifiant:2026-12-20-hapoel-beer-sheva-hapoel-ramat-gan",
+      "rencontres-sans-identifiant:2026-12-20-psv-eindhoven-pec-zwolle"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-20T00:53:38.952Z",
