@@ -4,33 +4,61 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 40,
+    "minutesObservees": 50,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 4,
-    "toursReussis": 4
+    "tours": 5,
+    "toursReussis": 5
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 0,
+    "total": 1,
     "ok": 0,
-    "partielles": 0,
+    "partielles": 1,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
-    "liste": []
+    "liste": [
+      {
+        "id": "2026-12-21T23:01:50.896Z",
+        "raison": "périodique",
+        "debut": "2026-12-21T23:01:50.896Z",
+        "fin": "2026-12-21T23:38:19.359Z",
+        "dureeS": 2188,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "7 résultats écrits (5 contrôlés par ESPN, 2 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 7 feuilles lues. lointain : J+4 à J+45 lus ; complétude faite (8 appel(s))."
+          },
+          {
+            "cle": "controle",
+            "statut": "warn",
+            "resume": "Depuis le 2026-11-21 : 724 rencontres contrôlées, 4 anomalies (buteurs : 4). Rien n'est corrigé automatiquement."
+          },
+          {
+            "cle": "simulationSaisons",
+            "statut": "warn",
+            "resume": "Fins de saison : 25 championnats simulés 10 000 fois, 23 non calculés (EPL : table et magasin en désaccord : Arsenal (table 15, magasin 16), Brighton & Hove Albion (ta ; League 2 : table et magasin en désaccord : Salford City (table 17, magasin 20), Barnet (table 16, mag ; La Liga 2 - Spain : table "
+          }
+        ]
+      }
+    ]
   },
   "alertes": {
     "posees": [],
     "levees": [],
-    "changees": []
+    "changees": [
+      "classements365"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-21T20:01:47.089Z",
+    "releves": "2026-12-21T23:38:16.566Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -73,7 +101,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 40
+    "minutesSuspendu": 50
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -115,11 +143,193 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-22|etape-en-alerte|resultats365|23:38:19",
+      "le": "2026-12-21T23:38:19.359Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 7 résultats écrits (5 contrôlés par ESPN, 2 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 7 feuilles lues. lointain : J+4 à J+45 lus ; complétude faite (8 appel(s)).",
+      "details": {
+        "passe": "2026-12-21T23:01:50.896Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|etape-en-alerte|controle|23:38:19",
+      "le": "2026-12-21T23:38:19.359Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controle",
+      "texte": "controle : Depuis le 2026-11-21 : 724 rencontres contrôlées, 4 anomalies (buteurs : 4). Rien n'est corrigé automatiquement.",
+      "details": {
+        "passe": "2026-12-21T23:01:50.896Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "audit-buteurs-gardiens",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|etape-en-alerte|simulationSaisons|23:38:19",
+      "le": "2026-12-21T23:38:19.359Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "simulationSaisons",
+      "texte": "simulationSaisons : Fins de saison : 25 championnats simulés 10 000 fois, 23 non calculés (EPL : table et magasin en désaccord : Arsenal (table 15, magasin 16), Brighton & Hove Albion (ta ; League 2 : table et magasin en désaccord : Salford City (table 17, magasin 20), Barnet (table 16, mag ; La Liga 2 - Spain : table ",
+      "details": {
+        "passe": "2026-12-21T23:01:50.896Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "calendriers-incomplets",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|alerte-changee|classements365|23:48:00",
+      "le": "2026-12-21T23:48:00.306Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "classements365",
+      "texte": "Alerte « classements365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"lignes\":[{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Libertadores\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"División Profesional - Paraguay\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8548 : gamePlayed domicile 22 + extérieur 22 ≠ générale 22\"},{\"depuis\":\"2026-12-21T01:24:59.306Z\",\"league\":\"EPL\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 110 : for domicile 20 + extérieur 13 ≠ générale 32\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 2\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 7196 : against domicile 8 + extérieur 19 ≠ générale 26\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 753 : gamePlayed domicile 18 + extérieur 18 ≠ générale 18\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}",
+        "avant": "{\"lignes\":[{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Libertadores\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Sudamericana\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"División Profesional - Paraguay\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8548 : gamePlayed domicile 22 + extérieur 22 ≠ générale 22\"},{\"depuis\":\"2026-12-21T01:24:59.306Z\",\"league\":\"EPL\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 110 : for domicile 20 + extérieur 13 ≠ générale 32\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 2\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 7196 : against domicile 8 + extérieur 19 ≠ générale 26\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 753 : gamePlayed domicile 18 + extérieur 18 ≠ générale 18\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-athletic-club-real-betis|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-athletic-club-real-betis",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Athletic Club – Real Betis du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "La Liga - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-celta-fortuna-eldense|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-celta-fortuna-eldense",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Celta Fortuna – Eldense du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-chelsea-aston-villa|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-chelsea-aston-villa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Chelsea – Aston Villa du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-famalicao-fc-porto|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-famalicao-fc-porto",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Famalicão – FC Porto du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-maccabi-haifa-maccabi-tel-aviv|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-maccabi-haifa-maccabi-tel-aviv",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Maccabi Haifa – Maccabi Tel Aviv du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-rio-ave-benfica|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-rio-ave-benfica",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rio Ave – Benfica du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-22|constat-nouveau|rencontres-sans-identifiant:2026-12-21-universitatea-craiova-otelul-galati|23:38:16",
+      "le": "2026-12-21T23:38:16.566Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-21-universitatea-craiova-otelul-galati",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Universitatea Craiova – Oțelul Galați du 21/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-21T23:38:16.566Z",
+        "league": "Superliga - Romania"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-19T12:32:15.573Z",
       "2026-11-19T15:45:19.913Z",
       "2026-11-19T18:57:41.930Z",
       "2026-11-19T22:07:07.578Z",
@@ -318,13 +528,14 @@
       "2026-12-21T10:51:10.144Z",
       "2026-12-21T13:52:47.027Z",
       "2026-12-21T16:57:07.434Z",
-      "2026-12-21T19:59:02.633Z"
+      "2026-12-21T19:59:02.633Z",
+      "2026-12-21T23:01:50.896Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
       "controle365": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":2,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
-      "classements365": "{\"lignes\":[{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Libertadores\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Sudamericana\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"División Profesional - Paraguay\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8548 : gamePlayed domicile 22 + extérieur 22 ≠ générale 22\"},{\"depuis\":\"2026-12-21T01:24:59.306Z\",\"league\":\"EPL\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 110 : for domicile 20 + extérieur 13 ≠ générale 32\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 2\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 7196 : against domicile 8 + extérieur 19 ≠ générale 26\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 753 : gamePlayed domicile 18 + extérieur 18 ≠ générale 18\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}"
+      "classements365": "{\"lignes\":[{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Libertadores\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"División Profesional - Paraguay\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8548 : gamePlayed domicile 22 + extérieur 22 ≠ générale 22\"},{\"depuis\":\"2026-12-21T01:24:59.306Z\",\"league\":\"EPL\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 110 : for domicile 20 + extérieur 13 ≠ générale 32\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"League 2\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 7196 : against domicile 8 + extérieur 19 ≠ générale 26\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 753 : gamePlayed domicile 18 + extérieur 18 ≠ générale 18\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1255,7 +1466,14 @@
       "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9902",
       "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-10260",
       "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-9826",
-      "rencontres-sans-identifiant:2026-12-21-trabzonspor-kocaelispor"
+      "rencontres-sans-identifiant:2026-12-21-trabzonspor-kocaelispor",
+      "rencontres-sans-identifiant:2026-12-21-athletic-club-real-betis",
+      "rencontres-sans-identifiant:2026-12-21-celta-fortuna-eldense",
+      "rencontres-sans-identifiant:2026-12-21-chelsea-aston-villa",
+      "rencontres-sans-identifiant:2026-12-21-famalicao-fc-porto",
+      "rencontres-sans-identifiant:2026-12-21-maccabi-haifa-maccabi-tel-aviv",
+      "rencontres-sans-identifiant:2026-12-21-rio-ave-benfica",
+      "rencontres-sans-identifiant:2026-12-21-universitatea-craiova-otelul-galati"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-21T23:28:06.431Z",
@@ -1310,10 +1528,10 @@
         "2026-12-18",
         "2026-12-19",
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "calendriers-incomplets": [
-        "2026-11-22",
         "2026-11-23",
         "2026-11-24",
         "2026-11-25",
@@ -1342,7 +1560,8 @@
         "2026-12-18",
         "2026-12-19",
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "controle-du-jour": [
         "2026-11-16",
