@@ -65,10 +65,13 @@ import {
   // Lot D-2d (constat X) : la cause fixe d'une ligne « pas-relu » laissée par un arrêt.
   causeDeLArret365,
   // Lot D-3b (constat i-C) : celle des compétitions laissées par l'arrêt « magasin » des deux compétitions en erreur.
-  CAUSE_DEUX_ERREURS_MAGASIN_365
+  CAUSE_DEUX_ERREURS_MAGASIN_365,
+  // [Lot D-6a (21/12/2026) : ajout] L'interrupteur de la règle (f) (arbitrer la générale de 365Scores par nos résultats).
+  ARBITRAGE_365_EN_SERVICE
 } from './classements365.js';
 import { statutDe365 } from './client365.js';
-import { countsForTable } from '../db/matchStatsRead.js';
+// [Lot D-6a (21/12/2026) : ajout de standingsFromStore] Nos résultats d'une saison, club par club (la règle (f)).
+import { countsForTable, standingsFromStore } from '../db/matchStatsRead.js';
 // Lot D-2a-b (constat A) : reconnaître un verrou de la base (« database is locked », busy) ; module sans import.
 import { estVerrouille } from '../db/verrouEcriture.js';
 // [Lot D-2a (14/12/2026) : ajout, fin]
@@ -327,7 +330,8 @@ export function dependancesParDefaut365() {
     // (une transaction par compétition, gardes rejouées). Absent → étape non due (T56).
     classements365: async (database) => {
       const m = await import('../db/matchStatsDb.js');
-      return { liste: () => m.listeDesClassements365({ database }), tables: (league) => m.lireTablesPourClassements365(league, { database }), matchs: (o) => m.matchsRecentsPourClassements365({ ...o, database }), ecrire: (plan, o = {}) => m.ecrireClassements365(plan, { ...o, database }) };
+      // [Lot D-6a (21/12/2026) : ajout de `bilans`] Nos résultats de L pour la saison S (standingsFromStore, lecture seule).
+      return { liste: () => m.listeDesClassements365({ database }), tables: (league) => m.lireTablesPourClassements365(league, { database }), matchs: (o) => m.matchsRecentsPourClassements365({ ...o, database }), ecrire: (plan, o = {}) => m.ecrireClassements365(plan, { ...o, database }), bilans: (L, S) => standingsFromStore(L, { season: S, database }) };
     },
     // [Lot D-2a (14/12/2026) : ajout, fin]
     version: versionDesEtapes365
@@ -1715,6 +1719,9 @@ async function lancerClassements365(ctx, deps) {
   const mardiRef = mardiRef365(t0);
   const avant = ctx.derniersDetails?.('classements365') ?? null;
   const magasin = await deps.classements365(p.database);
+  // [Lot D-6a (21/12/2026) : ajout] La règle (f) : l'interrupteur, lu une fois par passe (celui des essais d'abord). Coupé,
+  // ou sans `bilans` au magasin : nos résultats ne sont jamais lus (la mémoire des écarts est recopiée quand même).
+  const arbitrage = (deps.arbitrage365?.() ?? ARBITRAGE_365_EN_SERVICE) === true && typeof magasin.bilans === 'function';
   const clubDe = typeof deps.clubDe365 === 'function' ? deps.clubDe365 : clubDe365; // l'annuaire (B25) ; FABRIQUÉ dans les essais
   const P = PLAFONDS_CLASSEMENTS_365;
   const jourDuClient = () => {
@@ -1766,6 +1773,20 @@ async function lancerClassements365(ctx, deps) {
     const v = avant?.lus?.[s.league];
     if (v && typeof v === 'object') lus[s.league] = { le: v.le ?? null, issue: v.issue ?? null, phaseFinie: v.phaseFinie === true };
   }
+  // [Lot D-6a (21/12/2026) : ajout] La mémoire des écarts de matchs joués (I2-1, additif A1) : `{ season, empreinte,
+  // depuis, vu, fige }` par compétition, recopiée des détails d'avant pour CHAQUE compétition suivie, comme `lus` (jamais
+  // filtrée au jour de Paris). Une entrée mal formée part ; une entrée non figée pas revue depuis plus de 48 h part ; une
+  // entrée figée reste toujours.
+  const ecartsDeJoues = {};
+  const dateLue = (x) => typeof x === 'string' && Number.isFinite(Date.parse(x));
+  for (const s of suivies) {
+    const v = avant?.ecartsDeJoues?.[s.league];
+    const bienFormee = Boolean(v) && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.season) && typeof v.empreinte === 'string'
+      && v.empreinte !== '' && dateLue(v.depuis) && dateLue(v.vu) && typeof v.fige === 'boolean';
+    if (!bienFormee) continue;
+    if (!v.fige && t0 - Date.parse(v.vu) > DELAIS_CLASSEMENTS_365.ecartOublieMs) continue;
+    ecartsDeJoues[s.league] = { season: v.season, empreinte: v.empreinte, depuis: v.depuis, vu: v.vu, fige: v.fige };
+  }
   const lusPourLire = {};
   for (const s of suivies) lusPourLire[s.league] = lus[s.league] ?? lusReconstruits365(await magasin.tables(s.league)); // A9 : détails perdus
   const essaisVides = compteursDuJour365(avant?.essaisVides, jourParis);
@@ -1807,7 +1828,8 @@ async function lancerClassements365(ctx, deps) {
     ? { raison: 'arret-du-jour', nature: arretDuJour.nature, statut: arretDuJour.statut ?? null, detail: `365Scores a refusé une requête de classement (${arretDuJour.nature}${arretDuJour.statut ? `, HTTP ${arretDuJour.statut}` : ''}) le ${aLHeureDeParis365(arretDuJour.le)} : aucune requête de D avant le ${aLHeureDeParis365(arretDuJour.jusqua)}.` }
     : null;
   let deSuite = { famille: null, n: 0 };
-  const c = { lues: 0, ecrites: 0, identiques: 0, verifiees: 0, refusees: 0, tablesEcrites: 0, tablesNeuves: 0, tetesDeplacees: 0, zonesInconnues: 0 };
+  // [Lot D-6a (21/12/2026) : ajout de `ecritesAvecNosTableaux`] Les écritures par la règle (f), comptées aussi dans `ecrites`.
+  const c = { lues: 0, ecrites: 0, identiques: 0, verifiees: 0, refusees: 0, tablesEcrites: 0, tablesNeuves: 0, tetesDeplacees: 0, zonesInconnues: 0, ecritesAvecNosTableaux: 0 };
   const compter = (famille) => {
     deSuite = deSuite.famille === famille ? { famille, n: deSuite.n + 1 } : { famille, n: 1 };
     return deSuite.n;
@@ -1995,6 +2017,77 @@ async function lancerClassements365(ctx, deps) {
   // Lot D-2f (constat V) : une erreur inconnue du client pendant la demande de `quoi` (générale, vue domicile, vue extérieur).
   const echecDuClient = (L, erreur, quoi, echecJusteAvant) => enEchec(L, erreur, `la demande de la ${quoi} au client 365Scores`, echecJusteAvant, true);
 
+  // [Lot D-6a (21/12/2026) : ajout, début] La règle (f) dans la boucle (consigne D-6a § 2.3, additif A1).
+  // Nos résultats de L pour la saison S : une lecture au plus par compétition et par passe, gardée pour les plans suivants
+  // de L ; `undefined` est lu `null` ; chaque lecture est chronométrée (M2-5). Une erreur est un échec de L (enEchec) : rend
+  // { ok: false }, et la boucle passe à la suivante.
+  const bilansMs = {};
+  const nosResultatsLus = new Map();
+  const saisonsLues = {};
+  const nosResultats = async (L, S, echecJusteAvant) => {
+    if (nosResultatsLus.has(L)) return { ok: true, magasin: nosResultatsLus.get(L) };
+    saisonsLues[L] = S;
+    const debut = deps.chrono?.() ?? performance.now();
+    try {
+      const r = await magasin.bilans(L, S);
+      nosResultatsLus.set(L, r === undefined ? null : r);
+      return { ok: true, magasin: nosResultatsLus.get(L) };
+    } catch (error) {
+      enEchec(L, error, 'la lecture de nos résultats', echecJusteAvant);
+      return { ok: false };
+    } finally {
+      bilansMs[L] = Math.round((deps.chrono?.() ?? performance.now()) - debut);
+    }
+  };
+  // Le plan de L, sous try ; s'il demande nos résultats (« magasin-requis »), ils sont lus, puis le plan est refait avec
+  // eux. Rend le plan, ou null après un échec de L (enEchec déjà fait). Un second « magasin-requis » tombe plus bas dans
+  // l'issue inattendue.
+  const planAvecNosResultats = async (L, entreeDuPlan, echecJusteAvant) => {
+    let plan;
+    try {
+      plan = planDesClassements365(entreeDuPlan);
+    } catch (error) {
+      enEchec(L, error, 'le plan avec les vues', echecJusteAvant);
+      return null;
+    }
+    if (plan.issue !== 'magasin-requis') return plan;
+    const nos = await nosResultats(L, plan.season, echecJusteAvant);
+    if (!nos.ok) return null;
+    try {
+      return planDesClassements365({ ...entreeDuPlan, magasin: nos.magasin });
+    } catch (error) {
+      enEchec(L, error, 'le plan avec les vues', echecJusteAvant);
+      return null;
+    }
+  };
+  // Une vue VIDE (une Erreur365 « vide », pas inattendue), sous l'interrupteur : le plan est refait avec `vueVide` (et nos
+  // résultats s'il les demande). Rend { plan } s'il écrit (la seule issue gardée), { fin: true } après un échec de L, et
+  // null sinon : la conduite d'aujourd'hui (erreurDuClient), textes compris.
+  const planSurVueVide = async (L, reponse, cote, entreeDuPlan, echecJusteAvant) => {
+    if (!arbitrage || reponse.ok || reponse.inattendue || reponse.erreur?.nature !== 'vide') return null;
+    const plan = await planAvecNosResultats(L, { ...entreeDuPlan, vueVide: cote }, echecJusteAvant);
+    if (!plan) return { fin: true };
+    return plan.issue === 'ecrite' ? { plan } : null;
+  };
+  // La clé `arbitrage` de `faites[L]`, seulement quand le plan en rend une.
+  const avecArbitrage = (plan) => (plan?.arbitrage ? { arbitrage: plan.arbitrage } : {});
+  // La mémoire de L après son plan final (additif A1), selon `arbitrage.empreinte` : un texte (cas 3, 4, figé) égal à
+  // celui de l'entrée, même saison → `depuis` gardé, `vu` = t0, `fige` vrai après un refus figé ; un autre texte → entrée
+  // neuve ; `null` (comparaison sans écart de joués), ou une issue finale écrite, identique ou vérifiée → effacée ; sans
+  // comparaison → inchangée.
+  const memoriser = (L, plan, issueFinale) => {
+    // Interrupteur coupé (ou sans `bilans`) : la mémoire est recopiée telle quelle (consigne D-6a § 2.3 c), jamais effacée.
+    if (!arbitrage) return;
+    const empreinte = plan?.arbitrage?.empreinte;
+    const v = ecartsDeJoues[L];
+    const S = saisonsLues[L];
+    if (typeof empreinte === 'string' && Number.isInteger(S)) {
+      if (v && v.season === S && v.empreinte === empreinte) ecartsDeJoues[L] = { ...v, vu: maintenantIso, fige: plan.arbitrage.cas === 'fige' || v.fige };
+      else ecartsDeJoues[L] = { season: S, empreinte, depuis: maintenantIso, vu: maintenantIso, fige: false };
+    } else if (empreinte === null || issueFinale === 'ecrite' || issueFinale === 'identique' || issueFinale === 'verifiee') delete ecartsDeJoues[L];
+  };
+  // [Lot D-6a (21/12/2026) : ajout, fin]
+
   for (const a of aLire) {
     const L = a.league;
     if (arret) {
@@ -2044,7 +2137,8 @@ async function lancerClassements365(ctx, deps) {
     let plan;
     try {
       const lu = await magasin.tables(L);
-      entree = { league: L, id365: a.id365, reponses: { generale: gen.donnees }, tables: lu?.tables ?? [], marques: lu?.marques ?? [], matchs: matchs.filter((x) => x.league === L), ms: t0, clubDe, notesDites: [...notesDites] };
+      // [Lot D-6a (21/12/2026) : ajout de `arbitrage` et `ecartAvant`] L'interrupteur de la passe et la mémoire de L.
+      entree = { league: L, id365: a.id365, reponses: { generale: gen.donnees }, tables: lu?.tables ?? [], marques: lu?.marques ?? [], matchs: matchs.filter((x) => x.league === L), ms: t0, clubDe, notesDites: [...notesDites], arbitrage, ecartAvant: ecartsDeJoues[L] ?? null };
       plan = planDesClassements365(entree);
     } catch (error) {
       enEchec(L, error, 'la lecture des tables ou le plan', echecJusteAvant);
@@ -2053,22 +2147,33 @@ async function lancerClassements365(ctx, deps) {
     if (plan.issue === 'vues-requises') {
       // Une vue manque (R2-3, I4) : rien d'écrit pour L ; un refus sur une vue arrête D pour le jour (T66).
       const dom = await demander(() => p.client.classementVue(a.id365, 2));
-      if (!dom.ok) {
+      // [Lot D-6a (21/12/2026) : ajout] Sous l'interrupteur, une vue domicile vide : le plan refait avec `vueVide` ; s'il
+      // écrit, l'extérieur n'est pas demandé ; sinon, la conduite d'aujourd'hui.
+      const domVide = await planSurVueVide(L, dom, 'domicile', entree, echecJusteAvant);
+      if (domVide?.fin) continue;
+      if (!dom.ok && !domVide) {
         if (dom.inattendue) echecDuClient(L, dom.erreur, 'vue domicile', echecJusteAvant); // lot D-2f (constat V)
         else erreurDuClient(a, dom.erreur, 'vue domicile');
         continue;
       }
-      const ext = await demander(() => p.client.classementVue(a.id365, 3));
-      if (!ext.ok) {
-        if (ext.inattendue) echecDuClient(L, ext.erreur, 'vue extérieur', echecJusteAvant); // lot D-2f (constat V)
-        else erreurDuClient(a, ext.erreur, 'vue extérieur');
-        continue;
-      }
-      try {
-        plan = planDesClassements365({ ...entree, reponses: { generale: gen.donnees, domicile: dom.donnees, exterieur: ext.donnees } });
-      } catch (error) {
-        enEchec(L, error, 'le plan avec les vues', echecJusteAvant);
-        continue;
+      if (domVide) plan = domVide.plan;
+      else {
+        const ext = await demander(() => p.client.classementVue(a.id365, 3));
+        // [Lot D-6a (21/12/2026) : ajout] Une vue extérieur vide : de même.
+        const extVide = await planSurVueVide(L, ext, 'exterieur', entree, echecJusteAvant);
+        if (extVide?.fin) continue;
+        if (!ext.ok && !extVide) {
+          if (ext.inattendue) echecDuClient(L, ext.erreur, 'vue extérieur', echecJusteAvant); // lot D-2f (constat V)
+          else erreurDuClient(a, ext.erreur, 'vue extérieur');
+          continue;
+        }
+        if (extVide) plan = extVide.plan;
+        else {
+          // [Lot D-6a (21/12/2026) : changé] Le plan avec les vues, sous try comme avant ; s'il demande nos résultats, ils
+          // sont lus puis le plan est refait avec eux (planAvecNosResultats).
+          plan = await planAvecNosResultats(L, { ...entree, reponses: { generale: gen.donnees, domicile: dom.donnees, exterieur: ext.donnees } }, echecJusteAvant);
+          if (!plan) continue;
+        }
       }
     }
     // Lot D-2a-b (constat B) : la générale ET les vues ont répondu : les « de suite » repartent de zéro ici, pas après la
@@ -2092,9 +2197,19 @@ async function lancerClassements365(ctx, deps) {
       if (plan.issue === 'refusee') c.refusees += 1;
       // Lot D-2d (constat AC) : rien d'écrit → ni ligne « pour information » gardée, ni clé notée « dite ».
       const lr = sansLesLignesDInformation(ls);
-      faites[L] = { issue: plan.issue, motif: plan.motif ?? null, lue: true, lignes: lr };
+      // [Lot D-6a (21/12/2026) : ajout de `arbitrage` (seulement si le plan en rend un) et de la mémoire]
+      faites[L] = { issue: plan.issue, motif: plan.motif ?? null, lue: true, lignes: lr, ...avecArbitrage(plan) };
       lue(L, plan.issue, plan.phaseFinie);
       dire(L, ns, lr, false);
+      memoriser(L, plan, plan.issue);
+      continue;
+    }
+    // [Lot D-6a (21/12/2026) : ajout] Un écart de matchs joués (règle (f), cas 3 et 4) : rien d'écrit, L pas lue, une
+    // relecture en retard de plus (2 par jour de Paris, puis retenue, comme le retard d'aujourd'hui plus bas).
+    if (plan.issue === 'retard-365' || plan.issue === 'retard-magasin') {
+      relusEnRetard[L] = { jour: jourParis, n: (relusEnRetard[L]?.n ?? 0) + 1 };
+      faites[L] = { issue: plan.issue, ecart: plan.arbitrage?.ecart ?? null, lue: false, lignes: [], ...avecArbitrage(plan) };
+      memoriser(L, plan, plan.issue);
       continue;
     }
     if (plan.issue !== 'identique' && plan.issue !== 'verifiee' && plan.issue !== 'ecrite') {
@@ -2133,25 +2248,31 @@ async function lancerClassements365(ctx, deps) {
       if (bilan.refus.motif === 'table-changee') {
         // La porte (T26) : une table a bougé depuis la lecture ; rien d'écrit, L relue à la passe suivante.
         faites[L] = { issue: 'table-changee', lue: false, lignes: [] };
+        memoriser(L, plan, 'table-changee'); // [Lot D-6a (21/12/2026) : ajout] la règle A1 (une comparaison faite compte)
         continue;
       }
       // Lot D-2d (constat AC) : l'écrivain a refusé : ni ligne « pour information » gardée, ni clé notée « dite ».
       const lr = [...sansLesLignesDInformation(ls), ligne(L, bilan.refus.motif, bilan.refus.detail ?? bilan.refus.motif)];
       c.refusees += 1;
-      faites[L] = { issue: 'refusee', motif: bilan.refus.motif, lue: true, lignes: lr };
+      // [Lot D-6a (21/12/2026) : ajout de `arbitrage` (seulement si le plan en rend un) et de la mémoire]
+      faites[L] = { issue: 'refusee', motif: bilan.refus.motif, lue: true, lignes: lr, ...avecArbitrage(plan) };
       lue(L, 'refusee', plan.phaseFinie);
       dire(L, ns, lr, false);
+      memoriser(L, plan, 'refusee');
       continue;
     }
     if (plan.issue === 'ecrite') c.ecrites += 1;
     else if (plan.issue === 'identique') c.identiques += 1;
     else c.verifiees += 1;
+    if (plan.issue === 'ecrite' && plan.arbitrage?.cas === 1) c.ecritesAvecNosTableaux += 1; // [Lot D-6a (21/12/2026) : ajout]
     c.tablesEcrites += Number(bilan.ecrites) || 0;
     c.tablesNeuves += (lePlan?.ecritures ?? []).filter((x) => x?.nouvelle === true).length;
     c.tetesDeplacees += Number(bilan.ordres) || 0;
-    faites[L] = { issue: plan.issue, lue: true, lignes: ls };
+    // [Lot D-6a (21/12/2026) : ajout de `arbitrage` (seulement si le plan en rend un) et de la mémoire (effacée)]
+    faites[L] = { issue: plan.issue, lue: true, lignes: ls, ...avecArbitrage(plan) };
     lue(L, plan.issue, plan.phaseFinie);
     dire(L, ns, ls, true); // Lot D-2d (constat AC) : écrite, identique ou vérifiée : les clés sont notées « dites »
+    memoriser(L, plan, plan.issue);
   }
 
   // --- 5. L'alerte (§ 1.8), le statut et le résumé ---
@@ -2162,7 +2283,8 @@ async function lancerClassements365(ctx, deps) {
       (essaisVides[L]?.n ?? 0) >= P.essaisVides ? `${essaisVides[L].n} classements vides` : null,
       (relusEnDirect[L]?.n ?? 0) >= P.enDirect ? `${relusEnDirect[L].n} relectures « match en cours »` : null,
       (essaisEnEchec[L]?.n ?? 0) >= P.echecs ? `${essaisEnEchec[L].n} échecs` : null,
-      (relusEnRetard[L]?.n ?? 0) >= P.enRetard ? `${relusEnRetard[L].n} relectures « 365Scores en retard »` : null
+      // [Lot D-6a (21/12/2026) : changé (avant : « relectures « 365Scores en retard » »)] Neutre : le retard peut être chez nous.
+      (relusEnRetard[L]?.n ?? 0) >= P.enRetard ? `${relusEnRetard[L].n} relectures en retard` : null
     ].filter(Boolean);
     // Lot D-2d (constat Y) : des dates de Paris, plus « demain » ni « aujourd’hui » : « retenue jusqu’au 11/12 (2 échecs le 10/12) ».
     const le = jjmm365(jourParis);
@@ -2185,7 +2307,10 @@ async function lancerClassements365(ctx, deps) {
     if (f.issue === 'table-changee') return 'table changée pendant la lecture';
     // Lot D-3 (f-4) : l'échec venu du client (une erreur inconnue de sa demande) n'est plus dit « de D ou de la base ».
     if (f.issue === 'echec') return echecsDuClient.has(L) ? 'réponse inattendue de 365Scores pour cette compétition (ligne « echec »)' : 'erreur de D ou de la base pour cette compétition (ligne « echec »)';
-    if (f.issue === 'retard-365') return `365Scores n’a pas encore compté le match commencé le ${aLHeureDeParis365(f.match)}`;
+    // [Lot D-6a (21/12/2026) : changé] Le retard d'aujourd'hui (avec son match) garde son texte daté ; celui de la règle (f)
+    // (sans match), et « retard-magasin », disent l'écart de matchs joués.
+    if (f.issue === 'retard-365' && f.match) return `365Scores n’a pas encore compté le match commencé le ${aLHeureDeParis365(f.match)}`;
+    if (f.issue === 'retard-365' || f.issue === 'retard-magasin') return `matchs joués différents entre 365Scores et nos résultats${f.ecart ? ` (${f.ecart})` : ''}`;
     return arret ? causeDeCetArret() : `issue « ${f.issue} »`; // accès refusé, limite, client fermé, budget, verrou : l'arrêt
   };
   const pasRelus = lignesPasRelu365({ aLire: [...aLire, ...retenues], faites, ms: t0, cause: causeDe });
@@ -2194,7 +2319,8 @@ async function lancerClassements365(ctx, deps) {
   // dont les lignes partent, et une liste des suivies vide alors que l'alerte avait des lignes, sont dites au résumé.
   const { value: valeur, lignesNeuves, retirees, suiviesManquantes } = alerteClassements365({ avant: avant?.alerte ?? null, faites, pasRelus, ms: t0, suivies: suivies.map((s) => s.league), auMagasin });
   const bilanEnMots = [
-    c.ecrites ? pluriel(c.ecrites, 'écrite', 'écrites') : null,
+    // [Lot D-6a (21/12/2026) : ajout de « (dont N avec les tableaux de nos résultats) »]
+    c.ecrites ? `${pluriel(c.ecrites, 'écrite', 'écrites')}${c.ecritesAvecNosTableaux ? ` (dont ${c.ecritesAvecNosTableaux} avec les tableaux de nos résultats)` : ''}` : null,
     c.identiques ? pluriel(c.identiques, 'identique', 'identiques') : null,
     c.verifiees ? pluriel(c.verifiees, 'vérifiée', 'vérifiées') : null,
     c.refusees ? pluriel(c.refusees, 'refusée', 'refusées') : null
@@ -2219,7 +2345,9 @@ async function lancerClassements365(ctx, deps) {
       passe: p.id, jourParis, heureParis: `${deuxChiffres365(paris.heure)}:${deuxChiffres365(paris.minute)}`, mardiRef, aLire, faites, lus, arret, arretDuJour,
       requetes, faitsAuDebut, faitsDuJour: faitsDuJour(), plafonds: { ...P }, relusEnDirect, essaisVides, essaisEnEchec, relusEnRetard,
       retenues: retenues.map((x) => x.league), refus, notes, notesDites: [...notesDites],
-      compte: c, tablesNeuves: c.tablesNeuves, tetesDeplacees: c.tetesDeplacees, zonesInconnues: c.zonesInconnues, reste, alerte: valeur
+      compte: c, tablesNeuves: c.tablesNeuves, tetesDeplacees: c.tetesDeplacees, zonesInconnues: c.zonesInconnues, reste, alerte: valeur,
+      // [Lot D-6a (21/12/2026) : ajout] La mémoire des écarts de matchs joués ; le temps de chaque lecture de nos résultats.
+      ecartsDeJoues, bilansMs, bilansMsTotal: Object.values(bilansMs).reduce((s, x) => s + x, 0)
     },
     changed: c.tablesEcrites > 0 || c.tetesDeplacees > 0,
     alert: { key: 'classements365', value: valeur }

@@ -53,6 +53,8 @@ import { fileURLToPath } from 'node:url';
 import { creerEtapes365, creerBudget365, clientDeLaPasse365, COUT_MAX_365, TYPES_C_E1_365, RAISON_FOTMOB_OUVERT } from '../src/data/sources365/etapes365.js';
 import { Erreur365 } from '../src/data/sources365/client365.js';
 import { CLASSEMENTS_365_EN_SERVICE, PLAFONDS_CLASSEMENTS_365, DELAIS_CLASSEMENTS_365, zoneDe365 } from '../src/data/sources365/classements365.js';
+// [Lot D-6a (21/12/2026) : ajout] L'interrupteur de la règle (f), pour T270 (jamais comparé à une valeur fixe).
+import { ARBITRAGE_365_EN_SERVICE } from '../src/data/sources365/classements365.js';
 import { COMPETITIONS_365, competitionDuMagasin } from '../src/data/sources365/competitions365.js';
 import { hasStandings, isCup } from '../src/data/providers/leagueCups.js';
 import { ORPHELINE_MS } from '../src/data/simulation/reglages.js';
@@ -1167,7 +1169,8 @@ test('T109. (E) 365Scores en retard d’un match (générale identique au relev�
     if (n === 2) {
       assert.deepEqual(rh.details.retenues, ['EPL']);
       // Lot D-2d (constat Y) : des dates de Paris, plus « jusqu’à demain … aujourd’hui » (attendu changé).
-      assert.match(texteDe(rh, 'EPL', 'pas-relu'), /Cause : retenue jusqu’au 11\/12 \(2 relectures « 365Scores en retard » le 10\/12\)/);
+      // Lot D-6a : attendu changé (avant : « 2 relectures « 365Scores en retard » le 10/12 ») : le texte neutre (M2-4).
+      assert.match(texteDe(rh, 'EPL', 'pas-relu'), /Cause : retenue jusqu’au 11\/12 \(2 relectures en retard le 10\/12\)/);
     } else assert.match(texteDe(rh, 'EPL', 'pas-relu'), /Cause : 365Scores n’a pas encore compté le match commencé le 07\/12 à 16 h 00/);
   }
 });
@@ -2196,3 +2199,627 @@ test('T219. (i-C) L’arrêt « magasin » des DEUX compétitions en erreur dit 
   assert.deepEqual(rv.details.reste, ['EPL', 'Serie B - Italy']);
   for (const L of TROIS) assert.equal(texteDe(rv, L, 'pas-relu'), pasRelu(VERROU), `verrou : ${L}`);
 });
+
+// =====================================================================================================================
+// [Lot D-6a (21/12/2026) : ajout, début] La règle (f) à l'étape (consigne D-6a § 3, T260 à T274) : nos résultats (forme
+// de standingsFromStore, matchStatsRead.js:879) rendus par un espion FABRIQUÉ, `m.magasin.bilans`, quand les vues de
+// 365Scores ne suffisent pas ; l'interrupteur injecté (`m.deps.arbitrage365`), sauf T270. Les générales sont RÉELLES
+// (7.json, l'EPL rendue pour chaque compétition) ; leurs vues et nos résultats sont FABRIQUÉS. monde() ne donne pas
+// `bilans` : les essais d'avant restent sans la règle (f).
+// =====================================================================================================================
+
+const SIX_F = ['played', 'won', 'drawn', 'lost', 'goalsFor', 'goalsAgainst'];
+/** Les six nombres d'une rangée de vue de 365Scores, aux clés de nos résultats. */
+const sixDeVueF = (r) => ({ played: r.gamePlayed, won: r.gamesWon, drawn: r.gamesEven, lost: r.gamesLost, goalsFor: r.for, goalsAgainst: r.against });
+// Le premier écart des vues faussées du club 104 (avecVuesFausses) : le refus d'aujourd'hui, à l'octet (7.json : 104 =
+// 9-3-1, 20-10 ; domicile = moitié au-dessus, extérieur = le reste, puis +1 but pour à domicile, +1 contre dehors).
+const DEBUT_104 = 'club 365Scores 104 : for domicile 11 + extérieur 10 ≠ générale 20';
+// La ligne « pour information » d'une écriture par la règle (f), les vues du club 104 seules faussées, écrite à la main.
+const LIGNE_104 = 'Tableaux domicile et extérieur de 365Scores incohérents pour 1 club (Nom FotMob 104 : buts pour 11 + 10 ≠ 20, buts contre 5 + 6 ≠ 10). '
+  + 'Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs). '
+  + 'Vues cohérentes mais différentes de nos résultats : aucun club.';
+const NOTE_AUCUN = 'Générale de 365Scores écrite avec les tableaux de nos résultats (20 clubs) ; vues différentes des nôtres : aucun club.';
+
+/**
+ * FABRIQUÉ : nos résultats d'une générale (forme de standingsFromStore, matchStatsRead.js:879 ; même nom que l'aide de
+ * classements365.test.mjs, consigne D-6a § 3) : pour chaque club, home et away = ses vues justes
+ * (vuesDe), le total = leur somme, le nom du magasin (« Nom FotMob id ») ; `sans` : des clubs 365 absents chez nous ;
+ * `retouche` change nos rangées.
+ */
+function bilansFabriques(rep, { season = 2026, sans = [], retouche } = {}) {
+  const v = vuesDe(rep);
+  const absents = sans.map(tid);
+  const rows = rep.standings[0].rows.map((r, i) => {
+    const home = sixDeVueF(v.domicile.standings[0].rows[i]);
+    const away = sixDeVueF(v.exterieur.standings[0].rows[i]);
+    const t = Object.fromEntries(SIX_F.map((k) => [k, home[k] + away[k]]));
+    return { rank: i + 1, teamId: tid(r.competitor.id), teamName: `Nom FotMob ${r.competitor.id}`, teamLogo: null, ...t, goalDiff: t.goalsFor - t.goalsAgainst, points: 3 * t.won + t.drawn, description: null, home, away };
+  }).filter((x) => !absents.includes(x.teamId));
+  if (retouche) retouche(rows);
+  return { leagueName: 'Premier League', season, source: 'fotmob', rows };
+}
+/** FABRIQUÉ : change les totaux de nos résultats pour le club 365 `id` (`ecarts` : { champ: ±n }). */
+const chezNous = (id, ecarts) => (rows) => {
+  const r = rows.find((x) => x.teamId === tid(id));
+  for (const [k, d] of Object.entries(ecarts)) r[k] += d;
+};
+/**
+ * FABRIQUÉ : la générale `rep` et ses vues (vuesDe), faussées pour les clubs 365 `ids` : un but pour de trop à domicile,
+ * un but contre de trop à l'extérieur (sommes fausses, chaque vue reste bien formée).
+ */
+function avecVuesFausses(rep, ids = [104]) {
+  const v = vuesDe(rep);
+  const rang = (vue, id) => vue.standings[0].rows.find((r) => r.competitor.id === id);
+  for (const id of ids) {
+    const d = rang(v.domicile, id);
+    d.for += 1;
+    d.ratio += 1;
+    const e = rang(v.exterieur, id);
+    e.against += 1;
+    e.ratio -= 1;
+  }
+  return { generale: rep, ...v };
+}
+/** FABRIQUÉ : chez 365Scores, une victoire 1-0 du club `id` passée de l'extérieur au domicile (sommes justes, M-2 « domicile »). */
+function victoireAuDomicile(rep3, id) {
+  const rang = (vue) => vue.standings[0].rows.find((r) => r.competitor.id === id);
+  for (const [r, s] of [[rang(rep3.domicile), 1], [rang(rep3.exterieur), -1]]) {
+    r.gamePlayed += s;
+    r.gamesWon += s;
+    r.points += 3 * s;
+    r.for += s;
+    r.ratio += s;
+  }
+  return rep3;
+}
+/**
+ * L'espion de nos résultats (FABRIQUÉ) : `m.magasin.bilans(L, S)` note [L, S, requêtes de la passe faites avant lui] dans
+ * `m.bilansLus`, et rend `rendre(L, S, m)` (copié ; une erreur rendue est levée).
+ */
+function espionner(m, rendre) {
+  m.bilansLus = [];
+  m.magasin.bilans = (L, S) => {
+    m.bilansLus.push([L, S, m.appels.length]);
+    const v = rendre(L, S, m);
+    if (v instanceof Error) throw v;
+    return copie(v);
+  };
+  return m;
+}
+/** Une passe sous l'interrupteur injecté (allumé par défaut) ; `m.bilansLus` remis à zéro avant. */
+async function passerF(m, quand = m.t, allume = true) {
+  m.deps.arbitrage365 = () => allume;
+  m.bilansLus = [];
+  return passer(m, quand);
+}
+/** Les lignes de la première table écrite par l'écrivain, à partir de son appel n° `depuis`. */
+const lignesEcritesF = (m, depuis = 0) => JSON.parse(m.ecritures.slice(depuis).find((e) => e.plan.ecritures.length > 0).plan.ecritures[0].rowsTexte);
+/** Le monde d'une EPL aux vues faussées (club 104), nos résultats dans `m.nous` (égaux à la générale par défaut). */
+function mondeF(o = {}, nous = bilansFabriques(eplPour(7))) {
+  const m = espionner(monde({ ligues: liguesEpl(['EPL']), ...o }), (L, S, mm) => mm.nous);
+  m.nous = nous;
+  m.reponses[7] = () => avecVuesFausses(eplPour(7));
+  return m;
+}
+
+test('T260. (f) en trois passes (v2 T5, M2-11 c) : vues aux sommes fausses, nos résultats égaux → nos résultats lus une fois (EPL, 2026) après les vues, 3 requêtes, un appel à l’écrivain (home et away = les nôtres), lus avance, la ligne une fois, « warn » ; même générale → identique, 1 requête, sans nos résultats ; générale changée, même liste M-2 → écrite, ni ligne ni « warn » (jumeau : nos résultats différents → refus, nos résultats lus une fois, rien d’écrit)', async () => {
+  let gen = eplPour(7);
+  const m = mondeF();
+  m.reponses[7] = () => avecVuesFausses(copie(gen));
+  // 1. Jeudi 10/12 à 0 h 30 : la règle (f).
+  const r1 = await passerF(m);
+  assert.deepEqual(appels(m), [7, '7/2', '7/3']);
+  assert.deepEqual(m.bilansLus, [['EPL', 2026, 3]], 'nos résultats lus une fois, après les trois requêtes');
+  assert.equal(m.ecritures.length, 1, 'un appel à l’écrivain');
+  assert.deepEqual(ecritesDe(m), ['EPL']);
+  assert.equal(r1.details.faites.EPL.issue, 'ecrite');
+  assert.equal(r1.details.faites.EPL.arbitrage.cas, 1);
+  assert.deepEqual(r1.details.lus.EPL, { le: iso(T0), issue: 'ecrite', phaseFinie: false });
+  for (const l of lignesEcritesF(m)) {
+    const n = m.nous.rows.find((x) => x.teamId === l.teamId);
+    assert.deepEqual([l.home, l.away], [n.home, n.away], `${l.teamId} : home et away = nos résultats`);
+  }
+  assert.deepEqual(lignesDeLAlerte(r1), [['EPL', 'vues-du-magasin']]);
+  assert.equal(texteDe(r1, 'EPL', 'vues-du-magasin'), LIGNE_104);
+  assert.deepEqual(r1.details.notes.filter((n) => n.code === 'vues-du-magasin'), [{ league: 'EPL', code: 'vues-du-magasin', detail: NOTE_AUCUN }]);
+  assert.equal(r1.details.compte.ecritesAvecNosTableaux, 1);
+  assert.match(r1.summary, /\(1 écrite \(dont 1 avec les tableaux de nos résultats\)\)/);
+  assert.equal(r1.status, 'warn');
+  // 2. Mardi 15/12 à 9 h (le relevé du mardi), même générale : identique, une requête, nos résultats jamais lus.
+  m.nous = bilansFabriques(gen);
+  const r2 = await passerF(m, '2026-12-15T08:00:00.000Z');
+  assert.deepEqual(appels(m), [7]);
+  assert.deepEqual(m.bilansLus, []);
+  assert.equal(r2.details.faites.EPL.issue, 'identique');
+  // 3. Mercredi 16/12 à 0 h 30 : un match de plus, compté par 365Scores et par nous ; même liste M-2 → écrite, ni ligne ni « warn ».
+  gen = unMatchDePlus365(eplPour(7), 1);
+  m.nous = bilansFabriques(gen);
+  m.matchs.push(matchDe('EPL', '2026-12-15T15:00:00.000Z'));
+  const n3 = m.ecritures.length;
+  const r3 = await passerF(m, '2026-12-15T23:30:00.000Z');
+  assert.deepEqual(appels(m), [7, '7/2', '7/3']);
+  assert.deepEqual(m.bilansLus, [['EPL', 2026, 3]]);
+  assert.deepEqual(m.ecritures.slice(n3).filter((e) => e.plan.ecritures.length > 0).map((e) => e.plan.league), ['EPL']);
+  assert.equal(r3.details.faites.EPL.issue, 'ecrite');
+  assert.equal(r3.details.faites.EPL.arbitrage.cas, 1);
+  assert.deepEqual(lignesDeLAlerte(r3), [], 'la même liste M-2 : la ligne n’est pas redite');
+  assert.equal(r3.status, 'ok');
+  // Jumeau : nos résultats différents (club 104 : une victoire de plus, une défaite de moins) → refus, rien d'écrit.
+  const j = mondeF({}, bilansFabriques(eplPour(7), { retouche: chezNous(104, { won: 1, lost: -1 }) }));
+  const avant = copie(j.ligues);
+  const rj = await passerF(j);
+  assert.deepEqual(appels(j), [7, '7/2', '7/3']);
+  assert.deepEqual(j.bilansLus, [['EPL', 2026, 3]]);
+  assert.equal(j.ecritures.length, 0, 'l’écrivain jamais appelé');
+  assert.deepEqual(j.ligues, avant);
+  assert.equal(rj.details.faites.EPL.issue, 'refusee');
+  assert.equal(rj.details.faites.EPL.motif, 'vues-incoherentes');
+  assert.deepEqual(lignesDeLAlerte(rj), [['EPL', 'vues-incoherentes']]);
+  assert.equal(texteDe(rj, 'EPL', 'vues-incoherentes'), `${DEBUT_104} ; nos résultats diffèrent pour 1 club (365Scores / nous) : Nom FotMob 104 (victoires 9 / 10, défaites 1 / 0)`);
+});
+
+test('T261. (N2, § 10) Nos résultats au plus une fois par compétition et par passe, et seulement quand le plan les demande : vues aux sommes fausses → une fois ; vue domicile vide → une fois, l’extérieur jamais demandé ; vues justes → jamais ; nos résultats `undefined` → refus « … ; pas comparé à nos résultats : aucun match compté » (additif A9), rien d’écrit (jumeau : nos résultats rendus → écrite)', async () => {
+  // a. Les vues aux sommes fausses, nos résultats rendus : une fois, écrite (le jumeau du refus d).
+  const a = mondeF();
+  const ra = await passerF(a);
+  assert.deepEqual(a.bilansLus, [['EPL', 2026, 3]]);
+  assert.equal(ra.details.faites.EPL.issue, 'ecrite');
+  // b. La vue domicile vide : une fois, après la vue domicile ; l'extérieur jamais demandé.
+  const b = mondeF();
+  b.repondre = (x) => (x.quoi === 'vue' && x.type === 2 ? erreur('vide') : undefined);
+  const rb = await passerF(b);
+  assert.deepEqual(appels(b), [7, '7/2']);
+  assert.deepEqual(b.bilansLus, [['EPL', 2026, 2]]);
+  assert.equal(rb.details.faites.EPL.issue, 'ecrite');
+  // c. Les vues justes : nos résultats jamais lus.
+  const c = mondeF();
+  c.reponses[7] = () => avecVues(eplPour(7));
+  const rc = await passerF(c);
+  assert.deepEqual(appels(c), [7, '7/2', '7/3']);
+  assert.deepEqual(c.bilansLus, []);
+  assert.equal(rc.details.faites.EPL.issue, 'ecrite');
+  // d. Nos résultats `undefined` (lus null) : refus, rien d'écrit, L lue.
+  const d = mondeF();
+  d.nous = undefined;
+  const avant = copie(d.ligues);
+  const rd = await passerF(d);
+  assert.deepEqual(d.bilansLus, [['EPL', 2026, 3]]);
+  assert.equal(d.ecritures.length, 0);
+  assert.deepEqual(d.ligues, avant);
+  assert.equal(rd.details.faites.EPL.issue, 'refusee');
+  assert.equal(rd.details.faites.EPL.motif, 'vues-incoherentes');
+  assert.equal(rd.details.lus.EPL.issue, 'refusee');
+  assert.equal(texteDe(rd, 'EPL', 'vues-incoherentes'), `${DEBUT_104} ; pas comparé à nos résultats : aucun match compté`);
+});
+
+test('T262. (garde, v2 T6) Sous l’interrupteur, générale identique : identique, une requête, nos résultats jamais lus (comme T70) (jumeau : générale changée, une vue fausse → 3 requêtes, nos résultats lus)', async () => {
+  const m = mondeF({ ligues: liguesEpl(['EPL'], { change: false }) });
+  const r = await passerF(m);
+  assert.deepEqual(appels(m), [7]);
+  assert.equal(r.details.faites.EPL.issue, 'identique');
+  assert.deepEqual(m.bilansLus, []);
+  assert.deepEqual(r.details.bilansMs, {});
+  // Jumeau : la générale changée (table gardée avec un match de moins), une vue fausse.
+  const j = mondeF();
+  await passerF(j);
+  assert.deepEqual(appels(j), [7, '7/2', '7/3']);
+  assert.deepEqual(j.bilansLus, [['EPL', 2026, 3]]);
+});
+
+test('T263. (garde, v2 T8) Sous l’interrupteur, vues justes : les vues de 365Scores écrites (comme aujourd’hui), jamais nos résultats (nos domicile et extérieur, échangés, ne sont pas écrits), aucune ligne (jumeau : une vue fausse → nos résultats lus)', async () => {
+  const echanges = (rows) => rows.forEach((x) => {
+    [x.home, x.away] = [x.away, x.home];
+  });
+  const m = mondeF({}, bilansFabriques(eplPour(7), { retouche: echanges }));
+  m.reponses[7] = () => avecVues(eplPour(7));
+  const r = await passerF(m);
+  assert.deepEqual(appels(m), [7, '7/2', '7/3']);
+  assert.deepEqual(m.bilansLus, []);
+  assert.equal(r.details.faites.EPL.issue, 'ecrite');
+  assert.ok(!('arbitrage' in r.details.faites.EPL), 'pas de clé `arbitrage` sans la règle (f)');
+  const v = vuesDe(eplPour(7));
+  lignesEcritesF(m).forEach((l, i) => {
+    assert.deepEqual(l.home, sixDeVueF(v.domicile.standings[0].rows[i]), `${l.teamId} : le domicile de 365Scores`);
+    assert.deepEqual(l.away, sixDeVueF(v.exterieur.standings[0].rows[i]), `${l.teamId} : l’extérieur de 365Scores`);
+  });
+  assert.deepEqual(lignesDeLAlerte(r), []);
+  // Jumeau : une vue fausse → nos résultats lus.
+  const j = mondeF();
+  await passerF(j);
+  assert.deepEqual(j.bilansLus, [['EPL', 2026, 3]]);
+});
+
+test('T264. (v2 T15) Un écart de matchs joués (nous : un match de plus pour le club 104) : retard-365, L pas lue, relusEnRetard 1 puis 2, puis retenue ; pas de 3e lecture ; la cause de « pas-relu » dit l’écart (jumeau : nos résultats égaux → écrite)', async () => {
+  const lusAvant = { le: '2026-12-06T12:00:00.000Z', issue: 'ecrite', phaseFinie: false };
+  const o = { matchs: [matchDe('EPL', '2026-12-07T15:00:00.000Z')], details: { lus: { EPL: lusAvant } } };
+  const m = mondeF(o, bilansFabriques(eplPour(7), { retouche: chezNous(104, { played: 1, drawn: 1 }) }));
+  const avant = copie(m.ligues);
+  const ECART = 'Nom FotMob 104 : joués 13 chez 365Scores, 14 chez nous';
+  const pasRelu = (cause) => `Pas relue depuis plus de 48 h : plus vieux match non lu le 07/12 à 16 h 00. Cause : ${cause}.`;
+  for (const [n, quand] of [[1, T0], [2, T0 + 3 * H]]) {
+    const r = await passerF(m, quand);
+    assert.deepEqual(appels(m), [7, '7/2', '7/3'], `lecture ${n}`);
+    assert.deepEqual(m.bilansLus, [['EPL', 2026, 3]], `lecture ${n}`);
+    assert.equal(m.ecritures.length, 0, `lecture ${n} : rien d’écrit`);
+    assert.deepEqual(m.ligues, avant);
+    assert.equal(r.details.faites.EPL.issue, 'retard-365');
+    assert.equal(r.details.faites.EPL.lue, false);
+    assert.equal(r.details.faites.EPL.ecart, ECART);
+    assert.deepEqual(r.details.lus.EPL, lusAvant, 'lus[L] n’avance pas');
+    assert.deepEqual(r.details.relusEnRetard, { EPL: { jour: '2026-12-10', n } });
+    assert.equal(texteDe(r, 'EPL', 'pas-relu'), pasRelu(`matchs joués différents entre 365Scores et nos résultats (${ECART})`));
+  }
+  const r3 = await passerF(m, T0 + 6 * H);
+  assert.deepEqual(appels(m), [], 'pas de 3e lecture');
+  assert.deepEqual(m.bilansLus, []);
+  assert.deepEqual(r3.details.retenues, ['EPL']);
+  assert.equal(texteDe(r3, 'EPL', 'pas-relu'), pasRelu('retenue jusqu’au 11/12 (2 relectures en retard le 10/12)'));
+  // Jumeau : nos résultats égaux → écrite.
+  const j = mondeF(o);
+  const rj = await passerF(j);
+  assert.equal(rj.details.faites.EPL.issue, 'ecrite');
+  assert.deepEqual(ecritesDe(j), ['EPL']);
+});
+
+test('T265. (Q1, I2-1 ; § 10 : les vues redemandées) La mémoire en passes : J 0 h 52 retard ; J 3 h 52 retard (depuis gardé) ; J 6 h 52 L retenue ; J 9 h 52 passe arrêtée par deux échecs (L retenue) ; J+1 0 h 52 → refus figé, L lue, rien d’écrit, fige vrai ; relecture suivante → refus figé, les vues redemandées (3 requêtes) (jumeaux : J 23 h 50 puis J+1 2 h 50 → retard, 3 h seulement ; J+1 autre empreinte → retard, depuis neuf ; une écrite efface l’entrée)', async () => {
+  const ECART = 'Nom FotMob 104 : joués 13 chez 365Scores, 14 chez nous';
+  const EMPREINTE = 'fotmob-900104:-1';
+  const J0 = '2026-12-09T23:52:00.000Z'; // jeudi 10/12, 0 h 52 à Paris
+  const J1 = '2026-12-10T23:52:00.000Z'; // vendredi 11/12, 0 h 52 à Paris
+  const unDePlus = (id) => bilansFabriques(eplPour(7), { retouche: chezNous(id, { played: 1, drawn: 1 }) });
+  const suite = async () => {
+    const m = mondeF({}, unDePlus(104));
+    // J 0 h 52 et J 3 h 52 : retard ; la mémoire posée, puis revue (depuis gardé).
+    for (const quand of [J0, '2026-12-10T02:52:00.000Z']) {
+      const r = await passerF(m, quand);
+      assert.deepEqual(appels(m), [7, '7/2', '7/3'], quand);
+      assert.equal(r.details.faites.EPL.issue, 'retard-365', quand);
+      assert.deepEqual(r.details.ecartsDeJoues, { EPL: { season: 2026, empreinte: EMPREINTE, depuis: J0, vu: quand, fige: false } }, quand);
+    }
+    const memoire = { EPL: { season: 2026, empreinte: EMPREINTE, depuis: J0, vu: '2026-12-10T02:52:00.000Z', fige: false } };
+    // J 6 h 52 : L retenue (deux relectures en retard du jour) ; la mémoire recopiée telle quelle.
+    const r3 = await passerF(m, '2026-12-10T05:52:00.000Z');
+    assert.deepEqual(appels(m), []);
+    assert.deepEqual(r3.details.retenues, ['EPL']);
+    assert.deepEqual(r3.details.ecartsDeJoues, memoire);
+    // J 9 h 52 : deux compétitions de plus, leurs générales en bogue du client (FABRIQUÉ) → arrêt de la passe ; la mémoire recopiée.
+    Object.assign(m.ligues, liguesEpl(['Championship', 'Serie B - Italy']));
+    m.repondre = (a, mm) => (a.quoi === 'generale' && a.id !== 7 ? bogueDuClient(mm, 1) : undefined);
+    const r4 = await passerF(m, '2026-12-10T08:52:00.000Z');
+    assert.deepEqual(appels(m), [1, 18]);
+    assert.equal(r4.details.arret?.raison, 'inattendue');
+    assert.deepEqual(r4.details.retenues, ['EPL']);
+    assert.deepEqual(r4.details.ecartsDeJoues, memoire);
+    delete m.ligues.Championship;
+    delete m.ligues['Serie B - Italy'];
+    m.repondre = null;
+    assert.equal(m.ecritures.length, 0);
+    return { m, memoire };
+  };
+  const { m, memoire } = await suite();
+  // J+1 0 h 52 : le même écart depuis 24 h → refus figé ; les vues demandées ; L lue ; rien d'écrit ; fige vrai.
+  const avant = copie(m.ligues);
+  const FIGE = `${DEBUT_104} ; écart de matchs joués figé depuis le 10/12 à 0 h 52 : ${ECART}`;
+  const r5 = await passerF(m, J1);
+  assert.deepEqual(appels(m), [7, '7/2', '7/3']);
+  assert.deepEqual(m.bilansLus, [['EPL', 2026, 3]]);
+  assert.equal(r5.details.faites.EPL.issue, 'refusee');
+  assert.equal(r5.details.faites.EPL.motif, 'vues-incoherentes');
+  assert.equal(r5.details.faites.EPL.arbitrage.cas, 'fige');
+  assert.equal(texteDe(r5, 'EPL', 'vues-incoherentes'), FIGE);
+  assert.deepEqual(r5.details.lus.EPL, { le: J1, issue: 'refusee', phaseFinie: false });
+  assert.equal(m.ecritures.length, 0);
+  assert.deepEqual(m.ligues, avant);
+  assert.deepEqual(r5.details.ecartsDeJoues, { EPL: { ...memoire.EPL, vu: J1, fige: true } });
+  // La relecture suivante (un match neuf) : les vues redemandées (§ 10), le même refus figé.
+  m.matchs.push(matchDe('EPL', '2026-12-11T15:00:00.000Z'));
+  const J2 = '2026-12-11T23:52:00.000Z';
+  const r6 = await passerF(m, J2);
+  assert.deepEqual(appels(m), [7, '7/2', '7/3'], 'les vues redemandées (§ 10)');
+  assert.equal(r6.details.faites.EPL.arbitrage.cas, 'fige');
+  assert.equal(texteDe(r6, 'EPL', 'vues-incoherentes'), FIGE);
+  assert.equal(m.ecritures.length, 0);
+  assert.deepEqual(r6.details.ecartsDeJoues, { EPL: { ...memoire.EPL, vu: J2, fige: true } });
+  // Jumeau a : J 23 h 50 puis J+1 2 h 50 : 3 h seulement (compté en heures, jamais en jours de Paris) → retard.
+  const a = mondeF({}, unDePlus(104));
+  const A1 = '2026-12-10T22:50:00.000Z'; // jeudi 10/12, 23 h 50 à Paris
+  const A2 = '2026-12-11T01:50:00.000Z'; // vendredi 11/12, 2 h 50 à Paris
+  await passerF(a, A1);
+  const ra = await passerF(a, A2);
+  assert.equal(ra.details.faites.EPL.issue, 'retard-365', '3 h seulement : pas figé');
+  assert.deepEqual(ra.details.ecartsDeJoues, { EPL: { season: 2026, empreinte: EMPREINTE, depuis: A1, vu: A2, fige: false } });
+  // Jumeau b : J+1, un autre écart (le club 110) → retard, une entrée neuve (depuis = la passe).
+  const b = await suite();
+  b.m.nous = unDePlus(110);
+  const rb = await passerF(b.m, J1);
+  assert.equal(rb.details.faites.EPL.issue, 'retard-365');
+  assert.deepEqual(rb.details.ecartsDeJoues, { EPL: { season: 2026, empreinte: 'fotmob-900110:-1', depuis: J1, vu: J1, fige: false } });
+  // Jumeau c : J+1, nos résultats égaux → écrite, l'entrée effacée.
+  const c = await suite();
+  c.m.nous = bilansFabriques(eplPour(7));
+  const rc = await passerF(c.m, J1);
+  assert.equal(rc.details.faites.EPL.issue, 'ecrite');
+  assert.deepEqual(rc.details.ecartsDeJoues, {});
+});
+
+test('T266. (v2 T15 ter, M2-11 d) Une ligne « vues-incoherentes » d’avant (interrupteur coupé), puis retard-magasin (nous : un match de moins) : la ligne reste, même texte, même depuis ; L pas lue (jumeau : écrite → la ligne part)', async () => {
+  const scene = async (nous) => {
+    const m = mondeF({}, nous);
+    const r1 = await passerF(m, T0, false);
+    m.matchs.push(matchDe('EPL', '2026-12-10T15:00:00.000Z'));
+    const r2 = await passerF(m, '2026-12-10T23:30:00.000Z');
+    return { m, r1, r2 };
+  };
+  const ligne = (r) => r.alert.value.lignes.find((l) => l.league === 'EPL' && l.motif === 'vues-incoherentes');
+  const { m, r1, r2 } = await scene(bilansFabriques(eplPour(7), { retouche: chezNous(104, { played: -1, drawn: -1 }) }));
+  assert.deepEqual(lignesDeLAlerte(r1), [['EPL', 'vues-incoherentes']]);
+  assert.equal(ligne(r1).texte, DEBUT_104);
+  assert.equal(ligne(r1).depuis, iso(T0));
+  assert.equal(r2.details.faites.EPL.issue, 'retard-magasin');
+  assert.equal(r2.details.faites.EPL.lue, false);
+  assert.equal(r2.details.faites.EPL.ecart, 'Nom FotMob 104 : joués 13 chez 365Scores, 12 chez nous');
+  assert.deepEqual(r2.details.lus.EPL, r1.details.lus.EPL, 'lus[L] n’avance pas');
+  assert.deepEqual(lignesDeLAlerte(r2), [['EPL', 'vues-incoherentes']]);
+  assert.deepEqual(ligne(r2), ligne(r1), 'la ligne d’avant reste, même texte, même depuis');
+  assert.equal(m.ecritures.length, 0);
+  // Jumeau : nos résultats égaux → écrite, la ligne d'avant part.
+  const j = await scene(bilansFabriques(eplPour(7)));
+  assert.equal(j.r2.details.faites.EPL.issue, 'ecrite');
+  assert.deepEqual(lignesDeLAlerte(j.r2), [['EPL', 'vues-du-magasin']]);
+});
+
+test('T267. (v2 T16, M2-11 c) Une vue vide sous l’interrupteur, nos résultats égaux : domicile vide → écrite, l’extérieur jamais demandé, la ligne au texte de la vue vide ; extérieur vide → écrite (jumeau : nos résultats différents, avec et sans match depuis 30 jours : les chemins et les textes d’aujourd’hui)', async () => {
+  const ligneVide = (cote) => `Vue ${cote} de 365Scores vide alors que la générale est remplie. Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs). Vues non comparées : tableaux refusés.`;
+  for (const [type, cote, attendus] of [[2, 'domicile', [7, '7/2']], [3, 'extérieur', [7, '7/2', '7/3']]]) {
+    const m = mondeF();
+    m.reponses[7] = () => avecVues(eplPour(7));
+    m.repondre = (a) => (a.quoi === 'vue' && a.type === type ? erreur('vide') : undefined);
+    const r = await passerF(m);
+    assert.deepEqual(appels(m), attendus, cote);
+    assert.deepEqual(m.bilansLus, [['EPL', 2026, attendus.length]], cote);
+    assert.deepEqual(ecritesDe(m), ['EPL'], cote);
+    assert.equal(r.details.faites.EPL.issue, 'ecrite', cote);
+    assert.equal(r.details.faites.EPL.arbitrage.forme, 'vue-vide', cote);
+    assert.deepEqual(lignesDeLAlerte(r), [['EPL', 'vues-du-magasin']], cote);
+    assert.equal(texteDe(r, 'EPL', 'vues-du-magasin'), ligneVide(cote), cote);
+    for (const l of lignesEcritesF(m)) {
+      const n = m.nous.rows.find((x) => x.teamId === l.teamId);
+      assert.deepEqual([l.home, l.away], [n.home, n.away], `${cote} : ${l.teamId}`);
+    }
+  }
+  // Jumeau : nos résultats différents → la conduite d'aujourd'hui (interrupteur coupé), chemins et textes à l'octet.
+  for (const [quoi, matchs] of [['sans match depuis 30 jours', []], ['avec un match depuis 30 jours', [matchDe('EPL', '2026-12-08T15:00:00.000Z')]]]) {
+    const vus = [];
+    for (const allume of [true, false]) {
+      const m = mondeF({ matchs }, bilansFabriques(eplPour(7), { retouche: chezNous(104, { won: 1, lost: -1 }) }));
+      m.repondre = (a) => (a.quoi === 'vue' && a.type === 2 ? erreur('vide') : undefined);
+      const avant = copie(m.ligues);
+      const r = await passerF(m, T0, allume);
+      assert.equal(m.ecritures.length, 0, `${quoi} : rien d’écrit`);
+      assert.deepEqual(m.ligues, avant, quoi);
+      vus.push({ appels: appels(m), faites: r.details.faites, lus: r.details.lus, essaisVides: r.details.essaisVides, alerte: r.alert.value, bilans: m.bilansLus.length });
+    }
+    const [sous, coupe] = vus;
+    assert.equal(sous.bilans, 1, `${quoi} : la règle (f) essayée`);
+    assert.equal(coupe.bilans, 0, quoi);
+    assert.deepEqual({ ...sous, bilans: 0 }, coupe, `${quoi} : le chemin et les textes d’aujourd’hui`);
+    assert.deepEqual(coupe.appels, [7, '7/2'], quoi);
+    if (matchs.length === 0) assert.equal(coupe.faites.EPL.motif, 'vues-incoherentes', quoi);
+    else assert.deepEqual(coupe.essaisVides, { EPL: { jour: '2026-12-10', n: 1 } }, quoi);
+  }
+});
+
+test('T268. (v2 T17) Nos résultats qui lèvent : échec de L (ligne « echec », un essai du jour), rien d’écrit, L pas lue (jumeaux : ils répondent → écrite ; deux compétitions de suite sans réussite entre elles → l’arrêt des deux erreurs, la 3e laissée ; une réussite entre les deux → aucun arrêt)', async () => {
+  const LEVE = 'essai : no such table: match_stats';
+  const m = mondeF();
+  m.nous = new Error(LEVE);
+  const avant = copie(m.ligues);
+  const r = await passerF(m);
+  assert.deepEqual(appels(m), [7, '7/2', '7/3']);
+  assert.deepEqual(m.bilansLus, [['EPL', 2026, 3]]);
+  assert.equal(m.ecritures.length, 0);
+  assert.deepEqual(m.ligues, avant);
+  assert.equal(r.details.faites.EPL.issue, 'echec');
+  assert.equal(r.details.faites.EPL.lue, false);
+  assert.deepEqual(lignesDeLAlerte(r), [['EPL', 'echec']]);
+  assert.equal(texteDe(r, 'EPL', 'echec'), `Erreur pendant la lecture de nos résultats : ${LEVE}. Rien d'écrit pour elle ; nouvel essai à la passe suivante (${PLAFONDS_CLASSEMENTS_365.echecs} par jour).`);
+  assert.deepEqual(r.details.essaisEnEchec, { EPL: { jour: '2026-12-10', n: 1 } });
+  assert.equal(r.details.arret, null);
+  // Jumeau 1 : nos résultats répondent → écrite, aucun échec.
+  const j = mondeF();
+  const rj = await passerF(j);
+  assert.equal(rj.details.faites.EPL.issue, 'ecrite');
+  assert.deepEqual(rj.details.essaisEnEchec, {});
+  // Trois compétitions aux vues faussées ; nos résultats lèvent pour celles de `leventPour`.
+  const trois = (leventPour) => {
+    const t = espionner(monde({ ligues: liguesEpl(TROIS) }), (L) => (leventPour.includes(L) ? new Error(LEVE) : bilansFabriques(eplPour(id365De(L)))));
+    for (const L of TROIS) t.reponses[id365De(L)] = () => avecVuesFausses(eplPour(id365De(L)));
+    return t;
+  };
+  // Jumeau 2 : Championship puis EPL lèvent, sans réussite entre elles → arrêt « magasin » à EPL, Serie B laissée.
+  const d = trois(['Championship', 'EPL']);
+  const rd = await passerF(d);
+  assert.deepEqual(appels(d), [1, '1/2', '1/3', 7, '7/2', '7/3']);
+  assert.deepEqual(rd.details.arret, { raison: 'magasin', nature: 'magasin', statut: null, detail: detailDeuxEnErreur('EPL', 'la lecture de nos résultats', LEVE, 'base') });
+  assert.deepEqual(rd.details.reste, ['Serie B - Italy']);
+  assert.equal(d.ecritures.length, 0);
+  // Jumeau 3 : Championship lève, EPL écrite, Serie B lève : une réussite entre les deux → aucun arrêt, les trois demandées.
+  const e = trois(['Championship', 'Serie B - Italy']);
+  const re = await passerF(e);
+  assert.deepEqual(generales(e), [1, 7, 18]);
+  assert.equal(re.details.arret, null);
+  assert.deepEqual(ecritesDe(e), ['EPL']);
+  assert.deepEqual(lignesDeLAlerte(re).filter(([, motif]) => motif === 'echec'), [['Championship', 'echec'], ['Serie B - Italy', 'echec']]);
+});
+
+test('T269. (garde, v2 T18) Interrupteur coupé (arbitrage365 → faux) : la passe d’aujourd’hui (issues, textes, requêtes), nos résultats jamais lus, bilansMs {} et 0, la mémoire des écarts recopiée (jumeaux : sans `bilans` au magasin → la même passe ; interrupteur allumé → écrite)', async () => {
+  const MEMOIRE = { EPL: { season: 2026, empreinte: 'fotmob-900104:-1', depuis: '2026-12-09T12:00:00.000Z', vu: '2026-12-09T20:00:00.000Z', fige: false } };
+  const resume = (m, r) => ({ appels: appels(m), faites: r.details.faites, lus: r.details.lus, alerte: r.alert.value, ecritures: m.ecritures.length, bilansLus: m.bilansLus, bilansMs: r.details.bilansMs, bilansMsTotal: r.details.bilansMsTotal, ecartsDeJoues: r.details.ecartsDeJoues, status: r.status, summary: r.summary });
+  const c = mondeF({ details: { ecartsDeJoues: copie(MEMOIRE) } });
+  const rc = await passerF(c, T0, false);
+  const coupe = resume(c, rc);
+  assert.deepEqual(coupe.appels, [7, '7/2', '7/3']);
+  assert.equal(coupe.faites.EPL.issue, 'refusee');
+  assert.equal(coupe.faites.EPL.motif, 'vues-incoherentes');
+  assert.ok(!('arbitrage' in coupe.faites.EPL), 'pas de clé `arbitrage`');
+  assert.equal(texteDe(rc, 'EPL', 'vues-incoherentes'), DEBUT_104, 'le refus d’aujourd’hui, à l’octet');
+  assert.equal(coupe.ecritures, 0);
+  assert.deepEqual(coupe.bilansLus, []);
+  assert.deepEqual(coupe.bilansMs, {});
+  assert.equal(coupe.bilansMsTotal, 0);
+  assert.deepEqual(coupe.ecartsDeJoues, MEMOIRE, 'la mémoire recopiée');
+  // Coupé, une compétition ÉCRITE (vues justes, comme aujourd'hui) : la mémoire recopiée aussi, telle quelle.
+  const w = mondeF({ details: { ecartsDeJoues: copie(MEMOIRE) } });
+  w.reponses[7] = () => avecVues(eplPour(7));
+  const rw = await passerF(w, T0, false);
+  assert.equal(rw.details.faites.EPL.issue, 'ecrite');
+  assert.deepEqual(w.bilansLus, []);
+  assert.deepEqual(rw.details.ecartsDeJoues, MEMOIRE, 'coupé : la mémoire jamais effacée');
+  // Jumeau 1 : sans `bilans` au magasin, interrupteur allumé → la même passe.
+  const s = monde({ ligues: liguesEpl(['EPL']), details: { ecartsDeJoues: copie(MEMOIRE) } });
+  s.reponses[7] = () => avecVuesFausses(eplPour(7));
+  const rs = await passerF(s, T0, true);
+  assert.deepEqual(resume(s, rs), coupe);
+  // Jumeau 2 : interrupteur allumé, `bilans` au magasin → écrite.
+  const a = mondeF({ details: { ecartsDeJoues: copie(MEMOIRE) } });
+  const ra = await passerF(a, T0, true);
+  assert.equal(ra.details.faites.EPL.issue, 'ecrite');
+  assert.deepEqual(a.bilansLus, [['EPL', 2026, 3]]);
+});
+
+test('T270. (I2-2) L’interrupteur sans injection : trois mondes égaux (injecté vrai, injecté faux, sans injection) ; sans injection = ARBITRAGE_365_EN_SERVICE ? vrai : faux, sur l’issue, les appels à l’écrivain et le texte (comme T158 de santeSources365) ; vrai ≠ faux', async () => {
+  const vu = async (injection) => {
+    const m = mondeF();
+    if (injection !== undefined) m.deps.arbitrage365 = () => injection;
+    const r = await passer(m);
+    return { issue: r.details.faites.EPL.issue, ecrivain: m.ecritures.map((e) => e.plan), lignes: r.alert.value?.lignes ?? [] };
+  };
+  const vrai = await vu(true);
+  const faux = await vu(false);
+  const sans = await vu(undefined);
+  assert.deepEqual(sans, ARBITRAGE_365_EN_SERVICE ? vrai : faux);
+  assert.notDeepEqual(vrai, faux);
+});
+
+test('T271. (M2-5) Le temps de chaque lecture de nos résultats : chrono FABRIQUÉ (1000 puis 1012,6) → bilansMs { EPL: 13 }, bilansMsTotal 13 ; deux compétitions → la somme (jumeau : aucune lecture → {} et 0)', async () => {
+  const chrono = (valeurs) => {
+    const v = [...valeurs];
+    return () => v.shift();
+  };
+  const m = mondeF();
+  m.deps.chrono = chrono([1000, 1012.6]);
+  const r = await passerF(m);
+  assert.deepEqual(r.details.bilansMs, { EPL: 13 });
+  assert.equal(r.details.bilansMsTotal, 13);
+  // Deux compétitions : chacune son temps, et la somme.
+  const d = espionner(monde({ ligues: liguesEpl(['Championship', 'EPL']) }), (L) => bilansFabriques(eplPour(id365De(L))));
+  for (const id of [1, 7]) d.reponses[id] = () => avecVuesFausses(eplPour(id));
+  d.deps.chrono = chrono([1000, 1012.6, 2000, 2003.2]);
+  const rd = await passerF(d);
+  assert.deepEqual(rd.details.bilansMs, { Championship: 13, EPL: 3 });
+  assert.equal(rd.details.bilansMsTotal, 16);
+  // Jumeau : les vues justes, aucune lecture de nos résultats → {} et 0.
+  const j = mondeF();
+  j.reponses[7] = () => avecVues(eplPour(7));
+  j.deps.chrono = chrono([1000, 1012.6]);
+  const rj = await passerF(j);
+  assert.deepEqual(rj.details.bilansMs, {});
+  assert.equal(rj.details.bilansMsTotal, 0);
+});
+
+test('T272. (M2-7) Un club à 0 match chez 365Scores, absent de nos résultats : écrite, six zéros en domicile et en extérieur ; passe suivante, même générale → identique en une requête (jumeau : le club a joué chez 365Scores et n’est pas chez nous → refus « clubs différents »)', async () => {
+  const ZERO = { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0 };
+  // FABRIQUÉ : le dernier club de la générale à 0 match.
+  const aZero = (rep) => {
+    Object.assign(rep.standings[0].rows[19], { gamePlayed: 0, gamesWon: 0, gamesEven: 0, gamesLost: 0, for: 0, against: 0, ratio: 0, points: 0, detailedRecentForm: [] });
+    return rep;
+  };
+  const gen = aZero(eplPour(7));
+  const id0 = gen.standings[0].rows[19].competitor.id;
+  const m = mondeF({ ligues: { EPL: { tables: [tableDe(gen, { league: 'EPL', tableName: 'Premier League', retouche: unMatchDeMoins(0) })], marques: [] } } }, bilansFabriques(gen, { sans: [id0] }));
+  m.reponses[7] = () => avecVuesFausses(aZero(eplPour(7)));
+  assert.equal(m.nous.rows.length, 19, 'le club à 0 match absent de nos résultats');
+  const r1 = await passerF(m);
+  assert.equal(r1.details.faites.EPL.issue, 'ecrite');
+  assert.equal(r1.details.faites.EPL.arbitrage.cas, 1);
+  const zero = lignesEcritesF(m).find((l) => l.teamId === tid(id0));
+  assert.deepEqual([zero.played, zero.home, zero.away], [0, ZERO, ZERO]);
+  // Mardi 15/12 à 9 h, même générale : identique en une requête.
+  const r2 = await passerF(m, '2026-12-15T08:00:00.000Z');
+  assert.deepEqual(appels(m), [7]);
+  assert.equal(r2.details.faites.EPL.issue, 'identique');
+  // Jumeau : le club a joué chez 365Scores (la générale d'origine) et n'est pas chez nous → clubs différents, rien d'écrit.
+  const j = mondeF({}, bilansFabriques(eplPour(7), { sans: [id0] }));
+  const avant = copie(j.ligues);
+  const rj = await passerF(j);
+  assert.equal(rj.details.faites.EPL.issue, 'refusee');
+  assert.equal(j.ecritures.length, 0);
+  assert.deepEqual(j.ligues, avant);
+  assert.equal(texteDe(rj, 'EPL', 'vues-incoherentes'), `${DEBUT_104} ; pas comparé à nos résultats : clubs différents (absents de nos résultats : Nom FotMob ${id0})`);
+});
+
+test('T273. (M2-2) La clé M-2 : écrite « aucun club » (une ligne, « warn ») ; générale changée, même liste → pas de ligne ; liste M-2 neuve → ligne neuve, « warn » ; chaque note dit son compte (jumeau : la même liste encore → pas de ligne)', async () => {
+  let gen = eplPour(7);
+  let m2 = [];
+  const m = mondeF();
+  m.reponses[7] = () => {
+    const r = avecVuesFausses(copie(gen));
+    for (const id of m2) victoireAuDomicile(r, id);
+    return r;
+  };
+  const notesF = (r) => r.details.notes.filter((n) => n.code === 'vues-du-magasin').map((n) => n.detail);
+  const LIGNE_110 = LIGNE_104.replace('aucun club.', '1 club (Nom FotMob 110, domicile).');
+  const NOTE_1 = NOTE_AUCUN.replace('aucun club.', '1 club.');
+  // [quand, rang du club qui gagne un match (null : aucun), liste M-2 (clubs 365), lignes, statut, note, texte de la ligne]
+  const passes = [
+    [T0, null, [], [['EPL', 'vues-du-magasin']], 'warn', NOTE_AUCUN, LIGNE_104],
+    ['2026-12-10T23:30:00.000Z', 2, [], [], 'ok', NOTE_AUCUN, null],
+    ['2026-12-11T23:30:00.000Z', 3, [110], [['EPL', 'vues-du-magasin']], 'warn', NOTE_1, LIGNE_110],
+    ['2026-12-12T23:30:00.000Z', 4, [110], [], 'ok', NOTE_1, null]
+  ];
+  for (const [quand, rang, liste, lignes, statut, note, texte] of passes) {
+    const q = iso(instant(quand));
+    if (rang !== null) {
+      gen = unMatchDePlus365(copie(gen), rang);
+      m.matchs.push(matchDe('EPL', iso(instant(quand) - 8 * H)));
+    }
+    m2 = liste;
+    m.nous = bilansFabriques(gen);
+    const r = await passerF(m, quand);
+    assert.equal(r.details.faites.EPL.issue, 'ecrite', q);
+    assert.equal(r.details.faites.EPL.arbitrage.cas, 1, q);
+    assert.deepEqual(lignesDeLAlerte(r), lignes, q);
+    assert.equal(r.status, statut, q);
+    assert.deepEqual(notesF(r), [note], q);
+    if (texte) assert.equal(texteDe(r, 'EPL', 'vues-du-magasin'), texte, q);
+  }
+});
+
+test('T274. (I2-1) La mémoire des écarts : recopiée sur une passe sans lecture ; non figée vue il y a 49 h → partie, 47 h → gardée ; figée vue il y a 10 jours → gardée ; mal formée ou plus suivie → partie ; passe en exception → gardée ; « magasin-requis » jamais dans faites ni lus (jumeaux : les mutants « mémoire non recopiée » et « élagage touche le figé »)', async () => {
+  const entree = (vu, fige = false) => ({ season: 2026, empreinte: 'fotmob-900104:-1', depuis: '2026-11-30T12:00:00.000Z', vu: iso(vu), fige });
+  const memoire = {
+    Championship: entree(T0 - 47 * H),
+    EPL: entree(T0 - 49 * H),
+    'Serie A - Italy': entree(T0 - 240 * H, true),
+    'Serie B - Italy': entree(T0 - H, 'oui'), // mal formée : `fige` n'est pas un booléen
+    'Liga MX - Mexico': entree(T0 - H) // plus suivie
+  };
+  // Toutes lues le 09/12 (après le mardi 08/12), aucun match : aucune compétition à lire.
+  const lusRecents = Object.fromEntries(QUATRE.map((L) => [L, { le: '2026-12-09T12:00:00.000Z', issue: 'ecrite', phaseFinie: false }]));
+  const m = espionner(monde({ ligues: liguesEpl(QUATRE), details: { lus: lusRecents, ecartsDeJoues: copie(memoire) } }), () => bilansFabriques(eplPour(7)));
+  const r = await passerF(m);
+  assert.deepEqual(appels(m), [], 'aucune compétition lue');
+  assert.deepEqual(r.details.ecartsDeJoues, { Championship: memoire.Championship, 'Serie A - Italy': memoire['Serie A - Italy'] });
+  // Une passe en exception hors du client (la liste du magasin qui lève, comme T62) : les détails d'avant, la mémoire comprise.
+  m.matchs.push(matchDe('EPL', '2026-12-10T19:00:00.000Z'));
+  m.magasin.liste = () => {
+    throw new TypeError('essai : bogue du magasin des classements'); // FABRIQUÉ
+  };
+  const r2 = await passerF(m, '2026-12-10T23:30:00.000Z');
+  assert.equal(r2.status, 'error');
+  assert.deepEqual(r2.details.ecartsDeJoues, r.details.ecartsDeJoues);
+  // « magasin-requis » (une issue du plan seulement) n'est jamais écrite par l'étape, dans aucune passe de ce fichier.
+  assert.ok(ISSUES_VUES.size > 0);
+  assert.ok(!ISSUES_VUES.has('magasin-requis'), [...ISSUES_VUES].sort().join(', '));
+});
+// [Lot D-6a (21/12/2026) : ajout, fin]

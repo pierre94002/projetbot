@@ -2060,6 +2060,494 @@ test('T224. Les deux « à décider » du 15/12 : « Champion » (Russie) SANS c
 });
 
 // =====================================================================================================================
+// [Lot D-6a (21/12/2026) : ajout, début] La règle (f) : la générale de 365Scores arbitrée par nos résultats (consigne
+// D-6a § 3, le plan : T230 à T250). Les générales sont RÉELLES (fixtures) ; leurs vues sont FABRIQUÉES (vuesDe) puis
+// faussées à la main ; nos résultats (forme de standingsFromStore, matchStatsRead.js:879) sont FABRIQUÉS.
+// =====================================================================================================================
+
+const SIX = ['played', 'won', 'drawn', 'lost', 'goalsFor', 'goalsAgainst'];
+/** Les six nombres d'une rangée de vue de 365Scores, aux clés de nos résultats. */
+const sixDeVue = (r) => ({ played: r.gamePlayed, won: r.gamesWon, drawn: r.gamesEven, lost: r.gamesLost, goalsFor: r.for, goalsAgainst: r.against });
+const id365De = (teamId) => Number(String(teamId).replace('fotmob-', '')) - 900000;
+
+/**
+ * FABRIQUÉ : nos résultats d'une générale (forme de standingsFromStore) : pour chaque club, home = sa vue domicile, away =
+ * sa vue extérieur (par défaut celles de vuesDe, justes), le total = home + away ; noms du magasin (« Nom FotMob id »).
+ */
+function bilansFabriques(rep, { vues = vuesDe(rep), season = 2026, retouche } = {}) {
+  const parId = (v) => new Map(v.standings[0].rows.map((r) => [r.competitor.id, r]));
+  const dom = parId(vues.domicile);
+  const ext = parId(vues.exterieur);
+  const rows = rep.standings[0].rows.map((r, i) => {
+    const home = sixDeVue(dom.get(r.competitor.id));
+    const away = sixDeVue(ext.get(r.competitor.id));
+    const t = Object.fromEntries(SIX.map((k) => [k, home[k] + away[k]]));
+    return { rank: i + 1, teamId: tid(r.competitor.id), teamName: `Nom FotMob ${r.competitor.id}`, teamLogo: null, ...t, goalDiff: t.goalsFor - t.goalsAgainst, points: 3 * t.won + t.drawn, description: null, home, away };
+  });
+  if (retouche) retouche(rows);
+  return { leagueName: LIGUES[rep.standings[0].competitionId], season, source: 'fotmob', rows };
+}
+/** FABRIQUÉ : change les totaux de nos résultats pour un club (`ecarts` : { champ: ±n }). */
+const nousPour = (id, ecarts) => (rows) => {
+  const r = rows.find((x) => x.teamId === tid(id));
+  for (const [k, d] of Object.entries(ecarts)) r[k] += d;
+};
+const enchainer = (...fs) => (rows) => fs.forEach((f) => f(rows));
+/** FABRIQUÉ : les vues de vuesDe, faussées pour les clubs donnés : un but pour de trop à domicile, un but contre de trop à l'extérieur. */
+function vuesFausses(rep, ids = idsDe(rep)) {
+  const v = vuesDe(rep);
+  for (const id of ids) {
+    const d = rangDe(v.domicile, id);
+    d.for += 1;
+    d.ratio += 1;
+    const e = rangDe(v.exterieur, id);
+    e.against += 1;
+    e.ratio -= 1;
+  }
+  return v;
+}
+/** Le plan sous l'interrupteur (arbitrage vrai, sauf mention) ; nos résultats et la mémoire ne bougent pas non plus. */
+function lancerF(entree) {
+  const garde = () => copie({ magasin: entree.magasin, ecartAvant: entree.ecartAvant });
+  const avant = garde();
+  const r = lancer({ arbitrage: true, ...entree });
+  assert.deepEqual(garde(), avant, 'le plan a changé nos résultats ou la mémoire');
+  return r;
+}
+// Le premier écart des vues faussées de toute l'EPL (vuesFausses(epl())) : le début d'aujourd'hui, à l'octet.
+const DEBUT_EPL = 'club 365Scores 104 : for domicile 11 + extérieur 10 ≠ générale 20';
+// T230 : les sommes fausses des trois premiers clubs, écrites à la main (7.json : 104 = 9-3-1, 20-10 ; 110 = 8-2-3, 26-16 ;
+// 108 = 7-4-3, 21-15 ; domicile = moitié au-dessus, extérieur = le reste, puis +1 but pour à domicile, +1 contre dehors).
+const LIGNE_T230 = 'Tableaux domicile et extérieur de 365Scores incohérents pour 20 clubs (Nom FotMob 104 : buts pour 11 + 10 ≠ 20, buts contre 5 + 6 ≠ 10 ; '
+  + 'Nom FotMob 110 : buts pour 14 + 13 ≠ 26, buts contre 8 + 9 ≠ 16 ; Nom FotMob 108 : buts pour 12 + 10 ≠ 21, buts contre 8 + 8 ≠ 15 ; et 17 de plus). '
+  + 'Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs). '
+  + 'Vues cohérentes mais différentes de nos résultats : aucun club.';
+/** L'entrée de T230 (FABRIQUÉE) : toute l'EPL aux sommes fausses, nos résultats justes ; `retouche` change les nôtres. */
+const entreeT230 = ({ retouche, ...o } = {}) => {
+  const gen = epl();
+  return { reponses: { generale: gen, ...vuesFausses(gen) }, tables: magasinEpl(), magasin: bilansFabriques(gen, { retouche }), ...o };
+};
+
+test('T230. (f) sur 20 clubs (v2 T1) : vues aux sommes fausses, nos résultats égaux à la générale → écrite ; pour CHAQUE club, les autres clés comme l’écriture d’aujourd’hui (rang, points, zone, pénalité de 365Scores), home et away = nos rangées (clés dans l’ordre de CHAMPS_VUE), home + away = la générale ; une ligne « vues-du-magasin » à la clé « aucun », une note (jumeau : T231)', () => {
+  const e = entreeT230();
+  const r = lancerF(e);
+  ecrite(r, TABLE_EPL);
+  assert.equal(r.arbitrage.cas, 1);
+  assert.deepEqual(r.arbitrage.m2, []);
+  const lignes = lignesEcrites(r, TABLE_EPL);
+  const aujourdhui = lignesEcrites(lancer({ reponses: avecVues(epl()), tables: magasinEpl() }), TABLE_EPL);
+  assert.equal(lignes.length, 20);
+  lignes.forEach((l, i) => {
+    const n = e.magasin.rows.find((x) => x.teamId === l.teamId);
+    assert.deepEqual(Object.keys(l), CLES_MAPTABLE);
+    assert.deepEqual({ ...l, home: null, away: null }, { ...aujourdhui[i], home: null, away: null }, `${l.teamId} : les autres clés`);
+    assert.deepEqual(Object.keys(l.home), SIX);
+    assert.deepEqual(Object.keys(l.away), SIX);
+    assert.deepEqual(l.home, n.home, `${l.teamId} : home`);
+    assert.deepEqual(l.away, n.away, `${l.teamId} : away`);
+    for (const k of SIX) assert.equal(l.home[k] + l.away[k], l[k], `${l.teamId} : ${k}`);
+    // Les vues de 365Scores (faussées) ne sont PAS écrites.
+    assert.notDeepEqual(l.home, sixDeVue(rangDe(e.reponses.domicile, id365De(l.teamId))));
+    assert.notDeepEqual(l.away, sixDeVue(rangDe(e.reponses.exterieur, id365De(l.teamId))));
+  });
+  assert.deepEqual(r.lignes, [{ league: 'EPL', motif: 'vues-du-magasin', detail: LIGNE_T230, cle: 'vues-du-magasin|EPL|2026|aucun' }]);
+  assert.deepEqual(notesDe(r, 'vues-du-magasin'), [{ code: 'vues-du-magasin', detail: 'Générale de 365Scores écrite avec les tableaux de nos résultats (20 clubs) ; vues différentes des nôtres : aucun club.' }]);
+  // La ligne est dite une fois par clé : déjà dite (notesDites), elle n'est pas redite ; la note, si.
+  const redite = lancerF({ ...entreeT230(), notesDites: ['vues-du-magasin|EPL|2026|aucun'] });
+  ecrite(redite, TABLE_EPL);
+  assert.deepEqual(redite.lignes, []);
+  assert.equal(notesDe(redite, 'vues-du-magasin').length, 1);
+});
+
+test('T231. Un nombre faussé de ±1 chez nous, clubs 1, 10 et 20 (v2 T2) : 36 cas, jamais écrite ; joués → retard-365 (+1) ou retard-magasin (−1) avec l’écart et l’empreinte, sinon un refus qui nomme le club, le nombre et ses deux valeurs ; l’essai rassemble les 36 cas et échoue UNE fois, avec la liste des cas faux (jumeau : T230)', () => {
+  const gen = epl();
+  const MOTS = { played: 'joués', won: 'victoires', drawn: 'nuls', lost: 'défaites', goalsFor: 'buts pour', goalsAgainst: 'buts contre' };
+  const faux = [];
+  let n = 0;
+  for (const id of [104, 114, 10]) {
+    const g = sixDeVue(rangDe(gen, id));
+    for (const k of SIX) {
+      for (const d of [1, -1]) {
+        n += 1;
+        const r = lancerF(entreeT230({ retouche: nousPour(id, { [k]: d }) }));
+        const nom = `Nom FotMob ${id}`;
+        let bon;
+        if (k === 'played') {
+          bon = r.issue === (d > 0 ? 'retard-365' : 'retard-magasin') && r.lue === false && sansRien(r) && r.lignes.length === 0
+            && r.arbitrage?.ecart === `${nom} : joués ${g.played} chez 365Scores, ${g.played + d} chez nous`
+            && r.arbitrage?.empreinte === `${tid(id)}:${d > 0 ? '-1' : '+1'}`;
+        } else {
+          bon = r.issue === 'refusee' && r.motif === 'vues-incoherentes' && sansRien(r)
+            && r.detail === `${DEBUT_EPL} ; nos résultats diffèrent pour 1 club (365Scores / nous) : ${nom} (${MOTS[k]} ${g[k]} / ${g[k] + d})`;
+        }
+        if (!bon) faux.push(`${id} ${k} ${d > 0 ? '+1' : '−1'} → ${r.issue}${r.detail ? ` (${r.detail})` : ''}`);
+      }
+    }
+  }
+  assert.equal(n, 36);
+  assert.equal(faux.length, 0, `${faux.length} cas faux sur 36 : ${faux.join(' ; ')}`);
+});
+
+test('T232. Trois cas croisés (M2-11 a) : victoires +1 et défaites −1 ; nuls +1 et défaites −1 ; buts pour +1 et buts contre +1 → cas 5, les deux nombres nommés (jumeau : égaux → écrite)', () => {
+  // Les vues du seul 20e club (10) sont faussées : celles de 104 disent la générale, jamais nos résultats (pas de cas 2).
+  const gen = epl();
+  const e = (retouche) => ({ reponses: { generale: gen, ...vuesFausses(gen, [10]) }, tables: magasinEpl(), magasin: bilansFabriques(gen, { retouche }) });
+  const cas = [
+    [{ won: 1, lost: -1 }, 'victoires 9 / 10, défaites 1 / 0'],
+    [{ drawn: 1, lost: -1 }, 'nuls 3 / 4, défaites 1 / 0'],
+    [{ goalsFor: 1, goalsAgainst: 1 }, 'buts pour 20 / 21, buts contre 10 / 11']
+  ];
+  for (const [ecarts, mots] of cas) {
+    const r = lancerF(e(nousPour(104, ecarts)));
+    refus(r, 'vues-incoherentes', `club 365Scores 10 : for domicile 10 + extérieur 9 ≠ générale 18 ; nos résultats diffèrent pour 1 club (365Scores / nous) : Nom FotMob 104 (${mots})`);
+    assert.equal(r.arbitrage.cas, 5);
+    assert.equal(r.arbitrage.empreinte, null);
+  }
+  ecrite(lancerF(e()), TABLE_EPL);
+});
+
+test('T233. Clubs différents (v2 T3) : un club de plus chez nous, un de moins → refus « pas comparé » (jumeau M2-7 : un club à 0 match chez 365Scores et absent chez nous → écrite, six zéros des deux côtés)', () => {
+  const enPlus = lancerF(entreeT230({ retouche: (rows) => rows.push({ ...copie(rows[0]), teamId: 'fotmob-999999', teamName: 'Club en plus' }) }));
+  refus(enPlus, 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : clubs différents (absents de 365Scores : Club en plus)`);
+  assert.equal(enPlus.arbitrage.cas, 'clubs-differents');
+  assert.equal(enPlus.arbitrage.empreinte, null);
+  const enMoins = lancerF(entreeT230({ retouche: (rows) => rows.splice(rows.findIndex((x) => x.teamId === tid(10)), 1) }));
+  refus(enMoins, 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : clubs différents (absents de nos résultats : Nom FotMob 10)`);
+  // Jumeau (M2-7) : FABRIQUÉ, le 20e club à 0 match chez 365Scores (ses vues aussi), absent de nos résultats.
+  const gen = epl();
+  Object.assign(rangDe(gen, 10), { gamePlayed: 0, gamesWon: 0, gamesEven: 0, gamesLost: 0, for: 0, against: 0, ratio: 0, points: 0 });
+  const zero = lancerF({
+    reponses: { generale: gen, ...vuesFausses(gen, idsDe(gen).filter((id) => id !== 10)) },
+    tables: [tableDe(gen, { tableName: TABLE_EPL, retouche: unMatchDeMoins(0) })],
+    magasin: bilansFabriques(gen, { retouche: (rows) => rows.splice(rows.findIndex((x) => x.teamId === tid(10)), 1) })
+  });
+  ecrite(zero, TABLE_EPL);
+  const l10 = lignesEcrites(zero, TABLE_EPL).find((l) => l.teamId === tid(10));
+  const ZEROS = { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0 };
+  assert.deepEqual(l10.home, ZEROS);
+  assert.deepEqual(l10.away, ZEROS);
+  assert.deepEqual(Object.keys(l10.home), SIX);
+  // Le même club, s'il a joué chez 365Scores (un match nul 0-0, FABRIQUÉ) et reste absent chez nous : clubs différents.
+  const joue = epl();
+  Object.assign(rangDe(joue, 10), { gamePlayed: 1, gamesWon: 0, gamesEven: 1, gamesLost: 0, for: 0, against: 0, ratio: 0, points: 1 });
+  const r = lancerF({
+    reponses: { generale: joue, ...vuesFausses(joue, idsDe(joue).filter((id) => id !== 10)) },
+    tables: [tableDe(joue, { tableName: TABLE_EPL, retouche: unMatchDeMoins(0) })],
+    magasin: bilansFabriques(joue, { retouche: (rows) => rows.splice(rows.findIndex((x) => x.teamId === tid(10)), 1) })
+  });
+  refus(r, 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : clubs différents (absents de nos résultats : Nom FotMob 10)`);
+});
+
+/** Le refus d'aujourd'hui (sans l'interrupteur) pour une entrée : son texte est le début de celui de la règle (f). */
+const debutDAujourdhui = (entree) => {
+  const r = lancer(entree);
+  assert.equal(r.issue, 'refusee');
+  assert.equal(r.motif, 'vues-incoherentes');
+  return r.detail;
+};
+
+test('T234. Hors portée, des groupes (v2 T4, 620.json RÉEL) : refus « pas comparé à nos résultats : groupes », jamais « magasin-requis » (jumeau : une table → écrite)', () => {
+  const col = reponse('620');
+  // FABRIQUÉ : un club du groupe A (les rangées gardées sont celles des groupes).
+  const e = { reponses: { generale: col, ...vuesFausses(col, [idsDe(col, 1)[0]]) }, tables: [tableDe(col, { tableName: 'Liga BetPlay', ord: 0 })] };
+  const r = lancerF(e);
+  refus(r, 'vues-incoherentes', `${debutDAujourdhui(e)} ; pas comparé à nos résultats : groupes`);
+  assert.ok(!Object.hasOwn(r, 'arbitrage'));
+  // Avec nos résultats : le même refus.
+  refus(lancerF({ ...e, magasin: bilansFabriques(col) }), 'vues-incoherentes', `${debutDAujourdhui(e)} ; pas comparé à nos résultats : groupes`);
+  ecrite(lancerF(entreeT230()), TABLE_EPL);
+});
+
+test('T235. Hors portée : deux tables dans la saison (T4b) ; une table neuve → refus « pas comparé » (jumeau : une table appariée → écrite)', () => {
+  const autre = tableClubs({ season: 2026, tableName: 'Autre', ord: 5, ids: [9001, 9002] }); // FABRIQUÉ
+  const e = entreeT230();
+  const deux = { ...e, tables: [...e.tables, autre] };
+  refus(lancerF(deux), 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : plusieurs tables`);
+  // Une table neuve : la Clausura de janvier (FABRIQUÉE) quand le magasin n'a que l'Apertura de la saison.
+  const rep = reponse('141');
+  const aper = tableDe(rep, { tableName: 'Apertura', ord: -1, fetchedAt: '2026-12-14T23:00:00.000Z' });
+  const clau = clausuraDeJanvier();
+  const neuve = { ms: Date.parse('2027-01-12T12:00:00.000Z'), reponses: { generale: clau, ...vuesFausses(clau, [idsDe(clau)[0]]) }, tables: [aper], marques: [marque(aper, { ...MARQUE_APERTURA, source: 'fotmob' })] };
+  refus(lancerF({ ...neuve, magasin: bilansFabriques(clau) }), 'vues-incoherentes', `${debutDAujourdhui(neuve)} ; pas comparé à nos résultats : table neuve`);
+  ecrite(lancerF(e), TABLE_EPL);
+});
+
+test('T236. Hors portée, phase finie à compléter (T4c, 141.json RÉEL) : refus « pas comparé à nos résultats : phase finie » (jumeau : phase en cours → écrite)', () => {
+  const rep = reponse('141');
+  const e = { reponses: { generale: rep, ...vuesFausses(rep, [idsDe(rep)[0]]) }, tables: [tableDe(rep, { tableName: 'Apertura', ord: 0, retouche: unMatchDeMoins(0) })] };
+  const r = lancerF({ ...e, magasin: bilansFabriques(rep) });
+  refus(r, 'vues-incoherentes', `${debutDAujourdhui(e)} ; pas comparé à nos résultats : phase finie`);
+  assert.equal(r.phaseFinie, true);
+  ecrite(lancerF(entreeT230()), TABLE_EPL);
+});
+
+test('T237. Hors portée, saison neuve (T4d, 5620.json RÉEL) : refus « pas comparé à nos résultats : saison neuve » (jumeau : saison connue → écrite)', () => {
+  const C = idsDe(reponse('5620'));
+  const neufs = (n) => Array.from({ length: n }, (_, i) => 9001 + i);
+  const can = reponse('5620');
+  const e = { reponses: { generale: can, ...vuesFausses(can, [C[0]]) }, tables: [tableClubs({ season: 2025, tableName: 'CPL', ids: [...C.slice(0, 4), ...neufs(4)] })] };
+  refus(lancerF({ ...e, magasin: bilansFabriques(can) }), 'vues-incoherentes', `${debutDAujourdhui(e)} ; pas comparé à nos résultats : saison neuve`);
+  ecrite(lancerF(entreeT230()), TABLE_EPL);
+});
+
+/** FABRIQUÉ : la générale de l'EPL avec un match de plus (une victoire 1-0) pour les clubs donnés. */
+function eplAvecUnMatchDePlus(...ids) {
+  const gen = epl();
+  for (const id of ids) {
+    const c = rangDe(gen, id);
+    c.gamePlayed += 1;
+    c.gamesWon += 1;
+    c.points += 3;
+    c.for += 1;
+    c.ratio += 1;
+  }
+  return gen;
+}
+
+test('T238. Cas 2 (v2 T9) : la générale a un match de plus que ses vues, et nos résultats disent ses vues → refus tout de suite, L lue (jumeaux : forme ratée → retard-magasin ; deux clubs à écart, un seul égal aux vues → pas de cas 2 ; nous à la générale → écrite)', () => {
+  const base = epl();
+  const gen = eplAvecUnMatchDePlus(104);
+  const e = { reponses: { generale: gen, ...vuesDe(base) }, tables: magasinEpl({ change: false }), magasin: bilansFabriques(base) };
+  const r = lancerF(e);
+  refus(r, 'vues-incoherentes', 'club 365Scores 104 : gamePlayed domicile 8 + extérieur 5 ≠ générale 14 ; 365Scores se contredit pour 1 club : Nom FotMob 104 (générale : joués 14, victoires 10, buts pour 21 ; domicile + extérieur et nos résultats : joués 13, victoires 9, buts pour 20)');
+  assert.equal(r.arbitrage.cas, 2);
+  assert.equal(r.arbitrage.empreinte, null);
+  // Jumeau : une vue de forme ratée (un club de moins à domicile) : pas de cas 2 ; nous avons un match de moins → retard-magasin.
+  const sansUn = vuesDe(base);
+  sansUn.domicile.standings[0].rows.pop();
+  const forme = lancerF({ ...e, reponses: { generale: gen, ...sansUn } });
+  assert.equal(forme.issue, 'retard-magasin');
+  assert.equal(forme.arbitrage.forme, 'forme');
+  // Jumeau (M2-11 b) : un 2e club à écart (un match de moins chez nous) dont les vues ne disent pas nos résultats → pas de cas 2.
+  const deux = lancerF({ ...e, magasin: bilansFabriques(base, { retouche: nousPour(110, { played: -1, won: -1 }) }) });
+  assert.equal(deux.issue, 'retard-magasin');
+  assert.equal(deux.arbitrage.cas, 4);
+  // Jumeau : nos résultats à la générale → écrite.
+  ecrite(lancerF({ ...e, magasin: bilansFabriques(gen) }), TABLE_EPL);
+});
+
+test('T239. Retards (v2 T10) : un match de plus chez nous pour deux clubs → retard-365 avec l’écart et l’empreinte ; de moins → retard-magasin ; +1 et −1 → cas 5 (jumeau : égaux → écrite)', () => {
+  const unDePlus = (id, d) => nousPour(id, { played: d, won: d, goalsFor: d });
+  const plus = lancerF(entreeT230({ retouche: enchainer(unDePlus(104, 1), unDePlus(110, 1)) }));
+  assert.equal(plus.issue, 'retard-365');
+  assert.equal(plus.lue, false);
+  assert.ok(sansRien(plus));
+  assert.deepEqual(plus.lignes, []);
+  assert.equal(plus.arbitrage.cas, 3);
+  assert.equal(plus.arbitrage.ecart, 'Nom FotMob 104 : joués 13 chez 365Scores, 14 chez nous ; Nom FotMob 110 : joués 13 chez 365Scores, 14 chez nous');
+  assert.equal(plus.arbitrage.empreinte, 'fotmob-900104:-1,fotmob-900110:-1');
+  const moins = lancerF(entreeT230({ retouche: enchainer(unDePlus(104, -1), unDePlus(110, -1)) }));
+  assert.equal(moins.issue, 'retard-magasin');
+  assert.equal(moins.arbitrage.cas, 4);
+  assert.equal(moins.arbitrage.ecart, 'Nom FotMob 104 : joués 13 chez 365Scores, 12 chez nous ; Nom FotMob 110 : joués 13 chez 365Scores, 12 chez nous');
+  assert.equal(moins.arbitrage.empreinte, 'fotmob-900104:+1,fotmob-900110:+1');
+  const mele = lancerF(entreeT230({ retouche: enchainer(unDePlus(104, 1), unDePlus(110, -1)) }));
+  refus(mele, 'vues-incoherentes', `${DEBUT_EPL} ; nos résultats diffèrent pour 2 clubs (365Scores / nous) : Nom FotMob 104 (joués 13 / 14, victoires 9 / 10, buts pour 20 / 21) ; Nom FotMob 110 (joués 13 / 12, victoires 8 / 7, buts pour 26 / 25)`);
+  ecrite(lancerF(entreeT230()), TABLE_EPL);
+});
+
+test('T240. Le figé (Q1, point 12 : aucun raccourci) : même empreinte depuis 24 h → refus figé, texte A3 ; figée relue : sans les vues → « vues-requises » (elles sont redemandées), vues encore fausses → refus figé ; vues redevenues cohérentes → écrite comme aujourd’hui, à l’octet (jumeaux : 23 h 59 ; autre empreinte ; autre saison ; fige faux → retard)', () => {
+  const unDePlus = (id) => nousPour(id, { played: 1, won: 1, goalsFor: 1 });
+  const E = 'fotmob-900104:-1,fotmob-900110:-1';
+  const ECART = 'Nom FotMob 104 : joués 13 chez 365Scores, 14 chez nous ; Nom FotMob 110 : joués 13 chez 365Scores, 14 chez nous';
+  const memoire = (o = {}) => ({ season: 2026, empreinte: E, depuis: iso(MS - 24 * H), vu: iso(MS - 3 * H), fige: false, ...o });
+  const e = (o) => entreeT230({ retouche: enchainer(unDePlus(104), unDePlus(110)), ...o });
+  const fige = lancerF(e({ ecartAvant: memoire() }));
+  refus(fige, 'vues-incoherentes', `${DEBUT_EPL} ; écart de matchs joués figé depuis le 09/12 à 0 h 30 : ${ECART}`);
+  assert.equal(fige.arbitrage.cas, 'fige');
+  assert.equal(fige.arbitrage.empreinte, E);
+  // Figée (fige vrai, depuis 30 h), relue sans les vues : elles sont redemandées (aucun raccourci).
+  const tout = e({ ecartAvant: memoire({ fige: true, depuis: iso(MS - 30 * H) }) });
+  const sansVues = lancerF({ ...tout, reponses: { generale: tout.reponses.generale } });
+  assert.equal(sansVues.issue, 'vues-requises');
+  assert.ok(sansRien(sansVues));
+  assert.ok(!Object.hasOwn(sansVues, 'arbitrage'));
+  refus(lancerF(tout), 'vues-incoherentes', `${DEBUT_EPL} ; écart de matchs joués figé depuis le 08/12 à 18 h 30 : ${ECART}`);
+  // Figée, vues redevenues cohérentes : la suite d'aujourd'hui, à l'octet.
+  const coherentes = { reponses: avecVues(epl()), tables: magasinEpl() };
+  assert.deepEqual(lancerF({ ...coherentes, magasin: tout.magasin, ecartAvant: tout.ecartAvant }), lancer(coherentes));
+  // Jumeaux : retard-365.
+  for (const m of [memoire({ depuis: iso(MS - 24 * H + 60000) }), memoire({ empreinte: 'fotmob-900104:-1' }), memoire({ season: 2025 }), memoire({ depuis: iso(MS - H) }), memoire({ fige: true, empreinte: 'fotmob-900110:-1' })]) {
+    const r = lancerF(e({ ecartAvant: m }));
+    assert.equal(r.issue, 'retard-365', JSON.stringify(m));
+    assert.equal(r.arbitrage.cas, 3);
+  }
+});
+
+test('T241. Sans nos résultats (v2 T11) → « magasin-requis » avec la saison, rien d’écrit ; `magasin: null` → refus « aucun match compté » (jumeau : nos résultats égaux → écrite)', () => {
+  const { magasin, ...sans } = entreeT230();
+  const r = lancerF(sans);
+  assert.equal(r.issue, 'magasin-requis');
+  assert.equal(r.season, 2026);
+  assert.equal(r.lue, false);
+  assert.ok(sansRien(r));
+  assert.deepEqual(r.lignes, []);
+  assert.ok(!Object.hasOwn(r, 'arbitrage'));
+  refus(lancerF({ ...sans, magasin: null }), 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : aucun match compté`);
+  refus(lancerF({ ...sans, magasin: undefined }), 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : aucun match compté`);
+  ecrite(lancerF({ ...sans, magasin }), TABLE_EPL);
+});
+
+test('T242. Nos résultats d’une autre saison (T11b) → refus « autre saison » (jumeau : même saison → écrite)', () => {
+  const e = entreeT230();
+  refus(lancerF({ ...e, magasin: { ...e.magasin, season: 2025 } }), 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : autre saison`);
+  ecrite(lancerF(e), TABLE_EPL);
+});
+
+test('T243. Vue vide (T12, M2-11 c) : domicile, puis extérieur, nos résultats égaux → écrite, la ligne dit la vue vide, clé « non-comparees » (jumeau : nos résultats différents → refus)', () => {
+  for (const [vueVide, mot] of [['domicile', 'domicile'], ['exterieur', 'extérieur']]) {
+    const r = lancerF({ reponses: { generale: epl() }, vueVide, tables: magasinEpl(), magasin: bilansFabriques(epl()) });
+    ecrite(r, TABLE_EPL);
+    assert.equal(r.arbitrage.forme, 'vue-vide');
+    assert.equal(r.arbitrage.m2, null);
+    assert.deepEqual(r.lignes, [{
+      league: 'EPL',
+      motif: 'vues-du-magasin',
+      detail: `Vue ${mot} de 365Scores vide alors que la générale est remplie. Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs). Vues non comparées : tableaux refusés.`,
+      cle: 'vues-du-magasin|EPL|2026|non-comparees'
+    }]);
+    assert.deepEqual(notesDe(r, 'vues-du-magasin').map((n) => n.detail), ['Générale de 365Scores écrite avec les tableaux de nos résultats (20 clubs) ; vues non comparées.']);
+    const j = lancerF({ reponses: { generale: epl() }, vueVide, tables: magasinEpl(), magasin: bilansFabriques(epl(), { retouche: nousPour(104, { won: 1 }) }) });
+    refus(j, 'vues-incoherentes', `vue ${mot} : vide alors que la générale est remplie ; nos résultats diffèrent pour 1 club (365Scores / nous) : Nom FotMob 104 (victoires 9 / 10)`);
+  }
+  // Sans l'interrupteur, une vue vide n'est pas lue par le plan : il demande les vues.
+  assert.equal(lancer({ reponses: { generale: epl() }, vueVide: 'domicile', tables: magasinEpl(), magasin: bilansFabriques(epl()) }).issue, 'vues-requises');
+});
+
+test('T244. Un club sans identifiant chez nous (T13) → refus « club sans identifiant » (jumeau : avec identifiant → écrite)', () => {
+  refus(lancerF(entreeT230({ retouche: (rows) => { rows[3].teamId = null; } })), 'vues-incoherentes', `${DEBUT_EPL} ; pas comparé à nos résultats : club sans identifiant`);
+  ecrite(lancerF(entreeT230()), TABLE_EPL);
+});
+
+test('T245. M-2 (T21, M2-2) : un match rangé à l’envers chez nous, totaux égaux → écrite ; la ligne nomme les deux clubs et leur côté ; clé des deux identifiants triés ; la note dit « 2 clubs » (jumeau : aucun → « aucun club », clé « aucun »)', () => {
+  const gen = epl();
+  const v = vuesFausses(gen, [10]);
+  // FABRIQUÉ : 104 bat 110 2-1 chez lui ; nos résultats l'ont rangé à l'envers (110 à domicile).
+  const aLEnvers = (rows) => {
+    const a = rows.find((x) => x.teamId === tid(104));
+    Object.assign(a.home, { played: a.home.played - 1, won: a.home.won - 1, goalsFor: a.home.goalsFor - 2, goalsAgainst: a.home.goalsAgainst - 1 });
+    Object.assign(a.away, { played: a.away.played + 1, won: a.away.won + 1, goalsFor: a.away.goalsFor + 2, goalsAgainst: a.away.goalsAgainst + 1 });
+    const b = rows.find((x) => x.teamId === tid(110));
+    Object.assign(b.away, { played: b.away.played - 1, lost: b.away.lost - 1, goalsFor: b.away.goalsFor - 1, goalsAgainst: b.away.goalsAgainst - 2 });
+    Object.assign(b.home, { played: b.home.played + 1, lost: b.home.lost + 1, goalsFor: b.home.goalsFor + 1, goalsAgainst: b.home.goalsAgainst + 2 });
+  };
+  const nous = bilansFabriques(gen, { retouche: aLEnvers });
+  const r = lancerF({ reponses: { generale: gen, ...v }, tables: magasinEpl(), magasin: nous });
+  ecrite(r, TABLE_EPL);
+  const debut = 'Tableaux domicile et extérieur de 365Scores incohérents pour 1 club (Nom FotMob 10 : buts pour 10 + 9 ≠ 18, buts contre 18 + 18 ≠ 35). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs).';
+  assert.deepEqual(r.lignes, [{ league: 'EPL', motif: 'vues-du-magasin', detail: `${debut} Vues cohérentes mais différentes de nos résultats : 2 clubs (Nom FotMob 104, domicile ; Nom FotMob 110, extérieur).`, cle: 'vues-du-magasin|EPL|2026|fotmob-900104,fotmob-900110' }]);
+  assert.deepEqual(notesDe(r, 'vues-du-magasin').map((n) => n.detail), ['Générale de 365Scores écrite avec les tableaux de nos résultats (20 clubs) ; vues différentes des nôtres : 2 clubs.']);
+  assert.deepEqual(r.arbitrage.m2, [{ teamId: tid(104), nom: 'Nom FotMob 104', cote: 'domicile' }, { teamId: tid(110), nom: 'Nom FotMob 110', cote: 'extérieur' }]);
+  // Les tableaux écrits sont les nôtres (le match à l'envers compris).
+  assert.deepEqual(lignesEcrites(r, TABLE_EPL).find((l) => l.teamId === tid(104)).home, nous.rows.find((x) => x.teamId === tid(104)).home);
+  const j = lancerF({ reponses: { generale: gen, ...v }, tables: magasinEpl(), magasin: bilansFabriques(gen) });
+  ecrite(j, TABLE_EPL);
+  assert.deepEqual(j.lignes, [{ league: 'EPL', motif: 'vues-du-magasin', detail: `${debut} Vues cohérentes mais différentes de nos résultats : aucun club.`, cle: 'vues-du-magasin|EPL|2026|aucun' }]);
+  assert.deepEqual(notesDe(j, 'vues-du-magasin').map((n) => n.detail), ['Générale de 365Scores écrite avec les tableaux de nos résultats (20 clubs) ; vues différentes des nôtres : aucun club.']);
+});
+
+test('T246. M-3 (T22) : deux clubs aux sommes fausses → controlerVues rend dom, ext, les deux écarts, etape « sommes » ; le texte = le premier écart, à l’octet d’aujourd’hui (jumeau : forme ratée → etape « forme », sans dom)', () => {
+  const gen = epl();
+  const v = vuesDe(gen);
+  rangDe(v.exterieur, 104).for += 1; // FABRIQUÉ
+  rangDe(v.exterieur, 104).ratio += 1;
+  rangDe(v.domicile, 108).against += 1; // FABRIQUÉ
+  rangDe(v.domicile, 108).ratio -= 1;
+  const o = { id365: 7, clubDe };
+  const cv = M.controlerVues(M.controlerReponse365(gen, o), v, o);
+  assert.equal(cv.etape, 'sommes');
+  assert.equal(cv.incoherente, 'club 365Scores 104 : for domicile 10 + extérieur 11 ≠ générale 20');
+  assert.deepEqual(cv.ecarts, [{ id365: 104, champ: 'for', dom: 10, ext: 11, generale: 20 }, { id365: 108, champ: 'against', dom: 9, ext: 7, generale: 15 }]);
+  assert.ok(cv.dom instanceof Map && cv.ext instanceof Map);
+  assert.equal(cv.dom.size, 20);
+  assert.equal(cv.ext.get(104).for, 11);
+  // Le refus d'aujourd'hui garde ce texte.
+  refus(lancer({ reponses: { generale: gen, ...v }, tables: magasinEpl() }), 'vues-incoherentes', 'club 365Scores 104 : for domicile 10 + extérieur 11 ≠ générale 20');
+  const sansUn = vuesDe(gen);
+  sansUn.domicile.standings[0].rows.pop();
+  assert.deepEqual(M.controlerVues(M.controlerReponse365(gen, o), sansUn, o), { incoherente: 'vue domicile : autres clubs que la générale', etape: 'forme' });
+  assert.deepEqual(M.controlerVues(M.controlerReponse365(gen, o), vuesDe(gen), o).ecarts, undefined);
+});
+
+test('T247. Garde (T14) : l’interrupteur absent ou faux, entrées de T230 → le refus d’aujourd’hui à l’octet, sans « arbitrage » (jumeau : T230)', () => {
+  const e = entreeT230();
+  const { magasin, ...sans } = e;
+  const aujourdhui = lancer(sans);
+  refus(aujourdhui, 'vues-incoherentes', DEBUT_EPL);
+  for (const arbitrage of [undefined, false, 'vrai', 1]) {
+    const r = lancer({ ...e, ecartAvant: { season: 2026, empreinte: 'x', depuis: iso(MS - 30 * H), vu: iso(MS), fige: true }, ...(arbitrage === undefined ? {} : { arbitrage }) });
+    assert.deepEqual(r, aujourdhui, String(arbitrage));
+    assert.ok(!Object.hasOwn(r, 'arbitrage'));
+  }
+  // Sans l'interrupteur, la saison neuve garde aussi le refus d'aujourd'hui (sans « pas comparé »).
+  const C = idsDe(reponse('5620'));
+  const can = { reponses: { generale: reponse('5620'), ...vuesFausses(reponse('5620'), [C[0]]) }, tables: [tableClubs({ season: 2025, tableName: 'CPL', ids: [...C.slice(0, 4), 9001, 9002, 9003, 9004] })] };
+  assert.equal(lancer(can).detail, debutDAujourdhui(can));
+  assert.ok(!lancer(can).detail.includes('pas comparé'));
+});
+
+test('T248. Un texte par forme des vues (M2-3) : sommes, vues égales, forme ratée, vue vide ; 5 clubs aux sommes fausses → 3 nommés et « ; et 2 de plus », les 5 dans `arbitrage` (jumeau : 3 clubs → sans « et N de plus »)', () => {
+  const FIN = 'Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs).';
+  const texte = (r) => r.lignes.find((l) => l.motif === 'vues-du-magasin').detail;
+  // Vues égales à la générale (FABRIQUÉES : domicile = extérieur = générale).
+  const gen = epl();
+  const egales = lancerF({ reponses: { generale: gen, domicile: copie(gen), exterieur: copie(gen) }, tables: magasinEpl(), magasin: bilansFabriques(gen) });
+  ecrite(egales, TABLE_EPL);
+  assert.equal(texte(egales), `Tableaux domicile et extérieur de 365Scores égaux au classement général pour les 20 clubs. ${FIN} Vues non comparées : tableaux refusés.`);
+  assert.equal(egales.lignes[0].cle, 'vues-du-magasin|EPL|2026|non-comparees');
+  // Forme ratée : un club de moins à domicile.
+  const sansUn = vuesDe(gen);
+  sansUn.domicile.standings[0].rows.pop();
+  const forme = lancerF({ reponses: { generale: gen, ...sansUn }, tables: magasinEpl(), magasin: bilansFabriques(gen) });
+  ecrite(forme, TABLE_EPL);
+  assert.equal(texte(forme), `Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). ${FIN} Vues non comparées : tableaux refusés.`);
+  // Vue vide.
+  const vide = lancerF({ reponses: { generale: gen }, vueVide: 'domicile', tables: magasinEpl(), magasin: bilansFabriques(gen) });
+  assert.equal(texte(vide), `Vue domicile de 365Scores vide alors que la générale est remplie. ${FIN} Vues non comparées : tableaux refusés.`);
+  // Sommes fausses : 5 clubs → 3 nommés, « ; et 2 de plus » ; les 5 dans arbitrage.vues.
+  const cinq = idsDe(gen).slice(0, 5);
+  const r5 = lancerF({ reponses: { generale: gen, ...vuesFausses(gen, cinq) }, tables: magasinEpl(), magasin: bilansFabriques(gen) });
+  ecrite(r5, TABLE_EPL);
+  assert.match(texte(r5), /^Tableaux domicile et extérieur de 365Scores incohérents pour 5 clubs \(Nom FotMob 104 : [^;]+ ; Nom FotMob 110 : [^;]+ ; Nom FotMob 108 : [^;]+ ; et 2 de plus\)\. /);
+  assert.deepEqual(r5.arbitrage.vues.map((x) => x.id365), cinq);
+  assert.deepEqual(r5.arbitrage.vues[4], { id365: cinq[4], teamId: tid(cinq[4]), nom: `Nom FotMob ${cinq[4]}`, ecarts: [{ champ: 'for', dom: rangDe(vuesFausses(gen, cinq).domicile, cinq[4]).for, ext: rangDe(vuesDe(gen).exterieur, cinq[4]).for, generale: rangDe(gen, cinq[4]).for }, { champ: 'against', dom: rangDe(vuesDe(gen).domicile, cinq[4]).against, ext: rangDe(vuesFausses(gen, cinq).exterieur, cinq[4]).against, generale: rangDe(gen, cinq[4]).against }] });
+  // Jumeau : 3 clubs → sans « et N de plus ».
+  const r3 = lancerF({ reponses: { generale: gen, ...vuesFausses(gen, cinq.slice(0, 3)) }, tables: magasinEpl(), magasin: bilansFabriques(gen) });
+  assert.match(texte(r3), /^Tableaux domicile et extérieur de 365Scores incohérents pour 3 clubs \(Nom FotMob 104 : [^;]+ ; Nom FotMob 110 : [^;]+ ; Nom FotMob 108 : [^;)]+\)\. /);
+  assert.ok(!texte(r3).includes('de plus'));
+});
+
+test('T249. Israël (M2-11 b, 42.json RÉEL, vues incohérentes FABRIQUÉES) : nos résultats avec les écarts du 21/12 (Maccabi Netanya, Hapoel Petah Tikva) → cas 5, texte entier écrit à la main (jumeaux : un seul club faussé → le texte ne nomme que lui ; aucun → écrite)', () => {
+  const isr = sansDirect(reponse('42'));
+  const NOMS = { 560: 'Maccabi Netanya', 571: 'Hapoel Petah Tikva' };
+  const nommer = (ls) => { for (const l of ls) if (NOMS[id365De(l.teamId)]) l.teamName = NOMS[id365De(l.teamId)]; };
+  const tableIsr = tableDe(isr, { tableName: "Ligat ha'Al", deductions: { 606: -9 }, retouche: (ls) => { unMatchDeMoins(0)(ls); nommer(ls); } });
+  const e = (retouche) => ({ reponses: { generale: isr, ...vuesFausses(isr, [566]) }, tables: [tableIsr], magasin: bilansFabriques(isr, { retouche: enchainer(nommer, retouche ?? (() => {})) }) });
+  const ecarts21 = enchainer(nousPour(560, { won: -1, drawn: 1, goalsFor: -2, goalsAgainst: 1 }), nousPour(571, { drawn: 1, lost: -1, goalsFor: 1, goalsAgainst: -2 }));
+  const r = lancerF(e(ecarts21));
+  refus(r, 'vues-incoherentes', 'club 365Scores 566 : for domicile 21 + extérieur 19 ≠ générale 39 ; nos résultats diffèrent pour 2 clubs (365Scores / nous) : Maccabi Netanya (victoires 5 / 4, nuls 4 / 5, buts pour 21 / 19, buts contre 13 / 14) ; Hapoel Petah Tikva (nuls 2 / 3, défaites 9 / 8, buts pour 7 / 8, buts contre 21 / 19)');
+  assert.equal(r.arbitrage.cas, 5);
+  const un = lancerF(e(nousPour(560, { won: -1, drawn: 1, goalsFor: -2, goalsAgainst: 1 })));
+  refus(un, 'vues-incoherentes', 'club 365Scores 566 : for domicile 21 + extérieur 19 ≠ générale 39 ; nos résultats diffèrent pour 1 club (365Scores / nous) : Maccabi Netanya (victoires 5 / 4, nuls 4 / 5, buts pour 21 / 19, buts contre 13 / 14)');
+  ecrite(lancerF(e()), "Ligat ha'Al");
+});
+
+test('T250. Listes égales : chaque `noter(ctx, …)` du plan est dans NOTES, chaque `ligner(ctx, …)` et `refuser(ctx, …)` dans MOTIFS (jumeau : le même juge voit un code inventé dans un texte FABRIQUÉ)', () => {
+  const juger = (texte) => {
+    const manque = [];
+    for (const [re, liste] of [[/\bnoter\(ctx, '([a-z0-9-]+)'/g, M.NOTES_CLASSEMENTS_365], [/\bligner\(ctx, '([a-z0-9-]+)'/g, M.MOTIFS_CLASSEMENTS_365], [/\brefuser\(ctx, '([a-z0-9-]+)'/g, M.MOTIFS_CLASSEMENTS_365]]) {
+      for (const m of texte.matchAll(re)) if (!liste.includes(m[1])) manque.push(m[1]);
+    }
+    return manque;
+  };
+  const texte = readFileSync(MODULE, 'utf8');
+  assert.deepEqual(juger(texte), []);
+  assert.ok([...texte.matchAll(/\bnoter\(ctx, 'vues-du-magasin'/g)].length === 1 && [...texte.matchAll(/\bligner\(ctx, 'vues-du-magasin'/g)].length === 1);
+  assert.deepEqual(juger(`${texte}\nnoter(ctx, 'code-invente', 'x');\nligner(ctx, 'motif-invente', 'y');\n`), ['code-invente', 'motif-invente']);
+});
+// [Lot D-6a (21/12/2026) : ajout, fin]
+
+// =====================================================================================================================
 // Garde-fou des imports (B25)
 // =====================================================================================================================
 

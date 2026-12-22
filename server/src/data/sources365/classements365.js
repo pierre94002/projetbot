@@ -25,6 +25,12 @@ const JOUR_MS = 24 * HEURE_MS;
 /** L'interrupteur de D (retour arrière, niveau 1, A14). L'étape le lit ; la remise refuse tant qu'il est vrai. */
 export const CLASSEMENTS_365_EN_SERVICE = true;
 
+// [Lot D-6a (21/12/2026) : ajout] L'interrupteur de la règle (f) (conception D-6 v2 § 2.10). Vrai : quand les tableaux
+// domicile et extérieur de 365Scores ne collent pas avec sa générale, la générale est quand même écrite si nos résultats
+// donnent les mêmes six nombres pour chaque club (domicile et extérieur pris alors dans nos résultats). Faux : la règle
+// est coupée, le refus d'avant revient. L'étape le lit une fois par passe ; la branche de retour le met à faux.
+export const ARBITRAGE_365_EN_SERVICE = true;
+
 /**
  * Les plafonds de D (v2 § 1.4 à § 1.6). Lot D-2a-b (14/12/2026) : `echecs` (constat A : 2 essais du jour pour une
  * compétition dont le traitement lève, puis retenue jusqu'à demain) et `enRetard` (constat E : 2 relectures du jour quand
@@ -39,7 +45,12 @@ export const DELAIS_CLASSEMENTS_365 = Object.freeze({
   arretMinMs: 6 * HEURE_MS,
   pasReluMs: 48 * HEURE_MS,
   horsSaisonJours: 30,
-  orphelineMs: 3600000
+  orphelineMs: 3600000,
+  // [Lot D-6a (21/12/2026) : ajout] La règle (f) : un écart de matchs joués est « figé » quand le même écart dure depuis
+  // 24 h au moins (compté en heures, jamais en jours de Paris) ; une mémoire d'écart non figée, pas revue depuis plus de
+  // 48 h, est oubliée.
+  ecartFigeMs: 24 * HEURE_MS,
+  ecartOublieMs: 48 * HEURE_MS
 });
 
 /** Les motifs des lignes d'alerte (codes figés, v2 § 1.8). */
@@ -65,7 +76,10 @@ export const MOTIFS_CLASSEMENTS_365 = Object.freeze([
   // reponses-D-3 point 2) : une erreur inconnue du CLIENT (sa cause « pas-relu » : « réponse inattendue de 365Scores pour
   // cette compétition ») ; sinon une erreur de D ou de la base (« erreur de D ou de la base »).
   'echec',
-  'pas-relu'
+  'pas-relu',
+  // [Lot D-6a (21/12/2026) : ajout] Une ligne « pour information » : la générale de 365Scores écrite avec les tableaux
+  // domicile et extérieur de nos résultats (règle (f)).
+  'vues-du-magasin'
 ]);
 
 /** Les notes du résumé (codes figés) : elles ne font jamais d'alerte. */
@@ -83,7 +97,9 @@ export const NOTES_CLASSEMENTS_365 = Object.freeze([
   'difference-acceptee',
   'table-neuve',
   'en-retard',
-  'saison-a-zero'
+  'saison-a-zero',
+  // [Lot D-6a (21/12/2026) : ajout] La note de chaque écriture par la règle (f).
+  'vues-du-magasin'
 ]);
 
 /**
@@ -115,7 +131,11 @@ export const ISSUES_ECRITES_CLASSEMENTS_365 = Object.freeze([
   'acces-refuse',
   'limite',
   'ferme',
-  'budget'
+  'budget',
+  // [Lot D-6a (21/12/2026) : ajout] La règle (f) : nos résultats comptent moins de matchs que 365Scores (relue plus tard) ;
+  // le plan demande nos résultats (comme « vues-requises », il n'arrive jamais dans `faites`).
+  'retard-magasin',
+  'magasin-requis'
 ]);
 
 /**
@@ -813,7 +833,8 @@ function positionsValides(rangees) {
  * Les contrôles d'une réponse, dans l'ordre du § 2.2 (une vue saute le contrôle 5). Rend { forme, precision }, ou
  * { enCours }, ou { inconnus }, ou { s, blocs, gardees, sansGroupe, clubs } ; `s` dès que l'entrée est lisible.
  */
-function controlerReponse365(rep, { id365, clubDe, vue = false }) {
+// [Lot D-6a (21/12/2026) : exportée pour les essais (T246, avec controlerVues) ; rien d'autre ne change]
+export function controlerReponse365(rep, { id365, clubDe, vue = false }) {
   // 1. Une seule entrée, avec des rangées.
   if (!estObjet(rep) || !Array.isArray(rep.standings) || rep.standings.length !== 1) {
     return { forme: 'forme:entrees', precision: `${Array.isArray(rep?.standings) ? rep.standings.length : 0} entrée(s) dans standings` };
@@ -890,31 +911,40 @@ const CHAMPS_SOMMES = ['gamePlayed', 'gamesWon', 'gamesEven', 'gamesLost', 'for'
 /**
  * Les vues domicile et extérieur (v2 § 2.6) : d'abord un match en cours dans l'une d'elles ; puis les contrôles 1 à 4 et
  * 6 à 8 ; même compétition, saison, phase, groupes et clubs que la générale ; domicile + extérieur = générale, champ par champ.
+ * [Lot D-6a (21/12/2026) : M-3] Un contrôle de forme raté rend aussi `etape: 'forme'` (les vues sont inutilisables) ; les
+ * sommes passent TOUS les clubs et rendent `{ incoherente, etape: 'sommes', dom, ext, ecarts }` : `incoherente` est le
+ * texte du premier écart, à l'octet d'avant ; `ecarts` donne chaque écart `{ id365, champ, dom, ext, generale }`.
+ * Exportée pour les essais (T246).
  */
-function controlerVues(cg, reponses, { id365, clubDe }) {
+export function controlerVues(cg, reponses, { id365, clubDe }) {
   const vues = { domicile: reponses?.domicile, exterieur: reponses?.exterieur };
   if (enDirect365(vues.domicile) || enDirect365(vues.exterieur)) return { enCours: true };
   const parCote = {};
   for (const cote of ['domicile', 'exterieur']) {
     const c = controlerReponse365(vues[cote], { id365, clubDe, vue: true });
     if (c.enCours) return { enCours: true };
-    if (c.forme) return { incoherente: `vue ${cote} : ${c.forme}${c.precision ? ` (${c.precision})` : ''}` };
-    if (c.inconnus) return { incoherente: `vue ${cote} : clubs inconnus ${c.inconnus.join(', ')}` };
-    if (c.s.seasonNum !== cg.s.seasonNum || c.s.stageNum !== cg.s.stageNum) return { incoherente: `vue ${cote} : autre saison ou autre phase que la générale` };
+    if (c.forme) return { incoherente: `vue ${cote} : ${c.forme}${c.precision ? ` (${c.precision})` : ''}`, etape: 'forme' };
+    if (c.inconnus) return { incoherente: `vue ${cote} : clubs inconnus ${c.inconnus.join(', ')}`, etape: 'forme' };
+    if (c.s.seasonNum !== cg.s.seasonNum || c.s.stageNum !== cg.s.stageNum) return { incoherente: `vue ${cote} : autre saison ou autre phase que la générale`, etape: 'forme' };
     const numeros = (blocs) => JSON.stringify(blocs.map((b) => b.groupe?.num ?? null).sort());
-    if (numeros(c.blocs) !== numeros(cg.blocs)) return { incoherente: `vue ${cote} : autres groupes que la générale` };
+    if (numeros(c.blocs) !== numeros(cg.blocs)) return { incoherente: `vue ${cote} : autres groupes que la générale`, etape: 'forme' };
     const parId = new Map(c.gardees.map((r) => [r.competitor.id, r]));
     if (parId.size !== cg.gardees.length || cg.gardees.some((r) => !parId.has(r.competitor.id) || parId.get(r.competitor.id).groupNum !== r.groupNum)) {
-      return { incoherente: `vue ${cote} : autres clubs que la générale` };
+      return { incoherente: `vue ${cote} : autres clubs que la générale`, etape: 'forme' };
     }
     parCote[cote] = parId;
   }
+  const ecarts = [];
   for (const r of cg.gardees) {
     const d = parCote.domicile.get(r.competitor.id);
     const e = parCote.exterieur.get(r.competitor.id);
     for (const k of CHAMPS_SOMMES) {
-      if (d[k] + e[k] !== r[k]) return { incoherente: `club 365Scores ${r.competitor.id} : ${k} domicile ${d[k]} + extérieur ${e[k]} ≠ générale ${r[k]}` };
+      if (d[k] + e[k] !== r[k]) ecarts.push({ id365: r.competitor.id, champ: k, dom: d[k], ext: e[k], generale: r[k] });
     }
+  }
+  if (ecarts.length > 0) {
+    const x = ecarts[0];
+    return { incoherente: `club 365Scores ${x.id365} : ${x.champ} domicile ${x.dom} + extérieur ${x.ext} ≠ générale ${x.generale}`, etape: 'sommes', dom: parCote.domicile, ext: parCote.exterieur, ecarts };
   }
   return { dom: parCote.domicile, ext: parCote.exterieur };
 }
@@ -1242,7 +1272,15 @@ export function planDesClassements365(entree) {
     appariementsForces: Array.isArray(e.appariementsForces) ? e.appariementsForces : APPARIEMENTS_FORCES_365,
     zones: estObjet(e.zones) ? e.zones : ZONES_365,
     notes: [],
-    lignes: []
+    lignes: [],
+    // [Lot D-6a (21/12/2026) : ajout] La règle (f) : l'interrupteur (vrai seulement s'il est donné vrai) ; nos résultats
+    // (`aMagasin` faux : pas encore demandés ; `undefined` lu `null`) ; la vue vide (« domicile » ou « exterieur ») ; la
+    // mémoire de l'écart de matchs joués de L (ou null).
+    arbitrage: e.arbitrage === true,
+    aMagasin: Object.hasOwn(e, 'magasin'),
+    magasin: e.magasin === undefined ? null : e.magasin,
+    vueVide: e.vueVide === 'domicile' || e.vueVide === 'exterieur' ? e.vueVide : null,
+    ecartAvant: estObjet(e.ecartAvant) ? e.ecartAvant : null
   };
   const gen = ctx.reponses.generale;
   const cg = controlerReponse365(gen, ctx);
@@ -1455,30 +1493,223 @@ function planSaison(ctx, cg, phaseFinie, saison) {
     if (r.refus) return refuser(ctx, r.refus.motif, r.refus.detail, phaseFinie);
     for (const a of r.acceptees) noter(ctx, 'difference-acceptee', a);
   }
+  // [Lot D-6a (21/12/2026) : déplacé, sans changement de ce qu'il rend] L'écriture de toute G, en une fonction : le chemin
+  // d'aujourd'hui l'appelle avec les vues de 365Scores (texteAvecVues), la règle (f) avec les tableaux de nos résultats.
+  // Toute G est écrite, à la même heure (I9) ; une table sans changement garde son texte à l'octet.
+  const ecrireG = (texteDe) => {
+    for (const g of G) {
+      plan.ecritures.push({
+        tableName: g.nom,
+        rowsTexte: g.change ? texteDe(g) : g.table.rowsTexte,
+        nouvelle: !g.table,
+        avant: g.table ? avantDe(g.table) : null,
+        ord: tete.ords.get(g),
+        marque: marque365(g, phaseFinie)
+      });
+    }
+    if (neuves.length > 0) {
+      const detail = neuves.map((T) => `« ${T.nom} » (${T.rangees.map((r) => G.find((g) => g.t365 === T).lignes.find((l) => l.teamId === cg.clubs.get(r.competitor.id).teamId)?.teamName ?? r.competitor.id).join(', ')})`).join(' ; ');
+      noter(ctx, 'table-neuve', `Table(s) neuve(s) de la saison ${saison} : ${detail}.`);
+    }
+    poserLaTete();
+    lignePhasePrecedente(ctx, cg, G, tablesS, valides);
+    return resultat(ctx, 'ecrite', { phaseFinie, plan, lue: true });
+  };
+  // [Lot D-6a (21/12/2026) : ajout] La règle (f), sous l'interrupteur seulement. La portée (P1 à P4) est jugée avant de
+  // demander nos résultats : une phase en cours, une seule table chez 365Scores (sans groupe), une seule table de la
+  // saison au magasin, appariée, aucune table neuve. Hors portée : le refus d'avant, qui dit pourquoi rien n'est comparé.
+  // Aucun raccourci du « figé » ici : les vues sont toujours redemandées (décision du 21/12, consigne D-6a § 10).
+  const horsPortee = ctx.arbitrage ? horsPorteeDe365(phaseFinie, t365, tablesS, neuves, G) : null;
+  const arbitrer = (cv) => {
+    if (!ctx.aMagasin) return { ...resultat(ctx, 'magasin-requis', { phaseFinie, lue: false }), season: saison };
+    const a = arbitrageDuMagasin365({ g: G[0], cv, vueVide: ctx.vueVide, magasin: ctx.magasin, saison, ecartAvant: ctx.ecartAvant, ms: ctx.ms });
+    if (a.cas === 1) {
+      const parClub = new Map(ctx.magasin.rows.map((r) => [r.teamId, r]));
+      const mots = motsDeLaRegleF365(a, G[0], cv, ctx.vueVide, ctx.league, saison);
+      ligner(ctx, 'vues-du-magasin', mots.texte, mots.cle);
+      noter(ctx, 'vues-du-magasin', mots.note);
+      return { ...ecrireG((g) => texteAvecVuesDuMagasin(g, parClub)), arbitrage: a };
+    }
+    if (a.cas === 3) return { ...resultat(ctx, 'retard-365', { phaseFinie, lue: false }), arbitrage: a };
+    if (a.cas === 4) return { ...resultat(ctx, 'retard-magasin', { phaseFinie, lue: false }), arbitrage: a };
+    const debut = cv ? cv.incoherente : `vue ${ctx.vueVide === 'exterieur' ? 'extérieur' : 'domicile'} : vide alors que la générale est remplie`;
+    const suite = a.cas === 'hors-portee' || a.cas === 'clubs-differents' ? `pas comparé à nos résultats : ${a.raison}` : a.raison;
+    return { ...refuser(ctx, 'vues-incoherentes', `${debut} ; ${suite}`, phaseFinie), arbitrage: a };
+  };
+  if (ctx.arbitrage && ctx.vueVide && horsPortee === null) return arbitrer(null);
   // Les vues : jamais d'écriture sans elles (R2-3).
   if (!estObjet(ctx.reponses.domicile) || !estObjet(ctx.reponses.exterieur)) return resultat(ctx, 'vues-requises', { phaseFinie, lue: false });
   const cv = controlerVues(cg, ctx.reponses, ctx);
   if (cv.enCours) return resultat(ctx, 'en-cours', { phaseFinie, lue: false });
-  if (cv.incoherente) return refuser(ctx, 'vues-incoherentes', cv.incoherente, phaseFinie);
-  // Toute G est écrite, à la même heure (I9) ; une table sans changement garde son texte à l'octet.
-  for (const g of G) {
-    plan.ecritures.push({
-      tableName: g.nom,
-      rowsTexte: g.change ? texteAvecVues(g, cv) : g.table.rowsTexte,
-      nouvelle: !g.table,
-      avant: g.table ? avantDe(g.table) : null,
-      ord: tete.ords.get(g),
-      marque: marque365(g, phaseFinie)
-    });
-  }
-  if (neuves.length > 0) {
-    const detail = neuves.map((T) => `« ${T.nom} » (${T.rangees.map((r) => G.find((g) => g.t365 === T).lignes.find((l) => l.teamId === cg.clubs.get(r.competitor.id).teamId)?.teamName ?? r.competitor.id).join(', ')})`).join(' ; ');
-    noter(ctx, 'table-neuve', `Table(s) neuve(s) de la saison ${saison} : ${detail}.`);
-  }
-  poserLaTete();
-  lignePhasePrecedente(ctx, cg, G, tablesS, valides);
-  return resultat(ctx, 'ecrite', { phaseFinie, plan, lue: true });
+  if (cv.incoherente && !ctx.arbitrage) return refuser(ctx, 'vues-incoherentes', cv.incoherente, phaseFinie);
+  // [Lot D-6a (21/12/2026) : ajout] Sous l'interrupteur : hors portée, le refus dit pourquoi ; sinon, la règle (f).
+  if (cv.incoherente && horsPortee !== null) return refuser(ctx, 'vues-incoherentes', `${cv.incoherente} ; pas comparé à nos résultats : ${horsPortee}`, phaseFinie);
+  if (cv.incoherente) return arbitrer(cv);
+  return ecrireG((g) => texteAvecVues(g, cv));
 }
+
+// =====================================================================================================================
+// [Lot D-6a (21/12/2026) : ajout, début] La règle (f) : arbitrer la générale de 365Scores par nos résultats
+// (conception D-6 v2 § 2, additif v3 A1 à A3, consigne D-6a § 2.2)
+// =====================================================================================================================
+
+const SIX_ZEROS_365 = Object.freeze({ played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0 });
+/** Les six nombres comparés, dans l'ordre de CHAMPS_VUE, en mots. */
+const MOTS_DES_CHAMPS_365 = Object.freeze({ played: 'joués', won: 'victoires', drawn: 'nuls', lost: 'défaites', goalsFor: 'buts pour', goalsAgainst: 'buts contre' });
+const MOTS_DES_SOMMES_365 = Object.freeze({ gamePlayed: 'joués', gamesWon: 'victoires', gamesEven: 'nuls', gamesLost: 'défaites', for: 'buts pour', against: 'buts contre' });
+/** Une liste de clubs dans un texte : 3 au plus, puis « ; et N de plus » (la liste complète est dans `arbitrage`). */
+const CLUBS_NOMMES_AU_PLUS_365 = 3;
+const borneeDe365 = (textes, sep = ' ; ') => (textes.length > CLUBS_NOMMES_AU_PLUS_365
+  ? `${textes.slice(0, CLUBS_NOMMES_AU_PLUS_365).join(sep)} ; et ${textes.length - CLUBS_NOMMES_AU_PLUS_365} de plus`
+  : textes.join(sep));
+const clubsEnMots365 = (n) => `${n} ${n > 1 ? 'clubs' : 'club'}`;
+/** Les six nombres d'une rangée (forme de mapTable ou de nos résultats), clés dans l'ordre de CHAMPS_VUE. */
+const sixDe365 = (o) => Object.fromEntries(CHAMPS_VUE.map(([k]) => [k, o?.[k]]));
+const memesSix365 = (a, b) => CHAMPS_VUE.every(([k]) => a?.[k] === b?.[k]);
+
+/** La portée de la règle (P2 à P4 ; P1 est le chemin planSaison) : null dans la portée, sinon la raison en mots. */
+function horsPorteeDe365(phaseFinie, t365, tablesS, neuves, G) {
+  if (phaseFinie) return 'phase finie';
+  if (t365.some((T) => T.identite.group_365 !== null)) return 'groupes';
+  if (t365.length !== 1 || tablesS.length !== 1) return 'plusieurs tables';
+  if (neuves.length > 0 || !G[0].table) return 'table neuve';
+  return null;
+}
+
+/**
+ * La règle (f), pure (exportée pour les essais). `g` : la table unique de G (lignes de la générale, rangées de 365Scores) ;
+ * `cv` : ce que rend controlerVues (null pour une vue vide) ; `magasin` : nos résultats (standingsFromStore, ou null) ;
+ * `ecartAvant` : la mémoire de L. Compare, club par club (`teamId`), les six nombres de la générale à ceux de nos
+ * résultats. Rend `{ cas, raison, clubs, forme, m2, empreinte, ecart, vues }` :
+ *  - cas 1 : aucun club à écart (la table s'écrit) ; m2 = les clubs aux vues cohérentes dont le domicile ou l'extérieur
+ *    diffère du nôtre (sommes fausses seulement, sinon null) ;
+ *  - cas 2 : vues passées aux sommes, et pour chaque club à écart, domicile + extérieur de 365Scores = nos résultats ;
+ *  - cas 3 (`retard-365`) : chaque club à écart diffère par les joués, et nous en avons PLUS pour tous ; cas 4
+ *    (`retard-magasin`) : MOINS pour tous ; 'fige' : le même écart (même saison, même empreinte) depuis 24 h au moins ;
+ *  - cas 5 : le reste ; 'clubs-differents' ; 'hors-portee' (aucun match compté, autre saison, club sans identifiant).
+ * `empreinte` : un texte pour 3, 4 et figé ; null pour 1, 2, 5 et clubs différents ; absente sans comparaison.
+ * `forme` : 'sommes', 'vues-egales' (domicile = extérieur = générale), 'forme' ou 'vue-vide'. `vues` : les clubs aux
+ * sommes fausses (la liste complète de la ligne d'information).
+ */
+export function arbitrageDuMagasin365({ g, cv = null, vueVide = null, magasin, saison, ecartAvant = null, ms } = {}) {
+  const ids365 = g.t365.rangees.map((r) => r.competitor.id);
+  const nomDe = (x) => x.teamName ?? x.teamId;
+  const forme = vueVide ? 'vue-vide'
+    : cv?.etape === 'sommes' ? (ids365.every((id, i) => memesSix365(vueDe(cv.dom.get(id)), sixDe365(g.lignes[i])) && memesSix365(vueDe(cv.ext.get(id)), sixDe365(g.lignes[i]))) ? 'vues-egales' : 'sommes')
+      : 'forme';
+  const vues = [];
+  if (forme === 'sommes') {
+    for (const x of cv.ecarts) {
+      let v = vues.find((y) => y.id365 === x.id365);
+      if (!v) {
+        const i = ids365.indexOf(x.id365);
+        vues.push((v = { id365: x.id365, teamId: g.lignes[i].teamId, nom: nomDe(g.lignes[i]), ecarts: [] }));
+      }
+      v.ecarts.push({ champ: x.champ, dom: x.dom, ext: x.ext, generale: x.generale });
+    }
+  }
+  const issue = (cas, raison, clubs, { m2 = null, empreinte, ecart = null } = {}) => ({ cas, raison, clubs, forme, m2, ...(empreinte === undefined ? {} : { empreinte }), ecart, vues });
+  // P5 et P6 : nos résultats de la saison S, chaque club avec son identifiant, les mêmes clubs.
+  if (!estObjet(magasin) || !Array.isArray(magasin.rows)) return issue('hors-portee', 'aucun match compté', []);
+  if (magasin.season !== saison) return issue('hors-portee', 'autre saison', []);
+  if (magasin.rows.some((r) => !estObjet(r) || r.teamId === null || r.teamId === undefined)) return issue('hors-portee', 'club sans identifiant', []);
+  const nous = new Map(magasin.rows.map((r) => [r.teamId, r]));
+  const chez365 = new Set(g.lignes.map((l) => l.teamId));
+  // Un club à 0 match chez 365Scores (six zéros) et absent de nos résultats compte comme égal.
+  const absentsDeNous = g.lignes.filter((l) => !nous.has(l.teamId) && !memesSix365(sixDe365(l), SIX_ZEROS_365));
+  const absentsDe365 = magasin.rows.filter((r) => !chez365.has(r.teamId));
+  if (absentsDeNous.length > 0 || absentsDe365.length > 0) {
+    const parties = [
+      absentsDeNous.length > 0 ? `absents de nos résultats : ${borneeDe365(absentsDeNous.map(nomDe), ', ')}` : null,
+      absentsDe365.length > 0 ? `absents de 365Scores : ${borneeDe365(absentsDe365.map(nomDe), ', ')}` : null
+    ].filter(Boolean);
+    const clubs = [...absentsDeNous.map((l) => ({ teamId: l.teamId, nom: nomDe(l), absentDe: 'nos résultats' })), ...absentsDe365.map((r) => ({ teamId: r.teamId, nom: nomDe(r), absentDe: '365Scores' }))];
+    return issue('clubs-differents', `clubs différents (${parties.join(' ; ')})`, clubs, { empreinte: null });
+  }
+  // La comparaison : les six nombres de CHAQUE club.
+  const clubs = [];
+  g.lignes.forEach((l, i) => {
+    const n = sixDe365(nous.get(l.teamId) ?? SIX_ZEROS_365);
+    const champs = CHAMPS_VUE.map(([k]) => k).filter((k) => l[k] !== n[k]);
+    if (champs.length > 0) clubs.push({ teamId: l.teamId, id365: ids365[i], nom: nomDe(l), champs, generale: sixDe365(l), nous: n });
+  });
+  if (clubs.length === 0) return issue(1, null, [], { m2: forme === 'sommes' ? m2De365(g, cv, nous) : null, empreinte: null });
+  // Cas 2 (avant les retards) : 365Scores se contredit ; ses vues disent nos résultats.
+  if (cv?.etape === 'sommes') {
+    const sommes = (id) => Object.fromEntries(CHAMPS_VUE.map(([k, champ]) => [k, cv.dom.get(id)[champ] + cv.ext.get(id)[champ]]));
+    if (clubs.every((x) => memesSix365(sommes(x.id365), x.nous))) {
+      const textes = clubs.map((x) => `${x.nom} (générale : ${x.champs.map((k) => `${MOTS_DES_CHAMPS_365[k]} ${x.generale[k]}`).join(', ')} ; domicile + extérieur et nos résultats : ${x.champs.map((k) => `${MOTS_DES_CHAMPS_365[k]} ${x.nous[k]}`).join(', ')})`);
+      return issue(2, `365Scores se contredit pour ${clubsEnMots365(clubs.length)} : ${borneeDe365(textes)}`, clubs, { empreinte: null });
+    }
+  }
+  // Cas 3 et 4 : un écart de matchs joués, du même côté pour tous les clubs à écart ; figé s'il dure depuis 24 h.
+  const parLesJoues = clubs.every((x) => x.champs.includes('played'));
+  const plus = parLesJoues && clubs.every((x) => x.nous.played > x.generale.played);
+  const moins = parLesJoues && clubs.every((x) => x.nous.played < x.generale.played);
+  if (plus || moins) {
+    const signe = (d) => `${d > 0 ? '+' : ''}${d}`;
+    const empreinte = [...clubs].sort((a, b) => compareTextes(a.teamId, b.teamId)).map((x) => `${x.teamId}:${signe(x.generale.played - x.nous.played)}`).join(',');
+    const ecart = borneeDe365(clubs.map((x) => `${x.nom} : joués ${x.generale.played} chez 365Scores, ${x.nous.played} chez nous`));
+    const fige = estObjet(ecartAvant) && ecartAvant.season === saison && ecartAvant.empreinte === empreinte
+      && (ecartAvant.fige === true || Number(ms) - Date.parse(ecartAvant.depuis) >= DELAIS_CLASSEMENTS_365.ecartFigeMs);
+    if (fige) return issue('fige', `écart de matchs joués figé depuis le ${dateLisible(ecartAvant.depuis)} : ${ecart}`, clubs, { empreinte, ecart });
+    return issue(plus ? 3 : 4, null, clubs, { empreinte, ecart });
+  }
+  // Cas 5 : le reste.
+  const textes = clubs.map((x) => `${x.nom} (${x.champs.map((k) => `${MOTS_DES_CHAMPS_365[k]} ${x.generale[k]} / ${x.nous[k]}`).join(', ')})`);
+  return issue(5, `nos résultats diffèrent pour ${clubsEnMots365(clubs.length)} (365Scores / nous) : ${borneeDe365(textes)}`, clubs, { empreinte: null });
+}
+
+/**
+ * Le compte M-2 (sommes fausses seulement) : les clubs aux vues cohérentes dont le domicile ou l'extérieur de 365Scores
+ * diffère du nôtre, avec leur côté : celui où 365Scores compte plus de matchs que nous (« domicile » ou « extérieur ») ;
+ * mêmes matchs joués des deux côtés : « domicile et extérieur ». Jamais un refus.
+ */
+function m2De365(g, cv, nous) {
+  const fausses = new Set(cv.ecarts.map((x) => x.id365));
+  const m2 = [];
+  g.t365.rangees.forEach((r, i) => {
+    const id = r.competitor.id;
+    if (fausses.has(id)) return;
+    const l = g.lignes[i];
+    const n = nous.get(l.teamId);
+    const home = sixDe365(n?.home ?? SIX_ZEROS_365);
+    const away = sixDe365(n?.away ?? SIX_ZEROS_365);
+    const d = vueDe(cv.dom.get(id));
+    const e = vueDe(cv.ext.get(id));
+    if (memesSix365(d, home) && memesSix365(e, away)) return;
+    const cote = d.played > home.played ? 'domicile' : e.played > away.played ? 'extérieur' : 'domicile et extérieur';
+    m2.push({ teamId: l.teamId, nom: l.teamName ?? l.teamId, cote });
+  });
+  return m2;
+}
+
+/** Les mots d'une écriture par la règle (f) : le texte de la ligne « pour information », sa clé, la note (additif A3). */
+function motsDeLaRegleF365(a, g, cv, vueVide, league, saison) {
+  const n = g.lignes.length;
+  let debut;
+  if (a.forme === 'sommes') {
+    const textes = a.vues.map((v) => `${v.nom} : ${v.ecarts.map((x) => `${MOTS_DES_SOMMES_365[x.champ]} ${x.dom} + ${x.ext} ≠ ${x.generale}`).join(', ')}`);
+    debut = `Tableaux domicile et extérieur de 365Scores incohérents pour ${clubsEnMots365(a.vues.length)} (${borneeDe365(textes)}).`;
+  } else if (a.forme === 'vues-egales') debut = `Tableaux domicile et extérieur de 365Scores égaux au classement général pour les ${n} clubs.`;
+  else if (a.forme === 'forme') debut = `Tableaux de 365Scores refusés (${cv.incoherente}).`;
+  else debut = `Vue ${vueVide === 'exterieur' ? 'extérieur' : 'domicile'} de 365Scores vide alors que la générale est remplie.`;
+  const ecrite = `Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les ${n} clubs).`;
+  const m2 = a.m2 === null ? 'Vues non comparées : tableaux refusés.'
+    : `Vues cohérentes mais différentes de nos résultats : ${a.m2.length === 0 ? 'aucun club' : `${clubsEnMots365(a.m2.length)} (${borneeDe365(a.m2.map((x) => `${x.nom}, ${x.cote}`))})`}.`;
+  const liste = a.m2 === null ? 'non-comparees' : a.m2.length === 0 ? 'aucun' : a.m2.map((x) => x.teamId).sort(compareTextes).join(',');
+  const note = `Générale de 365Scores écrite avec les tableaux de nos résultats (${n} clubs) ; ${a.m2 === null ? 'vues non comparées' : `vues différentes des nôtres : ${a.m2.length === 0 ? 'aucun club' : clubsEnMots365(a.m2.length)}`}.`;
+  return { texte: `${debut} ${ecrite} ${m2}`, cle: `vues-du-magasin|${league}|${saison}|${liste}`, note };
+}
+
+/** Les lignes d'une table de G avec les tableaux domicile et extérieur de nos résultats (un club à 0 match : six zéros). */
+function texteAvecVuesDuMagasin(g, parClub) {
+  return JSON.stringify(g.lignes.map((l) => {
+    const r = parClub.get(l.teamId);
+    return { ...l, home: sixDe365(r ? r.home : SIX_ZEROS_365), away: sixDe365(r ? r.away : SIX_ZEROS_365) };
+  }));
+}
+// [Lot D-6a (21/12/2026) : ajout, fin]
 
 /** Phase finie, une table gardée : moins, completer, memes, rang-seul (deux rangs échangés) ou differente. */
 function comparerPhaseFinie(gardees, neuves) {
@@ -1566,7 +1797,9 @@ function planSaisonNeuve(ctx, cg, phaseFinie, saison, sMagasin) {
   if (!estObjet(ctx.reponses.domicile) || !estObjet(ctx.reponses.exterieur)) return resultat(ctx, 'vues-requises', { phaseFinie, lue: false });
   const cv = controlerVues(cg, ctx.reponses, ctx);
   if (cv.enCours) return resultat(ctx, 'en-cours', { phaseFinie, lue: false });
-  if (cv.incoherente) return refuser(ctx, 'vues-incoherentes', cv.incoherente, phaseFinie);
+  // [Lot D-6a (21/12/2026) : ajout] Sous l'interrupteur, le refus dit que nos résultats ne sont pas comparés (P1) ; la
+  // vue vide est ignorée ici (sans vues : « vues-requises » plus haut).
+  if (cv.incoherente) return refuser(ctx, 'vues-incoherentes', ctx.arbitrage ? `${cv.incoherente} ; pas comparé à nos résultats : saison neuve` : cv.incoherente, phaseFinie);
   const plan = { league: ctx.league, season: saison, ecritures: [], ordres: [], verifiees: [] };
   G.forEach((g, i) => plan.ecritures.push({ tableName: g.nom, rowsTexte: texteAvecVues(g, cv), nouvelle: true, avant: null, ord: i, marque: marque365(g, phaseFinie) }));
   noter(ctx, 'table-neuve', `Saison ${saison} : ${G.map((g) => `« ${g.nom} »`).join(', ')} ; ${neufs.length} club(s) neuf(s)${neufs.length ? ` : ${nommer(neufs)}` : ''}.`);

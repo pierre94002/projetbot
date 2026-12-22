@@ -43,7 +43,9 @@ export const MOTIFS_ALERTE_CLASSEMENTS_365 = Object.freeze({
   parametre: 'Demande mal formée par l’appli (un défaut chez nous) : rien n’a été demandé à 365Scores',
   vide: 'Classement vide chez 365Scores alors que la compétition joue',
   echec: 'Erreur pendant la lecture ou l’écriture de ce classement : rien d’écrit',
-  'pas-relu': 'Pas relu depuis plus de 48 h'
+  'pas-relu': 'Pas relu depuis plus de 48 h',
+  // [Lot D-6a (21/12/2026) : ajout] La règle (f) (sans « Pour information » : l'écran l'ajoute).
+  'vues-du-magasin': 'Table de 365Scores écrite avec les tableaux domicile et extérieur de nos résultats'
 });
 
 /**
@@ -51,7 +53,8 @@ export const MOTIFS_ALERTE_CLASSEMENTS_365 = Object.freeze({
  * classements365.js) : la table a été ÉCRITE, elle est seulement à vérifier une fois. Une compétition n'est « pour
  * information » que si TOUTES ses lignes ont un de ces motifs.
  */
-export const MOTIFS_D_INFORMATION_CLASSEMENTS_365 = Object.freeze(['phase-precedente-incomplete', 'saison-neuve-noms']);
+// [Lot D-6a (21/12/2026) : ajout] + « vues-du-magasin » (règle (f) : la table a été écrite, avec nos tableaux).
+export const MOTIFS_D_INFORMATION_CLASSEMENTS_365 = Object.freeze(['phase-precedente-incomplete', 'saison-neuve-noms', 'vues-du-magasin']);
 
 /**
  * Ce qu'est devenue une compétition dans la passe (`faites[L].issue` de l'étape, et l'issue d'un plan), en mots simples.
@@ -72,7 +75,11 @@ export const ISSUES_CLASSEMENTS_365 = Object.freeze({
   panne: '365Scores n’a pas répondu',
   'table-changee': 'la table a changé au magasin pendant la lecture : rien d’écrit',
   echec: 'erreur pendant la lecture ou l’écriture : rien d’écrit',
-  'retard-365': '365Scores n’a pas encore compté le dernier match : relue plus tard',
+  // [Lot D-6a (21/12/2026) : changé (avant : « 365Scores n’a pas encore compté le dernier match : relue plus tard ») ; ajout
+  // de « retard-magasin » et de « magasin-requis »] Des textes neutres : l'appli ne sait pas quel match manque.
+  'retard-365': '365Scores compte moins de matchs que nos résultats : relue plus tard',
+  'retard-magasin': 'nos résultats comptent moins de matchs que 365Scores : relue plus tard',
+  'magasin-requis': 'il faut aussi nos résultats',
   magasin: 'le magasin était occupé : rien d’écrit, relue à la prochaine passe',
   introuvable: 'compétition introuvable chez 365Scores',
   parametre: 'demande mal formée par l’appli',
@@ -91,7 +98,8 @@ export const ISSUES_CLASSEMENTS_365 = Object.freeze({
 export const DETAILS_CLASSEMENTS_365 = Object.freeze({
   retenues: 'Retenue jusqu’au lendemain de la passe',
   essaisEnEchec: 'Échecs du jour',
-  relusEnRetard: 'Relue alors que 365Scores n’avait pas encore compté son dernier match',
+  // [Lot D-6a (21/12/2026) : changé (avant : « Relue alors que 365Scores n’avait pas encore compté son dernier match »)]
+  relusEnRetard: 'Relue alors qu’un match manquait d’un côté (chez 365Scores ou dans nos résultats)',
   essaisVides: 'Classements vides du jour',
   relusEnDirect: 'Relue pendant un match en cours'
 });
@@ -211,9 +219,19 @@ export function texteAlerteClassements365(valeur) {
   const nInfo = pourInformation.size;
   const depuis = jourHeure(valeur.depuis);
   const quand = depuis ? `, depuis le ${depuis}` : '';
-  const phraseInfo = nInfo > 1
+  // [Lot D-6a (21/12/2026) : ajout, M2-9] Une phrase par sorte de motif « pour information », chacune comptée sur ses
+  // compétitions : la phrase A (celle d'avant, à l'octet) pour les deux motifs d'avant ; la phrase B pour « vues-du-magasin ».
+  // Les deux : A puis B. Le compte « N compétitions pour information » ne change pas.
+  const avecUnMotif = (motifs) => new Set(lignes.filter((l) => motifs.includes(String(l.motif)) && pourInformation.has(String(l.league ?? '?'))).map((l) => String(l.league ?? '?'))).size;
+  const nA = avecUnMotif(['phase-precedente-incomplete', 'saison-neuve-noms']);
+  const nB = avecUnMotif(['vues-du-magasin']);
+  const phraseA = nA > 1
     ? 'Pour information : leurs tables ont été lues chez 365Scores (écrites ou trouvées identiques) ; un point est à vérifier une fois.'
     : 'Pour information : sa table a été lue chez 365Scores (écrite ou trouvée identique) ; un point est à vérifier une fois.';
+  const phraseB = nB > 1
+    ? 'Pour information : leurs tables de 365Scores ont été écrites avec les tableaux domicile et extérieur de nos résultats.'
+    : 'Pour information : sa table de 365Scores a été écrite avec les tableaux domicile et extérieur de nos résultats.';
+  const phraseInfo = [nA > 0 ? phraseA : null, nB > 0 ? phraseB : null].filter(Boolean).join(' ');
   const phraseFixe = 'Rien de faux n’est écrit : une compétition refusée, en panne ou pas relue garde sa table d’avant, avec sa vraie date.';
   if (aRegarder === 0) {
     return `${nInfo} ${nInfo > 1 ? 'compétitions' : 'compétition'} pour information${quand}. ${phraseInfo}`;

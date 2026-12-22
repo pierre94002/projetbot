@@ -319,14 +319,16 @@ test('T80. Les textes de l’alerte : un par motif (echec compris), un repli pou
   // classements365.js) ; l'essai d'étape T176 vérifie que toute issue écrite par une passe y est.
   const issues = new Set(ISSUES_ECRITES_CLASSEMENTS_365);
   assert.ok(Object.isFrozen(ISSUES_ECRITES_CLASSEMENTS_365), 'la liste du serveur est figée');
-  for (const connue of ['ecrite', 'identique', 'verifiee', 'refusee', 'en-retard', 'vues-requises', 'en-cours', 'vide', 'vide-hors-saison', 'panne', 'table-changee', 'echec', 'retard-365', 'sautee', 'magasin', 'forme', 'introuvable', 'parametre', 'acces-refuse', 'limite', 'ferme', 'budget']) {
+  // Lot D-6a : attendu changé (avant : la liste sans « retard-magasin » ni « magasin-requis », les deux issues de la règle (f)).
+  for (const connue of ['ecrite', 'identique', 'verifiee', 'refusee', 'en-retard', 'vues-requises', 'en-cours', 'vide', 'vide-hors-saison', 'panne', 'table-changee', 'echec', 'retard-365', 'sautee', 'magasin', 'forme', 'introuvable', 'parametre', 'acces-refuse', 'limite', 'ferme', 'budget', 'retard-magasin', 'magasin-requis']) {
     assert.ok(issues.has(connue), `issue ${connue} dans la liste du serveur`);
   }
   for (const issue of issues) {
     const t = A.texteIssueClassements365(issue);
     assert.ok(typeof t === 'string' && t.length >= 5 && !t.startsWith('issue inconnue'), `issue ${issue} : un texte`);
   }
-  assert.match(A.texteIssueClassements365('retard-365'), /365Scores n’a pas encore compté/);
+  // Lot D-6a : attendu changé (avant : /365Scores n’a pas encore compté/) : le texte neutre de la règle (f) (M2-4).
+  assert.match(A.texteIssueClassements365('retard-365'), /365Scores compte moins de matchs que nos résultats/);
   assert.match(A.texteIssueClassements365('echec'), /erreur/i);
   assert.equal(A.texteIssueClassements365('xyz'), 'issue inconnue : « xyz »');
   // Les détails de l'étape (lot D-2a-b), en mots simples.
@@ -338,10 +340,11 @@ test('T80. Les textes de l’alerte : un par motif (echec compris), un repli pou
   };
   // Lot D-3 (Y, côté écran) : attendu changé (avant : « Retenue jusqu’à demain », faux dès le lendemain de la passe) : daté
   // comme le texte de l'étape, le lendemain du jour de Paris de la passe (`details.jourParis`).
+  // Lot D-6a : attendu changé (avant : « Relue alors que 365Scores n’avait pas encore compté son dernier match : … ») (M2-4).
   assert.deepEqual(A.detailsClassements365(details), [
     'Retenue jusqu’au 11/12 : Liga MX - Mexico.',
     'Échecs du jour : Liga MX - Mexico (2).',
-    'Relue alors que 365Scores n’avait pas encore compté son dernier match : Premier League - England (1).'
+    'Relue alors qu’un match manquait d’un côté (chez 365Scores ou dans nos résultats) : Premier League - England (1).'
   ]);
   // Jumeaux (lot D-3, Y) : sans `jourParis`, ou un jour illisible (mauvaise forme, jour qui n'existe pas, pas un texte) →
   // « Retenue jusqu’au lendemain de la passe » ; le 31/12 → le 01/01 ; les autres sortes ne changent pas.
@@ -353,10 +356,11 @@ test('T80. Les textes de l’alerte : un par motif (echec compris), un repli pou
   assert.deepEqual(retenue('2028-02-28'), ['Retenue jusqu’au 29/02 : Liga MX - Mexico.'], 'année bissextile');
   const sansJour = { ...details };
   delete sansJour.jourParis;
+  // Lot D-6a : attendu changé (avant : « Relue alors que 365Scores n’avait pas encore compté son dernier match : … ») (M2-4).
   assert.deepEqual(A.detailsClassements365(sansJour), [
     'Retenue jusqu’au lendemain de la passe : Liga MX - Mexico.',
     'Échecs du jour : Liga MX - Mexico (2).',
-    'Relue alors que 365Scores n’avait pas encore compté son dernier match : Premier League - England (1).'
+    'Relue alors qu’un match manquait d’un côté (chez 365Scores ou dans nos résultats) : Premier League - England (1).'
   ]);
   assert.deepEqual(A.detailsClassements365({ jourParis: '2026-12-10' }), [], 'un jour sans retenue : rien');
   assert.deepEqual(A.detailsClassements365({}), []);
@@ -441,9 +445,10 @@ test('T151. (D) La phrase fixe est vraie pour tous les motifs ; les lignes « po
   );
   assert.deepEqual(A.lignesAlerteClassements365(valeurDe([info, refus])).map((l) => l.information), [false, false]);
   // Les motifs « pour information » : ceux que le plan pose SANS refuser (ligner, classements365.js), motifs du serveur.
-  assert.deepEqual([...A.MOTIFS_D_INFORMATION_CLASSEMENTS_365].sort(), ['phase-precedente-incomplete', 'saison-neuve-noms']);
+  // Lot D-6a : attendus changés (avant : les deux motifs sans « vues-du-magasin », la ligne de la règle (f)).
+  assert.deepEqual([...A.MOTIFS_D_INFORMATION_CLASSEMENTS_365].sort(), ['phase-precedente-incomplete', 'saison-neuve-noms', 'vues-du-magasin']);
   const plan = fs.readFileSync(path.join(CODE, 'server', 'src', 'data', 'sources365', 'classements365.js'), 'utf8');
-  assert.deepEqual([...plan.matchAll(/ligner\(ctx, '([a-z-]+)'/g)].map((m) => m[1]).sort(), ['phase-precedente-incomplete', 'saison-neuve-noms']);
+  assert.deepEqual([...plan.matchAll(/ligner\(ctx, '([a-z-]+)'/g)].map((m) => m[1]).sort(), ['phase-precedente-incomplete', 'saison-neuve-noms', 'vues-du-magasin']);
   for (const m of A.MOTIFS_D_INFORMATION_CLASSEMENTS_365) assert.ok(MOTIFS_CLASSEMENTS_365.includes(m), `${m} : un motif du serveur`);
 });
 
@@ -550,3 +555,45 @@ test('T178. (Z, AA) Le titre de la note est calculé (« … : pour information 
   assert.match(blocs, /\{\{ titreClassements365 \}\}/);
   assert.doesNotMatch(panneau, /LIBELLE_ALERTE_CLASSEMENTS_365/);
 });
+
+// =====================================================================================================================
+// [Lot D-6a (21/12/2026) : ajout, début] La règle (f) à l'écran (consigne D-6a § 3, T280 et T281). Lignes FABRIQUÉES.
+// =====================================================================================================================
+
+test('T280. (M2-9) Une phrase par sorte de motif « pour information » : « vues-du-magasin » seul (une compétition, puis deux) → la phrase B ; les deux sortes → A puis B, chacune avec son compte (jumeau : les motifs d’avant seuls → la phrase d’aujourd’hui, à l’octet)', () => {
+  const vdm = (league) => ({ league, motif: 'vues-du-magasin', texte: 'Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats.', depuis: ECRITE_PAR_D });
+  const info = { league: 'Liga MX - Mexico', motif: 'saison-neuve-noms', texte: 'Saison 2027 : table(s) nommée(s) comme chez 365Scores (« Apertura »).', depuis: ECRITE_PAR_D };
+  const phase = { league: 'MLS', motif: 'phase-precedente-incomplete', texte: '« Eastern » (phase d’avant) est incomplète.', depuis: ECRITE_PAR_D };
+  const vide = { league: 'Premier League - England', motif: 'vide', texte: 'Classement vide.', depuis: ECRITE_PAR_D };
+  const A1 = 'Pour information : sa table a été lue chez 365Scores (écrite ou trouvée identique) ; un point est à vérifier une fois.';
+  const A2 = 'Pour information : leurs tables ont été lues chez 365Scores (écrites ou trouvées identiques) ; un point est à vérifier une fois.';
+  const B1 = 'Pour information : sa table de 365Scores a été écrite avec les tableaux domicile et extérieur de nos résultats.';
+  const B2 = 'Pour information : leurs tables de 365Scores ont été écrites avec les tableaux domicile et extérieur de nos résultats.';
+  const texte = (lignes) => A.texteAlerteClassements365(valeurDe(lignes));
+  // « vues-du-magasin » seul : une compétition, puis deux.
+  assert.equal(texte([vdm('EPL')]), `1 compétition pour information, depuis le 10/12 à 0 h 31. ${B1}`);
+  assert.equal(texte([vdm('EPL'), vdm('Championship')]), `2 compétitions pour information, depuis le 10/12 à 0 h 31. ${B2}`);
+  // Les deux sortes : A (une compétition) puis B (deux) ; puis A (deux) et B (une), avec une compétition à regarder.
+  assert.equal(texte([info, vdm('EPL'), vdm('Championship')]), `3 compétitions pour information, depuis le 10/12 à 0 h 31. ${A1} ${B2}`);
+  assert.equal(
+    texte([vide, info, phase, vdm('EPL')]),
+    `1 compétition à regarder, et 3 pour information, depuis le 10/12 à 0 h 31. Rien de faux n’est écrit : une compétition refusée, en panne ou pas relue garde sa table d’avant, avec sa vraie date. ${A2} ${B1}`
+  );
+  // La ligne « vues-du-magasin » est dite « pour information », son motif en mots simples.
+  assert.deepEqual(A.lignesAlerteClassements365(valeurDe([vdm('EPL')])).map((l) => [l.information, l.libelle]), [[true, `Pour information : ${A.texteMotifClassements365('vues-du-magasin')}`]]);
+  assert.equal(A.texteMotifClassements365('vues-du-magasin'), 'Table de 365Scores écrite avec les tableaux domicile et extérieur de nos résultats');
+  // Jumeau : les motifs d'avant seuls → la phrase d'aujourd'hui, à l'octet (celle de T151).
+  assert.equal(texte([info]), '1 compétition pour information, depuis le 10/12 à 0 h 31. Pour information : sa table a été lue chez 365Scores (écrite ou trouvée identique) ; un point est à vérifier une fois.');
+  assert.equal(texte([info, phase]), `2 compétitions pour information, depuis le 10/12 à 0 h 31. ${A2}`);
+});
+
+test('T281. (M2-4) Les textes neutres de la règle (f), à l’octet : retard-365, retard-magasin, magasin-requis, et le détail relusEnRetard (jumeau : une issue inconnue → le repli d’aujourd’hui)', () => {
+  assert.equal(A.texteIssueClassements365('retard-365'), '365Scores compte moins de matchs que nos résultats : relue plus tard');
+  assert.equal(A.texteIssueClassements365('retard-magasin'), 'nos résultats comptent moins de matchs que 365Scores : relue plus tard');
+  assert.equal(A.texteIssueClassements365('magasin-requis'), 'il faut aussi nos résultats');
+  assert.deepEqual(A.detailsClassements365({ relusEnRetard: { EPL: { jour: '2026-12-10', n: 2 } } }), ['Relue alors qu’un match manquait d’un côté (chez 365Scores ou dans nos résultats) : EPL (2).']);
+  assert.doesNotMatch(Object.values(A.ISSUES_CLASSEMENTS_365).join(' | '), /pas encore compté/, 'plus aucun texte qui suppose que le match manque chez 365Scores');
+  // Jumeau : une issue inconnue → le repli d'aujourd'hui.
+  assert.equal(A.texteIssueClassements365('xyz'), 'issue inconnue : « xyz »');
+});
+// [Lot D-6a (21/12/2026) : ajout, fin]
