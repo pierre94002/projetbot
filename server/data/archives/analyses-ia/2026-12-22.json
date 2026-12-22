@@ -1356,8 +1356,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier match aligné), pas de FotMob pour ce match. Les marchés de buts sont retirés, donc sans avis. Le classement diffère légèrement du dossier, qui place Braga 6e. Le dossier de Viseu date du 14/12, et le carnet ne compte que 3 matchs pour Viseu. Braga a changé d'entraîneur le 22/10."
     },
-    "updatedAt": "2026-12-21T01:28:54.388Z",
-    "createdAt": "2026-12-21T01:28:54.388Z"
+    "updatedAt": "2026-12-22T23:08:25.231Z",
+    "createdAt": "2026-12-21T01:28:54.388Z",
+    "postMatchReview": {
+      "summary": "Braga a battu Viseu 3-2, ce qui va dans le sens de la lecture d'avant-match (domination à domicile, Viseu en méforme). Viseu a toutefois marqué deux fois, plus que ce que laissait attendre son xG de 0,77. Le déroulé et les statistiques ne sont pas publiés, donc les autres marchés restent invérifiables.",
+      "whatWasRight": "J'ai confirmé la victoire de Braga (score 3-2). Le profil d'un Braga offensif à domicile, d'environ 3,5 buts par match, s'est vérifié avec 3 buts.",
+      "whatWasMissed": "Viseu a marqué 2 buts, nettement plus que ses 0,83 but par match à l'extérieur et que le xG de 0,77. Le match a été plus ouvert que prévu et la victoire plus serrée. Sans minutes de buts ni statistiques, je ne peux pas dire si c'est du hasard ou une défaillance défensive de Braga.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait Braga favori à 70 %. Il nuance l'idée d'un match fermé, car un 3-2 est plus ouvert que le xG total d'environ 2,9. Aucun edge n'était relevé et la mise était PASS.",
+      "caveats": "Un seul match. FotMob n'a publié ni le déroulé ni les statistiques, donc les marchés de corners, de tirs et de tirs cadrés ne peuvent pas être évalués. Cette absence n'équivaut pas à zéro.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Braga gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Braga a gagné 3-2, ce qui valide le pick. Les minutes des buts ne sont pas connues, donc je ne sais pas si la victoire a été disputée jusqu'au bout.",
+          "lesson": "Garder une confiance modérée sur Braga à domicile face à une équipe en méforme. Les deux buts de Viseu rappellent que la défense de Braga est perméable, donc la victoire reste moins nette que ne le suggère la cote."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Non",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Braga & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Braga",
+          "marketId": "teamGoals",
+          "pick": "Braga — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Académico Viseu",
+          "marketId": "teamGoals",
+          "pick": "Académico Viseu — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, donc l'issue est indéterminée. Le 3-2 suggère un match ouvert, mais ce n'est pas une preuve.",
+          "lesson": "Ne rien conclure. Si les corners sont relevés plus tard, vérifier si les matchs ouverts de Braga à domicile confirment le seuil de 7,5."
+        },
+        {
+          "market": "Corners — Braga",
+          "marketId": "teamCorners",
+          "pick": "Braga — Moins de 10.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, donc l'issue est indéterminée.",
+          "lesson": "Ne rien conclure. Le raisonnement sur les moyennes de Braga (7,4 par match) reste à vérifier."
+        },
+        {
+          "market": "Corners — Académico Viseu",
+          "marketId": "teamCorners",
+          "pick": "Académico Viseu — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, donc l'issue est indéterminée.",
+          "lesson": "Ne rien conclure. Mon avis nuancé sur un seuil proche de la moyenne de Viseu à l'extérieur (1,8) reste à tester."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 35.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, donc l'issue est indéterminée. Cinq buts marqués indiquent un match ouvert, sans permettre de chiffrer les tirs.",
+          "lesson": "Ne rien conclure. Les matchs à 5 buts peuvent faire monter les totaux de tirs, donc rester prudent sur les seuils bas."
+        },
+        {
+          "market": "Tirs — Braga",
+          "marketId": "teamShots",
+          "pick": "Braga — Moins de 25.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, donc l'issue est indéterminée.",
+          "lesson": "Ne rien conclure. Le raisonnement fondé sur la moyenne de 19,5 tirs à domicile n'est pas testé."
+        },
+        {
+          "market": "Tirs — Académico Viseu",
+          "marketId": "teamShots",
+          "pick": "Académico Viseu — Plus de 6.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, donc l'issue est indéterminée. Les 2 buts de Viseu vont plutôt dans le sens d'une production suffisante.",
+          "lesson": "Ne rien conclure. Les 2 buts marqués rendent un seuil bas de tirs plausible, mais sans preuve chiffrée."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé, donc l'issue est indéterminée. Cinq buts rendent un total élevé plausible.",
+          "lesson": "Ne rien conclure. Ma prudence venait de la leçon du 08/11, qui concernait Braga à l'extérieur, alors qu'ici le contexte était à domicile."
+        },
+        {
+          "market": "Tirs cadrés — Braga",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Braga — Plus de 3.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé, donc l'issue est indéterminée. Les 3 buts de Braga sont compatibles avec le seuil de 3,5.",
+          "lesson": "Ne rien conclure. Distinguer les matchs de Braga à domicile de ceux à l'extérieur reste pertinent."
+        },
+        {
+          "market": "Tirs cadrés — Académico Viseu",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Académico Viseu — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucun tir cadré n'a été relevé, donc l'issue est indéterminée. Avec 2 buts, Viseu a probablement cadré davantage que sa moyenne de 3,6, sans que cela soit établi.",
+          "lesson": "Ne rien conclure. Un but de plus que prévu doit rendre prudent sur les seuils bas de tirs cadrés adverses."
+        }
+      ],
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7251,
+        "cache_read_input_tokens": 6085,
+        "output_tokens": 2946,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7251,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2002,
+            "cache_read_input_tokens": 6085,
+            "cache_creation_input_tokens": 1166,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1166
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.059689,
+      "createdAt": "2026-12-22T23:08:25.230Z"
+    }
   },
   {
     "matchId": "cal-2026-12-22-mansfield-town-leyton-orient",
@@ -2623,8 +2855,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier match, 28/11), pas de ce match. Les marchés de buts sont retirés : aucun avis n'est donné dessus. Le dossier ne couvre que 5 matchs de forme récente."
     },
-    "updatedAt": "2026-12-21T01:29:16.680Z",
-    "createdAt": "2026-12-21T01:29:16.680Z"
+    "updatedAt": "2026-12-22T23:08:48.389Z",
+    "createdAt": "2026-12-21T01:29:16.680Z",
+    "postMatchReview": {
+      "summary": "Match nul 1-1. Ma lecture prudente sur le 1N2 (avantage de Mansfield nuancé par sa forme) tient : la victoire locale pronostiquée par le moteur ne s'est pas produite. Les marchés de volume (corners, tirs, tirs cadrés) ne peuvent pas être jugés : FotMob n'a publié ni statistiques ni déroulé.",
+      "whatWasRight": "J'avais jugé fragile le favori Mansfield (19e, peu prolifique à domicile) : le nul 1-1 confirme cette méfiance. Le contexte d'un match serré entre une équipe en méforme et une équipe 11e, avec un écart modeste, allait aussi dans ce sens.",
+      "whatWasMissed": "Je n'avais pas retenu le nul comme issue centrale, alors que le moteur le chiffrait à 3,92 et que le match était équilibré. Rien ne permet de juger mes avis sur les volumes, faute de données. Les compositions utilisées dataient du 28/11, ce qui limitait la précision de l'analyse.",
+      "outcomeVsEngine": "Le résultat contredit le pick du moteur (victoire de Mansfield à 47 %), sans le rendre absurde : un nul reste une issue plausible. Pour les marchés de volume, aucune confrontation n'est possible.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Mansfield Town gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "1-1 : Mansfield n'a pas gagné. Les minutes des buts ne sont pas publiées, donc le déroulé n'est pas connu. Le nul est cohérent avec la faible production offensive de Mansfield à domicile (0,8 but par match).",
+          "lesson": "Quand le favori est mal classé et en méforme, garder le nul comme issue sérieuse. Ma nuance prudente était justifiée."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Mansfield Town & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Mansfield Town",
+          "marketId": "teamGoals",
+          "pick": "Mansfield Town — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Leyton Orient",
+          "marketId": "teamGoals",
+          "pick": "Leyton Orient — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 14.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : aucune statistique de corners relevée.",
+          "lesson": "Rien à conclure. Ne pas compter ce marché comme confirmé ou infirmé."
+        },
+        {
+          "market": "Corners — Mansfield Town",
+          "marketId": "teamCorners",
+          "pick": "Mansfield Town — Moins de 10.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : corners non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        },
+        {
+          "market": "Corners — Leyton Orient",
+          "marketId": "teamCorners",
+          "pick": "Leyton Orient — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : corners non relevés.",
+          "lesson": "Rien à conclure. La marge réduite que j'avais signalée (moyenne extérieure de 4,8) reste une prudence valable."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 33.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs — Mansfield Town",
+          "marketId": "teamShots",
+          "pick": "Mansfield Town — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs — Leyton Orient",
+          "marketId": "teamShots",
+          "pick": "Leyton Orient — Plus de 7.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs cadrés non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs cadrés — Mansfield Town",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Mansfield Town — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs cadrés non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        },
+        {
+          "market": "Tirs cadrés — Leyton Orient",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Leyton Orient — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs cadrés non relevés.",
+          "lesson": "Rien à conclure sur ce marché pour ce match."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni buts, ni minutes, ni statistiques : neuf marchés sur dix restent indéterminés. Les compositions de l'analyse dataient du 28/11 et ne correspondaient pas à ce match. Les marchés de buts avaient été retirés.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4276,
+        "cache_read_input_tokens": 7802,
+        "output_tokens": 2104,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4276,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1502,
+            "cache_read_input_tokens": 5714,
+            "cache_creation_input_tokens": 650,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 650
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.039712399999999995,
+      "createdAt": "2026-12-22T23:08:48.387Z"
+    }
   },
   {
     "matchId": "cal-2026-12-22-sporting-cp-estoril",
