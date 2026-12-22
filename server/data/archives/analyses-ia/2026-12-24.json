@@ -1,0 +1,2243 @@
+[
+  {
+    "matchId": "cal-2026-12-24-goztepe-corum-fk",
+    "homeName": "Göztepe",
+    "awayName": "Çorum FK",
+    "league": "Türkiye Kupası",
+    "commenceTime": "2026-12-24T12:00:00Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Göztepe vs Çorum FK",
+      "expectedGoals": {
+        "home": 2.314,
+        "away": 1.645,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.85,
+        "draw": 4.61,
+        "away": 4.14
+      },
+      "market": {
+        "odds1": null,
+        "oddsDraw": null,
+        "odds2": null
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "no_market_odds",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.23,
+          "away": 3.69,
+          "total": 8.92
+        },
+        "shots": {
+          "home": 16.61,
+          "away": 11.43,
+          "total": 28.04
+        },
+        "shotsOnTarget": {
+          "home": 5.39,
+          "away": 4.32,
+          "total": 9.71
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Göztepe gagne",
+          "predictedOdds": 1.85,
+          "probability": 54,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.37,
+          "probability": 73,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Göztepe & Plus de 1.5 buts",
+          "predictedOdds": 2,
+          "probability": 50,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Buts — Göztepe",
+          "predictedOutcome": "under",
+          "predictedLabel": "Göztepe — Moins de 3.5 buts",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Çorum FK",
+          "predictedOutcome": "over",
+          "predictedLabel": "Çorum FK — Plus de 0.5 buts",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Göztepe",
+          "predictedOutcome": "over",
+          "predictedLabel": "Göztepe — Plus de 2.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Çorum FK",
+          "predictedOutcome": "under",
+          "predictedLabel": "Çorum FK — Moins de 5.5 corners",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 22.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 22.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 11.5,
+            "side": "over"
+          },
+          "market": "Tirs — Göztepe",
+          "predictedOutcome": "over",
+          "predictedLabel": "Göztepe — Plus de 11.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 15.5,
+            "side": "under"
+          },
+          "market": "Tirs — Çorum FK",
+          "predictedOutcome": "under",
+          "predictedLabel": "Çorum FK — Moins de 15.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Göztepe",
+          "predictedOutcome": "under",
+          "predictedLabel": "Göztepe — Moins de 7.5 tirs cadrés",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Çorum FK",
+          "predictedOutcome": "under",
+          "predictedLabel": "Çorum FK — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 5736,
+      "cache_read_input_tokens": 14095,
+      "output_tokens": 3484,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5736,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2964,
+          "cache_read_input_tokens": 9625,
+          "cache_creation_input_tokens": 581,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 581
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.060611,
+    "analysedAt": "2026-12-22T13:59:10.499Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 321,
+      "tokens": 961,
+      "lecons": [],
+      "dossiersDu": "2026-12-21T23:32:14.317Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-1925",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-357274",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Türkiye Kupası",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Göztepe",
+        "teamId": "fotmob-1925",
+        "formation": "3-4-1-2",
+        "coach": "Stanimir Stoilov",
+        "statsSince": "2026-07-01",
+        "teamMatches": 17,
+        "startXI": [
+          {
+            "id": "fotmob-469201",
+            "name": "Noah Sonko Sundberg",
+            "number": 19,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.5,
+            "stats": {
+              "apps": 6,
+              "starts": 6,
+              "minutes": 540,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-983199",
+            "name": "Tino Anjorin",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 1,
+              "minutes": 280,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.54,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1004963",
+            "name": "Arda Özçimen",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 855,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-1118178",
+            "name": "Juan",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 884,
+              "goals": 7,
+              "assists": 2,
+              "xg": 5.75,
+              "rating": 7.41
+            }
+          },
+          {
+            "id": "fotmob-1185467",
+            "name": "Rhaldney",
+            "number": 5,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 11,
+              "minutes": 969,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.65,
+              "rating": 7.19
+            }
+          },
+          {
+            "id": "fotmob-1258137",
+            "name": "Malcom Bokélé",
+            "number": 26,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.21,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.91,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1284559",
+            "name": "Novatus Miroshi",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.375,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 857,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.52,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-1301081",
+            "name": "Arda Kurtulan",
+            "number": 2,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1161,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.37,
+              "rating": 7.38
+            }
+          },
+          {
+            "id": "fotmob-1315351",
+            "name": "Taha Altıkardeş",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.79,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.96,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1427366",
+            "name": "Richard Akonnor",
+            "number": 12,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 962,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.38,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-1463351",
+            "name": "Janderson",
+            "number": 39,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 621,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.41,
+              "rating": 6.52
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-864556",
+            "name": "Alexis Antunes",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 8,
+              "minutes": 668,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.4,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-889745",
+            "name": "Bekir Böke",
+            "number": 14,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 35,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-890155",
+            "name": "Ogün Bayrak",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 1,
+              "minutes": 118,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.69
+            }
+          },
+          {
+            "id": "fotmob-1072828",
+            "name": "Gökdeniz Bayrakdar",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1202031",
+            "name": "Alex Matos",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 335,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.25,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1304343",
+            "name": "Allan Godói",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 223,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-1307663",
+            "name": "Sinclair Armstrong",
+            "number": 22,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 2,
+              "minutes": 299,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.79,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-1367959",
+            "name": "Mehmet Öztürk",
+            "number": 33,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1459652",
+            "name": "André",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 9,
+              "minutes": 719,
+              "goals": 4,
+              "assists": 1,
+              "xg": 4.35,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-1665499",
+            "name": "Ege Yıldırım",
+            "number": 13,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 459,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.56,
+              "rating": 6.13
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1459652",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "André Henrique",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 4,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-30",
+          "league": "Turkey Super League",
+          "home": "Göztepe",
+          "away": "Trabzonspor",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Çorum FK",
+        "teamId": "fotmob-357274",
+        "formation": "4-4-2",
+        "coach": "Burak Yılmaz",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-535789",
+            "name": "Marcos Felipe",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.47
+            }
+          },
+          {
+            "id": "fotmob-602261",
+            "name": "Çağlar Söyüncü",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 620,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-603477",
+            "name": "Cengiz Ünder",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 684,
+              "goals": 4,
+              "assists": 2,
+              "xg": 1.26,
+              "rating": 7.45
+            }
+          },
+          {
+            "id": "fotmob-762028",
+            "name": "Ylber Ramadani",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 920,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1064272",
+            "name": "Mohamed Diomandé",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1173,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.55,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1075457",
+            "name": "Jesús Ramírez",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1075,
+              "goals": 7,
+              "assists": 1,
+              "xg": 5.6,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-1106569",
+            "name": "Alexandros Kyziridis",
+            "number": 89,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1136,
+              "goals": 4,
+              "assists": 4,
+              "xg": 4.41,
+              "rating": 7.42
+            }
+          },
+          {
+            "id": "fotmob-1186780",
+            "name": "Alexandre Penetra",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 11,
+              "starts": 9,
+              "minutes": 810,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-1188625",
+            "name": "Serdar Saatçi",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 4,
+              "starts": 4,
+              "minutes": 296,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1336714",
+            "name": "Andrei Borza",
+            "number": 24,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1039,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.67,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1528815",
+            "name": "Ermin Mahmić",
+            "number": 26,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 386,
+              "goals": 3,
+              "assists": 1,
+              "xg": 1.85,
+              "rating": 6.71
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-45376",
+            "name": "Fredy",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 427,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.2,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-299358",
+            "name": "Mame Baba Thiam",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 132,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.2,
+              "rating": 5.92
+            }
+          },
+          {
+            "id": "fotmob-687115",
+            "name": "Erhan Erentürk",
+            "number": 18,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 4.39
+            }
+          },
+          {
+            "id": "fotmob-749489",
+            "name": "Atakan Akkaynak",
+            "number": 28,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-802461",
+            "name": "Ahmed Ildız",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 93,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-842682",
+            "name": "Markus Seehusen Karlsbakk",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 485,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.73,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-964581",
+            "name": "Hüseyin Bulut",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1174708",
+            "name": "Youssoufa Moukoko",
+            "number": 14,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 3,
+              "minutes": 500,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.37,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-1183141",
+            "name": "Göktan Gürpüz",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 1,
+              "minutes": 132,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.4
+            }
+          },
+          {
+            "id": "fotmob-1210674",
+            "name": "Arda Şengül",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 0,
+              "minutes": 136,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 6.61
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1077685",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Hrvoje Smolčić",
+            "position": "Defender",
+            "starts": 12,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-602095",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Gökhan Sazdagi",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 0,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Turkey Super League",
+          "home": "Çorum FK",
+          "away": "Kocaelispor",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Göztepe (10e de Super Lig) est en baisse mais plus solide à domicile : 1,8 but marqué, 18 tirs et 5,6 corners par match sur 5 matchs. Çorum FK (9e) enchaîne les défaites (7 sur 10 matchs, 0-5 contre Alanyaspor) et concède 2,3 buts et 15,6 tirs par match. Les compositions viennent du magasin (dernier match aligné, onze probable, pas officiel) : Juan (7+2) mène l'attaque de Göztepe, Ramírez (7+1) et Kyziridis (4+4) celle de Çorum. Smolčić et Sazdagi, titulaires habituels de Çorum, étaient absents de la feuille de match au dernier match.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Göztepe en baisse, Çorum en crise.",
+          "evidence": "Göztepe : 1,4 pt/match sur 5 derniers contre 2,4 avant. Çorum : 0 pt sur 5 derniers, 7 défaites sur 10."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Göztepe produit beaucoup à domicile ; Çorum produit peu à l'extérieur.",
+          "evidence": "Göztepe dom. 18 tirs, 6,2 cadrés, 5,6 corners. Çorum ext. 12,3 tirs, 4,5 cadrés, 2,8 corners, 17,5 tirs concédés."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onze probable issu du magasin, avec des absences côté Çorum.",
+          "evidence": "Juan 7+2 (Göztepe), Ramírez 7+1 (Çorum) ; Smolčić (12 tit.) et Sazdagi (10 tit.) absents de la feuille."
+        },
+        {
+          "factor": "classement",
+          "observation": "Classement de coupe indisponible ; dossiers de championnat seulement.",
+          "evidence": "Göztepe 10e, 22 pts ; Çorum 9e, 16 pts en 11 matchs."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Göztepe est favori à domicile face à un adversaire en grande difficulté. Les marchés de tirs et de corners reposent sur des moyennes cohérentes avec les statistiques récentes, avec quelques nuances.",
+      "lineupImpact": "Compositions du magasin : dernière composition alignée, pas celle du match. Göztepe (3-4-1-2) a Juan (7+2, 5,75 xG) en pointe, mais André Henrique, titulaire habituel, était remplaçant. Çorum (4-4-2) s'appuie sur Ramírez et Kyziridis ; Smolčić et Sazdagi manquaient, ce qui fragilise une défense qui concède déjà 2,3 buts par match. Rien n'est annoncé indisponible par FotMob.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Göztepe gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "54 % : Göztepe marque 1,8 but à domicile, Çorum en concède 2,3 par match et reste sur 7 défaites en 10 matchs.",
+          "reasoning": "Le contexte soutient le favori à domicile. La baisse récente de Göztepe et le format de coupe empêchent d'y voir une quasi-certitude.",
+          "probability": 54
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 11.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 8,92 corners au total, et Çorum n'en obtient que 2,8 par match à l'extérieur.",
+          "reasoning": "Le total attendu est nettement sous 11,5 et les moyennes des deux équipes (5,1 et 4) vont dans ce sens.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Göztepe",
+          "pick": "Göztepe — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Göztepe attend 5,23 corners et en obtient 5,6 par match à domicile.",
+          "reasoning": "La marge est large par rapport au seuil de 2,5, et Çorum en concède 5 par match à l'extérieur.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Çorum FK",
+          "pick": "Çorum FK — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Çorum attend 3,69 corners et n'en obtient que 2,8 par match à l'extérieur (4 sur 10 matchs).",
+          "reasoning": "Sa production de corners est faible, ce qui confirme le pronostic. Une domination de Göztepe pourrait toutefois en réduire encore le nombre.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 22.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 28,04 tirs, avec 18 tirs de Göztepe à domicile et 17,5 concédés par Çorum à l'extérieur.",
+          "reasoning": "Les moyennes des deux équipes laissent une bonne marge sur 22,5. Le risque tient à un match fermé après un but précoce.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Göztepe",
+          "pick": "Göztepe — Plus de 11.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Göztepe attend 16,61 tirs, en tire 18 à domicile et 14,6 sur 10 matchs.",
+          "reasoning": "Sa moyenne à domicile et la défense perméable de Çorum, qui en concède 15,6, soutiennent ce pronostic.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Çorum FK",
+          "pick": "Çorum FK — Moins de 15.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Çorum attend 11,43 tirs et en tire 12,3 à l'extérieur (13,3 sur 10 matchs).",
+          "reasoning": "Sa production est inférieure au seuil dans ses deux relevés. Un Çorum mené et plus ouvert pourrait toutefois en tirer davantage.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 9,71 tirs cadrés, avec 6,2 pour Göztepe à domicile et 4,5 pour Çorum à l'extérieur.",
+          "reasoning": "La somme des moyennes dépasse nettement 6,5. Le marché reste sensible à la variance d'un seul match.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Göztepe",
+          "pick": "Göztepe — Moins de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Göztepe attend 5,39 tirs cadrés et en cadre 6,2 par match à domicile.",
+          "reasoning": "Sa moyenne reste sous 7,5, mais la marge est plus mince qu'ailleurs, vu qu'il tire 18 fois à domicile et que Çorum en concède 4,7 par match.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs cadrés — Çorum FK",
+          "pick": "Çorum FK — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Çorum attend 4,32 tirs cadrés et en cadre 4,5 à l'extérieur (4,7 sur 10 matchs).",
+          "reasoning": "Ses moyennes sont nettement sous 6,5 et l'attaque est peu prolifique en ce moment, malgré Ramírez et Kyziridis.",
+          "probability": 83
+        }
+      ],
+      "caveats": "Classement indisponible pour cette coupe : seuls les dossiers de championnat sont cités. Compositions du magasin, pas officielles. Forme FotMob lacunaire et ancienne (peu de matchs récents listés). Çorum a un nouvel entraîneur depuis le 11/10/2026. Aucune cote de marché, donc pas d'edge chiffré. Marchés de buts non commentés."
+    },
+    "updatedAt": "2026-12-22T13:59:10.499Z",
+    "createdAt": "2026-12-22T13:59:10.499Z"
+  },
+  {
+    "matchId": "cal-2026-12-24-keciorengucu-kocaelispor",
+    "homeName": "Keçiörengücü",
+    "awayName": "Kocaelispor",
+    "league": "Türkiye Kupası",
+    "commenceTime": "2026-12-24T12:00:00Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Keçiörengücü vs Kocaelispor",
+      "expectedGoals": {
+        "home": 1.622,
+        "away": 2.097,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.29,
+        "draw": 4.42,
+        "away": 2.97
+      },
+      "market": {
+        "odds1": null,
+        "oddsDraw": null,
+        "odds2": null
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "no_market_odds",
+        "candidates": []
+      },
+      "statExpectations": null,
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Keçiörengücü gagne",
+          "predictedOdds": 2.29,
+          "probability": 44,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.39,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.41,
+          "probability": 71,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Keçiörengücü & Plus de 1.5 buts",
+          "predictedOdds": 2.6,
+          "probability": 38,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Keçiörengücü",
+          "predictedOutcome": "over",
+          "predictedLabel": "Keçiörengücü — Plus de 0.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Kocaelispor",
+          "predictedOutcome": "under",
+          "predictedLabel": "Kocaelispor — Moins de 2.5 buts",
+          "predictedOdds": 1.54,
+          "probability": 65,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 10714,
+      "cache_read_input_tokens": 9087,
+      "output_tokens": 2820,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10714,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1327,
+          "cache_read_input_tokens": 9087,
+          "cache_creation_input_tokens": 1627,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1627
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.0728814,
+    "analysedAt": "2026-12-22T13:58:43.193Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 337,
+      "tokens": 1074,
+      "lecons": [],
+      "dossiersDu": "2026-12-21T23:32:14.317Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8387",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-1569",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Türkiye Kupası",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Keçiörengücü",
+        "teamId": "fotmob-8387",
+        "formation": "4-2-3-1",
+        "coach": null,
+        "statsSince": "2026-02-27",
+        "teamMatches": 2,
+        "startXI": [
+          {
+            "id": null,
+            "name": "Emirhan Küçüksolak",
+            "number": 27,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Hüseyi&#775;n Yüksel",
+            "number": 92,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Orhan Batuhan Ozalp",
+            "number": 16,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Can Üstün",
+            "number": 29,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mansur Acet",
+            "number": 67,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Alper Burak Duman",
+            "number": 79,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Eren Sami Poyraz",
+            "number": 32,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": null
+          },
+          {
+            "id": "fotmob-1920028",
+            "name": "Enes Yilmaz",
+            "number": 28,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1919354",
+            "name": "Mehmet Çelik",
+            "number": 65,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": null,
+            "name": "Ousmane Diaby",
+            "number": 70,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Eren Mintemür",
+            "number": 82,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": null
+          }
+        ],
+        "bench": [
+          {
+            "id": null,
+            "name": "Kivanç Utku Seker",
+            "number": 43,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mehmet Efe Sekerci",
+            "number": 33,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Baran Gülec",
+            "number": 50,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mustafa Efe Ocaklar",
+            "number": 89,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Mert Bolat",
+            "number": 38,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Emir Ersu",
+            "number": 24,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Ayaz Baytop",
+            "number": 63,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Muhammed Tahiroglu",
+            "number": 61,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Muhammed Birer",
+            "number": 46,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Bulut Özda&#351;",
+            "number": 62,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": null
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-03-04",
+          "league": "Türkiye Kupası",
+          "home": "Erzurumspor FK",
+          "away": "Keçiörengücü",
+          "homeGoals": 4,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Kocaelispor",
+        "teamId": "fotmob-1569",
+        "formation": "4-3-3",
+        "coach": "Selçuk İnan",
+        "statsSince": "2026-07-01",
+        "teamMatches": 17,
+        "startXI": [
+          {
+            "id": "fotmob-364204",
+            "name": "Tayfur Bingöl",
+            "number": 75,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 473,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.52,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-627223",
+            "name": "Daniel Agyei",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 11,
+              "minutes": 884,
+              "goals": 4,
+              "assists": 0,
+              "xg": 2.63,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-798661",
+            "name": "Anfernee Dijksteel",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.31,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-850311",
+            "name": "Rigoberto Rivas",
+            "number": 99,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 556,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.17,
+              "rating": 7.14
+            }
+          },
+          {
+            "id": "fotmob-862718",
+            "name": "Makana Baku",
+            "number": 32,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 14,
+              "starts": 9,
+              "minutes": 782,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.96,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1162410",
+            "name": "Berkan Kutlu",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1098,
+              "goals": 6,
+              "assists": 1,
+              "xg": 2.36,
+              "rating": 7.59
+            }
+          },
+          {
+            "id": "fotmob-1210041",
+            "name": "Uğur Yıldız",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 886,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1283022",
+            "name": "Matej Maglica",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 9,
+              "starts": 6,
+              "minutes": 573,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.42,
+              "rating": 7.35
+            }
+          },
+          {
+            "id": "fotmob-1333449",
+            "name": "Mahamadou Susoho",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 914,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.15,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1481576",
+            "name": "Gonçalo Sousa",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 891,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.38,
+              "rating": 7.1
+            }
+          },
+          {
+            "id": "fotmob-1787611",
+            "name": "Serhat Öztaşdelen",
+            "number": 83,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1170,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.14
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-305200",
+            "name": "Onurcan Piri",
+            "number": 23,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-424875",
+            "name": "Bruno Petković",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-660314",
+            "name": "Florian Ayé",
+            "number": 97,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 9,
+              "minutes": 805,
+              "goals": 1,
+              "assists": 1,
+              "xg": 2.33,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-975117",
+            "name": "Metehan Altunbaş",
+            "number": 26,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 4,
+              "minutes": 510,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.28,
+              "rating": 6.3
+            }
+          },
+          {
+            "id": "fotmob-1093003",
+            "name": "Tobias Gulliksen",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 3,
+              "minutes": 406,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.7,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-1107967",
+            "name": "Muharrem Cinan",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 276,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1209961",
+            "name": "Emir Ortakaya",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 676,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.32,
+              "rating": 7.23
+            }
+          },
+          {
+            "id": "fotmob-1217147",
+            "name": "Onur Öztonga",
+            "number": 41,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 178,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-1285495",
+            "name": "Tanguy Zoukrou",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 5,
+              "minutes": 416,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-1800477",
+            "name": "Ege Bilim",
+            "number": 27,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 130,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.24,
+              "rating": 6.18
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-859042",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Show",
+            "position": "Midfielder",
+            "starts": 11,
+            "goals": 1,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Turkey Super League",
+          "home": "Çorum FK",
+          "away": "Kocaelispor",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Keçiörengücü, à domicile en coupe, sort d'une victoire 4-1 le 2 décembre, mais ses autres matchs récents connus sont mauvais (0-3, 1-5, 2-4). Sur 10 matchs il marque 2,4 buts et en encaisse 2,5. Kocaelispor, 5e de Super Lig, est invaincu depuis 9 matchs (1,6 marqué / 0,8 encaissé). Les compositions viennent du magasin, ce sont les derniers onze alignés et pas ceux de ce match. Celui de Keçiörengücü date de mars.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Kocaelispor est nettement plus solide, Keçiörengücü est irrégulier et fragile derrière.",
+          "evidence": "Kocaelispor : VVNVNVNVVD, 1,6 / 0,8. Keçiörengücü : VDDDVVVDVD, 2,4 / 2,5."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur donne l'avantage au domicile alors que ses buts attendus sont plus faibles que ceux de l'adversaire.",
+          "evidence": "Buts attendus 1,622 contre 2,097 ; victoire domicile à 44 % (cote juste 2,29), extérieur à 2,97."
+        }
+      ],
+      "alignmentWithModel": "Le contexte nuance le moteur. L'avantage du terrain soutient le pronostic, mais la forme et la qualité de Kocaelispor vont plutôt dans l'autre sens. Aucune cote de marché n'est fournie, donc aucun edge n'est mesurable.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Kocaelispor (4-3-3, Selçuk İnan) s'appuie sur Berkan Kutlu (6 buts, note 7,59), Agyei (4 buts) et Sousa, avec Ayé et Altunbaş en renfort au banc. Show, titulaire habituel, était absent de la feuille de match. Le dossier le disait blessé, avec un retour prévu mi-décembre. Côté Keçiörengücü, le onze date de mars et presque tous les joueurs sont inconnus du magasin, donc les titulaires actuels sont impossibles à évaluer.",
+      "caveats": "Classement indisponible (coupe). Pour Keçiörengücü, les statistiques détaillées sont absentes, l'entraîneur est inconnu et la forme est espacée dans le temps. Aucune cote de marché, aucun statExpectations. Les marchés de buts sont retirés, je n'en parle donc pas.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Keçiörengücü gagne",
+          "confidence": "faible",
+          "verdict": "nuance",
+          "explanation": "44 % : l'avantage du terrain compense des buts attendus de 1,62 contre 2,10, dans un match de coupe où Keçiörengücü marque 2,4 mais encaisse 2,5 par match.",
+          "reasoning": "Kocaelispor est invaincu depuis 9 matchs et n'encaisse que 0,8 but par match, ce qui nuance le pronostic domicile. Keçiörengücü a pourtant battu Mardin 4-1 en coupe, mais ses défaites 0-3, 1-5 et 2-4 montrent sa fragilité. Le onze de Keçiörengücü est inconnu, d'où une confiance faible.",
+          "probability": 44
+        }
+      ]
+    },
+    "updatedAt": "2026-12-22T13:58:43.194Z",
+    "createdAt": "2026-12-22T13:58:43.194Z"
+  }
+]
