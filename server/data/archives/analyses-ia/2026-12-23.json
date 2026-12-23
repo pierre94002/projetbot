@@ -1195,8 +1195,240 @@
       ],
       "caveats": "Classement indisponible (coupe). Composition issue du magasin, donc dernière alignée et non celle du match. Le onze d'Antalyaspor date du 28/10 en coupe, avec des joueurs inconnus du magasin. La forme récente d'Erzurumspor s'arrête au 04/03 dans homeForm, alors que ses statistiques vont jusqu'au 19/12. Pas de cotes du marché ni d'edge. Les avis sur les marchés de buts ne sont pas donnés (retirés)."
     },
-    "updatedAt": "2026-12-21T13:55:31.797Z",
-    "createdAt": "2026-12-21T13:55:31.797Z"
+    "updatedAt": "2026-12-23T17:42:55.689Z",
+    "createdAt": "2026-12-21T13:55:31.797Z",
+    "postMatchReview": {
+      "summary": "Erzurumspor a gagné 6-0, ce qui donne raison au pick du moteur sur le 1N2 (victoire à domicile). Ma lecture était nuancée et prudente. Elle voyait l'avantage à domicile et la fragilité d'Antalyaspor en déplacement, mais elle sous-estimait l'ampleur de l'écart. Les statistiques et le déroulé n'ont pas été publiés. Les marchés de corners, de tirs et de tirs cadrés restent donc indéterminés.",
+      "whatWasRight": "J'avais signalé la défense d'Antalyaspor comme friable à l'extérieur (2 buts et 19,3 tirs concédés par match). Un 6-0 va dans ce sens. J'avais aussi noté que l'onze de coupe d'Antalyaspor était remanié et que la composition du match était incertaine. Le léger avantage à domicile d'Erzurumspor s'est confirmé.",
+      "whatWasMissed": "Je n'avais pas envisagé un résultat aussi large. La mauvaise série d'Erzurumspor (sans victoire depuis 7 matchs) a pesé trop lourd dans ma prudence. Je n'avais pas non plus assez pesé le risque de rotation ou de désintérêt d'Antalyaspor dans un match de coupe. Sans déroulé, je ne peux pas dire ce qui a causé un tel écart.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2, avec une victoire à domicile. Il contredit sa vision d'un match équilibré et à faible volume (1,41 contre 1,35 but attendu, 25,5 tirs au total). Six buts d'un seul côté sont très au-dessus de ces attentes. Les marchés de volume ne peuvent pas être jugés faute de statistiques.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Erzurumspor FK gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Erzurumspor a gagné 6-0, donc le pick est juste. Les minutes des buts ne sont pas connues. L'avantage à domicile et la défense d'Antalyaspor en déplacement ont joué, mais l'ampleur du score dépasse ce que 1,41 contre 1,35 but attendu laissait prévoir.",
+          "lesson": "En coupe, la rotation de l'équipe visiteuse peut faire exploser l'écart. Pour un favori à domicile, ne pas laisser sa mauvaise série annuler trop vite l'avantage du terrain."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Erzurumspor FK & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Erzurumspor FK",
+          "marketId": "teamGoals",
+          "pick": "Erzurumspor FK — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Antalyaspor",
+          "marketId": "teamGoals",
+          "pick": "Antalyaspor — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 11.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée. L'issue est indéterminée. Un 6-0 peut générer plus de corners que d'habitude, mais rien ne le prouve.",
+          "lesson": "Ne pas conclure sans donnée. Un score très déséquilibré reste un risque pour les lignes basses de corners, même avec une confiance forte."
+        },
+        {
+          "market": "Corners — Erzurumspor FK",
+          "marketId": "teamCorners",
+          "pick": "Erzurumspor FK — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners d'Erzurumspor n'ont pas été relevés. Une domination (six buts) irait plutôt dans le sens du plus de 2,5, mais ce n'est pas vérifiable.",
+          "lesson": "Pour une équipe qui domine à domicile, une ligne basse de corners est cohérente avec une victoire large. Raisonnement à garder, non validé ici."
+        },
+        {
+          "market": "Corners — Antalyaspor",
+          "marketId": "teamCorners",
+          "pick": "Antalyaspor — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners d'Antalyaspor n'ont pas été relevés. Être mené 6-0 réduit normalement les corners du perdant, mais il n'y a pas de preuve.",
+          "lesson": "Une équipe dépassée produit souvent peu. Rien à conclure ici faute de données."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 30.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, donc l'issue est indéterminée. Six buts suggèrent un volume de tirs élevé, ce qui menaçait la ligne de moins de 30,5.",
+          "lesson": "Ma confiance forte reposait sur des moyennes. Un match à six buts peut les dépasser. Prévoir un risque de queue haute quand une défense est friable."
+        },
+        {
+          "market": "Tirs — Erzurumspor FK",
+          "marketId": "teamShots",
+          "pick": "Erzurumspor FK — Moins de 17.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique de tirs. Une équipe qui marque six fois en tire souvent beaucoup, donc la ligne de moins de 17,5 était exposée, sans preuve.",
+          "lesson": "Une moyenne à domicile de 13,4 ne dit rien d'un match à six buts. Rester prudent sur les lignes de tirs d'un favori face à une défense fragile."
+        },
+        {
+          "market": "Tirs — Antalyaspor",
+          "marketId": "teamShots",
+          "pick": "Antalyaspor — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs d'Antalyaspor n'ont pas été relevés. Un onze remanié mené largement a probablement peu tiré, mais ce n'est pas démontré.",
+          "lesson": "Le moins de tirs d'un perdant reste cohérent. Non vérifié ici."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de tirs cadrés relevés. Six buts impliquent au moins cinq ou six tirs cadrés, ce qui rend le plus de 6,5 plausible. Rien n'est confirmé.",
+          "lesson": "Mon avis nuancé venait de la faible production offensive des deux équipes. Un tel score montre qu'un seul côté peut suffire. Donner plus de poids à la défense qui concède beaucoup de cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Erzurumspor FK",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Erzurumspor FK — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique. Six buts impliquent au moins cinq ou six tirs cadrés, donc la ligne de moins de 7,5 était exposée.",
+          "lesson": "Ma confiance moyenne était un peu haute. Quand la défense adverse concède 8,8 cadrés dehors, la queue haute compte."
+        },
+        {
+          "market": "Tirs cadrés — Antalyaspor",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Antalyaspor — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique de tirs cadrés d'Antalyaspor. Mené 0-6, il a sans doute peu cadré, mais ce n'est pas prouvé.",
+          "lesson": "Une équipe battue largement cadre rarement plus de 6,5 fois. Avis cohérent mais non confirmé."
+        }
+      ],
+      "caveats": "Un seul match. Ni le déroulé, ni les minutes des buts, ni les statistiques n'ont été publiés, donc aucun des neuf marchés de volume ne peut être jugé. Le 6-0 peut tenir à une rotation d'Antalyaspor, à un carton rouge ou à un autre facteur non modélisable, ce que je ne peux pas vérifier.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 8807,
+        "cache_read_input_tokens": 6118,
+        "output_tokens": 5035,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8807,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2397,
+            "cache_read_input_tokens": 6118,
+            "cache_creation_input_tokens": 2689,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2689
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0868096,
+      "createdAt": "2026-12-23T17:42:55.688Z"
+    }
   },
   {
     "matchId": "cal-2026-12-23-fatih-karagumruk-rizespor",
@@ -2446,8 +2678,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-21T13:55:56.728Z",
-    "createdAt": "2026-12-21T13:55:56.728Z"
+    "updatedAt": "2026-12-23T17:43:23.231Z",
+    "createdAt": "2026-12-21T13:55:56.728Z",
+    "postMatchReview": {
+      "summary": "Rizespor a gagné 4-2 à l'extérieur. Ma lecture nuancée, qui jugeait Rizespor plus dangereux que ne le disait le favori à 49 % du moteur, a été confirmée par le résultat. Le déroulé et les statistiques ne sont pas publiés. Les marchés de corners, de tirs et de tirs cadrés ne peuvent donc pas être jugés.",
+      "whatWasRight": "Je doutais du favori Karagümrük à 49 %. J'avais relevé que Rizespor avait de meilleures statistiques offensives (xG 2,05 contre 0,97, 14,7 tirs contre 8,9) et que Karagümrük avait fait tourner l'effectif en coupe. Rizespor a gagné et marqué 4 buts, ce qui va dans ce sens. Le moteur donnait déjà un xG supérieur à Rizespor (1,87 contre 1,58).",
+      "whatWasMissed": "Je n'avais pas anticipé un match aussi ouvert, avec 6 buts. Mes avis « forts » sur les cadrés de Karagümrük (moins de 6,5) et sur le plafond de tirs de Rizespor reposaient sur des moyennes. Un match à 6 buts peut les mettre en difficulté, mais je ne peux pas le vérifier sans les statistiques. Je n'ai pas non plus envisagé qu'une coupe produise un score élevé, avec des défenses remaniées.",
+      "outcomeVsEngine": "Le résultat contredit le pick du moteur (Karagümrük gagne, 49 %). Il confirme la légère supériorité de Rizespor que montraient les xG. Pour les autres marchés, on ne peut rien conclure faute de données.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Fatih Karagümrük gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Rizespor a gagné 4-2 à l'extérieur, donc le pick Karagümrük est faux. Les minutes des buts ne sont pas publiées. Le score confirme l'avantage offensif de Rizespor (xG 2,05 contre 0,97 en moyenne, et 1,87 contre 1,58 dans le moteur).",
+          "lesson": "Quand le favori du moteur à domicile a des statistiques offensives nettement plus faibles et que son onze vient d'un match de coupe remanié, garder un avis nuancé. Le favori à domicile ne doit pas l'emporter sur le xG et les tirs dans ce cas."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Fatih Karagümrük & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Fatih Karagümrük",
+          "marketId": "teamGoals",
+          "pick": "Fatih Karagümrük — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Rizespor",
+          "marketId": "teamGoals",
+          "pick": "Rizespor — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 11.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Je ne peux pas dire si le seuil de 11,5 a tenu.",
+          "lesson": "Je ne tire aucune leçon chiffrée. Pour la suite, il faut vérifier que ce marché soit relevé avant de s'appuyer sur lui. Un match à 6 buts peut tout de même produire plus de corners que prévu."
+        },
+        {
+          "market": "Corners — Fatih Karagümrük",
+          "marketId": "teamCorners",
+          "pick": "Fatih Karagümrük — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners de Karagümrük n'ont pas été relevés. L'issue est indéterminée.",
+          "lesson": "Aucune leçon fiable. Les moyennes basses de corners sont à confronter à un match ouvert où l'équipe est menée."
+        },
+        {
+          "market": "Corners — Rizespor",
+          "marketId": "teamCorners",
+          "pick": "Rizespor — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners de Rizespor n'ont pas été relevés. L'issue est indéterminée, même si Rizespor a dominé au score.",
+          "lesson": "Aucune leçon fiable. Une équipe qui gagne largement à l'extérieur peut dépasser sa moyenne, ce qui justifie la prudence que j'avais exprimée (confiance moyenne)."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, donc l'issue est indéterminée. Un score de 2-4 est cohérent avec un match ouvert, mais ne le prouve pas.",
+          "lesson": "Aucune leçon vérifiable. Le score élevé va plutôt dans le sens de mon avis, sans le confirmer."
+        },
+        {
+          "market": "Tirs — Fatih Karagümrük",
+          "marketId": "teamShots",
+          "pick": "Fatih Karagümrük — Plus de 7.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Karagümrük n'ont pas été relevés. Le club a marqué 2 buts, mais cela ne dit rien du nombre de tirs.",
+          "lesson": "Aucune leçon fiable. La marge était faible (moyenne 8,9 pour un seuil de 7,5), ce qui justifiait la confiance moyenne."
+        },
+        {
+          "market": "Tirs — Rizespor",
+          "marketId": "teamShots",
+          "pick": "Rizespor — Moins de 16.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Rizespor n'ont pas été relevés. Les 4 buts marqués n'indiquent pas le volume de tirs.",
+          "lesson": "Aucune leçon fiable. Le risque de pic offensif que j'avais signalé était réel, vu les 4 buts."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés. Avec 6 buts, au moins 6 tirs étaient cadrés ou convertis. Le seuil de 11,5 n'est donc pas exclu.",
+          "lesson": "Dans un match à 6 buts, le plafond de tirs cadrés est moins sûr que ne le disent les moyennes. Éviter une confiance forte sans donnée de déroulé."
+        },
+        {
+          "market": "Tirs cadrés — Fatih Karagümrük",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Fatih Karagümrük — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Karagümrük n'ont pas été relevés. Le club a marqué 2 buts, ce qui est loin du seuil de 6,5. Rien n'est vérifiable.",
+          "lesson": "Aucune leçon fiable. Ma confiance forte reposait sur une moyenne de 2,8 cadrés par match, ce qui n'est pas vérifié ici."
+        },
+        {
+          "market": "Tirs cadrés — Rizespor",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Rizespor — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Rizespor n'ont pas été relevés. Avec 4 buts marqués, le seuil de 6,5 n'est pas écarté.",
+          "lesson": "La confiance moyenne se justifiait par une moyenne de 5,7 proche du seuil. Un match à 4 buts rapproche encore ce marché du seuil."
+        }
+      ],
+      "caveats": "Un seul match. Le déroulé (minutes des buts, cartons) et toutes les statistiques sont absents, donc je n'explique pas la dynamique. Le score de 2-4 ne dit rien des tirs ni des corners. Les compositions réelles ne sont pas connues.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4802,
+        "cache_read_input_tokens": 8065,
+        "output_tokens": 3216,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4802,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2351,
+            "cache_read_input_tokens": 5977,
+            "cache_creation_input_tokens": 913,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 913
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.052988999999999994,
+      "createdAt": "2026-12-23T17:43:23.231Z"
+    }
   },
   {
     "matchId": "cal-2026-12-23-kifisia-fc-kalamata",
@@ -3814,8 +4278,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-21T13:54:47.060Z",
-    "createdAt": "2026-12-21T13:54:47.060Z"
+    "updatedAt": "2026-12-23T17:43:48.385Z",
+    "createdAt": "2026-12-21T13:54:47.060Z",
+    "postMatchReview": {
+      "summary": "Kalamata s'est imposée 0-1 à Kifisia. Ma lecture d'avant-match était prudente et nuancée sur le 1N2 (faible confiance), avec Kifisia au moins égale à domicile. Le résultat va dans le sens du pick du moteur (Kalamata gagne, 43 %), mais contre ma tendance implicite pour Kifisia. Aucune statistique ni aucun déroulé n'a été relevé, donc les marchés de corners, tirs et tirs cadrés restent invérifiables.",
+      "whatWasRight": "J'avais signalé que le choix de Kalamata restait fragile et que l'issue était incertaine. L'avis nuancé à faible confiance était adapté: un 0-1 serré, à un but d'écart. J'avais aussi noté le risque de rotation en coupe et le caractère incertain de la composition.",
+      "whatWasMissed": "J'ai sans doute trop pesé la forme et le domicile de Kifisia (xG 1,73 contre 1,30, invaincue depuis 5 matchs). Kalamata a gagné malgré une faible production offensive en déplacement. Je n'ai pas assez retenu qu'en coupe un match fermé peut se décider sur un détail. Je ne peux rien dire du déroulé, faute de données sur les buts, leurs minutes et les cartons.",
+      "outcomeVsEngine": "Le résultat confirme le pick du moteur sur le 1N2 (Kalamata gagne). Il contredit la tendance du xG, qui favorisait Kifisia. Pour les marchés de volume, on ne peut rien conclure: les statistiques n'ont pas été relevées.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Kalamata gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Kalamata a gagné 0-1 à l'extérieur. Les minutes du but et les statistiques n'ont pas été publiées, donc on ne sait pas si la victoire est méritée. Le pick du moteur est juste malgré un xG inférieur (1,30 contre 1,73).",
+          "lesson": "Mon avis nuancé à faible confiance était prudent, et c'était justifié: l'écart de xG et le domicile ne garantissent rien en coupe. Éviter de trancher pour l'équipe à domicile sur la seule forme quand les xG sont proches."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Kalamata & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Kifisia FC",
+          "marketId": "teamGoals",
+          "pick": "Kifisia FC — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Kalamata",
+          "marketId": "teamGoals",
+          "pick": "Kalamata — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, l'issue est indéterminée. Le score de 0-1 ne dit rien sur le nombre de corners.",
+          "lesson": "Aucune leçon fiable sans données. Ne pas compter ce marché comme réussi ou raté."
+        },
+        {
+          "market": "Corners — Kifisia FC",
+          "marketId": "teamCorners",
+          "pick": "Kifisia FC — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Si Kifisia a couru après le score, les corners ont pu augmenter, mais rien ne le confirme.",
+          "lesson": "Aucune conclusion possible. À revérifier quand les statistiques existent."
+        },
+        {
+          "market": "Corners — Kalamata",
+          "marketId": "teamCorners",
+          "pick": "Kalamata — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Mener 0-1 peut inciter à défendre bas, ce qui réduit les corners, mais ce n'est pas vérifié.",
+          "lesson": "Aucune conclusion possible. Garder en tête le risque de match fermé que j'avais signalé."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Un score de 0-1 n'est pas incompatible avec un volume élevé.",
+          "lesson": "Aucune leçon fiable sans données."
+        },
+        {
+          "market": "Tirs — Kifisia FC",
+          "marketId": "teamShots",
+          "pick": "Kifisia FC — Moins de 19.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. Ne rien ajuster sur la base de ce match."
+        },
+        {
+          "market": "Tirs — Kalamata",
+          "marketId": "teamShots",
+          "pick": "Kalamata — Plus de 5.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Kalamata a marqué, donc au moins un tir a abouti, ce qui ne dit rien sur la barre de 5,5.",
+          "lesson": "Aucune conclusion possible."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Le seul but connu est celui de Kalamata (minute inconnue).",
+          "lesson": "Aucune leçon fiable sans données."
+        },
+        {
+          "market": "Tirs cadrés — Kifisia FC",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Kifisia FC — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Kifisia n'a pas marqué, mais cela ne dit rien sur le nombre de tirs cadrés.",
+          "lesson": "Aucune conclusion possible. Ne pas confondre l'absence de but avec l'absence de tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Kalamata",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Kalamata — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Le but marqué ne permet pas de situer le total de tirs cadrés.",
+          "lesson": "Aucune conclusion possible."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques relevées. Le 0-1 peut tenir à un détail (but isolé, rotation, état du terrain) qu'on ne peut pas modéliser. Les marchés indéterminés ne doivent pas être lus comme réussis ou ratés.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4486,
+        "cache_read_input_tokens": 7754,
+        "output_tokens": 2782,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4486,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1922,
+            "cache_read_input_tokens": 5666,
+            "cache_creation_input_tokens": 908,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 908
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.047322800000000005,
+      "createdAt": "2026-12-23T17:43:48.384Z"
+    }
   },
   {
     "matchId": "cal-2026-12-23-ofi-crete-asteras-tripolis",
@@ -5248,8 +5944,240 @@
       ],
       "caveats": "Aucune cote de marché. Les compositions viennent du magasin (dernier match aligné) et non de ce match. Asteras a un nouvel entraîneur (Feio, 3 matchs), donc un échantillon réduit. La forme des deux équipes en coupe est peu fournie. Les marchés de buts sont volontairement exclus."
     },
-    "updatedAt": "2026-12-21T13:55:08.879Z",
-    "createdAt": "2026-12-21T13:55:08.879Z"
+    "updatedAt": "2026-12-23T17:44:15.506Z",
+    "createdAt": "2026-12-21T13:55:08.879Z",
+    "postMatchReview": {
+      "summary": "Asteras Tripolis a gagné 0-3 à l'extérieur. Cela contredit ma lecture d'avant-match, qui confirmait OFI Crete favori (41 %). Le signal d'une équipe d'Asteras en panne offensive (0,5 but par match) a été démenti. Les autres marchés (corners, tirs, tirs cadrés) ne peuvent pas être jugés, car aucune statistique n'a été relevée.",
+      "whatWasRight": "Je n'avais pas donné de confiance forte au résultat : j'avais écrit que le nul restait ouvert et que l'absence de Fountas, ainsi que le contexte de coupe, laissaient de l'incertitude. J'avais aussi signalé que les compositions n'étaient que probables et que le nouvel entraîneur d'Asteras donnait un échantillon réduit. Le 0-3 ne permet pas de valider d'autres points, faute de statistiques.",
+      "whatWasMissed": "J'ai trop pesé la forme de championnat (OFI invaincu à domicile, Asteras sans victoire) et pas assez le contexte de coupe : rotations possibles, effet du nouvel entraîneur Feio, motivation. J'ai aussi sous-estimé la capacité d'Asteras à marquer malgré sa faible moyenne de buts. Le score de 0-3 est net. Le déroulé n'étant pas publié, je ne peux pas dire s'il vient d'un but précoce, d'un carton ou d'une efficacité exceptionnelle.",
+      "outcomeVsEngine": "Le résultat contredit le moteur, qui donnait la victoire d'OFI à 41 % contre environ 30 % pour Asteras (cote juste 3,32). Une victoire nette de l'outsider ne suffit pas à invalider le modèle sur un seul match. Elle montre toutefois que le favori reste fragile quand il est sous 50 %.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "OFI Crete gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Asteras a gagné 0-3, donc le pick OFI Crete (41 %) est faux. Le déroulé n'est pas publié, donc je ne connais ni les minutes des buts ni les événements. Le score montre une victoire nette de l'outsider.",
+          "lesson": "En Coupe, ne pas confirmer un favori à 41 % sur la seule forme de championnat. Les séries (OFI invaincu à domicile, Asteras sans victoire) pèsent moins qu'en championnat, à cause des rotations et du changement d'entraîneur."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "OFI Crete & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — OFI Crete",
+          "marketId": "teamGoals",
+          "pick": "OFI Crete — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Asteras Tripolis",
+          "marketId": "teamGoals",
+          "pick": "Asteras Tripolis — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, donc l'issue est indéterminée. Je n'en conclus rien.",
+          "lesson": "Rien à corriger sur ce marché. Il faudra attendre un match avec des statistiques avant de juger l'avis."
+        },
+        {
+          "market": "Corners — OFI Crete",
+          "marketId": "teamCorners",
+          "pick": "OFI Crete — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Un OFI mené 0-3 a pu en obtenir davantage, mais je ne peux pas le vérifier.",
+          "lesson": "Le scénario d'une équipe qui court après le score est un risque réel sur les lignes « moins de ». À garder en tête, sans le tirer de ce match."
+        },
+        {
+          "market": "Corners — Asteras Tripolis",
+          "marketId": "teamCorners",
+          "pick": "Asteras Tripolis — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de corners, donc l'issue est indéterminée. Je ne peux pas dire si l'équipe qui menait a pris moins de corners.",
+          "lesson": "Rien à tirer de ce match. Le risque d'une équipe qui domine le score reste à surveiller."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 17.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, donc l'issue est indéterminée. Mon avis nuancé reste non évaluable.",
+          "lesson": "Rien à corriger. La prudence sur la somme des attendus quand les deux équipes tirent peu reste valable."
+        },
+        {
+          "market": "Tirs — OFI Crete",
+          "marketId": "teamShots",
+          "pick": "OFI Crete — Moins de 15.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée de tirs, donc l'issue est indéterminée.",
+          "lesson": "Rien à tirer de ce match. Ce marché reste à juger sur un match avec statistiques."
+        },
+        {
+          "market": "Tirs — Asteras Tripolis",
+          "marketId": "teamShots",
+          "pick": "Asteras Tripolis — Plus de 6.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, donc l'issue est indéterminée. Avec trois buts, Asteras a sans doute tiré, mais ce n'est pas vérifiable.",
+          "lesson": "Ne pas conclure sans données. Trois buts marqués ne prouvent pas un volume de tirs."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 10.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés, donc l'issue est indéterminée. Trois buts d'Asteras ont au moins fourni trois tirs cadrés de son côté, mais le total reste inconnu.",
+          "lesson": "Rien à corriger. Une efficacité élevée d'un camp peut tirer le total vers le haut, à surveiller sans en faire une règle."
+        },
+        {
+          "market": "Tirs cadrés — OFI Crete",
+          "marketId": "teamShotsOnTarget",
+          "pick": "OFI Crete — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune donnée, donc l'issue est indéterminée. OFI n'a pas marqué, ce qui ne dit rien sur le nombre de tirs cadrés.",
+          "lesson": "Rien à tirer de ce match."
+        },
+        {
+          "market": "Tirs cadrés — Asteras Tripolis",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Asteras Tripolis — Plus de 1.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "L'issue est indéterminée faute de statistiques. Asteras a marqué trois buts, donc au moins trois tirs cadrés (buts contre son camp exceptés, non précisés). La ligne de 1,5 est probablement dépassée, mais le score seul ne le prouve pas.",
+          "lesson": "La moyenne de tirs cadrés d'Asteras (2,3) sous-estimait peut-être son potentiel ce soir-là. À confirmer avec des données avant d'en faire une règle."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni buts, ni minutes, ni cartons, ni statistiques, donc je ne peux pas expliquer le 0-3 ni juger les marchés de corners, de tirs et de tirs cadrés. Les compositions de départ n'étaient pas connues.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4800,
+        "cache_read_input_tokens": 8006,
+        "output_tokens": 3190,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4800,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2262,
+            "cache_read_input_tokens": 5918,
+            "cache_creation_input_tokens": 970,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 970
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.052709200000000005,
+      "createdAt": "2026-12-23T17:44:15.506Z"
+    }
   },
   {
     "matchId": "cal-2026-12-23-paok-thessaloniki-ae-larissa",

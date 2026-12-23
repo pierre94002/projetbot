@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 770,
+    "minutesObservees": 1130,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 77,
-    "toursReussis": 77
+    "tours": 113,
+    "toursReussis": 113
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 7,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -112,6 +112,36 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-23T14:40:18.251Z",
+        "raison": "périodique",
+        "debut": "2026-12-23T14:40:18.251Z",
+        "fin": "2026-12-23T14:41:30.894Z",
+        "dureeS": 73,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-23T17:41:31.156Z",
+        "raison": "périodique",
+        "debut": "2026-12-23T17:41:31.156Z",
+        "fin": "2026-12-23T17:45:29.028Z",
+        "dureeS": 238,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "4 résultats écrits (0 contrôlé par ESPN, 4 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 4 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -123,7 +153,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-23T11:40:15.696Z",
+    "releves": "2026-12-23T17:45:26.678Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -150,14 +180,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 4,
-    "ok": 4,
+    "appels": 8,
+    "ok": 8,
     "echecs": 0,
-    "tokens": 52135
+    "tokens": 119212
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 770
+    "minutesSuspendu": 1130
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -372,12 +402,110 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-23|etape-en-alerte|resultats365|14:41:30",
+      "le": "2026-12-23T14:41:30.894Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-23T14:40:18.251Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|etape-en-alerte|resultats365|17:45:29",
+      "le": "2026-12-23T17:45:29.028Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 4 résultats écrits (0 contrôlé par ESPN, 4 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 4 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-23T17:41:31.156Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-23-erzurumspor-fk-antalyaspor|17:45:26",
+      "le": "2026-12-23T17:45:26.678Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-23-erzurumspor-fk-antalyaspor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Erzurumspor FK – Antalyaspor du 23/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T17:45:26.678Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-23-fatih-karagumruk-rizespor|17:45:26",
+      "le": "2026-12-23T17:45:26.678Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-23-fatih-karagumruk-rizespor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Fatih Karagümrük – Rizespor du 23/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T17:45:26.678Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-23-kifisia-fc-kalamata|17:45:26",
+      "le": "2026-12-23T17:45:26.678Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-23-kifisia-fc-kalamata",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kifisia FC – Kalamata du 23/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T17:45:26.678Z",
+        "league": "Coupe de Grèce"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis|17:45:26",
+      "le": "2026-12-23T17:45:26.678Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : OFI Crete – Asteras Tripolis du 23/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T17:45:26.678Z",
+        "league": "Coupe de Grèce"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-22T17:44:59.210Z",
-      "2026-11-22T20:46:51.104Z",
       "2026-11-23T02:14:35.933Z",
       "2026-11-23T18:33:43.500Z",
       "2026-11-23T21:37:39.669Z",
@@ -575,7 +703,9 @@
       "2026-12-23T02:33:27.778Z",
       "2026-12-23T05:35:07.791Z",
       "2026-12-23T08:37:53.605Z",
-      "2026-12-23T11:39:15.474Z"
+      "2026-12-23T11:39:15.474Z",
+      "2026-12-23T14:40:18.251Z",
+      "2026-12-23T17:41:31.156Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1523,7 +1653,11 @@
       "rencontres-sans-identifiant:2026-12-21-universitatea-craiova-otelul-galati",
       "rencontres-sans-identifiant:2026-12-22-braga-academico-viseu",
       "rencontres-sans-identifiant:2026-12-22-mansfield-town-leyton-orient",
-      "rencontres-sans-identifiant:2026-12-22-sporting-cp-estoril"
+      "rencontres-sans-identifiant:2026-12-22-sporting-cp-estoril",
+      "rencontres-sans-identifiant:2026-12-23-erzurumspor-fk-antalyaspor",
+      "rencontres-sans-identifiant:2026-12-23-fatih-karagumruk-rizespor",
+      "rencontres-sans-identifiant:2026-12-23-kifisia-fc-kalamata",
+      "rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-22T23:25:44.017Z",
