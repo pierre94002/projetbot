@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 40,
+    "minutesObservees": 220,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 4,
-    "toursReussis": 4
+    "tours": 22,
+    "toursReussis": 22
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 2,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -52,6 +52,21 @@
             "resume": "Fins de saison : 26 championnats simulés 10 000 fois, 22 non calculés (La Liga 2 - Spain : table et magasin en désaccord : Almería (table 16, magasin 19), Castellón (table 15, magas ; Serie B - Italy : table et magasin en désaccord : Palermo (table 18, magasin 19), Modena (table 18, magasin  ; Prime"
           }
         ]
+      },
+      {
+        "id": "2026-12-23T02:33:27.778Z",
+        "raison": "périodique",
+        "debut": "2026-12-23T02:33:27.778Z",
+        "fin": "2026-12-23T02:35:07.539Z",
+        "dureeS": 100,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -63,7 +78,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-22T23:33:24.685Z",
+    "releves": "2026-12-23T02:35:04.310Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -90,14 +105,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 2,
-    "ok": 2,
+    "appels": 3,
+    "ok": 3,
     "echecs": 0,
-    "tokens": 30472
+    "tokens": 48127
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 40
+    "minutesSuspendu": 220
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -231,11 +246,43 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-23|etape-en-alerte|resultats365|02:35:07",
+      "le": "2026-12-23T02:35:07.539Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-23T02:33:27.778Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-22-sporting-cp-estoril|02:35:04",
+      "le": "2026-12-23T02:35:04.310Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-22-sporting-cp-estoril",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sporting CP – Estoril du 22/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T02:35:04.310Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-21T17:08:33.867Z",
       "2026-11-21T20:11:26.745Z",
       "2026-11-21T21:38:12.632Z",
       "2026-11-22T13:53:00.049Z",
@@ -434,7 +481,8 @@
       "2026-12-22T13:56:42.171Z",
       "2026-12-22T16:59:41.385Z",
       "2026-12-22T20:02:01.470Z",
-      "2026-12-22T23:03:31.904Z"
+      "2026-12-22T23:03:31.904Z",
+      "2026-12-23T02:33:27.778Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1381,7 +1429,8 @@
       "rencontres-sans-identifiant:2026-12-21-rio-ave-benfica",
       "rencontres-sans-identifiant:2026-12-21-universitatea-craiova-otelul-galati",
       "rencontres-sans-identifiant:2026-12-22-braga-academico-viseu",
-      "rencontres-sans-identifiant:2026-12-22-mansfield-town-leyton-orient"
+      "rencontres-sans-identifiant:2026-12-22-mansfield-town-leyton-orient",
+      "rencontres-sans-identifiant:2026-12-22-sporting-cp-estoril"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-22T23:25:44.017Z",
