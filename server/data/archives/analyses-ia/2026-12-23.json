@@ -7542,8 +7542,240 @@
       ],
       "caveats": "Compositions du magasin, pas officielles. Larissa n'a que 5 matchs de recul avec Festa. Les données de forme de Larissa s'arrêtent au 02/12. Les marchés de buts sont retirés et ne sont pas commentés."
     },
-    "updatedAt": "2026-12-21T13:54:26.171Z",
-    "createdAt": "2026-12-21T13:54:26.171Z"
+    "updatedAt": "2026-12-23T20:47:44.271Z",
+    "createdAt": "2026-12-21T13:54:26.171Z",
+    "postMatchReview": {
+      "summary": "Le PAOK a gagné 4-0 à domicile contre Larissa, ce qui confirme la lecture d'avant-match sur la supériorité du PAOK. Le score est plus large que les 2,26 à 0,90 buts attendus par le moteur. Aucun déroulé ni aucune statistique n'ont été relevés. Seul le marché du résultat peut donc être évalué.",
+      "whatWasRight": "J'avais anticipé la domination du PAOK à domicile (2,4 buts pour 0,8 concédé) et la faiblesse offensive de Larissa (1,2 but par match). Le 4-0 le confirme. Mon avis « confirme, moyenne » sur le résultat était juste. La prudence sur la rotation en coupe n'a pas empêché la victoire.",
+      "whatWasMissed": "Je n'avais pas vu l'ampleur possible de l'écart : 4 buts contre 2,26 attendus. Un tel score peut aussi indiquer un match plus ouvert, ce qui pèserait sur les marchés de tirs et de corners du PAOK. Sans statistiques, je ne peux pas vérifier ce point.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur, qui donnait le PAOK vainqueur à 62 %. Le nombre de buts dépasse nettement l'attendu du moteur (2,26 pour le PAOK, 0,90 pour Larissa). Pour les marchés de corners et de tirs, le moteur n'est ni confirmé ni contredit.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "PAOK Thessaloniki gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Le PAOK a gagné 4-0. Cela correspond à la supériorité à domicile et à la faiblesse de Larissa, qui n'avait pas gagné à l'extérieur depuis 9 matchs de championnat. Les minutes des buts ne sont pas publiées.",
+          "lesson": "Garder la lecture « le PAOK à domicile contre un adversaire peu offensif » : elle a tenu, même en coupe. La rotation possible n'a pas suffi à changer l'issue. La confiance moyenne reste adaptée à ce marché."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "PAOK Thessaloniki & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — PAOK Thessaloniki",
+          "marketId": "teamGoals",
+          "pick": "PAOK Thessaloniki — Moins de 3.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — AE Larissa",
+          "marketId": "teamGoals",
+          "pick": "AE Larissa — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner n'a été relevé, donc l'issue est indéterminée. Je n'en conclus rien.",
+          "lesson": "Un 4-0 peut gonfler les corners du camp dominant. Il faudra revérifier ce marché quand les statistiques existent, avant de refaire confiance à une marge sous 12,5."
+        },
+        {
+          "market": "Corners — PAOK Thessaloniki",
+          "marketId": "teamCorners",
+          "pick": "PAOK Thessaloniki — Plus de 3.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Le 4-0 suggère une pression du PAOK, mais je n'ai aucune preuve chiffrée.",
+          "lesson": "Le seuil bas de 3,5, appuyé par les 6,9 corners concédés par Larissa, reste cohérent. Il faut une donnée réelle pour le confirmer."
+        },
+        {
+          "market": "Corners — AE Larissa",
+          "marketId": "teamCorners",
+          "pick": "AE Larissa — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Mon avis nuancé tenait compte du risque d'un match dominé par le PAOK, ce que le 4-0 rend plausible.",
+          "lesson": "Quand le favori domine largement, les corners de l'outsider restent le point fragile. Garder cette nuance."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 32.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir n'a été relevé, issue indéterminée. Un 4-0 peut s'accompagner d'un volume de tirs élevé, mais je n'ai aucune donnée.",
+          "lesson": "Ne pas conclure sans statistiques. Un score large est un risque pour les marchés « moins de », à vérifier quand les données sont disponibles."
+        },
+        {
+          "market": "Tirs — PAOK Thessaloniki",
+          "marketId": "teamShots",
+          "pick": "PAOK Thessaloniki — Moins de 22.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Quatre buts marqués montrent une efficacité offensive, pas forcément un volume de tirs supérieur à 22,5.",
+          "lesson": "Séparer l'efficacité (buts) du volume (tirs). Le 4-0 ne dit rien sur le seuil de 22,5."
+        },
+        {
+          "market": "Tirs — AE Larissa",
+          "marketId": "teamShots",
+          "pick": "AE Larissa — Moins de 13.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Larissa n'a pas marqué, ce qui va avec peu de tirs, sans preuve chiffrée.",
+          "lesson": "Le seuil de 13,5 reste large pour une équipe à 9,7 tirs de moyenne. Il faudra le confirmer avec des données réelles."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Quatre buts du PAOK imposent au moins 4 tirs cadrés de sa part, mais le total reste inconnu.",
+          "lesson": "Un score large rapproche le total de tirs cadrés du seuil. Mon avis « moyenne » était prudent et reste à garder."
+        },
+        {
+          "market": "Tirs cadrés — PAOK Thessaloniki",
+          "marketId": "teamShotsOnTarget",
+          "pick": "PAOK Thessaloniki — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Avec 4 buts, le PAOK a cadré au moins 4 tirs, soit moins de la moitié du seuil de 8,5, qui reste donc possible.",
+          "lesson": "Un 4-0 met la ligne de 8,5 sous tension. Il faudra vérifier avec les données réelles avant de réutiliser ce raisonnement."
+        },
+        {
+          "market": "Tirs cadrés — AE Larissa",
+          "marketId": "teamShotsOnTarget",
+          "pick": "AE Larissa — Plus de 1.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Larissa n'a pas marqué, donc le nombre de tirs cadrés qu'elle a réussis est inconnu.",
+          "lesson": "Un adversaire battu 4-0 peut tirer peu au cadre. Ce seuil est le plus fragile en cas de domination du PAOK."
+        }
+      ],
+      "caveats": "Échantillon d'un seul match. FotMob n'a publié ni déroulé ni statistiques, donc seul le marché du résultat est évaluable. Les compositions étaient celles du magasin, non officielles. Les causes du 4-0 (rotation, expulsion, penalty) restent inconnues.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5777,
+        "cache_read_input_tokens": 7653,
+        "output_tokens": 4491,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5777,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2233,
+            "cache_read_input_tokens": 5565,
+            "cache_creation_input_tokens": 2300,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2300
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0695566,
+      "createdAt": "2026-12-23T20:47:44.270Z"
+    }
   },
   {
     "matchId": "cal-2026-12-23-olympiacos-aek-athens",
@@ -8897,7 +9129,239 @@
         }
       ]
     },
-    "updatedAt": "2026-12-21T20:00:44.800Z",
-    "createdAt": "2026-12-21T20:00:44.800Z"
+    "updatedAt": "2026-12-23T20:47:06.395Z",
+    "createdAt": "2026-12-21T20:00:44.800Z",
+    "postMatchReview": {
+      "summary": "Le match se termine sur un nul 1-1. Ma lecture d'avant-match donnait l'avantage à Olympiacos (domicile, forme, volume de tirs) tout en jugeant AEK solide. Le nul est le scénario que j'avais signalé comme possible, mais le pronostic de victoire locale est faux. Aucune statistique de match n'a été relevée, donc les marchés corners et tirs ne se vérifient pas.",
+      "whatWasRight": "J'avais noté qu'AEK était solide, invaincu sur 5 matchs, et qu'il pouvait accrocher un nul. Le 1-1 va dans ce sens. J'avais aussi refusé de parler d'un avantage écrasant pour Olympiacos. Le score confirme cette lecture prudente.",
+      "whatWasMissed": "J'ai confirmé la victoire d'Olympiacos avec une confiance moyenne alors que le contexte (xG 1,66 contre 1,02, AEK invaincu) laissait une vraie place au nul. J'ai trop pesé la forme à domicile et les moyennes de buts. Les compositions venaient du 29/11, donc elles étaient peu fiables. Je ne peux rien dire de plus sur le déroulé, car buts, minutes et statistiques manquent.",
+      "outcomeVsEngine": "Le résultat contredit le pick du moteur (Olympiacos gagne, 51 %). Il reste cohérent avec les 49 % restants, répartis entre nul et victoire d'AEK. Les marchés de corners et de tirs ne peuvent pas être confrontés au moteur faute de données.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Olympiacos gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": false,
+          "explanation": "Le 1-1 invalide la victoire d'Olympiacos. Le déroulé n'est pas publié, donc je ne connais ni les buteurs ni les minutes. AEK a accroché un point à l'extérieur, comme sa série d'invincibilité le laissait craindre.",
+          "lesson": "Avec un pick à 51 % et un adversaire invaincu depuis 5 matchs, le nul pèse lourd. Il vaut mieux nuancer quand l'écart de xG est faible et que l'adversaire est dans le top 3."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Olympiacos & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Olympiacos",
+          "marketId": "teamGoals",
+          "pick": "Olympiacos — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — AEK Athens",
+          "marketId": "teamGoals",
+          "pick": "AEK Athens — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 12.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. Rien ne permet de juger si le total est resté sous 12,5.",
+          "lesson": "Aucune conclusion à tirer. Le raisonnement par moyennes (environ 9 corners par match) reste à vérifier avec des données."
+        },
+        {
+          "market": "Corners — Olympiacos",
+          "marketId": "teamCorners",
+          "pick": "Olympiacos — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Le 1-1 n'indique pas de domination à sens unique, le risque que j'avais identifié.",
+          "lesson": "Pas de leçon vérifiable. Un match équilibré va plutôt dans le sens d'un nombre de corners modéré, sans preuve ici."
+        },
+        {
+          "market": "Corners — AEK Athens",
+          "marketId": "teamCorners",
+          "pick": "AEK Athens — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Pas de leçon vérifiable. Je garde l'idée que les moyennes à l'extérieur sont plus pertinentes que les moyennes globales."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 33.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés. Un nul 1-1 ne dit rien sur le volume de tirs.",
+          "lesson": "Le score ne suffit pas pour juger un marché de volume."
+        },
+        {
+          "market": "Tirs — Olympiacos",
+          "marketId": "teamShots",
+          "pick": "Olympiacos — Plus de 11.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Statistique absente, issue indéterminée. Je ne sais pas si Olympiacos a dominé en tirs malgré le nul.",
+          "lesson": "Un nul n'implique pas un manque de tirs. Je garde la logique du volume à domicile, à vérifier."
+        },
+        {
+          "market": "Tirs — AEK Athens",
+          "marketId": "teamShots",
+          "pick": "AEK Athens — Moins de 14.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs d'AEK non relevés, issue indéterminée.",
+          "lesson": "Pas de leçon vérifiable. Le seuil était proche de la moyenne globale d'AEK, d'où ma confiance moyenne."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés. Les deux équipes ont marqué, ce qui ne suffit pas pour juger le seuil de 6,5.",
+          "lesson": "Ne pas déduire ce marché du score. Le risque d'un match fermé reste à surveiller."
+        },
+        {
+          "market": "Tirs cadrés — Olympiacos",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Olympiacos — Moins de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Mon avis nuancé portait sur la proximité de la moyenne à domicile (6,3) et du seuil.",
+          "lesson": "Un avis nuancé reste raisonnable quand la moyenne est proche du seuil. Rien à corriger sans données."
+        },
+        {
+          "market": "Tirs cadrés — AEK Athens",
+          "marketId": "teamShotsOnTarget",
+          "pick": "AEK Athens — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée. AEK a marqué une fois, donc au moins un tir cadré, mais le seuil de 2,5 n'est pas vérifiable.",
+          "lesson": "Pas de leçon vérifiable. Ne pas conclure à partir du seul but marqué."
+        }
+      ],
+      "caveats": "Un seul match. Le déroulé et les statistiques ne sont pas publiés, donc neuf marchés sur dix sont indéterminés. Les compositions de l'analyse venaient d'un match plus ancien. Le résultat peut tenir à des facteurs non modélisables que je ne peux pas évaluer sans le déroulé.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 8284,
+        "cache_read_input_tokens": 5983,
+        "output_tokens": 4245,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8284,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1995,
+            "cache_read_input_tokens": 5983,
+            "cache_creation_input_tokens": 2301,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2301
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0767906,
+      "createdAt": "2026-12-23T20:47:06.394Z"
+    }
   }
 ]

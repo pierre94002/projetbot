@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1130,
+    "minutesObservees": 1310,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 113,
-    "toursReussis": 113
+    "tours": 131,
+    "toursReussis": 131
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -142,6 +142,21 @@
             "resume": "4 résultats écrits (0 contrôlé par ESPN, 4 non contrôlés), 2 en attente de contrôle, 0 déjà connu ; 4 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-23T20:45:29.302Z",
+        "raison": "périodique",
+        "debut": "2026-12-23T20:45:29.302Z",
+        "fin": "2026-12-23T20:48:14.756Z",
+        "dureeS": 165,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "2 résultats écrits (1 contrôlé par ESPN, 1 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -153,7 +168,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-23T17:45:26.678Z",
+    "releves": "2026-12-23T20:48:11.371Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -180,14 +195,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 8,
-    "ok": 8,
+    "appels": 10,
+    "ok": 10,
     "echecs": 0,
-    "tokens": 119212
+    "tokens": 155653
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1130
+    "minutesSuspendu": 1310
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -502,11 +517,60 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-23|etape-en-alerte|resultats365|20:48:14",
+      "le": "2026-12-23T20:48:14.756Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 2 résultats écrits (1 contrôlé par ESPN, 1 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 2 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-23T20:45:29.302Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-23-olympiacos-aek-athens|20:48:11",
+      "le": "2026-12-23T20:48:11.371Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-23-olympiacos-aek-athens",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Olympiacos – AEK Athens du 23/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T20:48:11.371Z",
+        "league": "Super League - Greece"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-23|constat-nouveau|rencontres-sans-identifiant:2026-12-23-paok-thessaloniki-ae-larissa|20:48:11",
+      "le": "2026-12-23T20:48:11.371Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-23-paok-thessaloniki-ae-larissa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : PAOK Thessaloniki – AE Larissa du 23/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-23T20:48:11.371Z",
+        "league": "Coupe de Grèce"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-23T02:14:35.933Z",
       "2026-11-23T18:33:43.500Z",
       "2026-11-23T21:37:39.669Z",
       "2026-11-24T00:39:57.525Z",
@@ -705,7 +769,8 @@
       "2026-12-23T08:37:53.605Z",
       "2026-12-23T11:39:15.474Z",
       "2026-12-23T14:40:18.251Z",
-      "2026-12-23T17:41:31.156Z"
+      "2026-12-23T17:41:31.156Z",
+      "2026-12-23T20:45:29.302Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1657,7 +1722,9 @@
       "rencontres-sans-identifiant:2026-12-23-erzurumspor-fk-antalyaspor",
       "rencontres-sans-identifiant:2026-12-23-fatih-karagumruk-rizespor",
       "rencontres-sans-identifiant:2026-12-23-kifisia-fc-kalamata",
-      "rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis"
+      "rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis",
+      "rencontres-sans-identifiant:2026-12-23-olympiacos-aek-athens",
+      "rencontres-sans-identifiant:2026-12-23-paok-thessaloniki-ae-larissa"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-22T23:25:44.017Z",
