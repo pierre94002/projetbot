@@ -2237,7 +2237,130 @@
         }
       ]
     },
-    "updatedAt": "2026-12-22T13:58:43.194Z",
-    "createdAt": "2026-12-22T13:58:43.194Z"
+    "updatedAt": "2026-12-24T15:46:20.399Z",
+    "createdAt": "2026-12-22T13:58:43.194Z",
+    "postMatchReview": {
+      "summary": "Kocaelispor s'est imposé 4-2 à Keçiörengücü. Mon avis d'avant-match, nuancé avec une faible confiance, allait dans le bon sens. Il jugeait que la forme et la solidité de Kocaelispor contredisaient l'avantage du terrain retenu par le moteur. Le pronostic du moteur (victoire à domicile, 44 %) est faux.",
+      "whatWasRight": "J'avais bien relevé que le favori du moteur était fragile. Keçiörengücü encaissait 2,5 buts par match et avait déjà subi des défaites 0-3, 1-5 et 2-4. Kocaelispor était invaincu depuis 9 matchs et avait des buts attendus supérieurs (2,10 contre 1,62). Le 2-4 le confirme: les 4 buts encaissés collent avec la fragilité défensive signalée.",
+      "whatWasMissed": "Mon avis était resté nuancé alors que tous les indices de forme allaient vers Kocaelispor. Je n'ai pas non plus anticipé un match ouvert: 6 buts au total, ce qui est cohérent avec les moyennes de buts élevées de Keçiörengücü. Je ne peux pas dire à quelle minute le match a basculé, car le déroulé n'est pas publié.",
+      "outcomeVsEngine": "Le résultat contredit le moteur. Il donnait l'avantage au domicile à 44 % malgré des buts attendus plus faibles que ceux de l'adversaire, et c'est l'extérieur qui a gagné nettement. Le résultat va dans le sens des buts attendus (1,62 contre 2,10) et pas dans celui de l'avantage du terrain.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Keçiörengücü gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Keçiörengücü n'a pas gagné: défaite 2-4 à domicile. Le déroulé, les minutes des buts et les statistiques ne sont pas publiés, donc je ne peux pas dire comment le match s'est joué. Le score reflète la fragilité défensive annoncée (4 buts encaissés) et la supériorité de Kocaelispor en forme et en buts attendus (2,10 contre 1,62).",
+          "lesson": "Quand le moteur donne l'avantage au domicile alors que ses buts attendus sont plus faibles et que l'adversaire est invaincu depuis 9 matchs, la nuance était justifiée. En coupe, l'avantage du terrain d'une équipe irrégulière qui encaisse plus de 2 buts par match pèse peu face à un club de l'élite en forme. Mérite d'être gardé: se méfier d'un favori domicile dont les buts attendus sont inférieurs à ceux de l'adversaire."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Keçiörengücü & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Keçiörengücü",
+          "marketId": "teamGoals",
+          "pick": "Keçiörengücü — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Kocaelispor",
+          "marketId": "teamGoals",
+          "pick": "Kocaelispor — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5158,
+        "cache_read_input_tokens": 4311,
+        "output_tokens": 1811,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5158,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1053,
+            "cache_read_input_tokens": 4311,
+            "cache_creation_input_tokens": 847,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 847
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0396122,
+      "createdAt": "2026-12-24T15:46:20.398Z"
+    }
   }
 ]

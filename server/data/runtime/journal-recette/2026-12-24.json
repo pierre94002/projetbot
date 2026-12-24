@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 800,
+    "minutesObservees": 1010,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 80,
-    "toursReussis": 80
+    "tours": 101,
+    "toursReussis": 101
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 6,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 6,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -107,6 +107,21 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-24T15:16:56.066Z",
+        "raison": "périodique",
+        "debut": "2026-12-24T15:16:56.066Z",
+        "fin": "2026-12-24T15:47:01.755Z",
+        "dureeS": 1806,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (0 contrôlé par ESPN, 1 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -118,7 +133,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-24T12:16:53.439Z",
+    "releves": "2026-12-24T15:46:57.408Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -145,14 +160,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 1,
-    "ok": 1,
+    "appels": 49,
+    "ok": 49,
     "echecs": 0,
-    "tokens": 4041
+    "tokens": 840141
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 800
+    "minutesSuspendu": 1010
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -299,11 +314,43 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-24|etape-en-alerte|resultats365|15:47:01",
+      "le": "2026-12-24T15:47:01.755Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (0 contrôlé par ESPN, 1 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-24T15:16:56.066Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-24|constat-nouveau|rencontres-sans-identifiant:2026-12-24-keciorengucu-kocaelispor|15:46:57",
+      "le": "2026-12-24T15:46:57.408Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-24-keciorengucu-kocaelispor",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Keçiörengücü – Kocaelispor du 24/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-24T15:46:57.408Z",
+        "league": "Türkiye Kupası"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-24T16:32:01.069Z",
       "2026-11-24T16:51:13.155Z",
       "2026-11-24T19:53:23.255Z",
       "2026-11-24T22:54:53.094Z",
@@ -502,7 +549,8 @@
       "2026-12-24T03:09:34.678Z",
       "2026-12-24T06:10:37.714Z",
       "2026-12-24T09:13:13.473Z",
-      "2026-12-24T12:15:52.305Z"
+      "2026-12-24T12:15:52.305Z",
+      "2026-12-24T15:16:56.066Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1455,7 +1503,8 @@
       "rencontres-sans-identifiant:2026-12-23-kifisia-fc-kalamata",
       "rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis",
       "rencontres-sans-identifiant:2026-12-23-olympiacos-aek-athens",
-      "rencontres-sans-identifiant:2026-12-23-paok-thessaloniki-ae-larissa"
+      "rencontres-sans-identifiant:2026-12-23-paok-thessaloniki-ae-larissa",
+      "rencontres-sans-identifiant:2026-12-24-keciorengucu-kocaelispor"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-24T00:03:36.436Z",
