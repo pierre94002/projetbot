@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1010,
+    "minutesObservees": 1380,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 101,
-    "toursReussis": 101
+    "tours": 138,
+    "toursReussis": 138
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 8,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -122,6 +122,41 @@
             "resume": "1 résultat écrit (0 contrôlé par ESPN, 1 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-24T18:47:02.163Z",
+        "raison": "périodique",
+        "debut": "2026-12-24T18:47:02.163Z",
+        "fin": "2026-12-24T18:51:27.668Z",
+        "dureeS": 266,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-24T21:51:27.978Z",
+        "raison": "périodique",
+        "debut": "2026-12-24T21:51:27.978Z",
+        "fin": "2026-12-24T21:54:13.970Z",
+        "dureeS": 166,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "3 rencontres à venir entre 3 h et 48 h sans analyse : 2 analysées, 1 échec."
+          }
+        ]
       }
     ]
   },
@@ -130,10 +165,12 @@
     "levees": [
       "sauvegarde"
     ],
-    "changees": []
+    "changees": [
+      "controle365"
+    ]
   },
   "controleDuJour": {
-    "releves": "2026-12-24T15:46:57.408Z",
+    "releves": "2026-12-24T21:54:09.956Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -160,14 +197,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 49,
-    "ok": 49,
-    "echecs": 0,
-    "tokens": 840141
+    "appels": 56,
+    "ok": 55,
+    "echecs": 1,
+    "tokens": 935758
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1010
+    "minutesSuspendu": 1380
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -347,12 +384,74 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-24|etape-en-alerte|resultats365|18:51:27",
+      "le": "2026-12-24T18:51:27.668Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-24T18:47:02.163Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-24|alerte-changee|controle365|18:58:33",
+      "le": "2026-12-24T18:58:33.383Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "controle365",
+      "texte": "Alerte « controle365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
+        "avant": "{\"autres\":10,\"count\":20,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-24|etape-en-alerte|resultats365|21:54:13",
+      "le": "2026-12-24T21:54:13.970Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-24T21:51:27.978Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-24|etape-en-alerte|iaAutoAvantMatch|21:54:13",
+      "le": "2026-12-24T21:54:13.970Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 3 rencontres à venir entre 3 h et 48 h sans analyse : 2 analysées, 1 échec.",
+      "details": {
+        "passe": "2026-12-24T21:51:27.978Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-24T16:51:13.155Z",
-      "2026-11-24T19:53:23.255Z",
       "2026-11-24T22:54:53.094Z",
       "2026-11-25T01:56:37.294Z",
       "2026-11-25T06:37:15.474Z",
@@ -550,12 +649,14 @@
       "2026-12-24T06:10:37.714Z",
       "2026-12-24T09:13:13.473Z",
       "2026-12-24T12:15:52.305Z",
-      "2026-12-24T15:16:56.066Z"
+      "2026-12-24T15:16:56.066Z",
+      "2026-12-24T18:47:02.163Z",
+      "2026-12-24T21:51:27.978Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
-      "controle365": "{\"autres\":10,\"count\":20,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":1,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
+      "controle365": "{\"autres\":11,\"count\":21,\"parSorte\":{\"abandonne\":1,\"absente-chez-365\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"phase-inconnue\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
       "classements365": "{\"lignes\":[{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Copa Libertadores\",\"motif\":\"vide\",\"texte\":\"Classement vide chez 365Scores (générale) alors que la compétition joue.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"EPL\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (Manchester City : buts pour 20 + 13 ≠ 32 ; Hull City : buts contre 6 + 11 ≠ 16). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 20 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"League 2\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (Newport County : buts contre 8 + 19 ≠ 26 ; Northampton Town : buts pour 10 + 7 ≠ 16). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 24 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"Premiership - Scotland\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores égaux au classement général pour les 12 clubs. Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 12 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 36 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}"
     },
     "controles": {
@@ -1607,7 +1708,8 @@
         "2026-12-07",
         "2026-12-09",
         "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-24"
       ],
       "classement-officiel": [
         "2026-11-20",
