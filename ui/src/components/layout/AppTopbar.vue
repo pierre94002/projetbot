@@ -8,6 +8,11 @@ import { etatDuFeu, titreDuFeu, texteAlerteSource365, texteAlerteControle365 } f
 import { controlesAntiFuiteDits } from '@/utils/controlesAntiFuite.js';
 import { alerteDeLaBoucleDite } from '@/utils/corrections.js';
 import { texteAlerteStats365, LIBELLE_ALERTE_STATS_365 } from '@/utils/alerteStats365.js';
+// [Lot E2b-3 (23/12/2026) : ajout, début]
+// Lot E2b-3 (23/12/2026 ; C-3 R84) : l'alerte durable `joueurs365` (les joueurs des matchs joués, 365Scores).
+// Lot E2b-3c (décision 1 de l'amendement B) : le libellé de la puce calculé (« nouveau problème » sous 24 h).
+import { texteAlerteJoueurs365, libelleAlerteJoueurs365 } from '@/utils/alerteJoueurs365.js';
+// [Lot E2b-3 (23/12/2026) : ajout, fin]
 
 const route = useRoute();
 const router = useRouter();
@@ -66,6 +71,13 @@ const puce365 = computed(() => {
 /** Lot E2a (07/12/2026) : l'alerte durable `stats365` (statistiques d'équipe muettes), une puce à elle, à côté de celle de 365Scores. */
 const alerteStats365 = computed(() => texteAlerteStats365(refresh.value?.alerts?.stats365 ?? null));
 const titreStats365 = computed(() => (alerteStats365.value ? `${alerteStats365.value}\n— Réglages › Actualisation` : ''));
+// [Lot E2b-3 (23/12/2026) : ajout, début]
+// Lot E2b-3 (R84) : l'alerte `joueurs365`, une puce à elle, après celle des statistiques ; son titre renvoie aux Réglages.
+const alerteJoueurs365 = computed(() => texteAlerteJoueurs365(refresh.value?.alerts?.joueurs365 ?? null));
+const titreJoueurs365 = computed(() => (alerteJoueurs365.value ? `${alerteJoueurs365.value}\n— Réglages › Actualisation` : ''));
+// Lot E2b-3c (décision 1) : « Joueurs 365Scores : nouveau problème » quand une raison a moins de 24 h, à l'heure du calcul.
+const libelleJoueurs365 = computed(() => libelleAlerteJoueurs365(refresh.value?.alerts?.joueurs365 ?? null, Date.now()));
+// [Lot E2b-3 (23/12/2026) : ajout, fin]
 /** Contrôles anti-fuite de la nuit (étape 27) : des écarts dans la table du jour J ou dans les forces de buts. */
 const alertesFuite = computed(() => controlesAntiFuiteDits(refresh.value?.alerts ?? null));
 /** Étape 26 : l'alerte durable de la boucle de correction (ses erreurs seulement), posée par l'étape « boucleCorrection ». */
@@ -207,6 +219,22 @@ const statusLabel = computed(() => {
         <AppIcon name="alert" :size="12" />
         {{ LIBELLE_ALERTE_STATS_365 }}
       </button>
+      <!-- [Lot E2b-3 (23/12/2026) : ajout, début] -->
+      <!-- Lot E2b-3 (R84) : la puce de l'alerte `joueurs365`, comme celle de stats365. -->
+      <button
+        v-if="alerteJoueurs365 && isOnline"
+        type="button"
+        class="topbar__garde topbar__garde--warn"
+        :title="titreJoueurs365"
+        :aria-label="titreJoueurs365"
+        data-alerte-joueurs365
+        @click="router.push({ name: 'settings' }).catch(() => {})"
+      >
+        <AppIcon name="alert" :size="12" />
+        <!-- Lot E2b-3c (décision 1) : le libellé calculé, « nouveau problème » sous 24 h. -->
+        {{ libelleJoueurs365 }}
+      </button>
+      <!-- [Lot E2b-3 (23/12/2026) : ajout, fin] -->
       <button
         v-if="refreshLabel && isOnline"
         type="button"

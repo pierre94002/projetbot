@@ -2142,6 +2142,59 @@ const DDL = [
   // un CREATE TABLE : openDb l'exécute APRÈS migrateSchema, donc une base ancienne a déjà reçu la colonne.
   'CREATE INDEX IF NOT EXISTS idx_matches_source_ref ON matches(source_ref) WHERE source_ref IS NOT NULL;',
   // [365, séance 1 : ajout pur, fin]
+  // [365, séance 1 : ajout pur, début]
+  // Lot E2b-2 (22/12/2026, consigne e2b/consignes/C-2-E2b-2.md § 3.1, R46) : les membres d'une feuille 365Scores (un par
+  // membre, l'entraîneur excepté) et les extraits gardés 30 jours. Noms sans le préfixe du lot 1a (§ 10.1, T-X8). Chaque
+  // table est une entrée qui commence par CREATE TABLE IF NOT EXISTS (openDb les crée d'abord) ; les index suivent.
+  [
+    'CREATE TABLE IF NOT EXISTS feuilles_joueurs365 (',
+    '  match_key TEXT NOT NULL REFERENCES matches(match_key) ON DELETE CASCADE,',
+    '  side TEXT NOT NULL,',
+    '  membre_id INTEGER NOT NULL,',
+    '  athlete_id INTEGER,',
+    '  nom TEXT,',
+    '  numero INTEGER,',
+    '  statut TEXT NOT NULL,',
+    '  poste_365 INTEGER,',
+    '  ord INTEGER NOT NULL,',
+    '  minutes_365 INTEGER,',
+    '  minutes INTEGER,',
+    '  buts INTEGER,',
+    '  passes_dec INTEGER,',
+    '  csc INTEGER,',
+    '  rouge INTEGER,',
+    '  note_365 REAL,',
+    '  entre_a INTEGER,',
+    '  sorti_a INTEGER,',
+    '  national_id INTEGER,',
+    '  player_id TEXT,',
+    '  voie TEXT,',
+    '  ligne_ecrite INTEGER NOT NULL DEFAULT 0,',
+    '  empreinte TEXT,',
+    '  stats_365 TEXT,',
+    '  revision INTEGER NOT NULL,',
+    '  ecrit_le TEXT NOT NULL,',
+    '  PRIMARY KEY (match_key, side, membre_id),',
+    "  CHECK (side IN ('home', 'away')),",
+    "  CHECK (statut IN ('titulaire', 'remplacant', 'absent')),",
+    '  CHECK ((ligne_ecrite = 1 AND empreinte IS NOT NULL AND player_id IS NOT NULL) OR (ligne_ecrite = 0 AND empreinte IS NULL))',
+    ') WITHOUT ROWID;'
+  ].join('\n'),
+  [
+    'CREATE TABLE IF NOT EXISTS extraits_joueurs365 (',
+    '  match_key TEXT PRIMARY KEY REFERENCES matches(match_key) ON DELETE CASCADE,',
+    '  game_id INTEGER NOT NULL,',
+    '  lu_le TEXT NOT NULL,',
+    '  revision INTEGER NOT NULL,',
+    '  sha1 TEXT NOT NULL,',
+    '  extrait TEXT NOT NULL',
+    ');'
+  ].join('\n'),
+  'CREATE INDEX IF NOT EXISTS idx_feuilles_joueurs365_player ON feuilles_joueurs365(player_id) WHERE player_id IS NOT NULL;',
+  'CREATE INDEX IF NOT EXISTS idx_feuilles_joueurs365_athlete ON feuilles_joueurs365(athlete_id) WHERE athlete_id IS NOT NULL;',
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_feuilles_joueurs365_unique ON feuilles_joueurs365(match_key, player_id) WHERE player_id IS NOT NULL;',
+  'CREATE INDEX IF NOT EXISTS idx_extraits_joueurs365_lu_le ON extraits_joueurs365(lu_le);',
+  // [365, séance 1 : ajout pur, fin]
   'CREATE INDEX IF NOT EXISTS idx_upcoming_lineups_home ON upcoming_lineups(home_id, date);'
 ];
 
@@ -3709,5 +3762,586 @@ export function provenanceDesClassements({ league, season, table } = {}, { datab
   const m = database.prepare('SELECT source, fetched_at, verifie_le FROM standings_official_sources WHERE league = ? AND season = ? AND table_name = ?').get(...cle);
   if (!m || m.fetched_at !== t.fetched_at || !Object.hasOwn(LIBELLES_CLASSEMENTS_365, String(m.source))) return fotmob;
   return { source: m.source, libelle: LIBELLES_CLASSEMENTS_365[m.source], releveLe: t.fetched_at, verifieLe: m.verifie_le ?? null };
+}
+// [365, séance 1 : ajout pur, fin]
+// [365, séance 1 : ajout pur, début]
+// Lot E2b-2 (22/12/2026, consigne e2b/consignes/C-2-E2b-2.md § 3, R47 à R62) : le magasin des joueurs 365Scores. Le plan
+// d'E2b-1 (traduireFeuille365) s'écrit un match à la fois, tout ou rien, par une porte ; rien d'une autre source n'est
+// touché ; ce qu'écrit E2b se retire à l'octet (empreinte, sha1), par la passe ou par l'outil du niveau 2
+// (scripts/sources365/retirer-joueurs-365.mjs) ; les extraits sont gardés 30 jours. Rien ne l'appelle en révision 1
+// (E2b-3). Deux imports seuls (R61) ; requêtes dans SQL_JOUEURS_365, préparées à chaque appel.
+// Lot E2b-2b (23/12/2026, consigne e2b/consignes/C-2-amendement-A.md, R2b-1 à R2b-6) : après une marque ecrit, retenu
+// ou retire, un essai neuf (essais 1) ; le nom des lignes, et le déroulé ou la composition d'un plan vide ou refus,
+// relus avant BEGIN ; sources NULL vaut [] ; une ligne à une colonne d'une autre source gardée au retrait ; enTransaction
+// sur une base hors transaction : TypeError, rien demandé à la base.
+import { createHash as createHashJoueurs365 } from 'node:crypto';
+import { COLONNES_JOUEURS_365, REVISION_JOUEURS_365, GARDE_EXTRAITS_365_JOURS as GARDE_EXTRAITS_JOUEURS_365, marqueJoueurs365, motifDeRetrait as motifDeRetraitJoueurs365, empreinteDeLigne as empreinteDeLigneJoueurs365 } from '../sources365/joueurs365.js';
+
+const sha1Joueurs365 = (texte) => createHashJoueurs365('sha1').update(String(texte)).digest('hex');
+const estObjetJoueurs365 = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+/** La forme exacte de toISOString (R47, modèle D l. 3606-3609). */
+const isoJoueurs365 = (s) => typeof s === 'string' && Number.isFinite(Date.parse(s)) && new Date(Date.parse(s)).toISOString() === s;
+const jsonJoueurs365 = (texte) => {
+  if (typeof texte !== 'string') return null;
+  try {
+    return JSON.parse(texte);
+  } catch {
+    return {};
+  }
+};
+const TABLES_JOUEURS365 = Object.freeze(['extraits_joueurs365', 'feuilles_joueurs365']);
+const ETATS_PLAN_JOUEURS365 = Object.freeze(['ecrit', 'retenu', 'vide', 'refus']);
+const CONTROLES_ECRITURE_JOUEURS365 = Object.freeze(['espn', 'non-controle', 'corrige']);
+const CONTROLES_RETRAIT_JOUEURS365 = Object.freeze(['espn', 'non-controle', 'corrige', 'divergent']);
+const PROLONGES_JOUEURS365 = Object.freeze(['afterextra', 'afterpenalties']);
+/** R2b-1 (I1) : une marque d'avant à l'un de ces états ne compte pas dans `essais` (`avant: null` : essais 1). */
+const ETATS_SANS_ESSAIS_JOUEURS365 = Object.freeze(['ecrit', 'retenu', 'retire']);
+const ID_FOTMOB_JOUEURS365 = /^fotmob-\d+$/;
+const JOUR_MS_JOUEURS365 = 86_400_000;
+/** R57 : nos rangées, la condition OU_365 de scripts/sources365/retirer-365.mjs:71, recopiée. */
+const OU_JOUEURS365 = "source_ref >= '365:' AND source_ref < '365;' AND source_ref LIKE '365:%' AND fotmob_id IS NULL";
+
+/** R48 : les colonnes d'un membre, celles de lignesFeuille (v2 § 4.1.3) ; le module les nomme comme la table. */
+export const CLES_FEUILLES_JOUEURS365 = Object.freeze(['match_key', 'side', 'membre_id', 'athlete_id', 'nom', 'numero', 'statut', 'poste_365', 'ord', 'minutes_365',
+  'minutes', 'buts', 'passes_dec', 'csc', 'rouge', 'note_365', 'entre_a', 'sorti_a', 'national_id', 'player_id', 'voie', 'ligne_ecrite', 'empreinte',
+  'stats_365', 'revision', 'ecrit_le']);
+/** R48 : les colonnes de `players` qu'une révision écrit (COLONNES_JOUEURS_365), dans l'ordre de la table. */
+const colonnesPlayersJoueurs365 = (revision) => COLONNES_JOUEURS_365.filter((c) => c.revision !== null && c.revision <= revision).map((c) => c.colonne);
+/** R52 : l'INSERT simple d'une ligne `players` (jamais OR REPLACE ni ON CONFLICT) : match_key, side, puis la révision. */
+const sqlInsererPlayersJoueurs365 = (revision) => {
+  const colonnes = ['match_key', 'side', ...colonnesPlayersJoueurs365(revision)];
+  return `INSERT INTO players (${colonnes.join(', ')}) VALUES (${colonnes.map(() => '?').join(', ')})`;
+};
+/** Les clés de la marque, TELLES QUE CODÉES par marqueJoueurs365 (C-1 R38, après E2b-1d), dans son ordre. */
+const CLES_MARQUE_JOUEURS365 = Object.freeze(Object.keys(marqueJoueurs365({ plan: { etat: 'vide', motif: null, motifs: [], comptes: {} }, le: null, lueLe: null, rangee: {} })));
+
+export const SQL_JOUEURS_365 = Object.freeze({
+  tables: "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('extraits_joueurs365', 'feuilles_joueurs365') ORDER BY name",
+  // R49 : la rangée relue par source_ref ET match_key, sans filtre.
+  relire: "SELECT match_key, source_ref, date, league, home_goals, away_goals, controle, events, lineups, sources, json_extract(meta, '$.rev') AS rev, json_extract(meta, '$.reason') AS reason, json_extract(meta, '$.joueurs365') AS joueurs365 FROM matches WHERE source_ref = ? AND match_key = ?",
+  // R51 : après le retrait, une ligne `players` restée dans CE match vient d'une autre source.
+  autresLignes: 'SELECT COUNT(*) AS n FROM players WHERE match_key = ?',
+  compterEcrits: 'SELECT COUNT(*) AS n FROM feuilles_joueurs365 WHERE match_key = ? AND ligne_ecrite = 1',
+  membresEcrits: 'SELECT side, membre_id, player_id, empreinte, revision FROM feuilles_joueurs365 WHERE match_key = ? AND ligne_ecrite = 1 ORDER BY side, ord, membre_id',
+  lignePlayers: 'SELECT * FROM players WHERE match_key = ? AND side = ? AND player_key = ?',
+  effacerLigne: 'DELETE FROM players WHERE match_key = ? AND side = ? AND player_key = ?',
+  oublierMembres: 'UPDATE feuilles_joueurs365 SET ligne_ecrite = 0, empreinte = NULL WHERE match_key = ? AND ligne_ecrite = 1',
+  effacerMembres: 'DELETE FROM feuilles_joueurs365 WHERE match_key = ?',
+  insererMembre: `INSERT INTO feuilles_joueurs365 (${CLES_FEUILLES_JOUEURS365.join(', ')}) VALUES (${CLES_FEUILLES_JOUEURS365.map(() => '?').join(', ')})`,
+  insererPlayers1: sqlInsererPlayersJoueurs365(1),
+  marquerMembre: 'UPDATE feuilles_joueurs365 SET ligne_ecrite = 1, empreinte = ? WHERE match_key = ? AND side = ? AND player_id = ? AND ligne_ecrite = 0',
+  // R53 : LA porte d'écriture — marque, drapeau et texte du déroulé, drapeau et texte de la composition, drapeau et instant,
+  // drapeau et sources, source_ref, match_key.
+  porte: [
+    'UPDATE matches SET',
+    "  meta = json_set(COALESCE(meta, '{}'), '$.joueurs365', json(?)),",
+    "  events = CASE WHEN ? = 1 AND events IS NULL AND COALESCE(json_extract(meta, '$.reason'), '') NOT IN ('afterextra', 'afterpenalties') THEN ? ELSE events END,",
+    '  lineups = CASE WHEN ? = 1 AND lineups IS NULL THEN ? ELSE lineups END,',
+    '  updated_at = CASE WHEN ? = 1 THEN ? ELSE updated_at END,',
+    '  sources = CASE WHEN ? = 1 THEN ? ELSE sources END',
+    "WHERE source_ref = ? AND match_key = ? AND json_extract(meta, '$.rev') IS NULL AND controle IN ('espn', 'non-controle', 'corrige')"
+  ].join('\n'),
+  // R56 : la porte de retrait, mode « passe » — marque, texte vérifié du déroulé (ou NULL : gardé), de la composition,
+  // drapeau et instant, source_ref, match_key. « divergent » n'est que dans cette porte.
+  porteRetrait: [
+    'UPDATE matches SET',
+    "  meta = json_set(COALESCE(meta, '{}'), '$.joueurs365', json(?)),",
+    '  events = CASE WHEN events = ? THEN NULL ELSE events END,',
+    '  lineups = CASE WHEN lineups = ? THEN NULL ELSE lineups END,',
+    '  updated_at = CASE WHEN ? = 1 THEN ? ELSE updated_at END',
+    "WHERE source_ref = ? AND match_key = ? AND json_extract(meta, '$.rev') IS NULL AND controle IN ('espn', 'non-controle', 'corrige', 'divergent')"
+  ].join('\n'),
+  // R56, mode « niveau2 » (v2 § 14.2) : la marque ôtée ; mêmes paramètres, sans la marque.
+  porteRetraitNiveau2: [
+    'UPDATE matches SET',
+    "  meta = json_remove(meta, '$.joueurs365'),",
+    '  events = CASE WHEN events = ? THEN NULL ELSE events END,',
+    '  lineups = CASE WHEN lineups = ? THEN NULL ELSE lineups END,',
+    '  updated_at = CASE WHEN ? = 1 THEN ? ELSE updated_at END',
+    "WHERE source_ref = ? AND match_key = ? AND json_extract(meta, '$.rev') IS NULL AND controle IN ('espn', 'non-controle', 'corrige', 'divergent')"
+  ].join('\n'),
+  relireDeroule: 'SELECT events, lineups FROM matches WHERE source_ref = ? AND match_key = ?',
+  // R57 : nos rangées, jamais meta.rev, marque ecrit ou retenu ; la décision (motifDeRetrait) n'est jamais recopiée en SQL.
+  liste: [
+    "SELECT match_key, source_ref, date, league, home_goals, away_goals, controle, json_extract(meta, '$.reason') AS reason, json_extract(meta, '$.joueurs365') AS joueurs365 FROM matches",
+    `WHERE ${OU_JOUEURS365} AND json_extract(meta, '$.rev') IS NULL AND json_extract(meta, '$.joueurs365.etat') IN ('ecrit', 'retenu')`,
+    'ORDER BY date, match_key'
+  ].join('\n'),
+  // R57, niveau 2 : toute rangée marquée, ou qui garde une ligne écrite par E2b (dans la porte ou hors porte).
+  marquees: [
+    "SELECT m.match_key, m.source_ref, m.date, m.league, m.home_goals, m.away_goals, m.controle, json_extract(m.meta, '$.rev') AS rev, json_extract(m.meta, '$.reason') AS reason, json_extract(m.meta, '$.joueurs365') AS joueurs365 FROM matches m",
+    "WHERE json_extract(m.meta, '$.joueurs365') IS NOT NULL OR EXISTS (SELECT 1 FROM feuilles_joueurs365 f WHERE f.match_key = m.match_key AND f.ligne_ecrite = 1)",
+    'ORDER BY m.date, m.match_key'
+  ].join('\n'),
+  compterExtraits: 'SELECT COUNT(*) AS n FROM extraits_joueurs365',
+  // R58 : un seul INSERT … SELECT … WHERE EXISTS (rangée à nous, meta.rev NULL, les quatre contrôles de R56).
+  rangerExtrait: [
+    'INSERT INTO extraits_joueurs365 (match_key, game_id, lu_le, revision, sha1, extrait)',
+    "SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM matches WHERE source_ref = ? AND match_key = ? AND json_extract(meta, '$.rev') IS NULL AND controle IN ('espn', 'non-controle', 'corrige', 'divergent'))",
+    'ON CONFLICT(match_key) DO UPDATE SET game_id = excluded.game_id, lu_le = excluded.lu_le, revision = excluded.revision, sha1 = excluded.sha1, extrait = excluded.extrait'
+  ].join('\n'),
+  lireExtrait: 'SELECT match_key, game_id, lu_le, revision, sha1, extrait FROM extraits_joueurs365 WHERE match_key = ?',
+  // R59 : un seul DELETE ; seuil, puis les match_key gardés (JSON).
+  purger: 'DELETE FROM extraits_joueurs365 WHERE lu_le < ? AND match_key NOT IN (SELECT value FROM json_each(?))'
+});
+
+/** R53 (§ 9.9) : l'adresse de la feuille, copie d'adresse365 (rangee365.js:38, qui importe ce fichier : un cycle). */
+export const adresseJoueurs365 = (gameId) => `https://webws.365scores.com/web/game/?gameId=${gameId}`;
+
+/** Les deux tables d'E2b sont-elles là ? { feuilles, extraits }. */
+export function tablesJoueurs365(database) {
+  const noms = database.prepare(SQL_JOUEURS_365.tables).all().map((r) => r.name);
+  return { feuilles: noms.includes('feuilles_joueurs365'), extraits: noms.includes('extraits_joueurs365') };
+}
+function exigerTablesJoueurs365(database, qui) {
+  const noms = database.prepare(SQL_JOUEURS_365.tables).all().map((r) => r.name);
+  const manquent = TABLES_JOUEURS365.filter((t) => !noms.includes(t));
+  if (manquent.length) throw new Error(`${qui} : table ${manquent.join(' et ')} absente (base jamais ouverte en écriture depuis E2b-2) ; rien d'écrit`);
+}
+
+/** La rangée relue, à la forme de contexte.rangee (C-1 § 3). */
+const rangeeLueJoueurs365 = (row) => ({
+  matchKey: row.match_key,
+  gameId: Number(String(row.source_ref ?? '').slice(4)),
+  league: row.league ?? null,
+  date: row.date ?? null,
+  score: { home: row.home_goals ?? null, away: row.away_goals ?? null },
+  reason: row.reason ?? null,
+  controle: row.controle ?? null,
+  events: row.events ?? null,
+  lineups: row.lineups ?? null
+});
+/** Le déroulé (ou la composition) en base est-il celui qu'E2b a écrit (marque `ecrit`, même sha1) ? */
+const sienJoueurs365 = (texte, marque, part) => typeof texte === 'string' && estObjetJoueurs365(marque) && marque[part]?.etat === 'ecrit' && typeof marque[part].sha1 === 'string' && sha1Joueurs365(texte) === marque[part].sha1;
+
+/**
+ * R49 (§ 9.12) : la rangée vue après le retrait de ce qu'E2b a écrit : `events` à null si la marque dit `deroule.etat`
+ * `ecrit` avec le sha1 de ce texte, `lineups` de même. Pure. E2b-3 en fait le contexte.rangee du plan.
+ */
+export function rangeeApresRetraitJoueurs365(rangee, marque) {
+  if (!estObjetJoueurs365(rangee)) return rangee;
+  return {
+    ...rangee,
+    events: sienJoueurs365(rangee.events, marque, 'deroule') ? null : rangee.events ?? null,
+    lineups: sienJoueurs365(rangee.lineups, marque, 'lineups') ? null : rangee.lineups ?? null
+  };
+}
+/** R49 : le premier champ de `entree.rangee` qui n'est pas celui de la vue, ou null. */
+function champChangeJoueurs365(rangee, vue) {
+  if (!estObjetJoueurs365(rangee)) return 'rangee';
+  for (const k of ['matchKey', 'gameId', 'league', 'date', 'reason', 'controle', 'events', 'lineups']) if ((rangee[k] ?? null) !== (vue[k] ?? null)) return k;
+  if ((rangee.score?.home ?? null) !== vue.score.home || (rangee.score?.away ?? null) !== vue.score.away) return 'score';
+  return null;
+}
+
+/** R47 : une entrée bien formée : null, sinon la faute en clair. */
+function fauteDEntreeJoueurs365(e) {
+  if (!estObjetJoueurs365(e)) return 'entrée absente';
+  if (typeof e.source_ref !== 'string' || !/^365:[1-9]\d*$/.test(e.source_ref) || e.source_ref !== `365:${e.gameId}`) return `source_ref « ${e.source_ref} » : 365:${e.gameId} attendu`;
+  if (typeof e.match_key !== 'string' || e.match_key === '') return 'match_key vide';
+  if (!Number.isInteger(e.revision) || e.revision < 1) return `révision « ${e.revision} »`;
+  if (!isoJoueurs365(e.lueLe)) return `lueLe « ${e.lueLe} » : ISO exacte attendue`;
+  if (typeof e.relance !== 'boolean') return `relance « ${e.relance} » : booléen attendu`;
+  if (e.marqueAvant !== null && typeof e.marqueAvant !== 'string') return 'marqueAvant : texte ou null attendu';
+  if (!estObjetJoueurs365(e.rangee)) return 'rangee absente';
+  return null;
+}
+
+/** R48 (A5.2 ; C-1 R31, R32, R41, R42 ; § 14) : le plan relu avant tout BEGIN ; null, ou la faute en clair. */
+export function fauteDuPlanJoueurs365(plan, revision = REVISION_JOUEURS_365, matchKey = null) {
+  if (!estObjetJoueurs365(plan)) return 'plan absent';
+  if (!ETATS_PLAN_JOUEURS365.includes(plan.etat)) return `etat « ${plan.etat} »`;
+  if (!Array.isArray(plan.lignesPlayers) || !Array.isArray(plan.lignesFeuille)) return 'lignesPlayers ou lignesFeuille absentes';
+  if (plan.etat !== 'ecrit' && plan.lignesPlayers.length) return `lignes players dans un plan « ${plan.etat} »`;
+  if ((plan.etat === 'vide' || plan.etat === 'refus') && plan.lignesFeuille.length) return `membres dans un plan « ${plan.etat} »`;
+  const permises = new Set([...colonnesPlayersJoueurs365(revision), 'side', 'player_key', 'ord']);
+  const vus = new Set();
+  for (const l of plan.lignesPlayers) {
+    if (!estObjetJoueurs365(l)) return 'ligne players illisible';
+    for (const k of Object.keys(l)) if (!permises.has(k)) return `colonne « ${k} » hors de la révision ${revision}`;
+    if (typeof l.player_id !== 'string' || !ID_FOTMOB_JOUEURS365.test(l.player_id)) return `player_id « ${l.player_id} »`;
+    if (l.player_key !== l.player_id) return `player_key « ${l.player_key} » autre que player_id « ${l.player_id} »`;
+    if (l.side !== 'home' && l.side !== 'away') return `side « ${l.side} »`;
+    // R2b-2 (I2) : le CHECK de players (l. 117), relu avant BEGIN ; un nom fait d'espaces le passe (amendement A, § 9).
+    if (typeof l.name !== 'string' || l.name === '') return `name « ${l.name} » : un texte non vide attendu (CHECK de players)`;
+    if (vus.has(l.player_id)) return `player_id « ${l.player_id} » en double`;
+    vus.add(l.player_id);
+  }
+  for (const m of plan.lignesFeuille) {
+    if (!estObjetJoueurs365(m)) return 'membre illisible';
+    for (const k of Object.keys(m)) if (!CLES_FEUILLES_JOUEURS365.includes(k)) return `clé inconnue « ${k} » d'un membre`;
+    for (const k of CLES_FEUILLES_JOUEURS365) if (!Object.hasOwn(m, k)) return `clé « ${k} » manquante à un membre`;
+    if (matchKey !== null && m.match_key !== matchKey) return `membre de « ${m.match_key} » dans le plan de « ${matchKey} »`;
+  }
+  for (const part of ['deroule', 'lineups']) {
+    const d = plan[part];
+    if (!estObjetJoueurs365(d)) return `${part} absent`;
+    if (d.etat === 'ecrit') {
+      // R2b-3 (m5) : un plan vide ou refus n'écrit ni déroulé ni composition.
+      if (plan.etat === 'vide' || plan.etat === 'refus') return `${part} « ecrit » dans un plan « ${plan.etat} »`;
+      if (typeof d.texte !== 'string' || sha1Joueurs365(d.texte) !== d.sha1) return `${part} : sha1 du texte autre que celui du plan`;
+    } else if ((d.texte ?? null) !== null || (d.sha1 ?? null) !== null) return `${part} « ${d.etat} » avec un texte ou un sha1`;
+  }
+  return null;
+}
+
+/**
+ * R57 (§ 9.5) : la marque `retire`, constructeur pur (marqueJoueurs365 refuse cet état) : les clés de C-1 R38 telles que
+ * codées (celles d'avant gardées), `etat` retire, `motif`, `motifs`, `le`, score, fin et contrôle de la rangée,
+ * `deroule` et `lineups` = { etat, sha1: null } ; plus `retirees`, `gardees`.
+ */
+export function marqueRetireJoueurs365({ avant = null, motif = null, motifs = motif === null ? [] : [motif], le = null, rangee = null, deroule = 'absent', lineups = 'absent', retirees = 0, gardees = 0 } = {}) {
+  const a = estObjetJoueurs365(avant) ? avant : {};
+  const m = Object.fromEntries(CLES_MARQUE_JOUEURS365.map((k) => [k, Object.hasOwn(a, k) ? a[k] : null]));
+  m.etat = 'retire';
+  m.motif = motif;
+  m.motifs = [...motifs];
+  m.le = le;
+  if (m.gameId === null) m.gameId = Number.isFinite(Number(rangee?.gameId)) ? Number(rangee.gameId) : null;
+  m.score = { home: rangee?.score?.home ?? null, away: rangee?.score?.away ?? null };
+  m.fin = rangee?.reason ?? null;
+  m.controle = rangee?.controle ?? null;
+  m.deroule = { etat: deroule, sha1: null };
+  m.lineups = { etat: lineups, sha1: null };
+  return { ...m, retirees, gardees };
+}
+
+/** R2b-5 (m1) : hors de match_key, side et des colonnes de sa révision, la ligne n'a que des NULL (rien d'une autre source). */
+const sansAutreColonneJoueurs365 = (ligne, revision) => {
+  const siennes = new Set(['match_key', 'side', ...colonnesPlayersJoueurs365(revision)]);
+  return Object.keys(ligne).every((k) => siennes.has(k) || ligne[k] === null);
+};
+
+/**
+ * R55 puis R56, dans la transaction ouverte : le contenu d'E2b d'un match, et rien d'autre. Une ligne `players` d'un membre
+ * écrit, égale à son empreinte : effacée ; changée ailleurs : gardée (elle devient « autre source », R51) ; absente :
+ * comptée. Puis tous les membres à ligne_ecrite 0. Le déroulé et la composition : remis à NULL si c'est le texte de la
+ * marque, sinon gardés à l'octet. La porte de retrait pose la marque `retire` (passe) ou l'ôte (niveau2).
+ */
+function retirerLeContenuJoueurs365(database, row, marque, { maintenant, mode, motif }) {
+  const S = SQL_JOUEURS_365;
+  const relire = database.prepare(S.lignePlayers);
+  const effacer = database.prepare(S.effacerLigne);
+  let retirees = 0;
+  let gardees = 0;
+  let absentes = 0;
+  for (const m of database.prepare(S.membresEcrits).all(row.match_key)) {
+    const l = relire.get(row.match_key, m.side, m.player_id);
+    if (!l) absentes += 1;
+    else if (!sansAutreColonneJoueurs365(l, Number(m.revision))) gardees += 1;
+    else if (empreinteDeLigneJoueurs365(l, Number(m.revision)) === m.empreinte) {
+      if (Number(effacer.run(row.match_key, m.side, m.player_id).changes) !== 1) throw new Error(`retrait : la ligne ${m.player_id} de ${row.match_key} n'a pas été effacée`);
+      retirees += 1;
+    } else gardees += 1;
+  }
+  database.prepare(S.oublierMembres).run(row.match_key);
+  const a = estObjetJoueurs365(marque) ? marque : {};
+  const derouleRetire = sienJoueurs365(row.events, a, 'deroule');
+  const lineupsRetire = sienJoueurs365(row.lineups, a, 'lineups');
+  const gardeDeroule = a.deroule?.etat === 'ecrit' && typeof row.events === 'string' && !derouleRetire;
+  const gardeLineups = a.lineups?.etat === 'ecrit' && typeof row.lineups === 'string' && !lineupsRetire;
+  const etatDe = (part, garde) => (a[part]?.etat === 'ecrit' ? (garde ? 'garde' : 'retire') : a[part]?.etat ?? 'absent');
+  const avance = retirees > 0 || derouleRetire || lineupsRetire;
+  const vues = [derouleRetire ? row.events : null, lineupsRetire ? row.lineups : null, avance ? 1 : 0, maintenant, row.source_ref, row.match_key];
+  const nouvelle = marqueRetireJoueurs365({ avant: a, motif, le: maintenant, rangee: rangeeLueJoueurs365(row), deroule: etatDe('deroule', gardeDeroule), lineups: etatDe('lineups', gardeLineups), retirees, gardees });
+  const r = mode === 'niveau2' ? database.prepare(S.porteRetraitNiveau2).run(...vues) : database.prepare(S.porteRetrait).run(JSON.stringify(nouvelle), ...vues);
+  return { changes: Number(r.changes), retirees, gardees, absentes, gardesDeroule: gardeDeroule ? 1 : 0, gardesLineups: gardeLineups ? 1 : 0, avance };
+}
+
+/** Une valeur liée à une requête : undefined devient NULL. */
+const valeurJoueurs365 = (v) => (v === undefined ? null : v);
+/** Le déroulé (ou la composition) d'une marque sans écriture : gardé, interdit (prolongation) ou absent. */
+const sansEcritureJoueurs365 = (texte, prolonge) => ({ etat: texte !== null && texte !== undefined ? 'garde' : prolonge ? 'interdit' : 'absent', texte: null, sha1: null });
+
+/**
+ * L'écrivain (§ 3.2). Une entrée : { source_ref, match_key, gameId, revision, lueLe, plan, rangee, marqueAvant, relance }.
+ * Rend { ecrits, retenus, marques, lignes, membres, retirees, gardees, absentes, gardesDeroule, gardesLineups,
+ * ecartsEmpreinte, refus: [{ source_ref, motif, detail, marque }] }. Avant tout BEGIN (R47, R48) : `maintenant` hors
+ * forme → TypeError ; une table d'E2b absente → Error ; `entree-mal-formee`, `plan-illisible`. Puis, par match, une
+ * transaction : R49, décision de R50, retrait (R55), R51, R52, porte (R53), relecture, COMMIT. Une erreur de la base :
+ * ROLLBACK, puis levée (panne, sans marque).
+ */
+export function ecrireJoueurs365(entrees, { database = openDb(), maintenant = new Date().toISOString() } = {}) {
+  if (!isoJoueurs365(maintenant)) throw new TypeError('ecrireJoueurs365 : `maintenant` attendu (ISO canonique, celui de toISOString)');
+  exigerTablesJoueurs365(database, 'ecrireJoueurs365');
+  const bilan = { ecrits: 0, retenus: 0, marques: 0, lignes: 0, membres: 0, retirees: 0, gardees: 0, absentes: 0, gardesDeroule: 0, gardesLineups: 0, ecartsEmpreinte: 0, refus: [] };
+  const refuser = (e, motif, detail, marque = false) => bilan.refus.push({ source_ref: typeof e?.source_ref === 'string' ? e.source_ref : null, motif, detail, marque });
+  for (const e of Array.isArray(entrees) ? entrees : []) {
+    const faute = fauteDEntreeJoueurs365(e);
+    if (faute) {
+      refuser(e, 'entree-mal-formee', faute);
+      continue;
+    }
+    const fautePlan = fauteDuPlanJoueurs365(e.plan, e.revision, e.match_key);
+    if (fautePlan) {
+      refuser(e, 'plan-illisible', fautePlan);
+      continue;
+    }
+    ecrireUnMatchJoueurs365(database, e, maintenant, bilan, refuser);
+  }
+  return bilan;
+}
+
+function ecrireUnMatchJoueurs365(database, e, maintenant, bilan, refuser) {
+  const S = SQL_JOUEURS_365;
+  const plan = e.plan;
+  const annuler = (motif, detail) => {
+    database.exec('ROLLBACK');
+    refuser(e, motif, detail);
+  };
+  database.exec('BEGIN IMMEDIATE');
+  try {
+    // R49 : la rangée relue, sans filtre.
+    const row = database.prepare(S.relire).get(e.source_ref, e.match_key);
+    if (!row) return annuler('rangee-absente', `aucune rangée ${e.source_ref} sous « ${e.match_key} »`);
+    if ((row.rev ?? null) !== null || !CONTROLES_ECRITURE_JOUEURS365.includes(row.controle)) {
+      return annuler('porte-fermee', `rangée touchée par FotMob (meta.rev) ou contrôle « ${row.controle} » : rien n'est écrit`);
+    }
+    const marque = jsonJoueurs365(row.joueurs365);
+    // R2b-1 (I1) : une seule décision, pour les deux marques (joueurs-deja-la et la porte) : essais 1 après ecrit, retenu, retire.
+    const avantDesEssais = estObjetJoueurs365(marque) && ETATS_SANS_ESSAIS_JOUEURS365.includes(marque.etat) ? null : marque;
+    const lue = rangeeLueJoueurs365(row);
+    const vue = rangeeApresRetraitJoueurs365(lue, marque);
+    if ((e.marqueAvant ?? null) !== (row.joueurs365 ?? null)) return annuler('rangee-changee', 'la marque a changé depuis la lecture qui a servi au plan');
+    const champ = champChangeJoueurs365(e.rangee, vue);
+    if (champ) return annuler('rangee-changee', `« ${champ} » a changé depuis la lecture qui a servi au plan`);
+    // R50 : une marque ecrit ou retenu n'est jamais remplacée sans le retrait de son contenu, dans la même transaction.
+    const compte = { retirees: 0, gardees: 0, absentes: 0, gardesDeroule: 0, gardesLineups: 0, avance: false };
+    if (estObjetJoueurs365(marque) && (marque.etat === 'ecrit' || marque.etat === 'retenu')) {
+      const motif = motifDeRetraitJoueurs365(marque, lue);
+      const plusNeuve = e.revision > Number(marque.revision ?? 0);
+      if (motif === null && !e.relance && !plusNeuve) return annuler('deja-a-jour', `marque « ${marque.etat} » sous la révision ${marque.revision} : rien n'est changé`);
+      const r = retirerLeContenuJoueurs365(database, row, marque, { maintenant, mode: 'passe', motif: motif ?? (e.relance ? 'relance' : 'revision') });
+      if (r.changes !== 1) throw new Error(`ecrireJoueurs365 : porte de retrait de ${e.match_key} : ${r.changes} rangée(s) au lieu d'une`);
+      Object.assign(compte, r);
+    }
+    const prolonge = PROLONGES_JOUEURS365.includes(lue.reason);
+    const relireEtVerifier = (attendu) => {
+      const apres = database.prepare(S.relireDeroule).get(e.source_ref, e.match_key);
+      if ((apres?.events ?? null) !== (attendu.events ?? null) || (apres?.lineups ?? null) !== (attendu.lineups ?? null)) {
+        const erreur = new Error(`porte-incoherente : ${e.match_key} : déroulé ou composition relus autres que ceux attendus ; rien n'est écrit`);
+        erreur.motif = 'porte-incoherente';
+        throw erreur;
+      }
+    };
+    const ajouterRetrait = () => {
+      for (const k of ['retirees', 'gardees', 'absentes', 'gardesDeroule', 'gardesLineups']) bilan[k] += compte[k];
+    };
+    // R51 : une ligne `players` restée dans ce match vient d'une autre source : la marque seule, le retrait reste fait.
+    if (plan.etat === 'ecrit' || plan.etat === 'retenu') {
+      const n = Number(database.prepare(S.autresLignes).get(e.match_key).n);
+      if (n > 0) {
+        const copie = { ...plan, etat: 'refus', motif: 'joueurs-deja-la', motifs: ['joueurs-deja-la'], lignesPlayers: [], lignesFeuille: [], deroule: sansEcritureJoueurs365(vue.events, prolonge), lineups: sansEcritureJoueurs365(vue.lineups, false), comptes: { ...(plan.comptes ?? {}), lignes: 0 } };
+        const m = marqueJoueurs365({ plan: copie, avant: avantDesEssais, le: maintenant, lueLe: e.lueLe, rangee: lue, revision: e.revision });
+        const r = database.prepare(S.porte).run(JSON.stringify(m), 0, null, 0, null, compte.avance ? 1 : 0, maintenant, 0, row.sources, e.source_ref, e.match_key);
+        if (Number(r.changes) !== 1) return annuler('porte-fermee', 'la porte d’écriture n’a pas changé une rangée exactement : rien n’est écrit');
+        relireEtVerifier(vue);
+        database.exec('COMMIT');
+        ajouterRetrait();
+        refuser(e, 'joueurs-deja-la', `${n} ligne(s) players d'une autre source dans ce match : la marque seule est posée, ces lignes restent`, true);
+        return;
+      }
+    }
+    // R52 : les membres, puis les lignes `players` d'un écrit, chacune relue et empreinte.
+    let lignes = 0;
+    let membres = 0;
+    let ecarts = 0;
+    if (plan.etat === 'ecrit' || plan.etat === 'retenu') {
+      const restes = Number(database.prepare(S.compterEcrits).get(e.match_key).n);
+      if (restes > 0) throw new Error(`ecrireJoueurs365 : ${restes} membre(s) de ${e.match_key} encore à ligne_ecrite 1 : panne, rien n'est écrit`);
+      database.prepare(S.effacerMembres).run(e.match_key);
+      const inserer = database.prepare(S.insererMembre);
+      const valeur = (m, k) => (k === 'match_key' ? e.match_key : k === 'ligne_ecrite' ? 0 : k === 'empreinte' ? null : k === 'revision' ? e.revision : k === 'ecrit_le' ? maintenant : valeurJoueurs365(m[k]));
+      for (const m of plan.lignesFeuille) {
+        inserer.run(...CLES_FEUILLES_JOUEURS365.map((k) => valeur(m, k)));
+        membres += 1;
+      }
+      if (plan.etat === 'ecrit') {
+        const colonnes = ['match_key', 'side', ...colonnesPlayersJoueurs365(e.revision)];
+        const ecrire = database.prepare(e.revision === 1 ? S.insererPlayers1 : sqlInsererPlayersJoueurs365(e.revision));
+        const relire = database.prepare(S.lignePlayers);
+        const marquer = database.prepare(S.marquerMembre);
+        for (const l of plan.lignesPlayers) {
+          ecrire.run(...colonnes.map((c) => (c === 'match_key' ? e.match_key : valeurJoueurs365(l[c]))));
+          const relue = relire.get(e.match_key, l.side, l.player_key);
+          if (!relue) throw new Error(`ecrireJoueurs365 : la ligne ${l.player_id} de ${e.match_key} n'est pas relue`);
+          const empreinte = empreinteDeLigneJoueurs365(relue, e.revision);
+          const membre = plan.lignesFeuille.find((m) => m.side === l.side && m.player_id === l.player_id);
+          if ((membre?.empreinte ?? null) !== empreinte) ecarts += 1;
+          if (Number(marquer.run(empreinte, e.match_key, l.side, l.player_id).changes) !== 1) throw new Error(`ecrireJoueurs365 : aucun membre de ${e.match_key} pour la ligne ${l.player_id}`);
+          lignes += 1;
+        }
+      }
+    }
+    // R53, R54 : la porte ; updated_at avance si des lignes, un déroulé ou une composition sont écrits ou retirés.
+    const marqueNeuve = marqueJoueurs365({ plan, avant: avantDesEssais, le: maintenant, lueLe: e.lueLe, rangee: lue, revision: e.revision });
+    const deroule = plan.deroule.etat === 'ecrit';
+    const composition = plan.lineups.etat === 'ecrit';
+    const ecrit = lignes > 0 || deroule || composition;
+    let sources = row.sources;
+    let changerSources = false;
+    if (ecrit) {
+      // R2b-4 (m4) : sources NULL vaut [] ; illisible, ou pas une liste : laissé.
+      const liste = (row.sources ?? null) === null ? [] : jsonJoueurs365(row.sources);
+      const adresse = adresseJoueurs365(e.gameId);
+      if (Array.isArray(liste) && !liste.includes(adresse)) {
+        sources = JSON.stringify([...liste, adresse]);
+        changerSources = true;
+      }
+    }
+    const r = database.prepare(S.porte).run(JSON.stringify(marqueNeuve), deroule ? 1 : 0, deroule ? plan.deroule.texte : null, composition ? 1 : 0, composition ? plan.lineups.texte : null,
+      ecrit || compte.avance ? 1 : 0, maintenant, changerSources ? 1 : 0, sources, e.source_ref, e.match_key);
+    if (Number(r.changes) !== 1) return annuler('porte-fermee', 'la porte d’écriture n’a pas changé une rangée exactement : rien n’est écrit');
+    relireEtVerifier({ events: deroule ? plan.deroule.texte : vue.events, lineups: composition ? plan.lineups.texte : vue.lineups });
+    database.exec('COMMIT');
+    ajouterRetrait();
+    if (plan.etat === 'ecrit') bilan.ecrits += 1;
+    else if (plan.etat === 'retenu') bilan.retenus += 1;
+    else bilan.marques += 1;
+    bilan.lignes += lignes;
+    bilan.membres += membres;
+    bilan.ecartsEmpreinte += ecarts;
+  } catch (error) {
+    try { database.exec('ROLLBACK'); } catch { /* déjà annulée */ }
+    throw error;
+  }
+}
+
+/** R57 : la liste du retrait — nos rangées, jamais meta.rev, marque ecrit ou retenu, dont motifDeRetrait n'est pas nul. */
+export function listeARetirerJoueurs365({ database = openDb() } = {}) {
+  return database.prepare(SQL_JOUEURS_365.liste).all().flatMap((row) => {
+    const motif = motifDeRetraitJoueurs365(jsonJoueurs365(row.joueurs365), rangeeLueJoueurs365(row));
+    return motif === null ? [] : [{ source_ref: row.source_ref, match_key: row.match_key, motif }];
+  });
+}
+
+/**
+ * R57 : le retrait, une transaction par rangée ; rangée et marque relues, motifDeRetrait refait sous le verrou ; nul :
+ * `inchange` (sauf en niveau2 : toute rangée marquée). Puis R55, R56. Rend { retires, inchanges, retirees, gardees,
+ * absentes, gardesDeroule, gardesLineups, refus: [{ source_ref, match_key, motif, detail }] }. `enTransaction` (l'outil du
+ * niveau 2, R60) : l'appelant tient la transaction ; chaque rangée a alors son SAVEPOINT.
+ */
+export function retirerJoueurs365(rangees, { database = openDb(), maintenant = new Date().toISOString(), mode = 'passe', enTransaction = false } = {}) {
+  if (!isoJoueurs365(maintenant)) throw new TypeError('retirerJoueurs365 : `maintenant` attendu (ISO canonique, celui de toISOString)');
+  if (mode !== 'passe' && mode !== 'niveau2') throw new TypeError(`retirerJoueurs365 : mode « ${mode} » (passe ou niveau2)`);
+  // R2b-6 (m6 b) : enTransaction suppose la transaction de l'appelant ouverte ; une base qui dit le contraire : rien demandé.
+  if (enTransaction && database?.isTransaction === false) throw new TypeError('retirerJoueurs365 : enTransaction sur une base hors transaction (isTransaction faux) : rien n’est demandé à la base');
+  exigerTablesJoueurs365(database, 'retirerJoueurs365');
+  const commencer = () => database.exec(enTransaction ? 'SAVEPOINT retrait_joueurs365' : 'BEGIN IMMEDIATE');
+  const annuler = () => database.exec(enTransaction ? 'ROLLBACK TO retrait_joueurs365; RELEASE retrait_joueurs365' : 'ROLLBACK');
+  const valider = () => database.exec(enTransaction ? 'RELEASE retrait_joueurs365' : 'COMMIT');
+  const bilan = { retires: 0, inchanges: 0, retirees: 0, gardees: 0, absentes: 0, gardesDeroule: 0, gardesLineups: 0, refus: [] };
+  for (const x of Array.isArray(rangees) ? rangees : []) {
+    if (!estObjetJoueurs365(x) || typeof x.source_ref !== 'string' || typeof x.match_key !== 'string') {
+      bilan.refus.push({ source_ref: null, match_key: null, motif: 'entree-mal-formee', detail: 'source_ref et match_key attendus' });
+      continue;
+    }
+    commencer();
+    try {
+      const row = database.prepare(SQL_JOUEURS_365.relire).get(x.source_ref, x.match_key);
+      if (!row) {
+        annuler();
+        bilan.refus.push({ source_ref: x.source_ref, match_key: x.match_key, motif: 'rangee-absente', detail: 'aucune rangée' });
+        continue;
+      }
+      const marque = jsonJoueurs365(row.joueurs365);
+      const motif = motifDeRetraitJoueurs365(marque, rangeeLueJoueurs365(row));
+      if (motif === null && mode !== 'niveau2') {
+        annuler();
+        bilan.inchanges += 1;
+        continue;
+      }
+      const r = retirerLeContenuJoueurs365(database, row, marque, { maintenant, mode, motif: motif ?? 'niveau2' });
+      if (r.changes !== 1) {
+        annuler();
+        bilan.refus.push({ source_ref: x.source_ref, match_key: x.match_key, motif: 'porte-fermee', detail: 'rangée touchée par FotMob (meta.rev), ou contrôle hors de la porte de retrait : rien n’est retiré' });
+        continue;
+      }
+      valider();
+      bilan.retires += 1;
+      for (const k of ['retirees', 'gardees', 'absentes', 'gardesDeroule', 'gardesLineups']) bilan[k] += r[k];
+    } catch (error) {
+      try { annuler(); } catch { /* déjà annulée */ }
+      throw error;
+    }
+  }
+  return bilan;
+}
+
+/**
+ * R57 : le plan du retrait, en lecture seule, par la même décision pure. En `passe` : la liste ; en `niveau2` : toute
+ * rangée marquée, ou qui garde une ligne écrite, rangée dans la porte de retrait (`rangees`) ou hors porte (`horsPorte`).
+ * Tables d'E2b absentes : rien à faire.
+ */
+export function planDuRetraitJoueurs365({ database = openDb(), mode = 'passe' } = {}) {
+  if (mode !== 'passe' && mode !== 'niveau2') throw new TypeError(`planDuRetraitJoueurs365 : mode « ${mode} » (passe ou niveau2)`);
+  const tables = tablesJoueurs365(database);
+  const plan = { mode, tables, rangees: [], horsPorte: [], lignesEcrites: 0, extraits: 0 };
+  if (!tables.feuilles || !tables.extraits) return plan;
+  const compter = database.prepare(SQL_JOUEURS_365.compterEcrits);
+  for (const row of database.prepare(mode === 'niveau2' ? SQL_JOUEURS_365.marquees : SQL_JOUEURS_365.liste).all()) {
+    const marque = jsonJoueurs365(row.joueurs365);
+    const motif = motifDeRetraitJoueurs365(marque, rangeeLueJoueurs365(row));
+    if (mode === 'passe' && motif === null) continue;
+    const x = { source_ref: row.source_ref, match_key: row.match_key, date: row.date, etat: marque?.etat ?? null, motif, lignesEcrites: Number(compter.get(row.match_key).n) };
+    const dansLaPorte = (row.rev ?? null) === null && CONTROLES_RETRAIT_JOUEURS365.includes(row.controle) && /^365:[1-9]\d*$/.test(String(row.source_ref ?? ''));
+    if (dansLaPorte) {
+      plan.rangees.push(x);
+      plan.lignesEcrites += x.lignesEcrites;
+    } else plan.horsPorte.push(x);
+  }
+  plan.extraits = Number(database.prepare(SQL_JOUEURS_365.compterExtraits).get().n);
+  return plan;
+}
+
+/**
+ * R58 (A13 ; A5.1) : ranger l'extrait d'une feuille, appelé par E2b-3 avant la traduction. Rend { range: 1, refus: null }
+ * ou { range: 0, refus: { motif, detail } } : `entree-mal-formee`, `extrait-faux`, `porte-fermee`. Jamais updated_at.
+ */
+export function rangerExtraitJoueurs365(e, { database = openDb() } = {}) {
+  const refus = (motif, detail) => ({ range: 0, refus: { motif, detail } });
+  if (!estObjetJoueurs365(e)) return refus('entree-mal-formee', 'entrée absente');
+  if (typeof e.source_ref !== 'string' || !/^365:[1-9]\d*$/.test(e.source_ref) || e.source_ref !== `365:${e.gameId}`) return refus('entree-mal-formee', `source_ref « ${e.source_ref} »`);
+  if (typeof e.match_key !== 'string' || e.match_key === '') return refus('entree-mal-formee', 'match_key vide');
+  if (!Number.isInteger(e.revision) || e.revision < 1) return refus('entree-mal-formee', `révision « ${e.revision} »`);
+  if (!isoJoueurs365(e.lueLe)) return refus('entree-mal-formee', `lueLe « ${e.lueLe} » : ISO exacte attendue`);
+  if (typeof e.texte !== 'string' || typeof e.sha1 !== 'string') return refus('entree-mal-formee', 'texte et sha1 attendus');
+  if (sha1Joueurs365(e.texte) !== e.sha1) return refus('extrait-faux', 'le sha1 du texte n’est pas celui donné');
+  exigerTablesJoueurs365(database, 'rangerExtraitJoueurs365');
+  const r = database.prepare(SQL_JOUEURS_365.rangerExtrait).run(e.match_key, Number(e.gameId), e.lueLe, e.revision, e.sha1, e.texte, e.source_ref, e.match_key);
+  if (Number(r.changes) !== 1) return refus('porte-fermee', 'rangée absente, touchée par FotMob (meta.rev) ou hors des contrôles : rien n’est rangé');
+  return { range: 1, refus: null };
+}
+
+/** R58 : l'extrait rangé d'un match, sha1 recalculé ; faux ou illisible : null, compté `abime` (dans `comptes`, s'il est donné). */
+export function lireExtraitJoueurs365(matchKey, { database = openDb(), comptes = null } = {}) {
+  const row = database.prepare(SQL_JOUEURS_365.lireExtrait).get(matchKey);
+  if (!row) return null;
+  const abime = () => {
+    if (estObjetJoueurs365(comptes)) comptes.abime = (Number(comptes.abime) || 0) + 1;
+    return null;
+  };
+  if (sha1Joueurs365(row.extrait) !== row.sha1) return abime();
+  let extrait;
+  try {
+    extrait = JSON.parse(row.extrait);
+  } catch {
+    return abime();
+  }
+  return { match_key: row.match_key, gameId: Number(row.game_id), lueLe: row.lu_le, revision: Number(row.revision), sha1: row.sha1, texte: row.extrait, extrait };
+}
+
+/**
+ * R59 (D § 2.3 ; C-1 § 9.3) : un seul DELETE des extraits lus avant `maintenant` moins GARDE_EXTRAITS_365_JOURS jours,
+ * hors des match_key de `garder` (liés à un pari ou à un pronostic gelé). `garder` pas une liste de textes :
+ * `liens-indisponibles`, rien d'effacé. Aucune autre table. Rend { effaces, seuil, refus }.
+ */
+export function purgerExtraitsJoueurs365({ garder, maintenant } = {}, { database = openDb() } = {}) {
+  if (!isoJoueurs365(maintenant)) throw new TypeError('purgerExtraitsJoueurs365 : `maintenant` attendu (ISO canonique, celui de toISOString)');
+  if (!Array.isArray(garder) || !garder.every((x) => typeof x === 'string')) return { effaces: 0, seuil: null, refus: { motif: 'liens-indisponibles', detail: 'les liens aux paris et aux pronostics gelés manquent : rien n’est effacé' } };
+  exigerTablesJoueurs365(database, 'purgerExtraitsJoueurs365');
+  const seuil = new Date(Date.parse(maintenant) - GARDE_EXTRAITS_JOUEURS_365 * JOUR_MS_JOUEURS365).toISOString();
+  const r = database.prepare(SQL_JOUEURS_365.purger).run(seuil, JSON.stringify(garder));
+  return { effaces: Number(r.changes), seuil, refus: null };
 }
 // [365, séance 1 : ajout pur, fin]

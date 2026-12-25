@@ -69,6 +69,16 @@ import { FICHIER_SANTE_365, etatDeLaSante365 } from './sources365/client365.js';
 import { FICHIER_SANTE_ESPN, etatDeLaSanteEspn } from './sources365/hoteEspn.js';
 // Lot D-2c (constats G, Q2 et W) : la constante de D et ses plafonds (module pur : ni base, ni réseau, ni fichier ; T82).
 import { CLASSEMENTS_365_EN_SERVICE, PLAFONDS_CLASSEMENTS_365 } from './sources365/classements365.js';
+// Lot E2b-3 (23/12/2026 ; C-3 R85) : la constante des joueurs de 365Scores et le plafond du jour de leur étape (module pur :
+// ni base, ni réseau, ni fichier).
+import { JOUEURS_365_EN_SERVICE, REQUETES_PAR_JOUR_JOUEURS_365 } from './sources365/joueurs365.js';
+// [Lot E2b-4 (23/12/2026) : ajout, début]
+// Lot E2b-4 (23/12/2026 ; C-4 R103) : le plafond du jour des contre-lectures du rattrapage (module pur : ni base, ni
+// réseau, ni fichier).
+import { CONTRE_LECTURES_PAR_JOUR_JOUEURS_365 } from './sources365/rattrapageJoueurs365.js';
+// Lot E2b-4b (R4b-8, m8) : la borne de la dette (module pur : ni base, ni réseau, ni fichier), pour la fin prévue.
+import { BORNE_DETTE_JOUEURS_365 } from './sources365/joueurs365.js';
+// [Lot E2b-4 (23/12/2026) : ajout, fin]
 // [365, séance 1 : ajout pur, fin]
 
 /** Les six lignes, dans l'ordre de la carte « Santé des sources ». */
@@ -330,6 +340,83 @@ export const BUDGET_ESPN_SANTE = Object.freeze({ passe: 20, jour: 80 });
  * par `config.classements365EnService` ; sinon la constante CLASSEMENTS_365_EN_SERVICE (classements365.js) décide.
  */
 const classementsEnServicePour = (c) => (c && Object.hasOwn(c, 'classements365EnService') ? Boolean(c.classements365EnService) : CLASSEMENTS_365_EN_SERVICE);
+/**
+ * Lot E2b-3 (23/12/2026 ; C-3 R85) : l'étape des joueurs (joueurs365) est-elle en service ? Les essais la disent par
+ * `config.joueurs365EnService` ; sinon la constante JOUEURS_365_EN_SERVICE (joueurs365.js) décide.
+ */
+const joueursEnServicePour = (c) => (c && Object.hasOwn(c, 'joueurs365EnService') ? Boolean(c.joueurs365EnService) : JOUEURS_365_EN_SERVICE);
+/**
+ * Lot E2b-3 (R85) : « joueurs : N écritures aujourd’hui, R requêtes (plafond 160) », plus « ; arrêtées jusqu’au … »
+ * sous l'arrêt du jour, lus dans la dernière passe de l'historique où l'étape joueurs365 a tourné ; 0 si son `parJour`
+ * n'est pas du jour UTC. Lot E2b-3b (R3b-10 e) : « écritures » et non « matchs écrits » (parJour.ecrits compte chaque
+ * écriture, un match réécrit compris).
+ */
+function ligneJoueurs365({ maintenant, refresh }) {
+  let d = null;
+  let fin = -Infinity;
+  for (const passe of refresh?.history ?? []) {
+    const e = (passe?.steps ?? []).find((x) => x?.key === 'joueurs365' && x.status !== 'skipped');
+    if (!e) continue;
+    const t = Date.parse(passe?.finishedAt ?? '');
+    const tt = Number.isFinite(t) ? t : -Infinity;
+    if (d === null || tt > fin) {
+      d = e.details ?? {};
+      fin = tt;
+    }
+  }
+  const pj = d?.parJour;
+  const duJour = Boolean(pj) && pj.jour === jourUtc365(maintenant);
+  const ecrits = duJour ? Number(pj.ecrits) || 0 : 0;
+  const requetes = duJour ? Number(pj.requetes) || 0 : 0;
+  const a = d?.arretDuJour;
+  const arret = a && typeof a.jusqua === 'string' && maintenant < Date.parse(a.jusqua) ? ` ; arrêtées jusqu’au ${jourHeureCourt(a.jusqua)}` : '';
+  return `joueurs : ${pluriel(ecrits, 'écriture', 'écritures')} aujourd’hui, ${pluriel(requetes, 'requête', 'requêtes')} (plafond ${nombre(REQUETES_PAR_JOUR_JOUEURS_365)})${arret}`;
+}
+// [Lot E2b-4 (23/12/2026) : ajout, début]
+/**
+ * Lot E2b-4 (23/12/2026 ; C-4 R103, amendement A § 4.2) : les lignes du rattrapage, sous celle des joueurs, lues dans la
+ * même passe (l'historique relu comme ligneJoueurs365 : la dernière passe où l'étape joueurs365 a tourné) :
+ * « rattrapage : N matchs à reprendre, fin prévue le jj/mm » (sinon « fin prévue : inconnue »), puis « contre-lecture :
+ * N demandée(s) aujourd’hui (5 au plus) » (Lot E2b-4c, R4c-9 ; N : 0 si son parJour n'est pas du jour UTC) ; après la
+ * borne : « rattrapage clos : N matchs non repris ». Aucune ligne si details.rattrapage manque ou n'est pas en service.
+ */
+function lignesRattrapage365({ maintenant, refresh }) {
+  let dJ365 = null;
+  let finJ365 = -Infinity;
+  for (const passeJ365 of refresh?.history ?? []) {
+    const eJ365 = (passeJ365?.steps ?? []).find((x) => x?.key === 'joueurs365' && x?.status !== 'skipped');
+    if (!eJ365) continue;
+    const tJ365 = Date.parse(passeJ365?.finishedAt ?? '');
+    const ttJ365 = Number.isFinite(tJ365) ? tJ365 : -Infinity;
+    if (dJ365 === null || ttJ365 > finJ365) {
+      dJ365 = eJ365.details ?? {};
+      finJ365 = ttJ365;
+    }
+  }
+  const rJ365 = dJ365?.rattrapage;
+  if (!rJ365 || typeof rJ365 !== 'object' || rJ365.enService !== true) return [];
+  // Lot E2b-4b (R4b-8, m7) : la dette absente ou null (pas encore comptée par la phase 6) : « rattrapage : pas encore compté ».
+  const compteeJ365 = Boolean(rJ365.dette) && typeof rJ365.dette === 'object';
+  const detteJ365 = compteeJ365 ? rJ365.dette : {};
+  if (detteJ365.close === true) return [`rattrapage clos : ${pluriel(Number(detteJ365.nonRepris) || 0, 'match non repris', 'matchs non repris')}`];
+  const fJ365 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(detteJ365.finPrevue ?? ''));
+  // Lot E2b-4b (R4b-8, m8) : une fin prévue après le jour UTC de la borne : « , après la borne du jj/mm » (son jour de Paris).
+  // Lot E2b-4c (R4c-7) : la suite devient « , après le dernier jour du rattrapage (jj/mm) : des matchs ne seront pas
+  // repris », jj/mm le jour de Paris de la borne moins 1 ms (le 28/01 pour le 28/01 à 23 h UTC) ; la condition ne change pas.
+  // Lot E2b-4d (R4d-1) : « … ne seront pas repris » devient « … risquent de ne pas être repris » (la fin prévue n'est
+  // qu'une estimation : une passe suivante peut encore tout reprendre) ; la date et la condition ne changent pas.
+  const borneJ365 = Date.parse(BORNE_DETTE_JOUEURS_365);
+  const jourBorneJ365 = jourParis(borneJ365 - 1);
+  const apresJ365 = fJ365 && fJ365[0] > jourUtc365(borneJ365) ? `, après le dernier jour du rattrapage (${jourBorneJ365.slice(8, 10)}/${jourBorneJ365.slice(5, 7)}) : des matchs risquent de ne pas être repris` : '';
+  const pjJ365 = rJ365.contreLecture?.parJour;
+  const faitesJ365 = pjJ365 && pjJ365.jour === jourUtc365(maintenant) ? Number(pjJ365.faites) || 0 : 0;
+  return [
+    compteeJ365 ? `rattrapage : ${pluriel(Number(detteJ365.reste) || 0, 'match à reprendre', 'matchs à reprendre')}, ${fJ365 ? `fin prévue le ${fJ365[3]}/${fJ365[2]}${apresJ365}` : 'fin prévue : inconnue'}` : 'rattrapage : pas encore compté',
+    // Lot E2b-4c (R4c-9) : « contre-lecture : N demandée(s) aujourd’hui (5 au plus) » (0 et 1 au singulier).
+    `contre-lecture : ${pluriel(faitesJ365, 'demandée', 'demandées')} aujourd’hui (${nombre(CONTRE_LECTURES_PAR_JOUR_JOUEURS_365)} au plus)`
+  ];
+}
+// [Lot E2b-4 (23/12/2026) : ajout, fin]
 /** Les fermetures sur refus (401/403 et 429) du client 365Scores. */
 const REFUS_365 = new Set(['acces-refuse', 'limite']);
 /** La nature d'un échec 365Scores, en peu de mots (le texte long : NATURES_365, client365.js). */
@@ -501,6 +588,12 @@ function ligne365({ maintenant, refresh, c }) {
       s ? `notes enregistrées à la fin de la passe du ${quand(s.enregistreLe)} : ${pluriel(s.requetes ?? 0, 'réponse', 'réponses')}, ${pluriel(s.echecs ?? 0, 'échec', 'échecs')} depuis le ${quand(s.depuis)}` : 'aucune note : sante-365.json pas encore écrit',
       // Lot D-2c (constat W) : les requêtes de classement du jour (étape D), hors du plafond des lectures, avec le plafond de D.
       dEnService ? `classements : ${pluriel(classements, 'requête', 'requêtes')} aujourd’hui (plafond ${nombre(PLAFONDS_CLASSEMENTS_365.jour)})` : null,
+      // Lot E2b-3 (R85) : les joueurs des matchs joués (étape joueurs365), seulement en service.
+      joueursEnServicePour(c) ? ligneJoueurs365({ maintenant, refresh }) : null,
+      // [Lot E2b-4 (23/12/2026) : ajout, début]
+      // Lot E2b-4 (R103) : le rattrapage et la contre-lecture, sous la ligne des joueurs, seulement en service.
+      ...(joueursEnServicePour(c) ? lignesRattrapage365({ maintenant, refresh }) : []),
+      // [Lot E2b-4 (23/12/2026) : ajout, fin]
       s?.derniereErreur ? `dernier échec le ${quand(s.derniereErreur.le)} : ${natureCourte365(s.derniereErreur.nature)}${s.derniereErreur.statut ? ` (${s.derniereErreur.statut})` : ''}` : 'aucun échec noté',
       s?.ferme ? `client fermé le ${quand(s.ferme.le)} (${natureCourte365(s.ferme.raison)})${s.ferme.pasAvant ? ` ; pas de réouverture avant le ${quand(s.ferme.pasAvant)}` : ''}` : null,
       p.alerte ? `${texteSource365(p.alerte)} Levée après 2 passes réussies de suite (${nombre(p.alerte.passesReussies ?? 0)}/2).` : null,
@@ -512,6 +605,8 @@ function ligne365({ maintenant, refresh, c }) {
   if (basculeLe) l.role = `${l.role} (depuis le ${jourHeureCourt(basculeLe)})`;
   // Lot D-2c (constat G) : les classements APRÈS la date de bascule (elle ne les date pas), seulement D en service.
   if (dEnService) l.role = `${l.role} ; classements officiels`;
+  // Lot E2b-3 (R85) : les joueurs des matchs joués, après les classements, seulement l'étape des joueurs en service.
+  if (joueursEnServicePour(c)) l.role = `${l.role} ; joueurs des matchs joués`;
   return l;
 }
 

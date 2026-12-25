@@ -75,6 +75,16 @@ import { countsForTable, standingsFromStore } from '../db/matchStatsRead.js';
 // Lot D-2a-b (constat A) : reconnaître un verrou de la base (« database is locked », busy) ; module sans import.
 import { estVerrouille } from '../db/verrouEcriture.js';
 // [Lot D-2a (14/12/2026) : ajout, fin]
+// [Lot E2b-3 (23/12/2026) : ajout, début]
+// Lot E2b-3 (23/12/2026 ; consigne e2b/consignes/C-3-E2b-3.md, R65, R71 à R80) : l'étape des joueurs de 365Scores (B3)
+// lit les constantes et les fonctions pures du module des joueurs de 365Scores, jamais redéfinies ici (C-1 R44).
+import {
+  JOUEURS_365_EN_SERVICE, RATTRAPAGE_JOUEURS_365_EN_SERVICE, MISE_EN_SERVICE_JOUEURS_365, DEBUT_JOUEURS_365, FRONTIERE_JOUEURS_365_JOURS,
+  FIN_EFFECTIF_365, FENETRE_EFFECTIF_365_JOURS, FEUILLES_PAR_PASSE_JOUEURS_365, REQUETES_PAR_JOUR_JOUEURS_365, ESSAIS_MAX_JOUEURS_365,
+  GARDE_EXTRAITS_365_JOURS, REVISION_JOUEURS_365, extraireFeuille365, traduireFeuille365, lireCorrections, empreinteDesCorrections,
+  aReprendreJoueurs365, classerRangee365
+} from './joueurs365.js';
+// [Lot E2b-3 (23/12/2026) : ajout, fin]
 
 // ---------------------------------------------------------------------------
 // Constantes (§ 10, G.3, H.5)
@@ -334,6 +344,27 @@ export function dependancesParDefaut365() {
       return { liste: () => m.listeDesClassements365({ database }), tables: (league) => m.lireTablesPourClassements365(league, { database }), matchs: (o) => m.matchsRecentsPourClassements365({ ...o, database }), ecrire: (plan, o = {}) => m.ecrireClassements365(plan, { ...o, database }), bilans: (L, S) => standingsFromStore(L, { season: S, database }) };
     },
     // [Lot D-2a (14/12/2026) : ajout, fin]
+    // [Lot E2b-3 (23/12/2026) : ajout, début]
+    // Lot E2b-3 (R66) : le magasin des joueurs de 365Scores, lié à `database` : le retrait, les extraits et l'écrivain
+    // d'E2b-2 (matchStatsDb.js ; chaque appel ouvre sa propre transaction, jamais `enTransaction` : § 17 n° 5) et les
+    // lectures de listesJoueurs365.js (lecture seule) ; le chemin du fichier fait à la main (lu, jamais écrit ici).
+    // Absent : l'étape n'est pas dans la liste (R64, T55).
+    joueurs365: async (database) => {
+      const m = await import('../db/matchStatsDb.js');
+      const { listesJoueurs365 } = await import('./listesJoueurs365.js');
+      return {
+        ...listesJoueurs365(database),
+        aRetirer: () => m.listeARetirerJoueurs365({ database }),
+        retirer: (rangees, o = {}) => m.retirerJoueurs365(rangees, { maintenant: o.maintenant, mode: o.mode, database }),
+        ranger: (e) => m.rangerExtraitJoueurs365(e, { database }),
+        lireExtrait: (cle) => m.lireExtraitJoueurs365(cle, { database }),
+        ecrire: (entrees, o = {}) => m.ecrireJoueurs365(entrees, { maintenant: o.maintenant, database }),
+        purger: (o = {}) => m.purgerExtraitsJoueurs365({ garder: o.garder, maintenant: o.maintenant }, { database }),
+        vue: (rangee, marque) => m.rangeeApresRetraitJoueurs365(rangee, marque)
+      };
+    },
+    cheminCorrectionsJoueurs365: () => CHEMIN_CORRECTIONS_JOUEURS_365,
+    // [Lot E2b-3 (23/12/2026) : ajout, fin]
     version: versionDesEtapes365
   };
 }
@@ -2354,6 +2385,1643 @@ async function lancerClassements365(ctx, deps) {
   };
 }
 // [Lot D-2a (14/12/2026) : ajout, fin]
+// [Lot E2b-3 (23/12/2026) : ajout, début]
+// Lot E2b-3 (23/12/2026 ; consigne e2b/consignes/C-3-E2b-3.md, R64 à R89, notes de l'orchestrateur § 10 à § 17) : l'étape
+// `joueurs365`, les joueurs des matchs joués lus sur la feuille de match de 365Scores (une requête par match de 48 h et
+// plus), traduits par joueurs365.js et écrits par l'écrivain d'E2b-2. Sept phases, chacune sous son filet (R87) :
+// 1 retrait, 2 entrées, 3 extraits, 4 relances, 5 courant, 6 rattrapage (vide : C-4), 7 nuit (7a annuaire, 7b purge).
+// Les constantes de joueurs365.js sont fausses à la livraison : retrait seul (R68). L'heure : deps.maintenant(), seule.
+// [Lot E2b-4 (23/12/2026) : ajout, début]
+// Lot E2b-4 (23/12/2026 ; consigne e2b/consignes/C-4-E2b-4.md, R90 à R107, et C-4-amendement-A.md, R4a-0.1 à R4a-10) :
+// la phase 6, le rattrapage des joueurs (la dette d'avant la mise en service, du plus récent au plus ancien jusqu'au
+// 29/01, et la contre-lecture des feuilles du courant relues 48 h après, sans rien écrire), et les corrections de la
+// 8e relecture. Les chiffres et les fonctions pures : rattrapageJoueurs365.js. Chaque ajout est un bloc E2b-4, aucune
+// ligne d'E2b-3 ne change ; les noms neufs finissent par J365, ou portent le chiffre de leur phase.
+import { BORNE_DETTE_JOUEURS_365, DELAI_REPRISE_JOUEURS_365_MS } from './joueurs365.js';
+import { CONTRE_LECTURES_PAR_JOUR_JOUEURS_365, FEUILLES_REPRISE_JOUEURS_365, PASSES_DETTE_IMMOBILE_JOUEURS_365, GARDE_CONTRE_LECTURE_365_JOURS, GARDE_ALERTE_CONTRE_LECTURE_365_JOURS, MEMOIRE_CONTRE_LECTURE_365, NOMMES_MAX_RATTRAPAGE_365, ECARTS_A_REVOIR_365, ordreDUneFile365, seuilDuBudget365, repriseApresArret365, candidatesContreLecture365, ecartsContreLecture365, etatDeLaDette365, estPariButeur365 } from './rattrapageJoueurs365.js';
+/** R102 : les deux raisons du rattrapage, dites APRÈS celles d'E2b-3 (RAISONS_ALERTE_JOUEURS_365 ne change pas). */
+export const RAISONS_RATTRAPAGE_JOUEURS_365 = Object.freeze(['dette', 'contre-lecture']);
+/** R4a-4 : trois natures du client de plus, bornées comme celles d'E2b-3b (sorte sans-marque, motif = la nature). */
+const NATURES_BORNEES_E2B4_J365 = new Set(['refus', 'autre', 'parametre']);
+/** R4a-0.3 : une panne de la base en mots simples, selon l'octet bas de son errcode (SQLite). */
+const MOTS_DE_LA_BASE_J365 = Object.freeze({ 13: 'disque plein', 10: 'erreur du disque', 8: 'base en lecture seule', 11: 'base abîmée' });
+/** R4a-0.3 : l'errcode de la dernière erreur de la base vue par traiterFeuilleJoueurs365, par rangée (un nombre, ou rien). */
+const ERRCODES_J365 = new WeakMap();
+const noterErrcodeJ365 = (rangee, erreur) => {
+  if (rangee === null || typeof rangee !== 'object') return;
+  if (Number.isInteger(erreur?.errcode)) ERRCODES_J365.set(rangee, erreur.errcode);
+  else ERRCODES_J365.delete(rangee);
+};
+/** R4a-10 : le pire coût d'une feuille, compté comme en phase 5 (et le seuil de R93). */
+const COUT_FEUILLE_J365 = COUT_MAX_365.feuille;
+/** L'arrêt d'une phase (5 ou 6) : raison, nature, statut. */
+const arretJ365 = (raison, nature = null, statut = null) => ({ raison, nature, statut });
+/** R101 : les arrêts de la phase 6 qui ne laissent pas de budget libre (une dette qui n'avance pas n'y est pas dite). */
+const SANS_BUDGET_LIBRE_J365 = new Set(['budget', 'reprise', 'plafond-passe', 'plafond-jour', 'ferme', 'arret-du-jour', 'limite', 'acces-refuse']);
+/** R94 : l'arrêt `reprise` en mots. */
+const REPRISE_EN_MOTS_J365 = `reprise prudente après un refus de 365Scores (${FEUILLES_REPRISE_JOUEURS_365} feuilles au plus)`;
+/** R99 : chaque écart d'une contre-lecture en mots. */
+const ECARTS_EN_MOTS_J365 = Object.freeze({ starter: 'titulaires', subbed_in: 'entrées en jeu', minutes: 'minutes jouées', goals: 'buteurs', assists: 'passeurs décisifs', own_goals: 'buts contre son camp', deroule: 'déroulé du match', etat: 'état de la feuille', motif: 'motif de la feuille', fin: 'fin du match', score: 'score' });
+/** R101 : le jour de Paris de la borne de la dette (« 29/01 »). */
+const jourDeLaBorneJ365 = () => jjmm(heureDeParis365(Date.parse(BORNE_DETTE_JOUEURS_365))?.jour);
+/** R4a-0.3, R94 : l'arrêt en mots : le magasin avec le mot de la base (son errcode), la reprise ; sinon la table d'E2b-3b. */
+function arretEnMotsJ365(a, cause) {
+  if (a?.raison === 'reprise') return REPRISE_EN_MOTS_J365;
+  const dit = ARRETS_EN_MOTS_J365[a?.raison] ?? a?.raison;
+  const mot = a?.raison === 'magasin' && Number.isInteger(cause?.errcode) ? MOTS_DE_LA_BASE_J365[cause.errcode & 0xff] : undefined;
+  return mot ? `${dit} (${mot})` : dit;
+}
+// [Lot E2b-4 (23/12/2026) : ajout, fin]
+
+/** R66 : le fichier fait à la main des corrections des joueurs (lu ici, jamais écrit : A12.4). */
+export const CHEMIN_CORRECTIONS_JOUEURS_365 = path.join(RUNTIME, 'corrections-joueurs-365.json');
+/** R81, plus § 12 (`corrections-refusees`) et § 17 n° 1 (`mis-de-cote`) : les raisons de l'alerte durable, dans cet ordre. */
+// Lot E2b-3b (R3b-4 à R3b-6) : `refus`, `exception` et `relances`, après les sept d'E2b-3 (amendement A § 8 n° 3).
+export const RAISONS_ALERTE_JOUEURS_365 = Object.freeze(['retrait', 'mise-en-service', 'corrections', 'traduction', 'arret', 'corrections-refusees', 'mis-de-cote', 'refus', 'exception', 'relances']);
+/** R81 (§ 9.13) : les arrêts de la phase 5 qui comptent pour l'alerte `arret`. Lot E2b-3b (R3b-10 c) : la santé illisible. */
+const ARRETS_GRAVES_J365 = new Set(['pannes', 'forme', 'magasin', 'sante']);
+/** Lot E2b-3b (R3b-6) : les arrêts de la phase 5 sur un refus de 365Scores ; raison `refus` si un match de 48 h restait à lire. */
+const ARRETS_REFUS_J365 = new Set(['acces-refuse', 'limite', 'arret-du-jour']);
+/** Lot E2b-3b (R3b-3) : les natures du client bornées en phase 5 (la levée hors Erreur365 : `levee`, R3b-4 c). */
+const NATURES_BORNEES_J365 = new Set(['forme', 'introuvable', 'vide', 'levee']);
+/** Lot E2b-3b (R3b-10 e) : l'arrêt de la phase 5 en mots, pour le résumé (table figée ; un code inconnu est dit tel quel). */
+const ARRETS_EN_MOTS_J365 = Object.freeze({
+  'plafond-passe': 'plafond de feuilles de la passe atteint',
+  'plafond-jour': 'plafond de requêtes du jour atteint',
+  budget: 'budget de requêtes de la passe épuisé',
+  ferme: 'client 365Scores fermé',
+  limite: '365Scores refuse, trop de demandes (429)',
+  'acces-refuse': '365Scores refuse l’accès (401 ou 403)',
+  'arret-du-jour': 'refus de 365Scores en cours jusqu’à la fin du jour',
+  pannes: 'pannes de 365Scores de suite',
+  forme: 'réponses illisibles de suite',
+  magasin: 'magasin des matchs en panne',
+  sante: 'suivi des demandes à 365Scores illisible' // Lot E2b-3c (R3c-7) : en mots simples
+});
+/** Lot E2b-3c (R3c-7) : chaque phase (le nom donné à `phase(…)`) en mots, pour le résumé (table figée ; un nom inconnu est dit tel quel). */
+const PHASES_EN_MOTS_J365 = Object.freeze({
+  retrait: 'retrait des matchs corrigés',
+  entrees: 'lecture du fichier des corrections',
+  extraits: 'reprise depuis les extraits',
+  relances: 'relance après le fichier des corrections',
+  courant: 'lecture des feuilles de match',
+  rattrapage: 'rattrapage des anciens matchs',
+  annuaire: 'annuaire des joueurs',
+  purge: 'effacement des vieux extraits'
+});
+const JOURNAL_MAX_J365 = 50;
+const NOMMES_MAX_J365 = 20;
+const JOUR_MS_J365 = 86_400_000;
+const isoJ365 = (ms) => new Date(Number(ms)).toISOString();
+const jourDecaleJ365 = (jour, n) => isoJ365(Date.parse(`${jour}T00:00:00Z`) + n * JOUR_MS_J365).slice(0, 10);
+const objetJ365 = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const sha1J365 = (t) => crypto.createHash('sha1').update(String(t), 'utf8').digest('hex');
+const texteErreurJ365 = (error) => `${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`.slice(0, 300);
+/** Un entier de 0 ou plus (ou son texte), sinon null : comme `entier` de joueurs365.js (cleDuRefus, amendement C règle 18). */
+const entierJ365 = (v) => {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  return Number.isInteger(n) && n >= 0 ? n : null;
+};
+/** La marque de la liste (texte de `meta.joueurs365`) : { ok, marque } ; un texte illisible : ok faux (jamais repris). */
+const lireMarqueJ365 = (texte) => {
+  if (texte === null || texte === undefined) return { ok: true, marque: null };
+  if (objetJ365(texte)) return { ok: true, marque: texte };
+  if (typeof texte !== 'string') return { ok: false, marque: null };
+  try {
+    const m = JSON.parse(texte);
+    return objetJ365(m) ? { ok: true, marque: m } : { ok: false, marque: null };
+  } catch {
+    return { ok: false, marque: null };
+  }
+};
+/** § 17 n° 2 : la porte d'écriture vue AVANT toute requête (nos rangées 365, contrôle de la liste d'écriture). */
+const porteJ365 = (r) => ECRITS.has(r?.controle) && /^365:[1-9]\d*$/.test(String(r?.source_ref ?? ''));
+const gameIdLisibleJ365 = (r) => Number.isSafeInteger(r?.gameId) && r.gameId > 0;
+/** R72 (MSDB:3258) : date, coup d'envoi, décroissants, puis match_key. */
+const ordreJ365 = (a, b) => {
+  const plusTard = (x, y) => (x > y ? -1 : x < y ? 1 : 0);
+  return plusTard(String(a.date ?? ''), String(b.date ?? '')) || plusTard(String(a.kickoff ?? ''), String(b.kickoff ?? '')) || -plusTard(String(a.matchKey ?? ''), String(b.matchKey ?? ''));
+};
+/** R78 (§ 15 n° 5, n° 7) : les clés de la relance, lues sur les entrées BRUTES du fichier (jamais parAthlete ni parMembre). */
+function clesDuFichierJ365(liste) {
+  const membres = [];
+  const athletes = [];
+  for (const e of Array.isArray(liste) ? liste : []) {
+    // Lot E2b-3b (R3b-10 d) : une entrée `playerId: null` (un lien défait) n'est jamais relancée (R78 : MSDB ne remplace pas).
+    if (!objetJ365(e) || e.playerId === null) continue;
+    if (Number.isSafeInteger(e.membreId) && e.membreId > 0 && (e.side === 'home' || e.side === 'away') && typeof e.matchKey === 'string' && e.matchKey !== '') {
+      const cle = `${e.matchKey}|${e.side}|${e.membreId}`;
+      if (!membres.includes(cle)) membres.push(cle);
+    }
+    const a = entierJ365(e.athleteId);
+    if (a !== null && a >= 1 && !athletes.includes(a)) athletes.push(a);
+  }
+  return { membres, athletes };
+}
+/** R71 : les fotmob-N du fichier (et leur identifiant final par les fusions), pour nomsFotmob. */
+function idsFotmobDuFichierJ365(liste, fusions) {
+  const ids = [];
+  for (const e of Array.isArray(liste) ? liste : []) {
+    const id = objetJ365(e) && typeof e.playerId === 'string' && /^fotmob-\d+$/.test(e.playerId) ? e.playerId : null;
+    for (const x of id ? [id, fusions.get(id)] : []) if (typeof x === 'string' && !ids.includes(x)) ids.push(x);
+  }
+  return ids;
+}
+
+/**
+ * R74 : l'arrêt du jour relu dans la santé du client, pour une FEUILLE : copie d'arretParLaSante365
+ * (classements365.js:270-276), `derniereErreur` de type `feuille`, nature `acces-refuse` ou `limite`. Sinon null.
+ */
+export function arretJoueursParLaSante365(sante, ms) {
+  const e = sante?.derniereErreur;
+  if (!e || e.type !== 'feuille' || !FERMANTES.has(e.nature)) return null;
+  const jusqua = finArretDuJour365(e.le);
+  if (jusqua === null || !(Number(ms) < Date.parse(jusqua))) return null;
+  return { nature: e.nature, statut: e.statut ?? null, le: e.le, jusqua };
+}
+
+/**
+ * § 10.6 : le traitement d'une feuille, de la feuille prise à l'issue du match (R76, R77) ; le rattrapage d'E2b-4
+ * l'appelle sans le recopier. `r` : une rangée de la liste (R89) ; `source` : `{ donnees }` (la réponse de
+ * client.feuille : extraite puis RANGÉE avant la traduction) ou `{ extrait, lueLe }` (l'extrait rangé, R78) ;
+ * `outils` : { magasin, corrections, fusions, nomsFotmob, effectifDe(teamId), le, lueLe, relance, maintenant() }.
+ * Rend { issue, motif, plan?, bilan? } : forme, refus-extrait, magasin, absente, panne, ecrivain, refus, ecrit,
+ * retenu ou marque. Une entrée par appel de l'écrivain, sous try/catch (§ 15 n° 1) ; une panne n'est jamais marquée.
+ */
+export async function traiterFeuilleJoueurs365(r, source, outils) {
+  const o = objetJ365(outils) ? outils : {};
+  const m = o.magasin;
+  const gameId = Number(r?.gameId); // § 15 n° 6 : toujours en nombre
+  const sourceRef = typeof r?.source_ref === 'string' ? r.source_ref : `365:${gameId}`;
+  const matchKey = r?.matchKey ?? r?.match_key ?? null;
+  let extrait;
+  let lueLe;
+  if (objetJ365(source) && Object.hasOwn(source, 'donnees')) {
+    // Lot E2b-3b (R3b-4 a) : une extraction qui lève est une forme (motif `levee`) : rien de rangé, la feuille suivante lue.
+    let ex;
+    try {
+      ex = extraireFeuille365(source.donnees);
+    } catch {
+      return { issue: 'forme', motif: 'levee' };
+    }
+    if (!ex || ex.ok !== true) return { issue: 'forme', motif: ex?.motif ?? 'forme' };
+    lueLe = o.lueLe;
+    let rendu;
+    try {
+      rendu = await m.ranger({ source_ref: sourceRef, match_key: matchKey, gameId, lueLe, revision: REVISION_JOUEURS_365, texte: ex.texte, sha1: ex.sha1 });
+    } catch (error) {
+      // [Lot E2b-4 (23/12/2026) : ajout, début]
+      // R4a-0.3 : l'errcode de la base (s'il y en a un), pour dire l'arrêt `magasin` en mots.
+      noterErrcodeJ365(r, error);
+      // [Lot E2b-4 (23/12/2026) : ajout, fin]
+      return { issue: 'magasin', motif: 'ranger', erreur: texteErreurJ365(error) };
+    }
+    if (rendu?.range !== 1) return { issue: 'refus-extrait', motif: rendu?.refus?.motif ?? 'inconnu' };
+    extrait = ex.extrait;
+  } else {
+    extrait = source?.extrait;
+    lueLe = source?.lueLe ?? o.lueLe;
+  }
+  // R77 : la vue du contexte (le déroulé et la composition qu'E2b a écrits, ôtés), contexte.rangee ET entree.rangee.
+  const lu = lireMarqueJ365(r?.marque);
+  let vue;
+  let effectifs;
+  try {
+    const brute = await m.rangee({ source_ref: sourceRef, match_key: matchKey });
+    if (!brute) return { issue: 'absente', motif: 'rangee-absente' };
+    vue = await m.vue(brute, lu.ok ? lu.marque : null);
+    effectifs = { home: await o.effectifDe(r?.home_id ?? null), away: await o.effectifDe(r?.away_id ?? null) };
+  } catch (error) {
+    // [Lot E2b-4 (23/12/2026) : ajout, début]
+    // R4a-0.3 : l'errcode de la base (s'il y en a un), pour dire l'arrêt `magasin` en mots.
+    noterErrcodeJ365(r, error);
+    // [Lot E2b-4 (23/12/2026) : ajout, fin]
+    return { issue: 'magasin', motif: 'lecture', erreur: texteErreurJ365(error) };
+  }
+  // Lot E2b-3b (R3b-4 b) : une traduction qui lève est une panne (motif `levee`) : l'extrait, rangé, est refait puis borné.
+  let plan;
+  try {
+    plan = traduireFeuille365(extrait, { rangee: vue, effectifs, corrections: o.corrections, fusions: o.fusions, nomsFotmob: o.nomsFotmob, le: o.le, revision: REVISION_JOUEURS_365 });
+  } catch (error) {
+    return { issue: 'panne', motif: 'levee', panne: null, erreur: texteErreurJ365(error) };
+  }
+  if (plan?.etat === 'panne') return { issue: 'panne', motif: plan.motif ?? null, panne: plan.panne ?? null, plan };
+  const entree = { source_ref: sourceRef, match_key: matchKey, gameId, revision: REVISION_JOUEURS_365, lueLe, plan, rangee: vue, marqueAvant: typeof r?.marque === 'string' ? r.marque : null, relance: o.relance === true };
+  let bilan;
+  try {
+    bilan = await m.ecrire([entree], { maintenant: o.maintenant() });
+  } catch (error) {
+    // Lot E2b-3b (R3b-2) : un verrou de la base (arrêt `magasin` de la phase, jamais borné) ; sinon la clé de la borne.
+    const cle = String(typeof error?.motif === 'string' ? error.motif : error?.message ?? error).slice(0, 60);
+    // Lot E2b-3c (R3c-1) : une erreur de la base à errcode entier qui n'est pas une contrainte (octet bas 19 : 19, 275,
+    // 2067…) : disque plein (13), entrée-sortie (10, 266…), lecture seule (8), base abîmée (11) : comme le verrou. Une
+    // erreur sans errcode entier (celles de l'écrivain, porte-incoherente compris) et une contrainte restent bornées.
+    const base = Number.isInteger(error?.errcode) && (error.errcode & 0xff) !== 19;
+    // [Lot E2b-4 (23/12/2026) : ajout, début]
+    // R4a-0.3 : l'errcode de la base (s'il y en a un), pour dire l'arrêt `magasin` en mots.
+    noterErrcodeJ365(r, error);
+    // [Lot E2b-4 (23/12/2026) : ajout, fin]
+    return { issue: 'ecrivain', motif: 'levee', erreur: texteErreurJ365(error), plan, base, verrou: estVerrouille(error), cle };
+  }
+  const refus = Array.isArray(bilan?.refus) && bilan.refus.length ? bilan.refus.find((x) => x?.source_ref === sourceRef) ?? bilan.refus[0] : null;
+  if (refus) return { issue: 'refus', motif: refus.motif ?? null, marque: refus.marque === true, plan, bilan };
+  const issue = Number(bilan?.ecrits) > 0 ? 'ecrit' : Number(bilan?.retenus) > 0 ? 'retenu' : 'marque';
+  return { issue, motif: plan?.motif ?? null, plan, bilan };
+}
+
+/** B3 : l'étape `joueurs365` (C-3 § 3), au contrat d'ETAPES. */
+export async function lancerJoueurs365(ctx, deps) {
+  const p = await etatDeLaPasse365(ctx, deps);
+  const t0 = Number(deps.maintenant());
+  const iso0 = isoJ365(t0);
+  const jourParis = heureDeParis365(t0)?.jour ?? iso0.slice(0, 10);
+  const avantBrut = ctx.derniersDetails?.('joueurs365') ?? null;
+  const avant = objetJ365(avantBrut) ? avantBrut : {};
+  // R65 : les constantes de joueurs365.js, ou ce que les essais en disent.
+  const enService = (deps.joueursEnService?.() ?? JOUEURS_365_EN_SERVICE) === true;
+  const rattrapageEnService = (deps.rattrapageEnService?.() ?? RATTRAPAGE_JOUEURS_365_EN_SERVICE) === true; // noté seulement (C-4)
+  const miseEnService = deps.miseEnServiceJoueurs365?.() ?? MISE_EN_SERVICE_JOUEURS_365;
+  const magasin = await deps.joueurs365(p.database);
+  const chrono = () => deps.chrono?.() ?? performance.now();
+
+  // R86, R87 : un filet par phase ; sa durée.
+  const durees = {};
+  const exceptions = {};
+  const verrous = new Set(); // Lot E2b-3c (R3c-9) : les phases qui lèvent sur un verrou de la base
+  const phase = async (nom, f) => {
+    const debut = chrono();
+    try {
+      await f();
+      return true;
+    } catch (error) {
+      exceptions[nom] = texteErreurJ365(error);
+      if (estVerrouille(error)) verrous.add(nom);
+      // [Lot E2b-4 (24/12/2026) : ajout, début]
+      // Lot E2b-4b (R4b-8, m2) : une levée hors des try de la phase, sur un verrou ou un errcode entier de la base, retient la
+      // purge du jour (E:3667), comme un arrêt magasin.
+      if (estVerrouille(error) || Number.isInteger(error?.errcode)) magasinArreteJ365 = true;
+      // [Lot E2b-4 (24/12/2026) : ajout, fin]
+      return false;
+    } finally {
+      durees[nom] = chrono() - debut;
+    }
+  };
+  const souffler = async (n) => {
+    if (n % 25 === 0) await new Promise((fin) => setImmediate(fin)); // R86 : la passe ne bloque pas le serveur
+  };
+
+  // R87 : l'état des détails d'avant, recopié quand la passe ne le refait pas.
+  let jourUtc = iso0.slice(0, 10);
+  try {
+    jourUtc = p.client?.etat?.()?.jourUtc ?? jourUtc;
+  } catch {
+    jourUtc = iso0.slice(0, 10);
+  }
+  const pj = avant.parJour;
+  const parJour = objetJ365(pj) && pj.jour === jourUtc ? { jour: jourUtc, requetes: Number(pj.requetes) || 0, ecrits: Number(pj.ecrits) || 0 } : { jour: jourUtc, requetes: 0, ecrits: 0 };
+  let arretDuJour = objetJ365(avant.arretDuJour) ? { ...avant.arretDuJour } : null;
+  let annuaire = objetJ365(avant.annuaire) ? { ...avant.annuaire } : null;
+  let nuit = objetJ365(avant.nuit) ? { ...avant.nuit } : null;
+  let passesArretees = Number.isInteger(avant.passesArretees) && avant.passesArretees >= 0 ? avant.passesArretees : 0;
+  // Lot E2b-3c (R3c-8) : la raison du dernier arrêt compté (pannes, forme, magasin, sante), recopiée comme passesArretees.
+  let dernierArretGrave = typeof avant.dernierArretGrave === 'string' ? avant.dernierArretGrave : null;
+  let enPanneSortie = Array.isArray(avant.enPanne) ? avant.enPanne.slice(0, 50) : [];
+  const corrAvant = objetJ365(avant.corrections) ? avant.corrections : null;
+  const corrections = { sha1: corrAvant?.sha1 ?? null, empreinte: corrAvant?.empreinte ?? null, entrees: Number(corrAvant?.entrees) || 0, refusees: Number(corrAvant?.refusees) || 0, indisponible: corrAvant?.indisponible === true };
+  // Lot E2b-3b (R3b-5) : les relances ratées d'un fichier, recopiées tant que son empreinte ne change pas (ôtées en phase 2).
+  const ra = corrAvant?.relance;
+  if (objetJ365(ra) && typeof ra.empreinte === 'string') {
+    corrections.relance = { empreinte: ra.empreinte, passes: Number.isInteger(ra.passes) && ra.passes > 0 ? ra.passes : 1, ratees: (Array.isArray(ra.ratees) ? ra.ratees : []).filter((k) => typeof k === 'string').slice(0, NOMMES_MAX_J365) };
+  }
+  let bornes = objetJ365(avant.bornes) ? { ...avant.bornes } : {};
+  let suivis = objetJ365(avant.suivis) ? { ...avant.suivis } : {};
+  const gardees = Array.isArray(avant.gardees) ? avant.gardees.slice(-JOURNAL_MAX_J365) : [];
+  const raisons = new Set();
+
+  // Les comptes (R86).
+  const retrait = { retires: 0, retirees: 0, gardees: 0, passesEnPanne: 0, erreur: null };
+  const nouveauxComptes = () => ({ traites: 0, ecrits: 0, retenus: 0, vides: 0, refus: {}, pannesTraduction: 0, pannesEcrivain: 0, absentes: 0, gardesDeroule: 0 });
+  const extraits = { ...nouveauxComptes(), relus: 0, anciens: 0, illisibles: 0 };
+  const relances = { ...nouveauxComptes(), relancees: 0, relancesSansExtrait: 0, anciens: 0, gardesDeroule: 0 };
+  const courant = { ...nouveauxComptes(), aLire: 0, lus: 0, tropJeunes: 0, identifiantsIllisibles: 0, horsPorte: 0, horsCourant: 0, marquesIllisibles: 0, misDeCote: 0, requetes: 0, pannes: 0, formes: 0, arret: null };
+  const refusExtrait = {};
+  const refusEcrivain = {};
+  const issues = [];
+  let sansMarque = 0;
+  let dejaLa = 0;
+  let sansPasses = 0;
+  let controleDuMatin = 0;
+  let refuseesAlerte = [];
+  let refus = null; // Lot E2b-3b (R3b-6) : { nature, statut, jusqua } quand la phase 5 s'arrête sur un refus de 365Scores
+  const enPanne = [];
+  const pousser = (ref) => {
+    if (enPanne.length < 50 && !enPanne.includes(ref)) enPanne.push(ref);
+  };
+  const journaliser = (matchKey, n, ph) => {
+    gardees.push({ match_key: matchKey, n, phase: ph, le: iso0 });
+    while (gardees.length > JOURNAL_MAX_J365) gardees.shift();
+  };
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // Lot E2b-4 : l'état de la phase 6 (le rattrapage) et des règles R4a, posé par les phases 3 à 6, lu par le bilan.
+  // relaisJ365 : ce que la phase 5 laisse à la phase 6 (son arrêt, ses pannes de suite, ses outils, ses faits).
+  let relaisJ365 = null;
+  let listeDetteJ365 = null; // R4a-1 : la liste depuis le 30/11 (seconde vraie seulement), lue en phase 3
+  let listeCouranteJ365 = []; // R98 : la liste de la phase 3 (le courant), pour la contre-lecture
+  let causeMagasinJ365 = null; // R4a-0.3 : { texte, errcode } de la panne du magasin
+  let magasinArreteJ365 = false; // R4a-0.2 : un arrêt magasin vu de toute l'étape (la purge attend)
+  let seuilJ365 = null; // R93 : ⌊restant / 2⌋ au début de la phase 5, pour les phases 5 et 6
+  let repriseJ365 = null; // R94 : le jusqua de l'arrêt du jour fini dont la reprise se fait à cette passe
+  let repriseCalculeeJ365 = false;
+  let liensIndisponiblesJ365 = false; // R92 : liensDe absent ou qui lève
+  let detteDepuisExtraitJ365 = 0; // R97
+  let rattrapageJ365 = null; // R101 à R105 : la phase 6 faite, ses comptes
+  let arretPropre6J365 = null; // l'arrêt de la phase 6 elle-même (pas celui de la phase 5, recopié)
+  let gravesJ365 = false; // R4a-3 : un arrêt grave (pannes, forme, magasin, sante) en phase 5 ou 6
+  let arretPannesOuFormeJ365 = false; // R4a-3 : la passe s'arrête sur des pannes ou des formes
+  const passesAvantJ365 = passesArretees;
+  const aEssayerJ365 = new Set(); // R4a-2 : les matchs bornés repris une fois à cette passe
+  const demandeesJ365 = new Set(); // R4a-2 : ceux d'entre eux vraiment demandés à 365Scores
+  const relancesSansExtraitJ365 = []; // R105 : les source_ref des relances sans extrait
+  const liensJ365 = new Map();
+  // Lot E2b-4b (R4b-1 b, d) : l'index de LP (un par passe, dressé au premier objet à lier) ; le coût des liens par phase.
+  let indexJ365 = null;
+  const coutDesLiensJ365 = { courant: { appels: 0, objets: 0, ms: 0 }, rattrapage: { appels: 0, objets: 0, ms: 0 } };
+  // Lot E2b-4b (R4b-4) : les matchs repris dont la panne ne tient pas au match (ni sortie comptée, ni borne reposée) ;
+  // m10 : la 1re pose des bornes reprises (`origine ?? depuis`), notée à la reprise, remise au bilan.
+  const nonImputablesJ365 = new Set();
+  const originesJ365 = new Map();
+  const sortiesAvantJ365 = objetJ365(avant.sortiesDeBorne) ? avant.sortiesDeBorne : {};
+  let sortiesDeBorneJ365 = Object.fromEntries(Object.entries(sortiesAvantJ365).filter(([, x]) => objetJ365(x)).map(([cle, x]) => [cle, { ...x }]));
+  const rattAvantJ365 = objetJ365(avant.rattrapage) ? avant.rattrapage : null;
+  const gardeRefusAvantJ365 = objetJ365(avant.refusGarde) ? avant.refusGarde : null;
+  /** R99 : une ligne à revoir de moins de 7 jours. */
+  const aRevoirRecenteJ365 = (x) => objetJ365(x) && Number.isFinite(Date.parse(x.le)) && t0 - Date.parse(x.le) < GARDE_ALERTE_CONTRE_LECTURE_365_JOURS * JOUR_MS_J365;
+  /**
+   * R4a-6 : dans la sorte `sans-marque`, deux échecs sans réussite entre eux bornent, quels que soient leurs motifs. Appelé
+   * juste avant le `suivre(…, 'sans-marque', motif)` de l'échec : un suivi d'un autre motif (même révision, même source_ref)
+   * est repris au motif neuf à n = 1, que ce `suivre` porte à 2 (borné). Les autres sortes gardent le même motif.
+   */
+  const autreMotifJ365 = (x, motif) => {
+    const s = suivis[x.matchKey];
+    if (objetJ365(s) && s.sorte === 'sans-marque' && s.motif !== motif && s.revision === REVISION_JOUEURS_365 && s.source_ref === x.source_ref) {
+      suivis[x.matchKey] = { sorte: 'sans-marque', motif, n: 1, source_ref: x.source_ref, revision: REVISION_JOUEURS_365 };
+    }
+  };
+  /**
+   * R4a-2, R4a-3 : une borne sans marque reprise une fois, 24 h après sa pose, ou à la passe qui suit une passe saine quand
+   * elle a été posée sous un arrêt de pannes ou de forme ; ESSAIS_MAX_JOUEURS_365 sorties au plus, à la même révision.
+   */
+  const aEssayerDeBorneJ365 = (x) => {
+    const b = bornes[x.matchKey];
+    if (!objetJ365(b) || b.sorte !== 'sans-marque' || b.revision !== REVISION_JOUEURS_365 || b.source_ref !== x.source_ref) return false;
+    const sortie = sortiesDeBorneJ365[x.matchKey];
+    const deja = objetJ365(sortie) && sortie.revision === REVISION_JOUEURS_365 && sortie.source_ref === x.source_ref ? Number(sortie.n) || 0 : 0;
+    if (deja >= ESSAIS_MAX_JOUEURS_365) return false;
+    const pose = Date.parse(b.depuis);
+    return (Number.isFinite(pose) && pose + DELAI_REPRISE_JOUEURS_365_MS <= t0) || (b.pendantArret === true && avant.passeSaine === true);
+  };
+  /** R4a-10 : les requêtes d'une levée du client, comptées comme en phase 5 (une autre levée : un entier de 0 ou plus, sinon le pire coût). */
+  const requetesDeLErreurJ365 = (erreur, venue365) => {
+    if (venue365) return erreur?.requetes;
+    const nb = erreur?.requetes;
+    return Number.isInteger(nb) && nb >= 0 ? nb : COUT_FEUILLE_J365;
+  };
+  /**
+   * R92 : les liens aux paris et pronostics, lus une fois par rangée ; liensDe absent ou qui lève : « indisponible », jamais un arrêt.
+   * Lot E2b-4b (R4b-1 b, d, e) : la phase (`courant` ou `rattrapage`) en 2e argument ; avec p.liens.indexDesLiens, un index par
+   * passe, dressé au premier objet à lier (une levée : « indisponible »), puis sa fonction par rangée ; sans lui, liensDe (les
+   * faux de P, R, K). Les appels à LP (l'index compté dans la phase qui le dresse) et les objets liés hors cache, par phase ;
+   * les ms de lierJ365 par chrono(), quand il passe par l'index (le vrai LP ; P:791, T84, veut chaque durée sans autre chrono).
+   */
+  const lierJ365 = async (liste, phaseJ365) => {
+    if (liensIndisponiblesJ365 || !Array.isArray(liste) || liste.length === 0) return;
+    if (!p.liens || typeof p.liens.liensDe !== 'function') {
+      liensIndisponiblesJ365 = true;
+      return;
+    }
+    const coutJ365 = phaseJ365 === 'courant' ? coutDesLiensJ365.courant : coutDesLiensJ365.rattrapage;
+    const avecIndexJ365 = typeof p.liens.indexDesLiens === 'function';
+    const debutJ365 = avecIndexJ365 ? chrono() : 0;
+    try {
+      let nLiensJ365 = 0;
+      for (const x of liste) {
+        await souffler(++nLiensJ365);
+        const cle = `${x?.source_ref}|${x?.matchKey}`;
+        if (liensJ365.has(cle)) continue;
+        let lienJ365;
+        try {
+          if (avecIndexJ365) {
+            if (indexJ365 === null) {
+              coutJ365.appels += 1;
+              indexJ365 = p.liens.indexDesLiens();
+            }
+            coutJ365.appels += 1;
+            lienJ365 = indexJ365(objetDuLien365(x));
+          } else {
+            coutJ365.appels += 1;
+            lienJ365 = p.liens.liensDe(objetDuLien365(x));
+          }
+        } catch {
+          liensIndisponiblesJ365 = true;
+          liensJ365.clear();
+          return;
+        }
+        coutJ365.objets += 1;
+        const parisJ365 = Array.isArray(lienJ365?.paris) ? lienJ365.paris : [];
+        const nbJ365 = parisJ365.length + (Array.isArray(lienJ365?.pronostics) ? lienJ365.pronostics.length : 0);
+        liensJ365.set(cle, nbJ365 > 0 ? { buteur: parisJ365.some(estPariButeur365), paris: parisJ365 } : null);
+      }
+    } finally {
+      if (avecIndexJ365) coutJ365.ms += chrono() - debutJ365;
+    }
+  };
+  const lieJ365 = (x) => (liensIndisponiblesJ365 ? null : liensJ365.get(`${x?.source_ref}|${x?.matchKey}`) ?? null);
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+
+  // § 17 n° 1, § 11 : le même motif deux passes de suite sur le même match (plan-illisible, panne de traduction) : borné.
+  const suivre = (r, sorte, motif) => {
+    const s = suivis[r.matchKey];
+    const n = objetJ365(s) && s.sorte === sorte && s.motif === motif && s.revision === REVISION_JOUEURS_365 && s.source_ref === r.source_ref ? (Number(s.n) || 0) + 1 : 1;
+    suivis[r.matchKey] = { sorte, motif, n, source_ref: r.source_ref, revision: REVISION_JOUEURS_365 };
+    if (n >= ESSAIS_MAX_JOUEURS_365) bornes[r.matchKey] = { sorte, motif, depuis: iso0, source_ref: r.source_ref, revision: REVISION_JOUEURS_365 };
+  };
+  const remettre = (r) => {
+    delete suivis[r.matchKey];
+    delete bornes[r.matchKey];
+  };
+  // L'issue d'une feuille, comptée (R76, R77 ; § 13, § 15 n° 2, § 16 n° 5, § 17 n° 3).
+  const noter = (x, r, ph, c) => {
+    if (issues.length < JOURNAL_MAX_J365) issues.push({ match_key: r.matchKey ?? null, source_ref: r.source_ref ?? null, phase: ph, issue: x.issue, motif: x.motif ?? null });
+    c.traites += 1;
+    const b = x.bilan;
+    if (b) {
+      c.gardesDeroule += Number(b.gardesDeroule) || 0;
+      if (Number(b.gardees) > 0) journaliser(r.matchKey ?? null, Number(b.gardees), ph);
+    }
+    const motifs = Array.isArray(x.plan?.motifs) ? x.plan.motifs : [];
+    if (x.issue === 'refus-extrait') refusExtrait[x.motif] = (refusExtrait[x.motif] ?? 0) + 1;
+    else if (x.issue === 'absente') c.absentes += 1;
+    else if (x.issue === 'panne') {
+      c.pannesTraduction += 1;
+      raisons.add('traduction');
+      pousser(r.source_ref);
+      suivre(r, 'panne', x.motif);
+    } else if (x.issue === 'ecrivain') {
+      c.pannesEcrivain += 1;
+      pousser(r.source_ref);
+      // [Lot E2b-4 (23/12/2026) : ajout, début]
+      // R4a-0.4 : un verrou ou une autre panne de la base n'est pas un match en panne : ôté de enPanne (l'arrêt magasin le dit).
+      if (x.verrou === true || x.base === true) {
+        const iJ365 = enPanne.indexOf(r.source_ref);
+        if (iJ365 >= 0) enPanne.splice(iJ365, 1);
+      }
+      // [Lot E2b-4 (23/12/2026) : ajout, fin]
+      // Lot E2b-3b (R3b-2) : borné à 2 en phases 3 et 5, sauf un verrou (arrêt `magasin`) ; jamais en phase 4 (R3b-5).
+      // Lot E2b-3c (R3c-1) : ni une autre panne de la base (`base`), arrêt `magasin` elle aussi.
+      if (!x.verrou && !x.base && ph !== 'relances') suivre(r, 'ecrivain', x.cle ?? x.motif);
+    } else if (x.issue === 'refus') {
+      refusEcrivain[x.motif] = (refusEcrivain[x.motif] ?? 0) + 1;
+      if (!x.marque) sansMarque += 1;
+      if (x.motif === 'joueurs-deja-la') dejaLa += 1;
+      // Lot E2b-3c (R3c-5) : tout refus sans marque (rangee-changee, porte-fermee, plan-illisible…) suivi, borné à 2 ;
+      // un refus à marque (joueurs-deja-la) : remis.
+      if (!x.marque) suivre(r, 'refus', x.motif);
+      else remettre(r);
+    } else if (x.issue === 'ecrit' || x.issue === 'retenu' || x.issue === 'marque') {
+      remettre(r);
+      if (x.issue === 'ecrit') {
+        c.ecrits += 1;
+        parJour.ecrits += 1;
+        if (motifs.includes('passes-discordantes')) sansPasses += 1;
+      } else if (x.issue === 'retenu') {
+        c.retenus += 1;
+        if (x.plan?.motif === 'controle-du-matin' || motifs.includes('controle-du-matin')) controleDuMatin += 1;
+      } else if (x.plan?.etat === 'vide') c.vides += 1;
+      else c.refus[x.plan?.motif ?? 'inconnu'] = (c.refus[x.plan?.motif ?? 'inconnu'] ?? 0) + 1;
+    }
+  };
+
+  // --- Phase 1 : le retrait (R67), toujours la première : ni constante, ni requête, ni fichier ---
+  // Lot E2b-3b (R3b-9) : un retirer([x]) par rangée, aux mêmes options, sous try/catch : une levée n'empêche pas les
+  // suivantes ; les bilans additionnés ; chaque rangée à lignes gardées au journal avec son match_key ; liste vide : rien.
+  let retraitLeve = null;
+  const retraitPasse = await phase('retrait', async () => {
+    const aRetirer = await magasin.aRetirer();
+    const liste = Array.isArray(aRetirer) ? aRetirer : [];
+    let n = 0;
+    for (const x of liste) {
+      await souffler(++n);
+      let b;
+      try {
+        b = await magasin.retirer([x], { maintenant: iso0, mode: 'passe' });
+      } catch (error) {
+        retraitLeve ??= texteErreurJ365(error);
+        // Lot E2b-3c (R3c-3 ; Q2) : un verrou arrête le retrait (les suivantes jamais demandées, raison `retrait`) ; une
+        // autre levée laisse faire les rangées suivantes (R3b-9).
+        if (estVerrouille(error)) break;
+        continue;
+      }
+      retrait.retires += Number(b?.retires) || 0;
+      retrait.retirees += Number(b?.retirees) || 0;
+      const g = Number(b?.gardees) || 0;
+      retrait.gardees += g;
+      if (g > 0) journaliser(x?.match_key ?? null, g, 'retrait');
+    }
+  });
+  const retraitFait = retraitPasse && retraitLeve === null;
+  if (!retraitFait) {
+    retrait.passesEnPanne = (Number(avant.retrait?.passesEnPanne) || 0) + 1;
+    retrait.erreur = retraitLeve ?? exceptions.retrait ?? null;
+    raisons.add('retrait');
+  }
+
+  // --- Phase 7a : l'annuaire (R79), en dernier, constantes ou non ; jamais ctx.annuairesDus = false ---
+  const septA = async () => {
+    if (objetJ365(annuaire) && annuaire.jour === jourParis) return;
+    const depuis = typeof annuaire?.demandeLe === 'string' ? annuaire.demandeLe : `${DEBUT_JOUEURS_365}T00:00:00.000Z`;
+    const n = Number(await magasin.aEcritDepuis(depuis)) || 0;
+    if (n > 0) {
+      ctx.annuairesDus = true;
+      annuaire = { jour: jourParis, demandeLe: iso0, ecritsDepuis: n };
+    } else annuaire = { ...(annuaire ?? {}), jour: jourParis };
+  };
+
+  let mode = 'service';
+  let correctionsIllisibles = false;
+  if (!enService) {
+    // R68 : débranchée, phases 1 et 7a seules.
+    mode = 'debranchee';
+    await phase('annuaire', septA);
+  } else if (classerRangee365(DEBUT_JOUEURS_365, { miseEnService, maintenantMs: t0 }) === 'fermee') {
+    // R69 : mise en service non datée, phases 1 et 7a seules.
+    mode = 'fermee';
+    raisons.add('mise-en-service');
+    await phase('annuaire', septA);
+  } else {
+    // --- Phase 2 : les entrées (R70, R71 ; § 11, § 12, § 14) : fusions d'abord, le fichier AVEC elles ---
+    let fusions = new Map();
+    let index = null;
+    let nomsFotmob = new Map();
+    let fichier = [];
+    let empreinteNeuve = null;
+    const entreesFaites = await phase('entrees', async () => {
+      const f = await magasin.fusions();
+      fusions = f instanceof Map ? f : new Map();
+      let brut;
+      try {
+        brut = await deps.lireJson(deps.cheminCorrectionsJoueurs365(), []);
+      } catch (error) {
+        brut = undefined;
+        corrections.erreur = texteErreurJ365(error);
+      }
+      const lu = brut === undefined ? { indisponible: true } : lireCorrections(brut, fusions);
+      if (lu.indisponible === true) {
+        corrections.indisponible = true; // R70 : jamais lu vide ; sha1 et empreinte d'avant gardés
+        correctionsIllisibles = true;
+        raisons.add('corrections');
+        return;
+      }
+      fichier = brut;
+      index = lu;
+      empreinteNeuve = empreinteDesCorrections(brut, fusions);
+      if (corrections.relance && corrections.relance.empreinte !== empreinteNeuve) delete corrections.relance; // Lot E2b-3b (R3b-5) : un autre fichier
+      corrections.sha1 = sha1J365(JSON.stringify(brut));
+      corrections.entrees = brut.length;
+      corrections.refusees = lu.refusees.length;
+      corrections.indisponible = false;
+      delete corrections.erreur;
+      if (lu.refusees.length > 0) {
+        raisons.add('corrections-refusees');
+        refuseesAlerte = lu.refusees.slice(0, NOMMES_MAX_J365).map(({ entree, motif }) => ({ entree, motif }));
+      }
+      const ids = idsFotmobDuFichierJ365(brut, fusions);
+      if (ids.length) {
+        const n = await magasin.nomsFotmob(ids);
+        nomsFotmob = n instanceof Map ? n : new Map(Object.entries(objetJ365(n) ? n : {}));
+      }
+    });
+
+    if (entreesFaites && index) {
+      const du = jourDecaleJ365(DEBUT_JOUEURS_365, -FENETRE_EFFECTIF_365_JOURS);
+      const effectifs = new Map();
+      // R71 : un effectif par club et par passe (ids d'idsDuClub365, jumeau écarté compris), avant l'écrivain.
+      const effectifDe = async (teamId) => {
+        if (!teamId) return [];
+        if (!effectifs.has(teamId)) {
+          const ids = idsDuClub365(teamId);
+          effectifs.set(teamId, ids.length ? await magasin.effectif(ids, { du, au: FIN_EFFECTIF_365 }) : []);
+        }
+        return effectifs.get(teamId);
+      };
+      const outils = (relance, lueLe = null) => ({ magasin, corrections: index, fusions, nomsFotmob, effectifDe, le: iso0, lueLe, relance, maintenant: () => isoJ365(deps.maintenant()) });
+      const faits = new Set();
+      let candidats = null;
+      let magasinEnPanne = null;
+
+      // --- Phase 3 : la liste (R72, R89 ; § 17 n° 2), puis les réécritures depuis l'extrait rangé (R78, § 15 n° 5) ---
+      await phase('extraits', async () => {
+        const brutes = await magasin.liste({ depuis: jourDecaleJ365(miseEnService, -(FRONTIERE_JOUEURS_365_JOURS + 1)) });
+        const rangees = (Array.isArray(brutes) ? brutes : []).filter(objetJ365);
+        // § 17 n° 1 : une borne ou un compte ne vaut que pour une rangée de la liste, à la même révision, pas écrite depuis.
+        const presentes = new Map(rangees.map((r) => [r.matchKey, r]));
+        const valable = (cle, x) => {
+          const r = presentes.get(cle);
+          if (!r || !objetJ365(x) || x.revision !== REVISION_JOUEURS_365 || x.source_ref !== r.source_ref) return false;
+          const lu = lireMarqueJ365(r.marque);
+          return !(lu.ok && lu.marque && (lu.marque.etat === 'ecrit' || lu.marque.etat === 'retenu'));
+        };
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R4a-1 : seconde vraie, la liste depuis le 30/11 (DEBUT_JOUEURS_365), lue une fois ici pour les phases 3 et 6 ; une
+        // rangée classée « dette » garde sa borne et son suivi comme une rangée de la liste. Une lecture qui lève : la phase
+        // lève (exceptions.extraits), bornes et suivis d'avant gardés, rien demandé. La date et le match_key seuls sont lus.
+        listeCouranteJ365 = rangees;
+        if (rattrapageEnService) {
+          const toutesJ365 = await magasin.liste({ depuis: DEBUT_JOUEURS_365 });
+          listeDetteJ365 = (Array.isArray(toutesJ365) ? toutesJ365 : []).filter(objetJ365);
+          let nListeJ365 = 0; // Lot E2b-4b (R4b-8, m1) : la boucle souffle, comme les autres (R86)
+          for (const rd of listeDetteJ365) {
+            await souffler(++nListeJ365);
+            if (!presentes.has(rd.matchKey) && classerRangee365(rd.date, { miseEnService, maintenantMs: t0 }) === 'dette') presentes.set(rd.matchKey, rd);
+          }
+        }
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+        bornes = Object.fromEntries(Object.entries(bornes).filter(([k, x]) => valable(k, x)));
+        suivis = Object.fromEntries(Object.entries(suivis).filter(([k, x]) => valable(k, x)));
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R4a-2 : une sortie de borne vaut comme une borne (même rangée, même révision, pas écrite depuis).
+        sortiesDeBorneJ365 = Object.fromEntries(Object.entries(sortiesDeBorneJ365).filter(([cle, x]) => valable(cle, x)));
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+        const pris = [];
+        let v = 0;
+        for (const r of rangees) {
+          await souffler(++v); // Lot E2b-3b (R3b-10 a) : la sélection souffle aussi, comme les autres boucles
+          if (!porteJ365(r)) {
+            courant.horsPorte += 1;
+            continue;
+          }
+          if (classerRangee365(r.date, { miseEnService, maintenantMs: t0 }) !== 'courant') {
+            courant.horsCourant += 1;
+            continue;
+          }
+          const lu = lireMarqueJ365(r.marque);
+          if (!lu.ok) {
+            courant.marquesIllisibles += 1;
+            continue;
+          }
+          if (!aReprendreJoueurs365(lu.marque, r, { revision: REVISION_JOUEURS_365, maintenantMs: t0 })) continue;
+          if (!gameIdLisibleJ365(r)) {
+            courant.identifiantsIllisibles += 1;
+            continue;
+          }
+          // [Lot E2b-4 (23/12/2026) : ajout, début]
+          // R4a-2, R4a-3 : une borne sans marque à reprendre (24 h après sa pose, ou après une passe saine si elle a été
+          // posée sous un arrêt de pannes ou de forme) : prise une fois, comme une rangée libre.
+          if (aEssayerDeBorneJ365(r)) {
+            aEssayerJ365.add(r.matchKey);
+            originesJ365.set(r.matchKey, bornes[r.matchKey].origine ?? bornes[r.matchKey].depuis); // Lot E2b-4b (R4b-4, m10)
+            pris.push({ marque: lu.marque, r });
+            continue;
+          }
+          // [Lot E2b-4 (23/12/2026) : ajout, fin]
+          if (Object.hasOwn(bornes, r.matchKey)) {
+            courant.misDeCote += 1;
+            continue;
+          }
+          pris.push({ r, marque: lu.marque });
+        }
+        pris.sort((a, b) => ordreJ365(a.r, b.r));
+        candidats = pris;
+        let n = 0;
+        for (const { r, marque } of pris) {
+          await souffler(++n);
+          const ancienneRevision = marque !== null && Number(marque.revision ?? 0) < REVISION_JOUEURS_365;
+          if (r.aExtrait !== true || !(marque === null || marque.etat === 'retire' || ancienneRevision)) continue;
+          let ex;
+          try {
+            ex = await magasin.lireExtrait(r.matchKey);
+          } catch (error) {
+            magasinEnPanne = texteErreurJ365(error);
+            // [Lot E2b-4 (24/12/2026) : ajout, début]
+            // Lot E2b-4b (R4b-8, m3) : la cause de la panne (le texte et l'errcode de la base), comme en phase 6 (E:3594).
+            causeMagasinJ365 = { texte: texteErreurJ365(error), errcode: Number.isInteger(error?.errcode) ? error.errcode : null };
+            // [Lot E2b-4 (24/12/2026) : ajout, fin]
+            break;
+          }
+          if (!ex) {
+            extraits.illisibles += 1; // R78 : en phase 5
+            continue;
+          }
+          if (marque && Number.isFinite(Date.parse(marque.lue_le)) && !(Date.parse(ex.lueLe) >= Date.parse(marque.lue_le))) {
+            extraits.anciens += 1; // § 15 n° 5 : plus vieux que la marque, jamais relu comme neuf : en phase 5
+            continue;
+          }
+          faits.add(r.matchKey);
+          extraits.relus += 1;
+          const x = await traiterFeuilleJoueurs365(r, { extrait: ex.extrait, lueLe: ex.lueLe }, outils(false));
+          noter(x, r, 'extraits', extraits);
+          if (x.issue === 'magasin' || (x.issue === 'ecrivain' && (x.verrou || x.base))) { // Lot E2b-3b (R3b-2), E2b-3c (R3c-1) : le verrou et la base, comme le magasin
+            magasinEnPanne = x.erreur ?? x.motif;
+            // [Lot E2b-4 (23/12/2026) : ajout, début]
+            // R4a-0.3 : la cause de l'arrêt magasin (le texte et l'errcode de la base), dite au détail et au résumé.
+            causeMagasinJ365 = { texte: x.erreur ?? x.motif ?? null, errcode: ERRCODES_J365.get(r) ?? null };
+            // [Lot E2b-4 (23/12/2026) : ajout, fin]
+            break;
+          }
+        }
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R97 : seconde vraie, les rangées de dette (dette-close comprise) à extrait, sans marque, retirées ou d'une révision
+        // ancienne : réécrites depuis leur extrait rangé (relance fausse), sans requête, comme celles du courant, même sous un
+        // arrêt du jour, même après la borne. Le magasin ou la base en panne : arrêt de la phase, comme au-dessus.
+        if (rattrapageEnService && !magasinEnPanne && Array.isArray(listeDetteJ365)) {
+          let nDetteJ365 = 0;
+          for (const rd of listeDetteJ365) {
+            await souffler(++nDetteJ365);
+            if (rd.aExtrait !== true || faits.has(rd.matchKey) || Object.hasOwn(bornes, rd.matchKey)) continue;
+            const sorteRd = classerRangee365(rd.date, { miseEnService, maintenantMs: t0 });
+            if ((sorteRd !== 'dette' && sorteRd !== 'dette-close') || !porteJ365(rd) || !gameIdLisibleJ365(rd)) continue;
+            const luRd = lireMarqueJ365(rd.marque);
+            if (!luRd.ok) continue;
+            const mq = luRd.marque;
+            const vieilleRevision = mq !== null && Number(mq.revision ?? 0) < REVISION_JOUEURS_365;
+            if (!(mq === null || mq.etat === 'retire' || vieilleRevision)) continue;
+            if (!aReprendreJoueurs365(mq, rd, { revision: REVISION_JOUEURS_365, maintenantMs: t0 })) continue;
+            let exRd;
+            try {
+              exRd = await magasin.lireExtrait(rd.matchKey);
+            } catch (erreurRd) {
+              magasinEnPanne = texteErreurJ365(erreurRd);
+              causeMagasinJ365 = { texte: magasinEnPanne, errcode: Number.isInteger(erreurRd?.errcode) ? erreurRd.errcode : null };
+              break;
+            }
+            if (!exRd) continue;
+            if (mq && Number.isFinite(Date.parse(mq.lue_le)) && !(Date.parse(exRd.lueLe) >= Date.parse(mq.lue_le))) continue;
+            faits.add(rd.matchKey);
+            detteDepuisExtraitJ365 += 1;
+            const xRd = await traiterFeuilleJoueurs365(rd, { extrait: exRd.extrait, lueLe: exRd.lueLe }, outils(false, null));
+            noter(xRd, rd, 'extraits', extraits);
+            if (xRd.issue === 'magasin' || (xRd.issue === 'ecrivain' && (xRd.verrou === true || xRd.base === true))) {
+              magasinEnPanne = xRd.erreur ?? xRd.motif;
+              causeMagasinJ365 = { texte: xRd.erreur ?? xRd.motif ?? null, errcode: ERRCODES_J365.get(rd) ?? null };
+              break;
+            }
+          }
+        }
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+      });
+
+      // --- Phase 4 : les relances (R78 ; § 11, § 15 n° 7) : le fichier changé, les membres qu'il relie ---
+      await phase('relances', async () => {
+        if (magasinEnPanne || empreinteNeuve === corrAvant?.empreinte) return;
+        const { membres, athletes } = clesDuFichierJ365(fichier);
+        // Lot E2b-3b (R3b-5) : les relances ratées (écrivain, panne, absente, refus sauf deja-a-jour, extrait ancien).
+        const ratees = [];
+        const rater = (r) => {
+          if (!ratees.includes(r.matchKey)) ratees.push(r.matchKey);
+        };
+        if (membres.length || athletes.length) {
+          const rangs = await magasin.nonRelies({ membres, athletes });
+          let n = 0;
+          for (const r of Array.isArray(rangs) ? rangs : []) {
+            await souffler(++n);
+            if (!objetJ365(r) || faits.has(r.matchKey) || !porteJ365(r) || !gameIdLisibleJ365(r)) continue;
+            if (r.aExtrait !== true) {
+              relances.relancesSansExtrait += 1;
+              // [Lot E2b-4 (23/12/2026) : ajout, début]
+              // R4a-5 : une relance sans extrait est ratée (raison `relances` à la 2e passe) ; R105 : nommée aux détails.
+              rater(r, 'sans-extrait');
+              if (relancesSansExtraitJ365.length < NOMMES_MAX_RATTRAPAGE_365 && !relancesSansExtraitJ365.includes(r.source_ref)) relancesSansExtraitJ365.push(r.source_ref);
+              // [Lot E2b-4 (23/12/2026) : ajout, fin]
+              continue;
+            }
+            let ex;
+            try {
+              ex = await magasin.lireExtrait(r.matchKey);
+            } catch (error) {
+              magasinEnPanne = texteErreurJ365(error);
+              // [Lot E2b-4 (24/12/2026) : ajout, début]
+              // Lot E2b-4b (R4b-8, m3) : la cause de la panne (le texte et l'errcode de la base), comme en phase 6 (E:3594).
+              causeMagasinJ365 = { texte: texteErreurJ365(error), errcode: Number.isInteger(error?.errcode) ? error.errcode : null };
+              // [Lot E2b-4 (24/12/2026) : ajout, fin]
+              return;
+            }
+            if (!ex) {
+              relances.relancesSansExtrait += 1;
+              // [Lot E2b-4 (23/12/2026) : ajout, début]
+              // R4a-5 : l'extrait annoncé mais illisible : de même, une relance ratée, nommée.
+              rater(r, 'extrait-illisible');
+              if (relancesSansExtraitJ365.length < NOMMES_MAX_RATTRAPAGE_365 && !relancesSansExtraitJ365.includes(r.source_ref)) relancesSansExtraitJ365.push(r.source_ref);
+              // [Lot E2b-4 (23/12/2026) : ajout, fin]
+              continue;
+            }
+            const lu = lireMarqueJ365(r.marque);
+            if (lu.ok && lu.marque && Number.isFinite(Date.parse(lu.marque.lue_le)) && !(Date.parse(ex.lueLe) >= Date.parse(lu.marque.lue_le))) {
+              relances.anciens += 1;
+              rater(r);
+              continue;
+            }
+            faits.add(r.matchKey);
+            relances.relancees += 1;
+            const x = await traiterFeuilleJoueurs365(r, { extrait: ex.extrait, lueLe: ex.lueLe }, outils(true));
+            noter(x, r, 'relances', relances);
+            if (x.issue === 'magasin' || (x.issue === 'ecrivain' && (x.verrou || x.base))) { // Lot E2b-3b (R3b-2), E2b-3c (R3c-1) : le verrou et la base, comme le magasin
+              magasinEnPanne = x.erreur ?? x.motif;
+              // [Lot E2b-4 (23/12/2026) : ajout, début]
+              // R4a-0.3 : la cause de l'arrêt magasin, comme en phase 3.
+              causeMagasinJ365 = { texte: x.erreur ?? x.motif ?? null, errcode: ERRCODES_J365.get(r) ?? null };
+              // [Lot E2b-4 (23/12/2026) : ajout, fin]
+              return;
+            }
+            if (['ecrivain', 'panne', 'absente'].includes(x.issue) || (x.issue === 'refus' && x.motif !== 'deja-a-jour')) rater(r);
+          }
+        }
+        // Lot E2b-3b (R3b-5) : aucune ratée, l'empreinte posée (comme avant) ; sinon la relance est refaite à la passe
+        // suivante, et à la 2e passe ratée de ce fichier l'empreinte est posée et la raison `relances` dite jusqu'au suivant.
+        if (ratees.length === 0) {
+          delete corrections.relance;
+          corrections.empreinte = empreinteNeuve; // la relance faite pour ce fichier : pas refaite tant qu'il ne change pas
+          return;
+        }
+        const passes = (corrections.relance?.empreinte === empreinteNeuve ? corrections.relance.passes : 0) + 1;
+        corrections.relance = { empreinte: empreinteNeuve, passes, ratees: ratees.slice(0, NOMMES_MAX_J365) };
+        if (passes >= 2) corrections.empreinte = empreinteNeuve;
+      });
+
+      // --- Phase 5 : le courant (R72 à R77) : une feuille par match de 48 h et plus ---
+      await phase('courant', async () => {
+        if (candidats === null) return;
+        let arret = null;
+        if (magasinEnPanne) arret = { raison: 'magasin', nature: null, statut: null };
+        else {
+          // R74 : l'arrêt des détails d'avant s'il court encore, sinon celui de la santé du client.
+          const ad = avant.arretDuJour;
+          let s = null;
+          let santeLevee = false;
+          if (objetJ365(ad) && typeof ad.jusqua === 'string' && t0 < Date.parse(ad.jusqua)) arretDuJour = { ...ad };
+          else {
+            try {
+              s = arretJoueursParLaSante365(p.client.sante?.(), t0);
+            } catch {
+              santeLevee = true; // Lot E2b-3b (R3b-10 c) : la santé illisible arrête la phase, sans requête
+            }
+            arretDuJour = s ? { jour: heureDeParis365(Date.parse(s.le))?.jour ?? jourParis, nature: s.nature, statut: s.statut ?? null, le: s.le, jusqua: s.jusqua } : null;
+          }
+          if (arretDuJour) arret = { raison: 'arret-du-jour', nature: arretDuJour.nature ?? null, statut: arretDuJour.statut ?? null };
+          else if (santeLevee) arret = { raison: 'sante', nature: null, statut: null };
+        }
+        const enPanneAvant = new Set(Array.isArray(avant.enPanne) ? avant.enPanne : []);
+        const restants = candidats.filter((x) => !faits.has(x.r.matchKey));
+        // R75 : les pannes d'avant en fin de liste.
+        const ordre = [...restants.filter((x) => !enPanneAvant.has(x.r.source_ref)), ...restants.filter((x) => enPanneAvant.has(x.r.source_ref))];
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R92, R100 : les matchs liés à un pari buteur en tête, puis les autres liés (paris, pronostics), puis le reste, chaque
+        // part dans l'ordre de R72 (tri stable) ; les pannes d'avant toujours en fin (R75). Liens indisponibles : l'ordre d'E2b-3.
+        // Lot E2b-4b (R4b-1 c, e) : liées seulement quand la phase demandera (sans arrêt, sous 160 requêtes du jour).
+        if (arret === null && parJour.requetes < REQUETES_PAR_JOUR_JOUEURS_365) await lierJ365(ordre.map((x) => x.r), 'courant');
+        if (!liensIndisponiblesJ365) ordre.splice(0, ordre.length, ...ordreDUneFile365(ordre, { lien: (x) => lieJ365(x.r), enPanne: (x) => enPanneAvant.has(x.r.source_ref) }));
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+        courant.aLire = ordre.length;
+        const compter = (k) => {
+          const n = Number(k) || 0;
+          courant.requetes += n;
+          parJour.requetes += n;
+        };
+        let pannesDeSuite = 0;
+        let pannesClientDeSuite = 0;
+        let n = 0;
+        let k = -1; // Lot E2b-3b (R3b-6) : la place, dans l'ordre, de la rangée où la phase s'arrête
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R93 : le seuil du budget, pris une fois ici, pour les feuilles des phases 5 et 6 ensemble (illisible : pas de seuil,
+        // le client refuse alors seul, arrêt `budget`). R94 : la reprise prudente après un arrêt du jour fini.
+        try {
+          seuilJ365 = seuilDuBudget365(p.budget?.restant?.(), COUT_FEUILLE_J365);
+        } catch {
+          seuilJ365 = null;
+        }
+        repriseJ365 = repriseApresArret365({ arretDuJour: avant.arretDuJour, rattrapage: rattAvantJ365, t0 });
+        repriseCalculeeJ365 = true;
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+        for (const { r } of ordre) {
+          k += 1;
+          if (arret) break;
+          await souffler(++n);
+          if (t0 - instantDuMatch365(r) < AGE_MIN_STATS_365_MS) {
+            courant.tropJeunes += 1; // R72 : ni requête ni marque
+            continue;
+          }
+          if (courant.lus >= FEUILLES_PAR_PASSE_JOUEURS_365) {
+            arret = { raison: 'plafond-passe', nature: null, statut: null };
+            break;
+          }
+          if (parJour.requetes >= REQUETES_PAR_JOUR_JOUEURS_365) {
+            arret = { raison: 'plafond-jour', nature: null, statut: null };
+            break;
+          }
+          // [Lot E2b-4 (23/12/2026) : ajout, début]
+          // R93 : le seuil du budget atteint : arrêt `budget`, propre. R94 : la reprise prudente atteinte : arrêt `reprise`.
+          if (seuilJ365 !== null && seuilJ365 > 0 && courant.lus >= seuilJ365) {
+            arret = arretJ365('budget', 'budget');
+            break;
+          }
+          if (repriseJ365 !== null && courant.lus >= FEUILLES_REPRISE_JOUEURS_365) {
+            arret = arretJ365('reprise');
+            break;
+          }
+          // [Lot E2b-4 (23/12/2026) : ajout, fin]
+          let lu;
+          try {
+            lu = await p.client.feuille(r.gameId);
+            courant.lus += 1;
+            // [Lot E2b-4 (23/12/2026) : ajout, début]
+            // R4a-2 : une borne reprise vraiment demandée (sa sortie comptée au bilan).
+            if (aEssayerJ365.has(r.matchKey)) demandeesJ365.add(r.matchKey);
+            // [Lot E2b-4 (23/12/2026) : ajout, fin]
+            compter(lu?.requetes);
+            pannesClientDeSuite = 0;
+          } catch (error) {
+            // Lot E2b-3b (R3b-4 c) : une levée hors Erreur365 (un bogue du client) est une panne du client de nature
+            // `levee`, comptée à ses requêtes (un entier de 0 ou plus) ou à son pire coût, et dite au journal `issues`.
+            const de365 = error instanceof Erreur365;
+            compter(de365 ? error?.requetes : Number.isInteger(error?.requetes) && error.requetes >= 0 ? error.requetes : COUT_MAX_365.feuille);
+            const nature = de365 ? error.nature : 'levee';
+            if (nature === 'ferme' || nature === 'budget') {
+              arret = { raison: nature, nature, statut: null }; // R73 : arrêt propre, jamais une panne
+              break;
+            }
+            courant.lus += 1;
+            // [Lot E2b-4 (23/12/2026) : ajout, début]
+            // R4a-2 : de même pour une feuille demandée qui échoue.
+            if (aEssayerJ365.has(r.matchKey)) demandeesJ365.add(r.matchKey);
+            // Lot E2b-4b (R4b-4) : une nature hors des natures bornées (refus fermants, serveur, réseau, illisible, toute
+            // autre) ne tient pas au match : sans sortie comptée.
+            if (!NATURES_BORNEES_J365.has(nature) && !NATURES_BORNEES_E2B4_J365.has(nature)) nonImputablesJ365.add(r.matchKey);
+            // [Lot E2b-4 (23/12/2026) : ajout, fin]
+            if (FERMANTES.has(nature)) {
+              // R74 : refus de 365Scores sur une feuille : plus aucune requête d'E2b jusqu'à la fin de l'arrêt du jour.
+              const le = isoJ365(deps.maintenant());
+              arretDuJour = { jour: heureDeParis365(Date.parse(le))?.jour ?? jourParis, nature, statut: error.statut ?? null, le, jusqua: finArretDuJour365(le) };
+              arret = { raison: nature, nature, statut: error.statut ?? null };
+              break;
+            }
+            // R75 : une autre Erreur365 : panne sans marque.
+            courant.pannes += 1;
+            if (!enPanneAvant.has(r.source_ref)) pannesDeSuite += 1;
+            pannesClientDeSuite += 1;
+            pousser(r.source_ref);
+            if (issues.length < JOURNAL_MAX_J365) issues.push({ match_key: r.matchKey ?? null, source_ref: r.source_ref ?? null, phase: 'courant', issue: 'client', motif: nature ?? null, ...(de365 ? {} : { erreur: texteErreurJ365(error) }) });
+            // [Lot E2b-4 (23/12/2026) : ajout, début]
+            // R4a-6 : un suivi sans marque d'un autre motif repris au motif neuf (le `suivre` qui suit borne). R4a-4 : `refus`,
+            // `autre`, `parametre` bornés à 2 comme les natures de R3b-3 (`sans-marque`, motif = la nature).
+            if (NATURES_BORNEES_J365.has(nature) || NATURES_BORNEES_E2B4_J365.has(nature)) autreMotifJ365(r, nature);
+            if (NATURES_BORNEES_E2B4_J365.has(nature)) suivre(r, 'sans-marque', nature);
+            // [Lot E2b-4 (23/12/2026) : ajout, fin]
+            if (NATURES_BORNEES_J365.has(nature)) suivre(r, 'sans-marque', nature); // Lot E2b-3b (R3b-3) : borné à 2
+            if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365 || pannesClientDeSuite >= PANNES_CLIENT_STATS_365) {
+              arret = { raison: 'pannes', nature, statut: error.statut ?? null };
+              break;
+            }
+            continue;
+          }
+          const x = await traiterFeuilleJoueurs365(r, { donnees: lu?.donnees }, outils(false, isoJ365(deps.maintenant())));
+          noter(x, r, 'courant', courant);
+          if (x.issue === 'forme') {
+            courant.formes += 1; // R75 : ni extrait ni marque
+            pousser(r.source_ref);
+            // [Lot E2b-4 (23/12/2026) : ajout, début]
+            // R4a-6 : de même pour une feuille de forme fausse.
+            autreMotifJ365(r, x.motif ?? 'forme');
+            // [Lot E2b-4 (23/12/2026) : ajout, fin]
+            suivre(r, 'sans-marque', x.motif ?? 'forme'); // Lot E2b-3b (R3b-3) : borné à 2, plus de requête ensuite
+            if (!enPanneAvant.has(r.source_ref)) pannesDeSuite += 1;
+            if (pannesDeSuite >= PANNES_STATS_DE_SUITE_365) {
+              arret = { raison: 'forme', nature: x.motif ?? null, statut: null };
+              break;
+            }
+            continue;
+          }
+          pannesDeSuite = 0;
+          if (x.issue === 'magasin' || (x.issue === 'ecrivain' && (x.verrou || x.base))) { // Lot E2b-3b (R3b-2), E2b-3c (R3c-1) : le verrou et la base, comme le magasin
+            arret = { raison: 'magasin', nature: x.motif ?? null, statut: null }; // R76 : ranger lève
+            // [Lot E2b-4 (23/12/2026) : ajout, début]
+            // R4a-0.3 : la cause de l'arrêt magasin (le texte et l'errcode de la base).
+            causeMagasinJ365 = { texte: x.erreur ?? x.motif ?? null, errcode: ERRCODES_J365.get(r) ?? null };
+            nonImputablesJ365.add(r.matchKey); // Lot E2b-4b (R4b-4) : le magasin ou le verrou, sans sortie comptée
+            // [Lot E2b-4 (23/12/2026) : ajout, fin]
+            break;
+          }
+        }
+        courant.arret = arret;
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R4a-0.2, R4a-0.3 : un arrêt magasin dit sa cause (le texte de la panne) et retient la purge du jour. R4a-3 : un arrêt
+        // grave de la phase 5, et un arrêt sur pannes ou forme, notés pour le bilan (`passeSaine`, `pendantArret`).
+        if (arret !== null && arret.raison === 'magasin') {
+          arret.detail = causeMagasinJ365?.texte ?? (typeof magasinEnPanne === 'string' ? magasinEnPanne : null);
+          magasinArreteJ365 = true;
+        }
+        if (arret !== null && (arret.raison === 'pannes' || arret.raison === 'forme')) arretPannesOuFormeJ365 = true;
+        if (arret !== null && ARRETS_GRAVES_J365.has(arret.raison)) gravesJ365 = true;
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+        // Lot E2b-3b (R3b-6) : arrêtée sur un refus de 365Scores (accès refusé, limite, arrêt du jour) alors qu'un match de
+        // 48 h et plus restait à lire (la rangée refusée comprise) : raison `refus`, avec l'arrêt du jour. Budget, ferme : rien.
+        if (arret && ARRETS_REFUS_J365.has(arret.raison) && ordre.slice(Math.max(k, 0)).some(({ r }) => !(t0 - instantDuMatch365(r) < AGE_MIN_STATS_365_MS))) {
+          refus = { nature: arretDuJour?.nature ?? arret.nature ?? null, statut: arretDuJour?.statut ?? arret.statut ?? null, jusqua: arretDuJour?.jusqua ?? null };
+          raisons.add('refus');
+        }
+        // R81 : une passe arrêtée sur pannes, forme ou magasin compte ; une passe qui demande sans s'arrêter remet à 0.
+        if (arret && ARRETS_GRAVES_J365.has(arret.raison)) passesArretees += 1;
+        else if (courant.requetes > 0) passesArretees = 0;
+        // Lot E2b-3c (R3c-8 ; Q4) : après un arrêt magasin ou sante, une phase 5 allée au bout sans arrêt remet aussi à 0,
+        // même à 0 requête ; après pannes ou forme, ou sans dernierArretGrave (transition), une passe sans requête garde le compte.
+        else if (arret === null && (dernierArretGrave === 'magasin' || dernierArretGrave === 'sante')) passesArretees = 0;
+        if (arret && ARRETS_GRAVES_J365.has(arret.raison)) dernierArretGrave = arret.raison;
+        else if (passesArretees === 0) dernierArretGrave = null;
+        if (courant.requetes > 0) enPanneSortie = enPanne.slice(0, 50); // R87 : sans requête, recopié
+        // [Lot E2b-4 (23/12/2026) : ajout, début]
+        // R4a-10 a : le relais de la phase 6, posé à la fin normale de la phase 5 seulement (sans lui, la phase 6 ne demande
+        // ni n'écrit rien) : l'arrêt, les pannes de suite, l'enPanne d'avant, les outils et les matchs déjà faits.
+        relaisJ365 = { arret, pannesDeSuite, pannesClientDeSuite, enPanneAvant, outils, effectifDe, faits, index, fusions, nomsFotmob };
+        // [Lot E2b-4 (23/12/2026) : ajout, fin]
+      });
+    }
+    // R70, R87 : phase 2 en échec ou fichier illisible : 3 à 5 sautées ; le rattrapage, l'annuaire et la purge tournent.
+    // --- Phase 6 : le rattrapage (vide ici : C-4) ---
+    await phase('rattrapage', async () => {});
+    // [Lot E2b-4 (23/12/2026) : ajout, début]
+    // Lot E2b-4 (R4a-10 b ; R95 à R105) : la phase 6 réelle, un 2e passage de la phase `rattrapage` (le filet récrit sa
+    // durée). Seconde fausse, ou sans relais (phases 2, 3 ou 5 sans fin normale) : rien demandé ni écrit, `rattrapage`
+    // recopié au bilan. Sinon une file : 6a la dette liée aux paris ou pronostics, 6b la contre-lecture du courant (R98),
+    // 6c le reste de la dette ; chaque part dans l'ordre de R72, les pannes d'avant en fin de leur part (R92). Ses lignes
+    // tiennent R73 à R75, R3b-3, R3b-4 c, R3b-6, R81 avec R3c-8, R87 (R4a-10 c), le seuil (R93) et la reprise (R94) pris
+    // en phase 5 ; un arrêt de la phase 5 vaut pour elle (R95). Les feuilles de dette passent par traiterFeuilleJoueurs365.
+    await phase('rattrapage', async () => {
+      if (!rattrapageEnService || relaisJ365 === null) return;
+      const relais = relaisJ365;
+      const ratt = { lus: 0, ecrits: 0, requetes: 0, detteLus: 0 };
+      const ouverte = jourParis !== miseEnService; // R96 : le jour M, la dette ne demande rien
+      const close = t0 >= Date.parse(BORNE_DETTE_JOUEURS_365); // R101 : la borne passée
+      // R96, R101 : la dette que la phase prendrait (dette, aReprendreJoueurs365, pas bornée sauf une sortie de R4a-2),
+      // et les dette-close sans extrait qu'elle aurait prises (`nonRepris`).
+      const detteJ365 = [];
+      let nonRepris = 0;
+      let nE6 = 0;
+      for (const rd of Array.isArray(listeDetteJ365) ? listeDetteJ365 : []) {
+        await souffler(++nE6);
+        const sorte6 = classerRangee365(rd.date, { miseEnService, maintenantMs: t0 });
+        if ((sorte6 !== 'dette' && sorte6 !== 'dette-close') || relais.faits.has(rd.matchKey) || !porteJ365(rd) || !gameIdLisibleJ365(rd)) continue;
+        const lu6 = lireMarqueJ365(rd.marque);
+        if (!lu6.ok || !aReprendreJoueurs365(lu6.marque, rd, { revision: REVISION_JOUEURS_365, maintenantMs: t0 })) continue;
+        if (sorte6 === 'dette-close') {
+          if (rd.aExtrait !== true) nonRepris += 1;
+          continue;
+        }
+        if (Object.hasOwn(bornes, rd.matchKey)) {
+          if (!aEssayerDeBorneJ365(rd)) continue;
+          aEssayerJ365.add(rd.matchKey);
+          originesJ365.set(rd.matchKey, bornes[rd.matchKey].origine ?? bornes[rd.matchKey].depuis); // Lot E2b-4b (R4b-4, m10)
+        }
+        detteJ365.push(rd);
+      }
+      // R98 : la contre-lecture, au plus 5 par jour UTC ; la mémoire de 14 jours (100 au plus) exclut ses matchs.
+      const clAvant = objetJ365(rattAvantJ365?.contreLecture) ? rattAvantJ365.contreLecture : {};
+      const memoireJ365 = (Array.isArray(clAvant.memoire) ? clAvant.memoire : [])
+        .filter((x) => objetJ365(x) && Number.isFinite(Date.parse(x.le)) && t0 - Date.parse(x.le) < GARDE_CONTRE_LECTURE_365_JOURS * JOUR_MS_J365)
+        .map((x) => ({ ...x }))
+        .slice(-MEMOIRE_CONTRE_LECTURE_365);
+      let faitesJ365 = objetJ365(clAvant.parJour) && clAvant.parJour.jour === jourUtc && Number.isInteger(clAvant.parJour.faites) ? clAvant.parJour.faites : 0;
+      // Lot E2b-4b (R4b-3) : une réussite exclut 14 jours (la mémoire), un échec 24 h, un 2e échec (essais 2 et plus) 14 jours.
+      const exclues = new Set([...memoireJ365.filter((x) => !Object.hasOwn(x, 'echec') || Number(x.essais) >= 2 || t0 - Date.parse(x.le) < JOUR_MS_J365).map((x) => x.source_ref), ...relais.faits]);
+      const optionsCL = { t0, ageMinMs: AGE_MIN_STATS_365_MS, miseEnService, marqueDe: (x) => lireMarqueJ365(x.marque).marque, exclues, comparer: ordreJ365 };
+      const permisJ365 = Math.max(0, CONTRE_LECTURES_PAR_JOUR_JOUEURS_365 - faitesJ365);
+      const avantLiensJ365 = permisJ365 > 0 ? candidatesContreLecture365(listeCouranteJ365, optionsCL) : [];
+      // R92 : les liens, une fois par rangée à prendre ; puis l'ordre (le coup d'envoi lu ici, jamais en phase 3).
+      // Lot E2b-4b (R4b-1 c) : rien de lié quand la phase ne demandera rien (les gardes de la boucle, prises avant elle) :
+      // sous un arrêt hérité, à 20 feuilles, à 160 requêtes du jour, au seuil ou à la reprise ; le jour M, la dette non liée.
+      const totalAvantJ365 = courant.lus + ratt.lus;
+      // Lot E2b-4c (R4c-1) : au seuil 0 aussi (le reste du budget sous le coût d'une feuille : le client refuserait chaque
+      // demande), rien de lié ; la garde du seuil sans `seuilJ365 > 0` (les boucles des phases 5 et 6 gardent la leur).
+      const demanderaJ365 = !relais.arret && totalAvantJ365 < FEUILLES_PAR_PASSE_JOUEURS_365 && Number(parJour.requetes) < REQUETES_PAR_JOUR_JOUEURS_365 && !(seuilJ365 !== null && totalAvantJ365 >= seuilJ365) && !(repriseJ365 !== null && totalAvantJ365 >= FEUILLES_REPRISE_JOUEURS_365);
+      if (demanderaJ365) await lierJ365([...(ouverte ? detteJ365 : []), ...avantLiensJ365], 'rattrapage');
+      // Lot E2b-4b (R4b-2) : sous des liens indisponibles, aucune contre-lecture (ni requête, ni mémoire, ni compte).
+      const contre = permisJ365 > 0 && !liensIndisponiblesJ365 ? candidatesContreLecture365(listeCouranteJ365, { ...optionsCL, lien: lieJ365 }).slice(0, permisJ365) : [];
+      detteJ365.sort(ordreJ365);
+      const enPanneDAvant = (x) => relais.enPanneAvant.has(x.r.source_ref);
+      const enFile = (liste, sorte) => ordreDUneFile365(liste.map((r) => ({ r, sorte })), { enPanne: enPanneDAvant });
+      const file6 = [
+        ...(ouverte ? enFile(detteJ365.filter((x) => lieJ365(x) !== null), 'dette') : []),
+        ...enFile(contre, 'contre'),
+        ...(ouverte ? enFile(detteJ365.filter((x) => lieJ365(x) === null), 'dette') : [])
+      ];
+      let arret6 = relais.arret ? arretJ365(relais.arret.raison, relais.arret.nature ?? null, relais.arret.statut ?? null) : null;
+      const herite6 = arret6 !== null;
+      let deSuite6 = relais.pannesDeSuite;
+      let clientDeSuite6 = relais.pannesClientDeSuite;
+      const reprisesJ365 = new Set();
+      const aRevoirNeuves = [];
+      // Lot E2b-4b (R4b-3) : un échec de la contre-lecture entre en mémoire, { source_ref, le, echec, essais } (essais : 1 +
+      // ses échecs encore en mémoire) ; un match lié à un pari ou un pronostic : dans echecsLies (de la passe) et au résumé.
+      const echecsLiesJ365 = [];
+      const echecCL = (y, motif) => {
+        memoireJ365.push({ source_ref: y.r.source_ref, le: iso0, echec: motif, essais: 1 + memoireJ365.filter((x) => x.source_ref === y.r.source_ref && Object.hasOwn(x, 'echec')).length });
+        while (memoireJ365.length > MEMOIRE_CONTRE_LECTURE_365) memoireJ365.shift();
+        if (lieJ365(y.r) !== null) echecsLiesJ365.push({ source_ref: y.r.source_ref, match_key: y.r.matchKey ?? null, echec: motif });
+      };
+      let k6 = -1;
+      let n6 = 0;
+      for (const y of file6) {
+        k6 += 1;
+        if (arret6) break;
+        await souffler(++n6);
+        if (t0 - instantDuMatch365(y.r) < AGE_MIN_STATS_365_MS) continue; // R72 : ni requête ni marque
+        const totalJ365 = courant.lus + ratt.lus;
+        if (totalJ365 >= FEUILLES_PAR_PASSE_JOUEURS_365) {
+          arret6 = arretJ365('plafond-passe');
+          break;
+        }
+        if (Number(parJour.requetes) >= REQUETES_PAR_JOUR_JOUEURS_365) {
+          arret6 = arretJ365('plafond-jour');
+          break;
+        }
+        if (seuilJ365 !== null && seuilJ365 > 0 && totalJ365 >= seuilJ365) {
+          arret6 = arretJ365('budget', 'budget');
+          break;
+        }
+        if (repriseJ365 !== null && totalJ365 >= FEUILLES_REPRISE_JOUEURS_365) {
+          arret6 = arretJ365('reprise');
+          break;
+        }
+        // 6b : l'extrait rangé d'abord (sans lui, rien à comparer : aucune requête).
+        let exAncien = null;
+        if (y.sorte === 'contre') {
+          try {
+            exAncien = await magasin.lireExtrait(y.r.matchKey);
+          } catch (erreurJ365) {
+            causeMagasinJ365 = { texte: texteErreurJ365(erreurJ365), errcode: Number.isInteger(erreurJ365?.errcode) ? erreurJ365.errcode : null };
+            arret6 = arretJ365('magasin', 'lecture');
+            break;
+          }
+          if (!exAncien) {
+            echecCL(y, 'sans-extrait'); // Lot E2b-4b (R4b-3) : l'extrait absent, un échec en mémoire (sans requête ni compte)
+            continue;
+          }
+        }
+        let lu6;
+        try {
+          lu6 = await p.client.feuille(y.r.gameId);
+          ratt.lus++;
+          if (y.sorte === 'contre') faitesJ365 += 1; // Lot E2b-4b (R4b-3) : la contre-lecture comptée à sa demande
+          if (aEssayerJ365.has(y.r.matchKey)) demandeesJ365.add(y.r.matchKey);
+          const nbJ365 = Number(lu6?.requetes) || 0;
+          ratt.requetes += nbJ365;
+          parJour.requetes += nbJ365;
+          clientDeSuite6 = 0;
+        } catch (erreurJ365) {
+          // R3b-4 c : une levée hors Erreur365, panne `levee`, comptée à ses requêtes ou au pire coût (R4a-10 c).
+          const venue365 = erreurJ365 instanceof Erreur365;
+          const nbJ365 = Number(requetesDeLErreurJ365(erreurJ365, venue365)) || 0;
+          ratt.requetes += nbJ365;
+          parJour.requetes += nbJ365;
+          const nature6 = venue365 ? erreurJ365.nature : 'levee';
+          if (nature6 === 'ferme' || nature6 === 'budget') {
+            arret6 = arretJ365(nature6, nature6); // R73 : arrêt propre
+            break;
+          }
+          ratt.lus++;
+          if (aEssayerJ365.has(y.r.matchKey)) demandeesJ365.add(y.r.matchKey);
+          // Lot E2b-4b (R4b-4) : une nature hors des natures bornées ne tient pas au match : sans sortie comptée. R4b-3 : la
+          // contre-lecture demandée, comptée, et son échec en mémoire (un 429, un 503, le réseau comptent un essai).
+          if (!NATURES_BORNEES_J365.has(nature6) && !NATURES_BORNEES_E2B4_J365.has(nature6)) nonImputablesJ365.add(y.r.matchKey);
+          if (y.sorte === 'contre') faitesJ365 += 1;
+          if (y.sorte === 'contre') echecCL(y, nature6);
+          if (FERMANTES.has(nature6)) {
+            // R74 : un refus de 365Scores : l'arrêt du jour, plus aucune requête d'E2b jusqu'à sa fin.
+            const leJ365 = isoJ365(Number(deps.maintenant()));
+            arretDuJour = { jour: heureDeParis365(Date.parse(leJ365))?.jour ?? jourParis, nature: nature6, statut: erreurJ365.statut ?? null, le: leJ365, jusqua: finArretDuJour365(leJ365) };
+            arret6 = arretJ365(nature6, nature6, erreurJ365.statut ?? null);
+            break;
+          }
+          // R75 : une autre erreur, panne sans marque : comptée, au journal, dans enPanne ; la dette suivie (R3b-3, R4a-4, R4a-6).
+          courant.pannes++;
+          if (!relais.enPanneAvant.has(y.r.source_ref)) deSuite6 += 1;
+          clientDeSuite6 += 1;
+          pousser(y.r.source_ref);
+          if (issues.length < JOURNAL_MAX_J365) issues.push({ match_key: y.r.matchKey ?? null, source_ref: y.r.source_ref ?? null, phase: 'rattrapage', issue: 'client', motif: nature6 ?? null, ...(venue365 ? {} : { erreur: texteErreurJ365(erreurJ365) }) });
+          if (y.sorte === 'dette' && (NATURES_BORNEES_J365.has(nature6) || NATURES_BORNEES_E2B4_J365.has(nature6))) {
+            autreMotifJ365(y.r, nature6);
+            suivre(y.r, 'sans-marque', nature6);
+          }
+          if (deSuite6 >= PANNES_STATS_DE_SUITE_365 || clientDeSuite6 >= PANNES_CLIENT_STATS_365) {
+            arret6 = arretJ365('pannes', nature6, erreurJ365.statut ?? null);
+            break;
+          }
+          continue;
+        }
+        if (y.sorte === 'dette') {
+          // 6a, 6c : la feuille de dette, traitée comme celle du courant (R76, R77), sans copie.
+          ratt.detteLus += 1;
+          const y6 = await traiterFeuilleJoueurs365(y.r, { donnees: lu6?.donnees }, relais.outils(false, isoJ365(Number(deps.maintenant()))));
+          noter(y6, y.r, 'rattrapage', courant);
+          if (y6.issue === 'forme') {
+            courant.formes++;
+            pousser(y.r.source_ref);
+            autreMotifJ365(y.r, y6.motif ?? 'forme');
+            suivre(y.r, 'sans-marque', y6.motif ?? 'forme');
+            if (!relais.enPanneAvant.has(y.r.source_ref)) deSuite6 += 1;
+            if (deSuite6 >= PANNES_STATS_DE_SUITE_365) {
+              arret6 = arretJ365('forme', y6.motif ?? null);
+              break;
+            }
+            continue;
+          }
+          deSuite6 = 0;
+          if (y6.issue === 'ecrit') ratt.ecrits += 1;
+          if (y6.issue === 'ecrit' || y6.issue === 'retenu' || y6.issue === 'marque' || (y6.issue === 'refus' && y6.marque === true)) reprisesJ365.add(y.r.matchKey);
+          if (y6.issue === 'magasin' || (y6.issue === 'ecrivain' && (y6.verrou === true || y6.base === true))) {
+            nonImputablesJ365.add(y.r.matchKey); // Lot E2b-4b (R4b-4) : le magasin ou le verrou, sans sortie comptée
+            causeMagasinJ365 = { texte: y6.erreur ?? y6.motif ?? null, errcode: ERRCODES_J365.get(y.r) ?? null };
+            arret6 = arretJ365('magasin', y6.motif ?? null);
+            break;
+          }
+          continue;
+        }
+        // 6b : la contre-lecture : la feuille relue et l'extrait rangé, traduits sous le même contexte (R77) ; ni ranger,
+        // ni ecrire, ni marque. Une forme fausse : R95, sans entrée en mémoire (relue plus tard).
+        let exNeuf = null;
+        try {
+          exNeuf = extraireFeuille365(lu6?.donnees);
+        } catch {
+          exNeuf = null;
+        }
+        if (!exNeuf || exNeuf.ok !== true) {
+          courant.formes++;
+          pousser(y.r.source_ref);
+          echecCL(y, 'forme'); // Lot E2b-4b (R4b-3) : la forme fausse entre désormais en mémoire, en échec (relue après 24 h)
+          if (!relais.enPanneAvant.has(y.r.source_ref)) deSuite6 += 1;
+          if (deSuite6 >= PANNES_STATS_DE_SUITE_365) {
+            arret6 = arretJ365('forme', exNeuf?.motif ?? 'levee');
+            break;
+          }
+          continue;
+        }
+        deSuite6 = 0;
+        let contexteCL;
+        try {
+          const marqueCL = lireMarqueJ365(y.r.marque);
+          const bruteCL = await magasin.rangee({ source_ref: y.r.source_ref, match_key: y.r.matchKey });
+          if (!bruteCL) {
+            echecCL(y, 'sans-rangee'); // Lot E2b-4b (R4b-3) : la rangée absente, un échec en mémoire
+            continue;
+          }
+          const vueCL = await magasin.vue(bruteCL, marqueCL.ok ? marqueCL.marque : null);
+          const effectifsCL = { home: await relais.effectifDe(y.r.home_id ?? null), away: await relais.effectifDe(y.r.away_id ?? null) };
+          contexteCL = { rangee: vueCL, effectifs: effectifsCL, corrections: relais.index, fusions: relais.fusions, nomsFotmob: relais.nomsFotmob, le: iso0, revision: REVISION_JOUEURS_365 };
+        } catch (erreurJ365) {
+          causeMagasinJ365 = { texte: texteErreurJ365(erreurJ365), errcode: Number.isInteger(erreurJ365?.errcode) ? erreurJ365.errcode : null };
+          arret6 = arretJ365('magasin', 'lecture');
+          break;
+        }
+        let ecartsCL;
+        try {
+          ecartsCL = ecartsContreLecture365(traduireFeuille365(exAncien.extrait, contexteCL), traduireFeuille365(exNeuf.extrait, contexteCL), { controle: y.r.controle ?? null });
+        } catch {
+          echecCL(y, 'traduction'); // Lot E2b-4b (R4b-3) : une traduction qui lève, un échec en mémoire
+          continue;
+        }
+        // Lot E2b-4b (R4b-3) : la feuille déjà comptée dans faitesJ365 à sa demande.
+        memoireJ365.push({ source_ref: y.r.source_ref, le: iso0, ecarts: ecartsCL });
+        while (memoireJ365.length > MEMOIRE_CONTRE_LECTURE_365) memoireJ365.shift();
+        const lienCL = lieJ365(y.r);
+        if (lienCL && ecartsCL.some((e) => ECARTS_A_REVOIR_365.includes(e))) {
+          const ditsCL = ecartsCL.map((e) => ECARTS_EN_MOTS_J365[e] ?? e).join(', ');
+          // Lot E2b-4d (R4d-2) : « Les paris réglés … » devient « Les paris ou pronostics réglés … » (un match peut n'être lié que par un pronostic gelé ; les mots de R4c-8 et d'AJ:34).
+          aRevoirNeuves.push({ source_ref: y.r.source_ref, match: y.r.matchKey, ecarts: ecartsCL, paris: lienCL.paris, le: iso0, texte: `${y.r.matchKey} (${y.r.league ?? '?'}, ${jjmm(y.r.date)}) : la feuille de 365Scores relue 48 h après a changé (${ditsCL}). Les paris ou pronostics réglés sur ce match sont à revoir.` });
+        }
+      }
+      // R3b-6 : arrêtée sur un refus de 365Scores alors qu'un match de 48 h et plus restait à lire : raison `refus`.
+      if (arret6 && ARRETS_REFUS_J365.has(arret6.raison) && refus === null && file6.slice(Math.max(k6, 0)).some((y) => !(t0 - instantDuMatch365(y.r) < AGE_MIN_STATS_365_MS))) {
+        refus = { nature: arretDuJour?.nature ?? arret6.nature ?? null, statut: arretDuJour?.statut ?? arret6.statut ?? null, jusqua: typeof arretDuJour?.jusqua === 'string' ? arretDuJour.jusqua : null };
+        raisons.add('refus'); // R3b-6, de même en phase 6
+      }
+      arretPropre6J365 = herite6 ? null : arret6;
+      // R81, R3c-8 : un arrêt de la phase 6 sur pannes, forme ou magasin compte pour la passe ; des requêtes sans arrêt
+      // grave remettent à 0. R87 : sans requête, enPanne recopié.
+      if (arretPropre6J365 && ARRETS_GRAVES_J365.has(arretPropre6J365.raison)) {
+        passesArretees = passesAvantJ365 + 1;
+        dernierArretGrave = arretPropre6J365.raison;
+        gravesJ365 = true;
+      } else if (ratt.requetes > 0 && !(courant.arret && ARRETS_GRAVES_J365.has(courant.arret.raison))) {
+        passesArretees = 0;
+        dernierArretGrave = null;
+      }
+      if (ratt.requetes > 0) enPanneSortie = [...enPanne];
+      if (arretPropre6J365 && (arretPropre6J365.raison === 'pannes' || arretPropre6J365.raison === 'forme')) arretPannesOuFormeJ365 = true;
+      if (arretPropre6J365 && arretPropre6J365.raison === 'magasin') magasinArreteJ365 = true;
+      // Lot E2b-4b (R4b-8, m3) : l'arrêt `magasin` de la phase 6 dit sa cause, comme celui de la phase 5 (le texte de la panne).
+      if (arretPropre6J365 && arretPropre6J365.raison === 'magasin') arretPropre6J365.detail = causeMagasinJ365?.texte ?? null;
+      // R101 : la dette après la passe ; R98, R99 : la contre-lecture, ses lignes à revoir de moins de 7 jours.
+      const restantes = detteJ365.filter((x) => !reprisesJ365.has(x.matchKey));
+      const etat = etatDeLaDette365({ t0, reste: restantes.length, parJourDette: rattAvantJ365?.parJourDette, lusAujourdhui: ratt.detteLus });
+      const detteAvant = objetJ365(rattAvantJ365?.dette) ? rattAvantJ365.dette : null;
+      const libre = !(arret6 && SANS_BUDGET_LIBRE_J365.has(arret6.raison)) && !(objetJ365(arretDuJour) && t0 < Date.parse(arretDuJour.jusqua));
+      const immobile = ouverte && restantes.length > 0 && libre && Number.isInteger(detteAvant?.reste) && restantes.length >= detteAvant.reste;
+      const plusVieux = restantes.reduce((v, x) => (v === null || String(x.date) < v ? String(x.date) : v), null);
+      const aRevoir = [...aRevoirNeuves];
+      for (const x of Array.isArray(clAvant.aRevoir) ? clAvant.aRevoir : []) {
+        if (aRevoirRecenteJ365(x) && !aRevoir.some((z) => z.source_ref === x.source_ref)) aRevoir.push({ ...x });
+      }
+      const parEcart = {};
+      for (const x of memoireJ365) for (const e of Array.isArray(x.ecarts) ? x.ecarts : []) parEcart[e] = (parEcart[e] ?? 0) + 1;
+      rattrapageJ365 = {
+        enService: true,
+        lus: ratt.lus,
+        ecrits: ratt.ecrits,
+        requetes: ratt.requetes,
+        arret: arret6,
+        parJourDette: etat.parJourDette,
+        dette: { ouverte, reste: restantes.length, plusVieux, lusAujourdhui: etat.lusAujourdhui, finPrevue: etat.finPrevue, close, nonRepris, passesImmobiles: immobile ? (Number(detteAvant.passesImmobiles) || 0) + 1 : 0 },
+        contreLecture: {
+          parJour: { jour: jourUtc, faites: faitesJ365 },
+          memoire: memoireJ365,
+          aRevoir: aRevoir.slice(0, NOMMES_MAX_RATTRAPAGE_365),
+          // Lot E2b-4b (R4b-3) : `lus` = les réussites, plus `echecs` ; les matchs liés en échec de la passe (20 au plus).
+          resume14j: { lus: memoireJ365.filter((x) => !Object.hasOwn(x, 'echec')).length, echecs: memoireJ365.filter((x) => Object.hasOwn(x, 'echec')).length, avecEcart: memoireJ365.filter((x) => Array.isArray(x.ecarts) && x.ecarts.length > 0).length, parEcart },
+          echecsLies: echecsLiesJ365.slice(0, NOMMES_MAX_J365)
+        }
+      };
+    });
+    // [Lot E2b-4 (23/12/2026) : ajout, fin]
+    await phase('annuaire', septA);
+    // --- Phase 7b : la purge des extraits (R80 ; § 15 n° 4), une fois par jour de Paris ---
+    await phase('purge', async () => {
+      // [Lot E2b-4 (23/12/2026) : ajout, début]
+      // R4a-0.2 : après un arrêt magasin (phases 3 à 6), la purge attend la passe suivante (nuit inchangée).
+      if (magasinArreteJ365) return;
+      // [Lot E2b-4 (23/12/2026) : ajout, fin]
+      if (objetJ365(nuit) && nuit.jour === jourParis) return;
+      if (typeof p.liens?.liensDe !== 'function') {
+        nuit = { ...(nuit ?? {}), enAttente: true };
+        return;
+      }
+      const vieux = await magasin.extraitsVieux(isoJ365(t0 - GARDE_EXTRAITS_365_JOURS * JOUR_MS_J365));
+      const garder = [];
+      let n = 0;
+      try {
+        for (const r of Array.isArray(vieux) ? vieux : []) {
+          await souffler(++n);
+          const l = p.liens.liensDe(objetDuLien365(r));
+          if ((l?.paris?.length ?? 0) + (l?.pronostics?.length ?? 0) > 0 && !garder.includes(r.match_key)) garder.push(r.match_key);
+        }
+      } catch (error) {
+        nuit = { ...(nuit ?? {}), enAttente: true, erreur: texteErreurJ365(error) }; // jamais [] après une lecture ratée
+        return;
+      }
+      const b = await magasin.purger({ garder, maintenant: iso0 });
+      nuit = { jour: jourParis, le: iso0, effaces: Number(b?.effaces) || 0, gardes: garder.length };
+    });
+  }
+
+  // --- Le bilan (R81, R86) ---
+  if (mode === 'service') {
+    if (passesArretees >= 2) raisons.add('arret');
+    if (Object.keys(bornes).length > 0) raisons.add('mis-de-cote');
+    if (corrections.relance?.passes >= 2) raisons.add('relances'); // Lot E2b-3b (R3b-5) : jusqu'au fichier suivant
+  }
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // Lot E2b-4 : le bilan des règles R4a et du rattrapage.
+  // R4a-2 : une borne reprise et vraiment demandée : une sortie de plus, la borne reposée (depuis neuf) ; réussie (hors de
+  // `bornes`), sa sortie ôtée. Non demandée (arrêt, plafond) : rien ne change.
+  for (const cle of aEssayerJ365) {
+    // Lot E2b-4b (R4b-4) : un match de nonImputablesJ365 (une panne qui ne tient pas au match) ne compte pas de sortie et
+    // garde sa borne.
+    if (!demandeesJ365.has(cle) || nonImputablesJ365.has(cle)) continue;
+    const bJ365 = bornes[cle];
+    if (objetJ365(bJ365)) {
+      const sJ365 = sortiesDeBorneJ365[cle];
+      const avantN = objetJ365(sJ365) && sJ365.revision === REVISION_JOUEURS_365 && sJ365.source_ref === bJ365.source_ref ? Number(sJ365.n) || 0 : 0;
+      sortiesDeBorneJ365[cle] = { n: avantN + 1, revision: REVISION_JOUEURS_365, source_ref: bJ365.source_ref };
+      if (bJ365.depuis !== iso0) {
+        const reposee = { ...bJ365, depuis: iso0 };
+        delete reposee.pendantArret;
+        bornes[cle] = reposee;
+      }
+    } else delete sortiesDeBorneJ365[cle];
+  }
+  // Lot E2b-4b (R4b-4, m10) : la 1re pose notée à la reprise, remise sur la borne de ce match qui l'a perdue (la re-pose
+  // de `suivre`) ; une borne qui l'a gardée (la re-pose ci-dessus) la reçoit égale (notée d'elle).
+  for (const [cle, origineJ365] of originesJ365) {
+    const bJ365 = bornes[cle];
+    if (objetJ365(bJ365) && typeof origineJ365 === 'string' && bJ365.depuis !== origineJ365) bornes[cle] = { ...bJ365, origine: origineJ365 };
+  }
+  // R4a-3 : une borne sans marque posée dans une passe arrêtée sur pannes ou forme (phase 5 ou 6) : `pendantArret`,
+  // reprise dès la passe qui suit une passe saine (aucun arrêt grave, au moins une feuille finie écrite, retenue, marquée).
+  if (arretPannesOuFormeJ365) {
+    for (const [cle, bJ365] of Object.entries(bornes)) if (objetJ365(bJ365) && bJ365.sorte === 'sans-marque' && bJ365.depuis === iso0) bornes[cle] = { ...bJ365, pendantArret: true };
+  }
+  const refusFinisJ365 = objetJ365(courant.refus) ? Object.values(courant.refus).reduce((s, v) => s + (Number(v) || 0), 0) : 0;
+  const passeSaineJ365 = !gravesJ365 && (Number(courant.ecrits) || 0) + (Number(courant.retenus) || 0) + (Number(courant.vides) || 0) + refusFinisJ365 > 0;
+  // R94 : la reprise faite (une requête au moins, ni refus ni arrêt du jour) : repriseApres ; une passe sans requête la garde.
+  const fermeeJ365 = [courant.arret, arretPropre6J365].some((a) => objetJ365(a) && (FERMANTES.has(a.raison) || a.raison === 'arret-du-jour'));
+  const requetesJ365 = (Number(courant.requetes) || 0) + (Number(rattrapageJ365?.requetes) || 0);
+  const repriseFaiteJ365 = repriseJ365 !== null && requetesJ365 > 0 && !fermeeJ365;
+  const repriseApres = repriseFaiteJ365 ? repriseJ365 : rattAvantJ365?.repriseApres ?? null;
+  const repriseEnAttente = repriseCalculeeJ365 ? (repriseJ365 !== null && !repriseFaiteJ365 && !fermeeJ365 ? repriseJ365 : null) : rattAvantJ365?.repriseEnAttente ?? null;
+  // R101, R104 : la sortie du rattrapage : celle de la phase 6, sinon celle d'avant recopiée (la seconde du jour dite) ;
+  // les lignes à revoir de plus de 7 jours ôtées (R99). R97, R105 : les comptes des phases 3 et 4.
+  const contreAvantJ365 = objetJ365(rattAvantJ365?.contreLecture) ? rattAvantJ365.contreLecture : null;
+  const copieJ365 = (v) => JSON.parse(JSON.stringify(v));
+  const rattrapageSortieJ365 = {
+    ...(rattrapageJ365 ?? {
+      enService: rattrapageEnService,
+      lus: 0,
+      ecrits: 0,
+      requetes: 0,
+      arret: null,
+      parJourDette: objetJ365(rattAvantJ365?.parJourDette) ? { ...rattAvantJ365.parJourDette } : {},
+      dette: objetJ365(rattAvantJ365?.dette) ? { ...rattAvantJ365.dette } : null,
+      // Lot E2b-4c (R4c-2) : la phase 6 n'a pas tourné : `echecsLies` vide (les échecs liés d'une passe ne valent que pour
+      // elle) ; la mémoire, `parJour` et `aRevoir` recopiés comme avant.
+      contreLecture: contreAvantJ365 ? { ...copieJ365(contreAvantJ365), echecsLies: [], aRevoir: (Array.isArray(contreAvantJ365.aRevoir) ? contreAvantJ365.aRevoir : []).filter(aRevoirRecenteJ365).map(copieJ365) } : null
+    }),
+    repriseApres,
+    repriseEnAttente,
+    detteDepuisExtrait: detteDepuisExtraitJ365,
+    relancesSansExtrait: [...relancesSansExtraitJ365]
+  };
+  // R101, R102 : la raison `dette` (deux passes immobiles avec du budget libre ; après la borne, aucune rangée de dette
+  // n'est prise, `passesImmobiles` reste à 0) ; R99 : `contre-lecture` tant qu'une ligne à revoir vit.
+  if (mode === 'service') {
+    if (rattrapageJ365 && rattrapageJ365.dette.passesImmobiles >= PASSES_DETTE_IMMOBILE_JOUEURS_365) raisons.add('dette');
+    if (Array.isArray(rattrapageSortieJ365.contreLecture?.aRevoir) && rattrapageSortieJ365.contreLecture.aRevoir.length > 0) raisons.add('contre-lecture');
+  }
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  // Lot E2b-3b (R3b-4 d ; amendement A § 8 n° 7) : par phase qui lève (sauf le retrait, qui a sa raison), le nombre de
+  // passes de suite ; une phase qui ne lève pas est ôtée ; deux de suite : raison `exception`, quel que soit le mode.
+  // `exceptionsDeSuite` reste le nombre de sansPerteSurException365 (toute l'étape qui lève).
+  const parPhaseAvant = objetJ365(avant.exceptionsParPhase) ? avant.exceptionsParPhase : {};
+  const exceptionsParPhase = {};
+  for (const nom of Object.keys(exceptions)) {
+    if (nom === 'retrait') continue;
+    const deja = parPhaseAvant[nom];
+    // Lot E2b-3c (R3c-9 ; § 7 q. 2) : une phase prise par un verrou reste dans `exceptions`, son compte d'avant recopié
+    // (ni + 1 ni ôté ; sans compte d'avant, absent).
+    if (verrous.has(nom)) {
+      if (Number.isInteger(deja) && deja > 0) exceptionsParPhase[nom] = deja;
+      continue;
+    }
+    exceptionsParPhase[nom] = (Number.isInteger(deja) && deja > 0 ? deja : 0) + 1;
+  }
+  if (Object.values(exceptionsParPhase).some((n) => n >= 2)) raisons.add('exception');
+  const ordonnees = RAISONS_ALERTE_JOUEURS_365.filter((x) => raisons.has(x));
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // R102 : les raisons du rattrapage suivent celles d'E2b-3 (RAISONS_ALERTE_JOUEURS_365 ne change pas).
+  ordonnees.push(...RAISONS_RATTRAPAGE_JOUEURS_365.filter((x) => raisons.has(x)));
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  const alerteDepuis = ordonnees.length ? (typeof avant.alerteDepuis === 'string' ? avant.alerteDepuis : iso0) : null;
+  // Lot E2b-3c (R3c-2 a ; décision 4) : la date de chaque raison, recopiée des détails d'avant ; une raison neuve : iso0 ;
+  // pas de raisonsDepuis d'avant (la 1re passe de ce code) : alerteDepuis pour toutes.
+  const raisonsDepuisAvant = objetJ365(avant.raisonsDepuis) ? avant.raisonsDepuis : null;
+  const raisonsDepuis = Object.fromEntries(ordonnees.map((c) => [c, raisonsDepuisAvant === null ? alerteDepuis : typeof raisonsDepuisAvant[c] === 'string' ? raisonsDepuisAvant[c] : iso0]));
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // R4a-0.5, R4a-0.6 : la date de la raison `refus` : celle du premier refus de la même nature, gardée sous son arrêt du
+  // jour même quand une passe sans match à lire n'a pas dit la raison ; une autre nature (un 403 après un 429) : neuve.
+  let refusGardeJ365 = null;
+  if (raisons.has('refus')) {
+    const natureRefusJ365 = refus?.nature ?? null;
+    if (gardeRefusAvantJ365 && typeof gardeRefusAvantJ365.depuis === 'string') raisonsDepuis.refus = gardeRefusAvantJ365.nature === natureRefusJ365 ? gardeRefusAvantJ365.depuis : iso0;
+    refusGardeJ365 = { nature: natureRefusJ365, depuis: raisonsDepuis.refus, jusqua: refus?.jusqua ?? gardeRefusAvantJ365?.jusqua ?? null };
+  } else if (gardeRefusAvantJ365 && t0 < Date.parse(gardeRefusAvantJ365.jusqua)) refusGardeJ365 = { ...gardeRefusAvantJ365 };
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  // Lot E2b-3c (R3c-4) : value.enPanne sans les matchs bornés (ils sont dits mis de côté) ; details.enPanne inchangé.
+  const refsBornees = new Set(Object.values(bornes).map((b) => b?.source_ref));
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // R4a-0.1 : les matchs mis de côté, le plus récent d'abord (tri stable ; une date illisible en fin) : le 21e et suivants
+  // sont les plus vieux, jamais un match neuf.
+  const poseeJ365 = (b) => {
+    const t = Date.parse(b?.origine ?? b?.depuis); // Lot E2b-4b (R4b-4, m10) : la 1re pose (`origine`) d'abord
+    return Number.isFinite(t) ? t : -Infinity;
+  };
+  bornes = Object.fromEntries(Object.entries(bornes).map((e, i) => ({ e, i })).sort((a, b) => poseeJ365(b.e[1]) - poseeJ365(a.e[1]) || a.i - b.i).map((x) => x.e));
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  const misDeCote = Object.entries(bornes).slice(0, NOMMES_MAX_J365).map(([match_key, b]) => ({ match_key, motif: b?.motif ?? null, source_ref: b?.source_ref ?? null, depuis: b?.depuis ?? null }));
+  // [Lot E2b-4 (24/12/2026) : ajout, début]
+  // Lot E2b-4b (R4b-4, m10) : un match mis de côté est daté de sa 1re pose (`origine`, notée à la reprise, remise au bilan) ;
+  // les 24 h de la reprise lisent toujours `depuis`.
+  for (const xJ365 of misDeCote) {
+    const origineJ365 = bornes[xJ365.match_key]?.origine;
+    if (typeof origineJ365 === 'string') xJ365.depuis = origineJ365;
+  }
+  // [Lot E2b-4 (24/12/2026) : ajout, fin]
+  // Lot E2b-3b (R3b-5, R3b-6) : `refus` et `relancesRatees`, chacun avec sa raison.
+  const avecRaison = {
+    ...(raisons.has('refus') ? { refus } : {}),
+    ...(raisons.has('relances') ? { relancesRatees: [...corrections.relance.ratees] } : {})
+  };
+  const value = ordonnees.length ? { depuis: alerteDepuis, raisons: ordonnees, raisonsDepuis, passesArretees, enPanne: enPanneSortie.filter((ref) => !refsBornees.has(ref)).length, refusees: refuseesAlerte, misDeCote, ...avecRaison, updatedAt: iso0 } : null;
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // R99 : la valeur de l'alerte reçoit les lignes à revoir de la contre-lecture, avec sa raison.
+  if (value && raisons.has('contre-lecture')) value.contreLecture = rattrapageSortieJ365.contreLecture.aRevoir.map((x) => ({ ...x }));
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  const ecrits = extraits.ecrits + relances.ecrits + courant.ecrits;
+  const retenus = extraits.retenus + relances.retenus + courant.retenus;
+  const pannesTraduction = extraits.pannesTraduction + relances.pannesTraduction + courant.pannesTraduction;
+  const pannesEcrivain = extraits.pannesEcrivain + relances.pannesEcrivain + courant.pannesEcrivain;
+  const grave = Boolean(courant.arret && ARRETS_GRAVES_J365.has(courant.arret.raison));
+  const warn = grave || !retraitFait || mode === 'fermee' || correctionsIllisibles || pannesTraduction > 0 || pannesEcrivain > 0 || Object.keys(exceptions).length > 0 || ordonnees.length > 0;
+  const retire = pluriel(retrait.retires, 'match retiré', 'matchs retirés');
+  let summary;
+  if (mode === 'debranchee') summary = `Débranchée : retrait seul (${retire}).${retraitFait ? '' : ' Le retrait a échoué : il est refait à la passe suivante.'}`;
+  else if (mode === 'fermee') summary = `Mise en service non datée : rien n'est lu. Retrait : ${retire}${retraitFait ? '' : ' (en échec, refait à la passe suivante)'}.`;
+  else {
+    const morceaux = [`${pluriel(courant.lus, 'feuille lue', 'feuilles lues')}`, `${pluriel(ecrits, 'match écrit', 'matchs écrits')}`];
+    if (retenus) morceaux.push(pluriel(retenus, 'match retenu', 'matchs retenus'));
+    if (extraits.relus) morceaux.push(pluriel(extraits.relus, 'match refait depuis son extrait', 'matchs refaits depuis leur extrait'));
+    if (relances.relancees) morceaux.push(pluriel(relances.relancees, 'relance', 'relances'));
+    if (retrait.retires) morceaux.push(retire);
+    if (sansMarque) morceaux.push(pluriel(sansMarque, 'match laissé tel quel par l’écrivain', 'matchs laissés tels quels par l’écrivain')); // Lot E2b-3b (R3b-10 e)
+    if (dejaLa) morceaux.push(pluriel(dejaLa, 'match aux joueurs déjà là', 'matchs aux joueurs déjà là'));
+    if (sansPasses) morceaux.push(pluriel(sansPasses, 'match écrit sans passe décisive', 'matchs écrits sans passe décisive'));
+    if (controleDuMatin) morceaux.push(pluriel(controleDuMatin, 'match retenu pour le contrôle du matin', 'matchs retenus pour le contrôle du matin'));
+    if (pannesTraduction) morceaux.push(pluriel(pannesTraduction, 'panne de traduction', 'pannes de traduction'));
+    if (pannesEcrivain) morceaux.push(pluriel(pannesEcrivain, 'panne de l’écrivain', 'pannes de l’écrivain'));
+    if (courant.pannes) morceaux.push(pluriel(courant.pannes, 'panne de 365Scores', 'pannes de 365Scores'));
+    if (courant.tropJeunes) morceaux.push(pluriel(courant.tropJeunes, 'match de moins de 48 h', 'matchs de moins de 48 h'));
+    if (corrections.indisponible) morceaux.push('fichier des corrections illisible : rien n’est lu');
+    if (courant.arret) morceaux.push(`arrêt : ${ARRETS_EN_MOTS_J365[courant.arret.raison] ?? courant.arret.raison}`); // Lot E2b-3b (R3b-10 e) : en mots
+    // [Lot E2b-4 (23/12/2026) : ajout, début]
+    // R4a-0.3 : l'arrêt `magasin` dit sa cause en un mot simple (l'octet bas de l'errcode) ; R94 : la reprise prudente en mots.
+    if (courant.arret && (courant.arret.raison === 'magasin' || courant.arret.raison === 'reprise')) morceaux[morceaux.length - 1] = `arrêt : ${arretEnMotsJ365(courant.arret, causeMagasinJ365)}`;
+    // Lot E2b-4b (R4b-8, m6) : les feuilles lues, le total des phases 5 et 6 (comme « matchs écrits » compte la dette).
+    morceaux[0] = pluriel(courant.lus + (Number(rattrapageJ365?.lus) || 0), 'feuille lue', 'feuilles lues');
+    // [Lot E2b-4 (23/12/2026) : ajout, fin]
+    if (Object.keys(exceptions).length) morceaux.push(`exception (${Object.keys(exceptions).map((n) => PHASES_EN_MOTS_J365[n] ?? n).join(', ')})`); // Lot E2b-3c (R3c-7) : en mots
+    summary = `${morceaux.join(', ')}.`;
+    // [Lot E2b-4 (23/12/2026) : ajout, début]
+    // R90, R101, R105 : le rattrapage au résumé (débranché, clos, ou ses comptes) ; l'arrêt de la phase 6 en mots ; les
+    // relances sans extrait.
+    const phrasesJ365 = [];
+    if (!rattrapageEnService) phrasesJ365.push('Rattrapage débranché.');
+    else if (rattrapageJ365?.dette?.close === true) phrasesJ365.push(`Rattrapage clos le ${jourDeLaBorneJ365()} : ${pluriel(rattrapageJ365.dette.nonRepris, 'match non repris', 'matchs non repris')}.`);
+    else if (rattrapageJ365) phrasesJ365.push(`Rattrapage : ${pluriel(rattrapageJ365.lus, 'feuille lue', 'feuilles lues')}, ${pluriel(rattrapageJ365.ecrits, 'match écrit', 'matchs écrits')}, ${pluriel(rattrapageJ365.dette.reste, 'match à reprendre', 'matchs à reprendre')}.`);
+    if (arretPropre6J365) phrasesJ365.push(`Arrêt du rattrapage : ${arretEnMotsJ365(arretPropre6J365, causeMagasinJ365)}.`);
+    if (relancesSansExtraitJ365.length > 0) phrasesJ365.push(`${pluriel(relances.relancesSansExtrait, 'relance sans extrait', 'relances sans extrait')} : rien à refaire sans requête.`);
+    // Lot E2b-4b (R4b-3) : les matchs liés dont la contre-lecture a échoué à cette passe (sans raison neuve).
+    const nEchecsLiesJ365 = Array.isArray(rattrapageJ365?.contreLecture?.echecsLies) ? rattrapageJ365.contreLecture.echecsLies.length : 0;
+    // Lot E2b-4c (R4c-8) : « … liés à vos paris ou pronostics » (un lien est un pari ou un pronostic gelé, comme AJ:34).
+    if (nEchecsLiesJ365 > 0) phrasesJ365.push(`Contre-lecture en échec sur ${pluriel(nEchecsLiesJ365, 'match lié', 'matchs liés')} à vos paris ou pronostics : relue plus tard.`);
+    if (phrasesJ365.length > 0) summary = `${summary} ${phrasesJ365.join(' ')}`;
+    // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  }
+  const details = {
+    enService,
+    rattrapageEnService,
+    miseEnService,
+    retrait,
+    corrections,
+    extraits,
+    relances,
+    courant,
+    refusExtrait,
+    refusEcrivain,
+    sansMarque,
+    dejaLa,
+    sansPasses,
+    controleDuMatin,
+    gardees,
+    issues,
+    enPanne: enPanneSortie,
+    parJour,
+    arretDuJour,
+    annuaire,
+    nuit,
+    passesArretees,
+    dernierArretGrave, // Lot E2b-3c (R3c-8)
+    bornes,
+    suivis,
+    alerteDepuis,
+    raisonsDepuis, // Lot E2b-3c (R3c-2 a) : {} sans raison
+    durees,
+    ...(Object.keys(exceptions).length ? { exceptions } : {}),
+    ...(Object.keys(exceptionsParPhase).length ? { exceptionsParPhase } : {}) // Lot E2b-3b (R3b-4 d)
+  };
+  // [Lot E2b-4 (23/12/2026) : ajout, début]
+  // R90, R101 à R105 : le rattrapage aux détails ; R4a-2 : les sorties de borne ; R4a-3 : la passe saine ; R92 : les liens
+  // indisponibles ; R4a-0.5, R4a-0.6 : la garde de la date du refus.
+  details.rattrapage = rattrapageSortieJ365;
+  details.sortiesDeBorne = sortiesDeBorneJ365;
+  details.passeSaine = passeSaineJ365;
+  if (liensIndisponiblesJ365) details.liens = 'indisponible';
+  if (refusGardeJ365) details.refusGarde = refusGardeJ365;
+  // Lot E2b-4b (R4b-1 d) : le coût des liens par phase, toujours posé : appels à LP (l'index compté dans la phase qui le
+  // dresse), objets liés hors cache, ms de lierJ365 (chrono).
+  details.coutDesLiens = { courant: { ...coutDesLiensJ365.courant }, rattrapage: { ...coutDesLiensJ365.rattrapage } };
+  // [Lot E2b-4 (23/12/2026) : ajout, fin]
+  return {
+    status: warn ? 'warn' : 'ok',
+    summary,
+    details,
+    changed: ecrits + retenus > 0 || retrait.retires > 0 || retrait.retirees > 0,
+    alert: { key: 'joueurs365', value }
+  };
+}
+// [Lot E2b-3 (23/12/2026) : ajout, fin]
 
 // ---------------------------------------------------------------------------
 // Les étapes
@@ -2396,6 +4064,12 @@ export function creerEtapes365(deps = dependancesParDefaut365()) {
     // ses requêtes, T55) ; due seulement si le magasin des classements est branché (T56).
     { key: 'classements365', label: 'Classements officiels (365Scores)', due: () => due() && typeof deps.classements365 === 'function', pourquoiPasDue: () => (fotmobOuvert() ? RAISON_FOTMOB_OUVERT : typeof deps.classements365 !== 'function' ? 'Magasin des classements non branché : étape sautée.' : 'Pas due à cette passe.'), run: sansPerteSurException365('classements365', (ctx) => lancerClassements365(ctx, deps)) }
     // [Lot D-2a (14/12/2026) : ajout, fin]
+    // [Lot E2b-3 (23/12/2026) : ajout, début]
+    // Lot E2b-3 (R64) : l'étape des joueurs, APRÈS les classements, listée seulement si son magasin est branché (les essais
+    // d'avant ne le fabriquent pas : T55 garde ses quatre clés) ; due dès que FotMob est fermé, quelles que soient les
+    // constantes (fausses : retrait seul, R68).
+    , ...(typeof deps.joueurs365 === 'function' ? [{ key: 'joueurs365', label: 'Joueurs des matchs (365Scores)', due, pourquoiPasDue, run: sansPerteSurException365('joueurs365', (ctx) => lancerJoueurs365(ctx, deps)) }] : [])
+    // [Lot E2b-3 (23/12/2026) : ajout, fin]
   ];
 }
 

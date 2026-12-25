@@ -162,7 +162,91 @@ export function creerLiensParis365({ paris, clubDuMagasin, pronosticsGeles, pron
     };
   }
 
-  return { liensDe, entreeDeLaSelection, entreeDuPronostic, cleDe };
+  // [Lot E2b-4 (24/12/2026) : ajout, début]
+  // Lot E2b-4b (R4b-1 a ; C-4-amendement-B, décision 3) : l'index des liens d'une passe (rencontres et carnet fixes pendant
+  // la passe). `indexDesLiens()` lit `entrees()` une fois et prend `jambes()` : la clé de chaque entrée (cleDe) ; leurs
+  // `source_ref` et `gameId` (memeObjet) ; pour chaque sélection, sa clé (comme entreeDeLaSelection) et ses entrées à
+  // ± 1 jour, par une table sur [league, homeId, awayId] ; les sélections ouvertes par [league, jour]. Il rend
+  // `(objet) => liens`, égal à `liensDe(objet)` : la règle d'`avec` (candidats), l'ordre du carnet, sansDoublon, AUCUN et
+  // la levée d'une jambe nulle hors périmètre comme lui ; les pronostics lus par objet, comme lui.
+  function indexDesLiens() {
+    const liste = (entrees() ?? []).filter((e) => e && typeof e === 'object');
+    const parIdentite = new Set(liste);
+    const parRef = new Set(liste.filter((e) => estId(e.source_ref)).map((e) => e.source_ref));
+    const parGid = new Set(liste.map(gid).filter((g) => g !== null));
+    const table = new Map();
+    for (const e of liste) {
+      const k = cleDe(e);
+      if (!k) continue;
+      const t = JSON.stringify([k.league, k.homeId, k.awayId]);
+      if (!table.has(t)) table.set(t, []);
+      table.get(t).push({ e, date: k.date });
+    }
+    const visees = ({ league, date, homeId, awayId }) => (table.get(JSON.stringify([league, homeId, awayId])) ?? [])
+      .filter((x) => ecartJours(x.date, date) <= ECART_JOURS_MAX).map((x) => x.e);
+    const selections = [];
+    const ouvertes = new Map();
+    let jambeNulle = false;
+    for (const x of jambes()) {
+      const leg = x.leg;
+      if (leg === null || leg === undefined) {
+        jambeNulle = true;
+        continue;
+      }
+      if (estId(leg.league)) {
+        const date = jourDe(leg.commenceTime);
+        const homeId = club(leg.homeName, leg.league);
+        const awayId = club(leg.awayName, leg.league);
+        if (date && homeId && awayId && homeId !== awayId) {
+          const cle = { league: leg.league, date, homeId, awayId };
+          selections.push({ x, cle, trouvees: visees(cle) });
+        }
+      }
+      if ((leg.status ?? 'pending') === 'pending') {
+        const o = JSON.stringify([leg.league, jourDe(leg.commenceTime)]);
+        if (!ouvertes.has(o)) ouvertes.set(o, []);
+        ouvertes.get(o).push(x);
+      }
+    }
+    // La règle d'`avec` (LP:94-97) : l'objet déjà parmi les entrées, la clé vise une seule entrée, ce même objet ; sinon,
+    // aucune entrée visée et la clé de l'objet la vise.
+    const vise = (cle, trouvees, objet, k, dejaLa) => (dejaLa
+      ? trouvees.length === 1 && memeObjet(trouvees[0], objet)
+      : trouvees.length === 0 && k.league === cle.league && k.homeId === cle.homeId && k.awayId === cle.awayId && ecartJours(k.date, cle.date) <= ECART_JOURS_MAX);
+    return (objet) => {
+      const k = cleDe(objet);
+      if (!k) return AUCUN;
+      if (k.homeId && k.awayId) {
+        if (k.homeId === k.awayId) return AUCUN;
+        const dejaLa = parIdentite.has(objet) || parRef.has(objet.source_ref) || (gid(objet) !== null && parGid.has(gid(objet)));
+        const lesParis = selections.filter((s) => vise(s.cle, s.trouvees, objet, k, dejaLa)).map((s) => s.x);
+        const lignes = [-1, 0, 1].flatMap((n) => pronosticsGeles(cleGelee365(k.homeId, k.awayId, decaler(k.date, n))) ?? []);
+        const lesPronostics = lignes.filter((p) => {
+          if (!estId(p?.league) || p.league !== k.league) return false;
+          const g = lireCleGelee365(p.fixtureKey);
+          if (!g) return false;
+          const cle = { league: p.league, ...g };
+          return vise(cle, visees(cle), objet, k, dejaLa);
+        });
+        return {
+          paris: sansDoublon(lesParis.map(resumePari), (x) => `${x.id}#${x.jambe}`),
+          pronostics: sansDoublon(lesPronostics.map(resumePronostic), (x) => `${x.fixtureKey}#${x.marketKey}`)
+        };
+      }
+      const connu = k.homeId || k.awayId;
+      if (!connu) return AUCUN;
+      if (jambeNulle) throw new TypeError('liensParis365 : une jambe nulle au carnet (liensDe lève de même)');
+      const lesParis = (ouvertes.get(JSON.stringify([k.league, k.date])) ?? []).filter(({ leg }) => club(leg.homeName, leg.league) === connu || club(leg.awayName, leg.league) === connu);
+      const lignes = typeof pronosticsDuJour === 'function' ? pronosticsDuJour(k.date, k.league, connu) ?? [] : [];
+      const lesPronostics = lignes.filter((p) => p?.league === k.league && p?.date === k.date && (p.homeId === connu || p.awayId === connu) && lireCleGelee365(p.fixtureKey));
+      return {
+        paris: sansDoublon(lesParis.map(resumePari), (x) => `${x.id}#${x.jambe}`),
+        pronostics: sansDoublon(lesPronostics.map(resumePronostic), (x) => `${x.fixtureKey}#${x.marketKey}`)
+      };
+    };
+  }
+  // [Lot E2b-4 (24/12/2026) : ajout, fin]
+  return { liensDe, entreeDeLaSelection, entreeDuPronostic, cleDe, indexDesLiens };
 }
 
 /**

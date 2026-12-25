@@ -34,7 +34,8 @@ const U = await import(pathToFileURL(path.resolve(ICI, '..', '..', 'ui', 'src', 
 
 const T = (h, j = '03') => `2026-12-${j}T${h}:00.000Z`;
 const MAINTENANT = Date.parse(T('21:00'));
-const FERME = Object.freeze({ fotmobOuvert: false, actualisation: true, bac: false });
+// Lot E2b-3 (23/12/2026 ; C-3 R85) : l'étape des joueurs dite hors service, pour que les rôles écrits en dur plus bas tiennent quelles que soient les constantes.
+const FERME = Object.freeze({ fotmobOuvert: false, actualisation: true, bac: false, joueurs365EnService: false });
 const n = (x) => x.toLocaleString('fr-FR');
 /** Un sante-365.json écrit par le client (client365.js, enregistrerSante). */
 const sante = (o = {}) => ({

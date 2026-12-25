@@ -18,6 +18,7 @@
  * Lot C-6 (03/12/2026) : quatre fichiers de plus, retouchés par blocs de la même façon (hors des listes de gel, mais
  * contrôlés à l'octet comme les autres) : api/controllers/matchResults.controller.js (reprise 1 du lot C-5, puis C-6),
  * data/enregistreurs/etat.js, data/recette/classerLesEvenements.js et data/recette/journalDeLaRecette.js.
+ * Lot E2b-2 (22/12/2026) : deux blocs de plus dans data/db/matchStatsDb.js (le schéma des joueurs 365Scores dans DDL ; l'écrivain, le retrait et les extraits à la fin). La liste ne change pas.
  */
 
 /**

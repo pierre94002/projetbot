@@ -22,6 +22,8 @@ import { nomsInconnusDits } from '@/utils/simulation.js';
 // Lot D-2b (14/12/2026) : les textes de l'alerte durable `classements365` (étape D, classements officiels de 365Scores).
 // Lot D-2d (constat AA) : le titre est calculé (« pour information » quand toutes les compétitions le sont).
 import { texteAlerteClassements365, lignesAlerteClassements365, titreAlerteClassements365 } from '@/utils/alerteClassements365.js';
+// Lot E2b-3 (23/12/2026) : le texte de l'alerte durable `joueurs365` (les joueurs des matchs joués, 365Scores).
+import { texteAlerteJoueurs365 } from '@/utils/alerteJoueurs365.js';
 // [365, séance 1 : ajout pur, fin]
 
 const props = defineProps({
@@ -108,6 +110,8 @@ const classements365 = computed(() => texteAlerteClassements365(props.overview?.
 const lignesClassements365 = computed(() => lignesAlerteClassements365(props.overview?.alerts?.classements365 ?? null));
 // Lot D-2d (constat AA) : le titre calculé de la note.
 const titreClassements365 = computed(() => titreAlerteClassements365(props.overview?.alerts?.classements365 ?? null));
+// Lot E2b-3 (23/12/2026) : l'alerte durable `joueurs365`, dite après celle des classements.
+const joueurs365 = computed(() => texteAlerteJoueurs365(props.overview?.alerts?.joueurs365 ?? null));
 // [365, séance 1 : ajout pur, fin]
 const autreProcessus = computed(() => props.overview?.lockedByOther ?? null);
 // Étape 27 (vérification du branchement, constat 4) : les contrôles anti-fuite de la nuit — la table du jour J et les
@@ -261,6 +265,14 @@ const ageCotes = computed(() => {
               <strong>{{ l.league }}</strong> — <template v-if="l.libelle">{{ l.libelle }}. </template>{{ l.texte }}<template v-if="l.depuis"> (depuis le {{ l.depuis }})</template>
             </li>
           </ul>
+        </div>
+      </div>
+      <!-- Lot E2b-3 (23/12/2026) : l'alerte durable `joueurs365` (les joueurs des matchs joués, 365Scores). -->
+      <div v-if="joueurs365 && !running" class="cm-note is-warning" data-alerte-joueurs365>
+        <span class="cm-icon-box is-warning"><AppIcon name="alert" :size="17" /></span>
+        <div class="refresh-panel__alert">
+          <p class="cm-note__title refresh-panel__note-title--warning">Joueurs des matchs (365Scores) : à regarder</p>
+          <p class="cm-note__text refresh-panel__note-text">{{ joueurs365 }}</p>
         </div>
       </div>
       <!-- [365, séance 1 : ajout pur, fin] -->
