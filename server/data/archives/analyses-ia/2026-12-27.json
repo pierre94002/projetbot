@@ -1,0 +1,4691 @@
+[
+  {
+    "matchId": "cal-2026-12-27-modena-palermo",
+    "homeName": "Modena",
+    "awayName": "Palermo",
+    "league": "Serie B - Italy",
+    "commenceTime": "2026-12-27T11:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Modena vs Palermo",
+      "expectedGoals": {
+        "home": 1.552,
+        "away": 1.207,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.3,
+        "draw": 3.5,
+        "away": 3.57
+      },
+      "market": {
+        "odds1": 2.19,
+        "oddsDraw": 3.25,
+        "odds2": 3.32
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.62,
+          "away": 3.47,
+          "total": 8.09
+        },
+        "shots": {
+          "home": 14.69,
+          "away": 12.87,
+          "total": 27.56
+        },
+        "shotsOnTarget": {
+          "home": 4.79,
+          "away": 3.91,
+          "total": 8.7
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Modena gagne",
+          "predictedOdds": 2.3,
+          "probability": 43,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.79,
+          "probability": 56,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Modena & Plus de 1.5 buts",
+          "predictedOdds": 2.9,
+          "probability": 34,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Modena",
+          "predictedOutcome": "under",
+          "predictedLabel": "Modena — Moins de 2.5 buts",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Palermo",
+          "predictedOutcome": "over",
+          "predictedLabel": "Palermo — Plus de 0.5 buts",
+          "predictedOdds": 1.43,
+          "probability": 70,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Modena",
+          "predictedOutcome": "over",
+          "predictedLabel": "Modena — Plus de 2.5 corners",
+          "predictedOdds": 1.28,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Palermo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Palermo — Moins de 5.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 33.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 33.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 19.5,
+            "side": "under"
+          },
+          "market": "Tirs — Modena",
+          "predictedOutcome": "under",
+          "predictedLabel": "Modena — Moins de 19.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Palermo",
+          "predictedOutcome": "over",
+          "predictedLabel": "Palermo — Plus de 8.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Modena",
+          "predictedOutcome": "over",
+          "predictedLabel": "Modena — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Palermo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Palermo — Moins de 5.5 tirs cadrés",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10309,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3040,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10309,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3040,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10309,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10309
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.07164000000000001,
+    "analysedAt": "2026-12-25T13:37:55.516Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 495,
+      "tokens": 1548,
+      "lecons": [
+        "cal-2026-11-06-ascoli-palermo|bothTeamsScore",
+        "cal-2026-11-25-padova-sampdoria|teamCorners:home"
+      ],
+      "dossiersDu": "2026-12-25T01:21:42.529Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9887",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8540",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Serie B - Italy",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Modena",
+        "teamId": "fotmob-9887",
+        "formation": "3-5-2",
+        "coach": "Daniele Galloppa",
+        "statsSince": "2026-07-01",
+        "teamMatches": 20,
+        "startXI": [
+          {
+            "id": "fotmob-267260",
+            "name": "Gastón Brugman",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1165,
+              "goals": 0,
+              "assists": 5,
+              "xg": 0.45,
+              "rating": 7.38
+            }
+          },
+          {
+            "id": "fotmob-553401",
+            "name": "Davide Adorni",
+            "number": 28,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.79,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 269,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 7.17
+            }
+          },
+          {
+            "id": "fotmob-1158934",
+            "name": "Giacomo Olzer",
+            "number": 72,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.695,
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 917,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.83,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1228840",
+            "name": "Alessandro Bianco",
+            "number": 42,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.305,
+            "stats": {
+              "apps": 16,
+              "starts": 15,
+              "minutes": 1261,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.03,
+              "rating": 7.37
+            }
+          },
+          {
+            "id": "fotmob-1310608",
+            "name": "Steven Nador",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1222,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-1316205",
+            "name": "Giuseppe Ambrosino",
+            "number": 70,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1342,
+              "goals": 7,
+              "assists": 3,
+              "xg": 5.8,
+              "rating": 7.57
+            }
+          },
+          {
+            "id": "fotmob-1320317",
+            "name": "Kleis Bozhanaj",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.11,
+            "stats": {
+              "apps": 10,
+              "starts": 1,
+              "minutes": 170,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.51,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1338946",
+            "name": "Daniele Montevago",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 14,
+              "starts": 2,
+              "minutes": 248,
+              "goals": 5,
+              "assists": 1,
+              "xg": 3.15,
+              "rating": 7.61
+            }
+          },
+          {
+            "id": "fotmob-1401758",
+            "name": "Bryant Nieling",
+            "number": 20,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.21,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1384,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.59,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-1596106",
+            "name": "Francesco Folino",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.89,
+            "stats": {
+              "apps": 14,
+              "starts": 8,
+              "minutes": 837,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-2065272",
+            "name": "Leonardo Consiglio",
+            "number": 22,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.07
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-163805",
+            "name": "Leandro Chichizola",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1350,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.99
+            }
+          },
+          {
+            "id": "fotmob-309726",
+            "name": "Andrea Belotti",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 619,
+              "goals": 8,
+              "assists": 0,
+              "xg": 5.07,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-527563",
+            "name": "Paulo Azzi",
+            "number": 27,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 645,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.43,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-879064",
+            "name": "Simone Santoro",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 1138,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.99,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-1286268",
+            "name": "Abdullah Laidani",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1432542",
+            "name": "Antonio Imputato",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 749,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.57,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1599292",
+            "name": "Diego Ronco",
+            "number": 34,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 20,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-1685576",
+            "name": "Luca Bacchin",
+            "number": 29,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 0,
+              "minutes": 120,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-1884495",
+            "name": "Wisdom Acquah",
+            "number": 32,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 0,
+              "minutes": 83,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.2
+            }
+          },
+          {
+            "id": "fotmob-1962178",
+            "name": "Pietro Arnaboldi",
+            "number": 73,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2065285",
+            "name": "Martino Odero",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 3,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2445351",
+            "name": "Brando Fontana",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 8,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-163805",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Leandro Chichizola",
+            "position": "Goalkeeper",
+            "starts": 15,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-879064",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Simone Santoro",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-979789",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Guiseppe Caso",
+            "position": "Midfielder",
+            "starts": 10,
+            "goals": 3,
+            "assists": 4,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Serie B - Italy",
+          "home": "Modena",
+          "away": "Padova",
+          "homeGoals": 3,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Palermo",
+        "teamId": "fotmob-8540",
+        "formation": "4-2-3-1",
+        "coach": "Filippo Inzaghi",
+        "statsSince": "2026-07-01",
+        "teamMatches": 22,
+        "startXI": [
+          {
+            "id": "fotmob-181910",
+            "name": "Mattia Perin",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 991,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.04
+            }
+          },
+          {
+            "id": "fotmob-290604",
+            "name": "Joel Pohjanpalo",
+            "number": 20,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1176,
+              "goals": 7,
+              "assists": 3,
+              "xg": 6.22,
+              "rating": 7.17
+            }
+          },
+          {
+            "id": "fotmob-693160",
+            "name": "Tommaso Augello",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1430,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.08,
+              "rating": 7.74
+            }
+          },
+          {
+            "id": "fotmob-818162",
+            "name": "Jacopo Segre",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1160,
+              "goals": 1,
+              "assists": 3,
+              "xg": 1.75,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-822236",
+            "name": "Dennis Tørset Johnsen",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1286,
+              "goals": 12,
+              "assists": 8,
+              "xg": 7.63,
+              "rating": 8.14
+            }
+          },
+          {
+            "id": "fotmob-834956",
+            "name": "Giangiacomo Magnani",
+            "number": 96,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 10,
+              "starts": 3,
+              "minutes": 399,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.11,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-887689",
+            "name": "Claudio Gomes",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 257,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.55,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-940440",
+            "name": "Filippo Ranocchia",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 16,
+              "starts": 15,
+              "minutes": 1135,
+              "goals": 2,
+              "assists": 3,
+              "xg": 1.44,
+              "rating": 7.55
+            }
+          },
+          {
+            "id": "fotmob-1070046",
+            "name": "Tommaso Cassandro",
+            "number": 84,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 1179,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.55,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-1245669",
+            "name": "Patryk Peda",
+            "number": 29,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 8,
+              "minutes": 758,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.16,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1668965",
+            "name": "Dominic Vavassori",
+            "number": 9,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 17,
+              "starts": 14,
+              "minutes": 1298,
+              "goals": 12,
+              "assists": 3,
+              "xg": 9.39,
+              "rating": 7.73
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-267374",
+            "name": "Hernani",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 9,
+              "minutes": 818,
+              "goals": 1,
+              "assists": 3,
+              "xg": 1.12,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-480014",
+            "name": "Pietro Ceccaroni",
+            "number": 32,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1204,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.14,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-513982",
+            "name": "Luca Mazzitelli",
+            "number": 36,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 252,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.65,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-526450",
+            "name": "Emmanuel Quartsin Gyasi",
+            "number": 11,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 175,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.38,
+              "rating": 6.23
+            }
+          },
+          {
+            "id": "fotmob-566776",
+            "name": "Alessandro Gabrielloni",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 2,
+              "minutes": 295,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.73,
+              "rating": 6.25
+            }
+          },
+          {
+            "id": "fotmob-1289946",
+            "name": "Mattia Fortin",
+            "number": 14,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 535,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.42
+            }
+          },
+          {
+            "id": "fotmob-1528828",
+            "name": "Manfredi Nespola",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2481956",
+            "name": "Pietro Bertolino",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 2,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-480014",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Pietro Ceccaroni",
+            "position": "Defender",
+            "starts": 13,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "Serie B - Italy",
+          "home": "Palermo",
+          "away": "Benevento",
+          "homeGoals": 3,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Choc entre le 2e (Modena, 39 pts) et le leader (Palermo, 41 pts). Modena est solide : 7 V sur 10, 1,7 but marqué et 0,4 encaissé par match, invaincu à domicile depuis 8 matchs. Palermo est plus offensif (2,3 / 1,1) mais n'a gagné qu'un match sur deux en déplacement (NVNDN sur 5). Les compositions viennent du magasin : ce sont les derniers onzes alignés, pas ceux du match. La plupart des marchés de volume (corners, tirs) reposent sur des moyennes à peu près stables.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Modena enchaîne les victoires sans encaisser, Palermo reste invaincu mais fait plusieurs nuls.",
+          "evidence": "Modena VVDVV sur 5, Palermo VVNNV sur 5 (5-0 contre Entella le 20/12)."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Modena domine à domicile, Palermo produit plus de tirs mais concède davantage.",
+          "evidence": "Modena à domicile : 16,6 tirs, 5,6 cadrés, 5,6 corners. Palermo à l'extérieur : 15,6 tirs, 4,8 cadrés, 4 corners."
+        },
+        {
+          "factor": "classement",
+          "observation": "Deux points séparent les équipes, toutes deux en zone de promotion.",
+          "evidence": "Palermo 1er 41 pts, Modena 2e 39 pts, 18 matchs chacun."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur donne un léger avantage à Modena, mais aucun écart avec le marché n'est relevé.",
+          "evidence": "43 % pour Modena (cote juste 2,3) contre 2,19 au marché. Edge aucun, mise PASS."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : Modena est solide à domicile. Le résultat reste très ouvert face au leader, et les marchés de volume sont cohérents avec les moyennes.",
+      "lineupImpact": "Source magasin : c'est le onze du 29/11 (Modena 3-0 Padova), pas celui du match. Côté Modena, Ambrosino (7+3, 5,8 xG) et Belotti (8 buts, sur le banc) font la force offensive. Chichizola, Santoro et Caso, titulaires habituels, manquaient à ce onze, et Caso était absent de la feuille de match. Côté Palermo, Vavassori (12+3) et Tørset Johnsen (12+8) portent l'attaque, avec Pohjanpalo (7+3). Seul Ceccaroni, titulaire habituel, était remplaçant. FotMob n'annonce aucun absent pour ce match. Ces onzes de novembre sont donc à prendre avec prudence.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Modena gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "43 % : Modena a 7 V sur 10 et n'encaisse que 0,4 but par match, mais Palermo est leader et invaincu depuis 6 matchs.",
+          "reasoning": "L'avantage du domicile (invaincu depuis 8 matchs en championnat) soutient Modena. Le niveau de Palermo (2,3 but par match) limite cette lecture. Le moteur n'a pas de vrai edge et le résultat reste incertain.",
+          "probability": 43
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 8,09 corners (4,62 + 3,47) et la Serie B tourne à 9,6 corners par match.",
+          "reasoning": "Les moyennes des deux équipes (4,7 et 4,2 corners produits) sont bien au-dessus du seuil de 5,5. Mes avis forts sur ce marché tiennent à environ 81 %.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Modena",
+          "pick": "Modena — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "78 % : Modena attend 4,62 corners et en produit 5,6 par match à domicile.",
+          "reasoning": "Le seuil est très bas par rapport à ses 4,7 corners en moyenne sur 10 matchs. Une leçon du championnat rappelle qu'un seuil bas n'est jamais garanti, mais ce risque est ici limité par la possession.",
+          "probability": 78
+        },
+        {
+          "market": "Corners — Palermo",
+          "pick": "Palermo — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Palermo attend 3,47 corners et en produit 4 en moyenne à l'extérieur.",
+          "reasoning": "Palermo reste sous 5,5 en moyenne (4,2 sur 10 matchs, 4 à l'extérieur). Une rencontre où Palermo court après le score pourrait faire monter ce total.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 33.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 27,56 tirs (14,69 + 12,87), soit 6 de moins que le seuil.",
+          "reasoning": "Les deux équipes produisent 14,3 et 16,6 tirs et en concèdent 12 environ. Le total moyen tourne autour de 27 à 29, loin de 33,5.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Modena",
+          "pick": "Modena — Moins de 19.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Modena attend 14,69 tirs, avec 14,3 en moyenne et 16,6 à domicile.",
+          "reasoning": "Même sa meilleure moyenne à domicile (16,6) reste sous le seuil de 19,5. Il faudrait un match très déséquilibré pour le dépasser.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Palermo",
+          "pick": "Palermo — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : Palermo attend 12,87 tirs, avec 16,6 en moyenne sur 10 matchs et 15,6 à l'extérieur.",
+          "reasoning": "Le seuil est très bas par rapport à ses moyennes. Modena concède 12 tirs par match, ce qui laisse de la marge.",
+          "probability": 82
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 11.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 8,7 tirs cadrés (4,79 + 3,91), soit près de 3 sous le seuil.",
+          "reasoning": "Les moyennes cumulées (4,4 et 6) donnent environ 10 en additionnant ce que produisent les deux équipes. La marge existe mais reste mince si Palermo est très en réussite.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Modena",
+          "pick": "Modena — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Modena attend 4,79 tirs cadrés et en produit 4,4 en moyenne, 5,6 à domicile.",
+          "reasoning": "Le seuil est nettement sous sa production habituelle. Palermo concède 4,3 tirs cadrés par match.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Palermo",
+          "pick": "Palermo — Moins de 5.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "79 % : Palermo attend 3,91 tirs cadrés, mais en produit 6 sur 10 matchs et 4,8 à l'extérieur.",
+          "reasoning": "Sa moyenne sur 10 matchs (6) dépasse le seuil, alors que celle à l'extérieur (4,8) reste en dessous. Modena ne concède que 2,7 tirs cadrés par match, ce qui soutient le moteur.",
+          "probability": 79
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin (derniers onzes alignés le 29/11 et le 28/11), pas de ce match. Le dossier de Palermo date du 16/12. Les marchés de buts sont retirés : aucun avis dessus. Aucune information sur les blessures n'est annoncée par FotMob. Pas de userNote."
+    },
+    "updatedAt": "2026-12-25T13:37:55.516Z",
+    "createdAt": "2026-12-25T13:37:55.516Z"
+  },
+  {
+    "matchId": "cal-2026-12-27-heart-of-midlothian-hibernian",
+    "homeName": "Heart of Midlothian",
+    "awayName": "Hibernian",
+    "league": "Premiership - Scotland",
+    "commenceTime": "2026-12-27T12:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Heart of Midlothian vs Hibernian",
+      "expectedGoals": {
+        "home": 2.085,
+        "away": 1.065,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.61,
+        "draw": 4.74,
+        "away": 5.91
+      },
+      "market": {
+        "odds1": 1.56,
+        "oddsDraw": 4.23,
+        "odds2": 5.21
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.5,
+          "away": 4.19,
+          "total": 9.69
+        },
+        "shots": {
+          "home": 17.6,
+          "away": 11.65,
+          "total": 29.26
+        },
+        "shotsOnTarget": {
+          "home": 6.54,
+          "away": 2.97,
+          "total": 9.52
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Heart of Midlothian gagne",
+          "predictedOdds": 1.61,
+          "probability": 62,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.73,
+          "probability": 58,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Heart of Midlothian & Plus de 1.5 buts",
+          "predictedOdds": 1.88,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Heart of Midlothian",
+          "predictedOutcome": "under",
+          "predictedLabel": "Heart of Midlothian — Moins de 2.5 buts",
+          "predictedOdds": 1.53,
+          "probability": 65,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Hibernian",
+          "predictedOutcome": "under",
+          "predictedLabel": "Hibernian — Moins de 1.5 buts",
+          "predictedOdds": 1.4,
+          "probability": 71,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Heart of Midlothian",
+          "predictedOutcome": "under",
+          "predictedLabel": "Heart of Midlothian — Moins de 7.5 corners",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Hibernian",
+          "predictedOutcome": "under",
+          "predictedLabel": "Hibernian — Moins de 6.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 35.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 35.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 12.5,
+            "side": "over"
+          },
+          "market": "Tirs — Heart of Midlothian",
+          "predictedOutcome": "over",
+          "predictedLabel": "Heart of Midlothian — Plus de 12.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 7.5,
+            "side": "over"
+          },
+          "market": "Tirs — Hibernian",
+          "predictedOutcome": "over",
+          "predictedLabel": "Hibernian — Plus de 7.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Heart of Midlothian",
+          "predictedOutcome": "under",
+          "predictedLabel": "Heart of Midlothian — Moins de 8.5 tirs cadrés",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 4.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Hibernian",
+          "predictedOutcome": "under",
+          "predictedLabel": "Hibernian — Moins de 4.5 tirs cadrés",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6514,
+      "cache_read_input_tokens": 14917,
+      "output_tokens": 3464,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6514,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2973,
+          "cache_read_input_tokens": 10447,
+          "cache_creation_input_tokens": 537,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 537
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.0636874,
+    "analysedAt": "2026-12-25T13:38:43.370Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 499,
+      "tokens": 1559,
+      "lecons": [
+        "cal-2026-10-25-motherwell-heart-of-midlothian|bothTeamsScore",
+        "cal-2026-11-07-dundee-united-motherwell|totalGoals"
+      ],
+      "dossiersDu": "2026-12-25T01:21:42.529Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9860",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-10251",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Premiership - Scotland",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Heart of Midlothian",
+        "teamId": "fotmob-9860",
+        "formation": "4-2-3-1",
+        "coach": "Wouter Vrancken",
+        "statsSince": "2026-07-01",
+        "teamMatches": 30,
+        "startXI": [
+          {
+            "id": "fotmob-519951",
+            "name": "Stuart Findlay",
+            "number": 17,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1291,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.95,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-766621",
+            "name": "Jamie McCart",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 23,
+              "starts": 20,
+              "minutes": 1872,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.47,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-837269",
+            "name": "Christian Dahle Borchgrevink",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 684,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-957356",
+            "name": "Beau Reus",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 22,
+              "starts": 22,
+              "minutes": 2010,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.61
+            }
+          },
+          {
+            "id": "fotmob-1071400",
+            "name": "Joshua McPake",
+            "number": 15,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 21,
+              "starts": 18,
+              "minutes": 1473,
+              "goals": 4,
+              "assists": 8,
+              "xg": 2.39,
+              "rating": 7.38
+            }
+          },
+          {
+            "id": "fotmob-1363019",
+            "name": "Cláudio Braga",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 24,
+              "starts": 24,
+              "minutes": 2002,
+              "goals": 8,
+              "assists": 4,
+              "xg": 9.09,
+              "rating": 7.16
+            }
+          },
+          {
+            "id": "fotmob-1509549",
+            "name": "Jordi Altena",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 22,
+              "starts": 21,
+              "minutes": 1876,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.35,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-1578006",
+            "name": "Laurent Mendy",
+            "number": 78,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 18,
+              "starts": 16,
+              "minutes": 1359,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.6,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1635729",
+            "name": "Pierre Landry Kaboré",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 7,
+              "minutes": 708,
+              "goals": 4,
+              "assists": 0,
+              "xg": 2.98,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1697813",
+            "name": "Leart Kabashi",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 178,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.09,
+              "rating": 7.5
+            }
+          },
+          {
+            "id": "fotmob-1787210",
+            "name": "Sabah Kerjota",
+            "number": 29,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 22,
+              "starts": 10,
+              "minutes": 1107,
+              "goals": 4,
+              "assists": 5,
+              "xg": 1.79,
+              "rating": 7.08
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-682553",
+            "name": "Ryan Fulton",
+            "number": 30,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-760714",
+            "name": "Yan Dhanda",
+            "number": 31,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 138,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-1025934",
+            "name": "JJ Williams",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 0,
+              "minutes": 212,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.09,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-1328312",
+            "name": "Rogers Mato",
+            "number": 74,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 3,
+              "minutes": 455,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.29,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-1437937",
+            "name": "Ageu",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 1,
+              "minutes": 144,
+              "goals": 0,
+              "assists": 1,
+              "xg": null,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-1477601",
+            "name": "James Wilson",
+            "number": 21,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 20,
+              "starts": 10,
+              "minutes": 845,
+              "goals": 4,
+              "assists": 0,
+              "xg": 2.64,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-1514680",
+            "name": "Sabri Guendouz",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 17,
+              "starts": 6,
+              "minutes": 634,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.37,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1623465",
+            "name": "Aron Benjaminsen",
+            "number": 27,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 178,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1661199",
+            "name": "Matthew Gillies",
+            "number": 39,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 117,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.4
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-675041",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Calvin Miller",
+            "position": "Midfielder",
+            "starts": 17,
+            "goals": 6,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Premiership - Scotland",
+          "home": "Heart of Midlothian",
+          "away": "Celtic",
+          "homeGoals": 3,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Hibernian",
+        "teamId": "fotmob-10251",
+        "formation": "4-2-3-1",
+        "coach": "Marink Reedijk",
+        "statsSince": "2026-07-01",
+        "teamMatches": 24,
+        "startXI": [
+          {
+            "id": "fotmob-192782",
+            "name": "Martin Boyle",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 18,
+              "starts": 14,
+              "minutes": 1144,
+              "goals": 5,
+              "assists": 1,
+              "xg": 5.07,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-261306",
+            "name": "Joe Newell",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 534,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.16,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-583435",
+            "name": "Jason Kerr",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1800,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.47,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-591987",
+            "name": "Jamie McGrath",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 10,
+              "minutes": 960,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.26,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-632793",
+            "name": "Raphael Sallinger",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 21,
+              "starts": 21,
+              "minutes": 1890,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-865302",
+            "name": "Jack Iredale",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 541,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1052343",
+            "name": "Josh Mulligan",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 21,
+              "starts": 21,
+              "minutes": 1737,
+              "goals": 0,
+              "assists": 2,
+              "xg": 2.26,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-1209408",
+            "name": "Alex Williams",
+            "number": 12,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 5,
+              "starts": 4,
+              "minutes": 441,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.49
+            }
+          },
+          {
+            "id": "fotmob-1313557",
+            "name": "Miguel Chaiwa",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 21,
+              "starts": 18,
+              "minutes": 1589,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.37,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-1320446",
+            "name": "Marko Ivezić",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 9,
+              "starts": 8,
+              "minutes": 671,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.75,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1459966",
+            "name": "Owen Elding",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 14,
+              "minutes": 1149,
+              "goals": 4,
+              "assists": 2,
+              "xg": 1.87,
+              "rating": 6.63
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-202180",
+            "name": "Grant Hanley",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 511,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.15,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-214619",
+            "name": "Jordan Obita",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 914,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-490161",
+            "name": "Nicky Cadden",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 256,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.24,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-711206",
+            "name": "Jordan Smith",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-872968",
+            "name": "Rabbi Matondo",
+            "number": 39,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 0,
+              "minutes": 194,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.73,
+              "rating": 6.26
+            }
+          },
+          {
+            "id": "fotmob-931167",
+            "name": "Thibault Klidje",
+            "number": 18,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 6,
+              "minutes": 514,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.15,
+              "rating": 6.27
+            }
+          },
+          {
+            "id": "fotmob-961984",
+            "name": "Callum Wright",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 6,
+              "minutes": 602,
+              "goals": 3,
+              "assists": 1,
+              "xg": 1.44,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-1697819",
+            "name": "Jacob Devaney",
+            "number": 24,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 4,
+              "minutes": 291,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.13,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-1838508",
+            "name": "Zach Bruce",
+            "number": 34,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-637753",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Felix Passlack",
+            "position": "Midfielder",
+            "starts": 17,
+            "goals": 2,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1314353",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Adam Mayor",
+            "position": "Midfielder",
+            "starts": 13,
+            "goals": 1,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "Premiership - Scotland",
+          "home": "Motherwell",
+          "away": "Hibernian",
+          "homeGoals": 3,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Hearts (3e, 35 pts) arrivent en forme : 4 victoires sur les 5 derniers matchs (seule défaite 1-4 à Rangers), 3,1 buts marqués et 18,8 tirs par match sur 10 matchs. Hibernian (10e, 18 pts, zone de barrage de relégation) est irrégulier : 1,4 but marqué pour 1,8 encaissé, 13,5 tirs par match. Les compositions sont celles du dernier match aligné (onze probable, pas officiel) : Calvin Miller manque côté Hearts, Passlack et Mayor côté Hibernian.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Hearts nettement plus en forme que Hibernian.",
+          "evidence": "Hearts : V V V V D sur les 5 derniers matchs ; Hibernian : N D V D V."
+        },
+        {
+          "factor": "classement",
+          "observation": "Écart net entre les deux clubs, et Hibernian est faible à domicile comme à l'extérieur en buts encaissés.",
+          "evidence": "3e (35 pts, diff +22) contre 10e (18 pts, diff -8). Hearts à domicile : 7V-1N-1D."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Hearts produit beaucoup de tirs, Hibernian en produit peu.",
+          "evidence": "Hearts 18,8 tirs et 7,6 cadrés par match ; Hibernian 13,5 tirs et 3,3 cadrés (12,5 tirs à l'extérieur)."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onze probable stable, quelques cadres manquants des deux côtés.",
+          "evidence": "Miller (17 titularisations, 6+1) absent côté Hearts ; Passlack (17 tit.) et Mayor (13 tit.) absents côté Hibernian."
+        }
+      ],
+      "lineupImpact": "Les compositions viennent du magasin : ce sont les derniers onze alignés (Hearts le 29/11 contre le Celtic, Hibernian le 28/11 à Motherwell), pas ceux de ce match. Hearts a Braga (8+4) et McPake (4+8) en soutien offensif, ce qui soutient son volume de tirs ; l'absence de Miller (6+1) pèse peu. Hibernian s'appuie sur Boyle (5+1) et Elding (4+2), et perd deux milieux titulaires habituels, ce qui limite sa création.",
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Hearts domine en production et en classement, Hibernian est fragile. Les seuils de corners et de tirs sont cohérents avec les moyennes. Il faut rester prudent sur les tirs cadrés de Hearts, dont la moyenne (7,6) approche le seuil.",
+      "caveats": "Compositions non officielles (source magasin). Hibernian a un nouvel entraîneur depuis le 10/10 ; l'échantillon est réduit. Les marchés de buts sont retirés, donc sans avis. Le moteur ne relève pas d'edge sur le 1N2 et la mise est PASS (trop peu de bookmakers).",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Heart of Midlothian gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "62 % : Hearts gagne 7 de ses 9 matchs à domicile (buts 27-11) et Hibernian n'a gagné qu'un de ses 10 matchs à l'extérieur... à domicile 1 sur 10.",
+          "reasoning": "Forme, classement et production vont dans le sens de Hearts. Le nul reste possible : Hibernian a pris 2-2 contre St. Johnstone, et Hearts s'est lourdement incliné à Rangers.",
+          "probability": 62
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 9,69 corners (5,5 + 4,19) et la Premiership affiche 11,2 corners par match.",
+          "reasoning": "Le seuil est très en dessous de l'attendu et de la moyenne du championnat. Ce marché s'est bien tenu dans mon bilan (Total corners 35/38 dans ce championnat).",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Heart of Midlothian",
+          "pick": "Heart of Midlothian — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "78 % : Hearts attendu à 5,5 corners, avec 5,6 de moyenne sur 10 matchs et 5,5 à domicile.",
+          "reasoning": "La moyenne reste bien sous 7,5. Un match à sens unique pourrait faire grimper le total, d'où une confiance moyenne.",
+          "probability": 78
+        },
+        {
+          "market": "Corners — Hibernian",
+          "pick": "Hibernian — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Hibernian attendu à 4,19 corners, avec 4,8 de moyenne sur 10 matchs et à l'extérieur.",
+          "reasoning": "Hibernian est sous 5 corners en moyenne et devrait subir le jeu, ce qui limite ses corners.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 35.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 29,26 tirs (17,6 + 11,65) ; les 10 derniers matchs donnent 18,8 + 13,5.",
+          "reasoning": "La somme des moyennes (environ 32) reste sous le seuil. Une marge existe, mais un match ouvert pourrait s'en approcher.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Heart of Midlothian",
+          "pick": "Heart of Midlothian — Plus de 12.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Hearts attendu à 17,6 tirs, avec 18,8 de moyenne sur 10 matchs et à domicile.",
+          "reasoning": "Hearts tire nettement plus que le seuil et Hibernian en concède 13,2 par match.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Hibernian",
+          "pick": "Hibernian — Plus de 7.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Hibernian attendu à 11,65 tirs, avec 13,5 de moyenne et 12,5 à l'extérieur.",
+          "reasoning": "Le seuil est bas par rapport à leurs moyennes. Seul un match dominé de bout en bout pourrait les en priver.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 9,52 tirs cadrés (6,54 + 2,97) ; les moyennes de 7,6 et 3,3 donnent environ 11.",
+          "reasoning": "Le seuil laisse de la marge. Hibernian est peu précis (3,3 cadrés).",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Heart of Midlothian",
+          "pick": "Heart of Midlothian — Moins de 8.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "76 % : Hearts attendu à 6,54 tirs cadrés, contre 7,6 de moyenne sur 10 matchs et 7,5 à domicile.",
+          "reasoning": "La moyenne récente de Hearts est proche du seuil et Hibernian concède 4,3 cadrés. Le pronostic tient, mais la marge est plus mince que sur les autres marchés.",
+          "probability": 76
+        },
+        {
+          "market": "Tirs cadrés — Hibernian",
+          "pick": "Hibernian — Moins de 4.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Hibernian attendu à 2,97 tirs cadrés, avec 3,3 de moyenne sur 10 matchs et à l'extérieur.",
+          "reasoning": "Hibernian est peu dangereux, et Hearts concède 3,3 cadrés par match, soit moins que le seuil.",
+          "probability": 81
+        }
+      ]
+    },
+    "updatedAt": "2026-12-25T13:38:43.371Z",
+    "createdAt": "2026-12-25T13:38:43.371Z"
+  },
+  {
+    "matchId": "cal-2026-12-27-arezzo-vicenza",
+    "homeName": "Arezzo",
+    "awayName": "Vicenza",
+    "league": "Serie B - Italy",
+    "commenceTime": "2026-12-27T12:00:00Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Arezzo vs Vicenza",
+      "expectedGoals": {
+        "home": 1.309,
+        "away": 1.404,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.98,
+        "draw": 3.81,
+        "away": 2.49
+      },
+      "market": {
+        "odds1": null,
+        "oddsDraw": null,
+        "odds2": null
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "no_market_odds",
+        "candidates": []
+      },
+      "statExpectations": null,
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Vicenza gagne",
+          "predictedOdds": 2.49,
+          "probability": 40,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.8,
+          "probability": 56,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "Vicenza & Plus de 1.5 buts",
+          "predictedOdds": 3.21,
+          "probability": 31,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Arezzo",
+          "predictedOutcome": "over",
+          "predictedLabel": "Arezzo — Plus de 0.5 buts",
+          "predictedOdds": 1.37,
+          "probability": 73,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Vicenza",
+          "predictedOutcome": "under",
+          "predictedLabel": "Vicenza — Moins de 2.5 buts",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4357,
+      "cache_read_input_tokens": 4470,
+      "output_tokens": 1470,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4357,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1470,
+          "cache_read_input_tokens": 4470,
+          "cache_creation_input_tokens": 4357,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4357
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.033026,
+    "analysedAt": "2026-12-25T13:38:12.174Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 338,
+      "tokens": 1072,
+      "lecons": [
+        "cal-2026-11-25-padova-sampdoria|teamCorners:home"
+      ],
+      "dossiersDu": "2026-12-25T01:21:42.529Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9849",
+          "dossier": true
+        },
+        "away": {
+          "id": null,
+          "dossier": false
+        }
+      },
+      "championnat": {
+        "league": "Serie B - Italy",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Arezzo",
+        "teamId": "fotmob-9849",
+        "formation": "4-2-3-1",
+        "coach": "Fabio Caserta",
+        "statsSince": "2026-07-01",
+        "teamMatches": 20,
+        "startXI": [
+          {
+            "id": "fotmob-168727",
+            "name": "Artur Ioniţă",
+            "number": 17,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 16,
+              "starts": 13,
+              "minutes": 1214,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.62,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-415404",
+            "name": "Leonardo Mancuso",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 375,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.34,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-571454",
+            "name": "Julián Illanes",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 841,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6.3
+            }
+          },
+          {
+            "id": "fotmob-818778",
+            "name": "Shaka Mawuli",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 598,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.32,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-931689",
+            "name": "Mattia Viviani",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 6,
+              "starts": 3,
+              "minutes": 221,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.04,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-953637",
+            "name": "Emiliano Pattarello",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 13,
+              "starts": 5,
+              "minutes": 562,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.46,
+              "rating": 6.5
+            }
+          },
+          {
+            "id": "fotmob-1127035",
+            "name": "Samuele Righetti",
+            "number": 37,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1184,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.34,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-1190053",
+            "name": "Camillo Tavernelli",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 1061,
+              "goals": 2,
+              "assists": 2,
+              "xg": 0.98,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-1410621",
+            "name": "Matteo Gilli",
+            "number": 13,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1064,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.63,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1477567",
+            "name": "Alessandro Nunziante",
+            "number": 14,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1440,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-1489117",
+            "name": "Alessandro Renzi",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.24,
+              "rating": 6.78
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-150464",
+            "name": "Andrea Seculin",
+            "number": 90,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-435983",
+            "name": "Alberto Cerri",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 7,
+              "minutes": 603,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.33,
+              "rating": 6.13
+            }
+          },
+          {
+            "id": "fotmob-526237",
+            "name": "Mauro Coppolaro",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 882,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 6.73
+            }
+          },
+          {
+            "id": "fotmob-706967",
+            "name": "Pietro Cianci",
+            "number": 71,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 5,
+              "minutes": 446,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.99,
+              "rating": 6.49
+            }
+          },
+          {
+            "id": "fotmob-750029",
+            "name": "Marco Olivieri",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 169,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.01,
+              "rating": 6.43
+            }
+          },
+          {
+            "id": "fotmob-903079",
+            "name": "Andrea Cagnano",
+            "number": 32,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 301,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-1078477",
+            "name": "Alessandro Arena",
+            "number": 30,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 11,
+              "minutes": 818,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.24,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1616142",
+            "name": "Mattia Sala",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 1093,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.23,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1668212",
+            "name": "Kevin Leone",
+            "number": 7,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 188,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.68,
+              "rating": 6.42
+            }
+          },
+          {
+            "id": "fotmob-1806027",
+            "name": "Marlon Mena",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.43
+            }
+          },
+          {
+            "id": "fotmob-1808038",
+            "name": "Davide Mancini",
+            "number": 33,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-2089151",
+            "name": "Aleandro Manes",
+            "number": 47,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1616142",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Mattia Sala",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1078477",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Alessandro Arena",
+            "position": "Midfielder",
+            "starts": 11,
+            "goals": 2,
+            "assists": 1,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Serie B - Italy",
+          "home": "Arezzo",
+          "away": "Pisa",
+          "homeGoals": 1,
+          "awayGoals": 0
+        }
+      },
+      "away": null,
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Arezzo (14e, 22 pts) est invaincu sur ses 3 derniers matchs (V, V, N) sous Caserta, avec une défense solide en déplacement mais peu de buts marqués (0,7 par match sur 10). Vicenza (20e, 12 pts, relégable) reste sur 3 défaites de suite et en encaisse 2,3 par match, avec 18,1 tirs concédés. La composition de Vicenza est inconnue. Pour Arezzo, on dispose du dernier onze aligné, pas de celui du match.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Arezzo est en meilleure dynamique que Vicenza.",
+          "evidence": "Arezzo : N, V, V, D, V sur les 5 derniers. Vicenza : D, D, D, N, N."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Vicenza concède beaucoup, Arezzo produit peu.",
+          "evidence": "Vicenza concède 2,3 buts et 18,1 tirs par match sur 10 matchs. Arezzo marque 0,7 par match."
+        },
+        {
+          "factor": "classement",
+          "observation": "Les deux sont mal classés, Vicenza est dernier de la zone.",
+          "evidence": "Arezzo 14e, 22 pts. Vicenza 20e, 12 pts, relégation. Vicenza a pris 1 V-4 N-4 D à l'extérieur."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur penche pour Vicenza avec une confiance modeste, sans cote de marché pour comparer.",
+          "evidence": "Buts attendus 1,309 pour Arezzo contre 1,404 pour Vicenza. Vicenza gagne à 40 %."
+        }
+      ],
+      "lineupImpact": "La source est le magasin : c'est le dernier onze aligné (Arezzo 1-0 Pisa, le 29/11), pas celui du match. Arezzo jouait en 4-2-3-1 avec Nunziante dans les buts, Mancuso en pointe et Tavernelli (2+2) en meneur. Sala et Arena, titulaires habituels, étaient sur le banc. Aucun absent n'est annoncé. La composition de Vicenza est inconnue, donc l'avis repose surtout sur les moyennes.",
+      "alignmentWithModel": "Le contexte nuance le choix du moteur. Vicenza est le favori du moteur malgré une forme très faible (3 défaites de suite, 12 pts). Cela s'explique surtout par l'écart léger de buts attendus, car Arezzo marque peu. La forme et le classement vont plutôt dans le sens d'Arezzo, qui est invaincu sur ses 3 derniers matchs.",
+      "caveats": "Aucune cote de marché n'est fournie, donc il n'y a pas d'edge chiffré. La composition de Vicenza est absente, tout comme son dossier. Celle d'Arezzo date du 29/11. Le dossier d'Arezzo s'arrête au 13/12 et Caserta n'a que peu de matchs à la tête de l'équipe. L'avis sur les marchés de buts est retiré. Les statistiques par lieu portent sur 4 matchs seulement.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Vicenza gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "40 % : Vicenza a un léger avantage de buts attendus (1,404 contre 1,309), mais elle encaisse 2,3 buts par match et reste sur 3 défaites.",
+          "reasoning": "La forme d'Arezzo (N, V, V sur ses 3 derniers) et la faiblesse de Vicenza (0 victoire sur ses 5 derniers, 1-4 N-D à l'extérieur) nuancent ce choix. Le pourcentage reste modeste et le résultat très ouvert, avec un nul possible.",
+          "probability": 40
+        }
+      ]
+    },
+    "updatedAt": "2026-12-25T13:38:12.174Z",
+    "createdAt": "2026-12-25T13:38:12.174Z"
+  },
+  {
+    "matchId": "cal-2026-12-27-anderlecht-st-truiden",
+    "homeName": "Anderlecht",
+    "awayName": "St.Truiden",
+    "league": "Belgium First Div",
+    "commenceTime": "2026-12-27T12:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Anderlecht vs St.Truiden",
+      "expectedGoals": {
+        "home": 1.945,
+        "away": 1.324,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.94,
+        "draw": 4.28,
+        "away": 3.97
+      },
+      "market": {
+        "odds1": 1.86,
+        "oddsDraw": 3.9,
+        "odds2": 3.63
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.06,
+          "away": 4.14,
+          "total": 9.2
+        },
+        "shots": {
+          "home": 14.58,
+          "away": 12.33,
+          "total": 26.91
+        },
+        "shotsOnTarget": {
+          "home": 5.17,
+          "away": 5,
+          "total": 10.17
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Anderlecht gagne",
+          "predictedOdds": 1.94,
+          "probability": 52,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.58,
+          "probability": 63,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.58,
+          "probability": 63,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Anderlecht & Plus de 1.5 buts",
+          "predictedOdds": 2.25,
+          "probability": 44,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Anderlecht",
+          "predictedOutcome": "under",
+          "predictedLabel": "Anderlecht — Moins de 2.5 buts",
+          "predictedOdds": 1.45,
+          "probability": 69,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — St.Truiden",
+          "predictedOutcome": "over",
+          "predictedLabel": "St.Truiden — Plus de 0.5 buts",
+          "predictedOdds": 1.36,
+          "probability": 74,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Anderlecht",
+          "predictedOutcome": "over",
+          "predictedLabel": "Anderlecht — Plus de 2.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — St.Truiden",
+          "predictedOutcome": "under",
+          "predictedLabel": "St.Truiden — Moins de 5.5 corners",
+          "predictedOdds": 1.35,
+          "probability": 74,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 32.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 32.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "over"
+          },
+          "market": "Tirs — Anderlecht",
+          "predictedOutcome": "over",
+          "predictedLabel": "Anderlecht — Plus de 9.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 16.5,
+            "side": "under"
+          },
+          "market": "Tirs — St.Truiden",
+          "predictedOutcome": "under",
+          "predictedLabel": "St.Truiden — Moins de 16.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 13.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 13.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Anderlecht",
+          "predictedOutcome": "under",
+          "predictedLabel": "Anderlecht — Moins de 7.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — St.Truiden",
+          "predictedOutcome": "under",
+          "predictedLabel": "St.Truiden — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.34,
+          "probability": 75,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6606,
+      "cache_read_input_tokens": 14977,
+      "output_tokens": 3345,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6606,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2837,
+          "cache_read_input_tokens": 10507,
+          "cache_creation_input_tokens": 569,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 569
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.0628774,
+    "analysedAt": "2026-12-25T13:39:16.545Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 492,
+      "tokens": 1568,
+      "lecons": [
+        "cal-2026-10-10-cercle-brugge-ksv-anderlecht|result",
+        "cal-2026-10-31-standard-liege-kortrijk|teamGoals:away",
+        "cal-2026-10-10-cercle-brugge-ksv-anderlecht|totalCorners"
+      ],
+      "dossiersDu": "2026-12-25T01:21:42.529Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8635",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-9997",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Belgium First Div",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Anderlecht",
+        "teamId": "fotmob-8635",
+        "formation": "4-4-2",
+        "coach": "Vítor Bruno",
+        "statsSince": "2026-07-01",
+        "teamMatches": 28,
+        "startXI": [
+          {
+            "id": "fotmob-208699",
+            "name": "Colin Coosemans",
+            "number": 26,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 24,
+              "starts": 24,
+              "minutes": 2160,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.06,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-281857",
+            "name": "Ludwig Augustinsson",
+            "number": 6,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 20,
+              "starts": 19,
+              "minutes": 1547,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.89,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-708457",
+            "name": "Léo Pétrot",
+            "number": 27,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 25,
+              "starts": 25,
+              "minutes": 2205,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.97,
+              "rating": 7.17
+            }
+          },
+          {
+            "id": "fotmob-990989",
+            "name": "Giulian Biancone",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1639,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.79,
+              "rating": 7.52
+            }
+          },
+          {
+            "id": "fotmob-1184468",
+            "name": "Thelo Aasgaard",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 18,
+              "starts": 11,
+              "minutes": 1104,
+              "goals": 3,
+              "assists": 0,
+              "xg": 1.35,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-1219672",
+            "name": "Mario Stroeykens",
+            "number": 29,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 854,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-1255785",
+            "name": "Marten Winkler",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 19,
+              "starts": 12,
+              "minutes": 1182,
+              "goals": 5,
+              "assists": 3,
+              "xg": 2.22,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1412656",
+            "name": "Lukás Ambros",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 22,
+              "starts": 20,
+              "minutes": 1631,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.76,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-1436306",
+            "name": "Tawfik Bentayeb",
+            "number": 21,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 637,
+              "goals": 4,
+              "assists": 1,
+              "xg": 3.33,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1480699",
+            "name": "Mihajlo Cvetković",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 23,
+              "starts": 17,
+              "minutes": 1522,
+              "goals": 8,
+              "assists": 3,
+              "xg": 9.93,
+              "rating": 6.97
+            }
+          },
+          {
+            "id": "fotmob-1693008",
+            "name": "Ali Maamar",
+            "number": 79,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 23,
+              "starts": 22,
+              "minutes": 1940,
+              "goals": 0,
+              "assists": 4,
+              "xg": 1.49,
+              "rating": 7.38
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-824634",
+            "name": "Oleg Reabciuk",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 4,
+              "minutes": 360,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.44,
+              "rating": 7.33
+            }
+          },
+          {
+            "id": "fotmob-955572",
+            "name": "Danylo Sikan",
+            "number": 14,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 21,
+              "starts": 16,
+              "minutes": 1256,
+              "goals": 6,
+              "assists": 0,
+              "xg": 4.82,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1021082",
+            "name": "Oliver Antman",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 19,
+              "starts": 4,
+              "minutes": 606,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.28,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1033342",
+            "name": "Enric Llansana",
+            "number": 24,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 14,
+              "minutes": 1201,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.91,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1050822",
+            "name": "Andrew Omobamidele",
+            "number": 12,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 701,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.58,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-1073421",
+            "name": "Adriano Bertaccini",
+            "number": 91,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 13,
+              "starts": 0,
+              "minutes": 189,
+              "goals": 4,
+              "assists": 0,
+              "xg": 3.11,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1076974",
+            "name": "Marco Kana",
+            "number": 55,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 20,
+              "starts": 13,
+              "minutes": 1184,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.15,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-1076975",
+            "name": "Killian Sardella",
+            "number": 54,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 28,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-1188316",
+            "name": "Ilias Koutsoupias",
+            "number": 30,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 540,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.41,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-1310438",
+            "name": "Justin Heekeren",
+            "number": 32,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1688533",
+            "name": "Michiel Haentjens",
+            "number": 66,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1712064",
+            "name": "Kaïs Barry",
+            "number": 50,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 4,
+              "minutes": 364,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1898992",
+            "name": "Jayden Seke",
+            "number": 49,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 7,
+              "minutes": 582,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.08,
+              "rating": 6.87
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-955572",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Danylo Sikan",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 6,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1033342",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Enric Llansana",
+            "position": "Midfielder",
+            "starts": 14,
+            "goals": 0,
+            "assists": 3,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Belgium First Div",
+          "home": "Royal Antwerp",
+          "away": "Anderlecht",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "St.Truiden",
+        "teamId": "fotmob-9997",
+        "formation": "4-2-3-1",
+        "coach": "Jonas De Roeck",
+        "statsSince": "2026-07-01",
+        "teamMatches": 25,
+        "startXI": [
+          {
+            "id": "fotmob-308469",
+            "name": "Visar Musliu",
+            "number": 26,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1601,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.26,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-523731",
+            "name": "Shogo Taniguchi",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1173,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.48,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-764779",
+            "name": "Abdoulaye Sissako",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1773,
+              "goals": 0,
+              "assists": 3,
+              "xg": 1.49,
+              "rating": 7.39
+            }
+          },
+          {
+            "id": "fotmob-816397",
+            "name": "Joedrick Pupe",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 17,
+              "starts": 14,
+              "minutes": 1245,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.91,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1049799",
+            "name": "Nathanaël Mbuku",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 13,
+              "starts": 9,
+              "minutes": 784,
+              "goals": 2,
+              "assists": 0,
+              "xg": 3.34,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-1155621",
+            "name": "Leo Kokubo",
+            "number": 16,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1710,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-1284492",
+            "name": "Samed Baždar",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 10,
+              "minutes": 965,
+              "goals": 7,
+              "assists": 2,
+              "xg": 6.31,
+              "rating": 7.1
+            }
+          },
+          {
+            "id": "fotmob-1307959",
+            "name": "Ilias Sebaoui",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1654,
+              "goals": 8,
+              "assists": 3,
+              "xg": 9.47,
+              "rating": 7.69
+            }
+          },
+          {
+            "id": "fotmob-1381856",
+            "name": "Nelson Ishiwatari",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 19,
+              "starts": 15,
+              "minutes": 1355,
+              "goals": 3,
+              "assists": 3,
+              "xg": 3.3,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-1515636",
+            "name": "Kaito Matsuzawa",
+            "number": 38,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 18,
+              "starts": 7,
+              "minutes": 729,
+              "goals": 3,
+              "assists": 2,
+              "xg": 1.09,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-1596061",
+            "name": "Robert-Jan Vanwesemael",
+            "number": 60,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 19,
+              "starts": 18,
+              "minutes": 1549,
+              "goals": 2,
+              "assists": 3,
+              "xg": 1.47,
+              "rating": 7.2
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-561251",
+            "name": "Wolke Janssens",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 214,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-857141",
+            "name": "Arbnor Muja",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 3,
+              "minutes": 413,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.85,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-1134461",
+            "name": "Taiga Hata",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 17,
+              "starts": 11,
+              "minutes": 1061,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.26,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1134524",
+            "name": "Ryotaro Araki",
+            "number": 71,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 437,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.7,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1308600",
+            "name": "Kota Takai",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 5,
+              "minutes": 424,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.16
+            }
+          },
+          {
+            "id": "fotmob-1478005",
+            "name": "Oumar Diouf",
+            "number": 77,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 197,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.13,
+              "rating": 6.09
+            }
+          },
+          {
+            "id": "fotmob-1596364",
+            "name": "Matt Lendfers",
+            "number": 21,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1609381",
+            "name": "Ryan Merlen",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 12,
+              "minutes": 1095,
+              "goals": 4,
+              "assists": 5,
+              "xg": 2.47,
+              "rating": 7.24
+            }
+          },
+          {
+            "id": "fotmob-2123614",
+            "name": "Rune Verheyden",
+            "number": 39,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Belgium First Div",
+          "home": "St.Truiden",
+          "away": "Genk",
+          "homeGoals": 3,
+          "awayGoals": 3
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Anderlecht (3e, 31 pts) arrive sur trois victoires de suite sans encaisser (2-0 Standard, 3-0 Charleroi, 1-0 Antwerp) et reste très solide à domicile (6V-1N-0D, buts 14-2). St.Truiden (12e, 17 pts) marque beaucoup (5-1 Kortrijk, 2-2 à Gand, 3-3 Genk) mais n'a gagné qu'un match sur 7 à l'extérieur. Les compositions sont celles du magasin, c'est-à-dire le dernier onze aligné et non l'officiel. Aucun absent n'est annoncé de part et d'autre.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Anderlecht enchaîne les victoires, St.Truiden les nuls.",
+          "evidence": "Anderlecht : V V V V N sur les 5 derniers. St.Truiden : V N N N V."
+        },
+        {
+          "factor": "classement",
+          "observation": "Anderlecht est nettement mieux classé, surtout à domicile.",
+          "evidence": "3e, 31 pts, à domicile 6V-1N, buts 14-2. St.Truiden 12e, 17 pts, à l'extérieur 1V-3N-3D."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Les deux équipes tirent autant, mais Anderlecht est plus dangereux à domicile.",
+          "evidence": "Anderlecht à domicile : 2,2 buts / 1 concédé, 17 tirs. St.Truiden à l'extérieur : 1,4 / 1,6, 13,4 tirs."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Anderlecht a laissé Sikan et Llansana sur le banc au dernier match. St.Truiden est complet.",
+          "evidence": "Sikan 16 titularisations, Llansana 14. Aucun titulaire habituel manquant à St.Truiden."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur, qui voit Anderlecht gagner à 52 %. La forme et la solidité à domicile le soutiennent. L'attaque de St.Truiden, qui marque à chaque match, empêche d'y voir une quasi-certitude.",
+      "lineupImpact": "Source magasin : c'est le dernier onze aligné (Antwerp, 29/11), pas celui de ce match. Anderlecht avait Cvetković (8+3) et Winkler (5+3) devant, avec Sikan (6 buts) sur le banc. Il peut revenir et renforcer l'attaque. St.Truiden alignait Sebaoui (8+3) et Baždar (7+2) devant, et son onze était complet. Aucun absent n'est annoncé.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Anderlecht gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "52 % : Anderlecht compte 6 victoires en 7 matchs à domicile (buts 14-2), mais St.Truiden a marqué sur chacun de ses 10 derniers matchs.",
+          "reasoning": "La forme et le classement favorisent Anderlecht. L'attaque de St.Truiden et ses nuls fréquents expliquent que le pourcentage reste modéré.",
+          "probability": 52
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : 9,2 corners attendus au total (5,06 + 4,14), et la Belgique en moyenne 10,2 par match.",
+          "reasoning": "La marge est large par rapport à la ligne. Mes avis sur le total de corners tiennent bien (958/1182 en confiance forte).",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Anderlecht",
+          "pick": "Anderlecht — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : Anderlecht en attend 5,06 et en obtient 5,2 en moyenne à domicile.",
+          "reasoning": "La ligne est très basse pour une équipe qui domine à domicile (52 % de possession).",
+          "probability": 82
+        },
+        {
+          "market": "Corners — St.Truiden",
+          "pick": "St.Truiden — Moins de 5.5 corners",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "74 % : 4,14 corners attendus pour St.Truiden, qui en obtient 4,9 sur 10 matchs et 5,4 à l'extérieur.",
+          "reasoning": "Sa moyenne à l'extérieur (5,4) frôle la ligne, donc la marge est plus mince que le pourcentage ne le laisse penser.",
+          "probability": 74
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 32.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 26,91 tirs attendus au total, soit environ 5,6 sous la ligne.",
+          "reasoning": "Les deux équipes tirent 15,5 et 15,1 par match, donc le total tourne autour de 27 à 30 et reste sous la ligne.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Anderlecht",
+          "pick": "Anderlecht — Plus de 9.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 14,58 tirs attendus pour Anderlecht, qui en tire 15,5 par match et 17 à domicile.",
+          "reasoning": "La ligne est basse par rapport à sa production régulière à domicile.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — St.Truiden",
+          "pick": "St.Truiden — Moins de 16.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : 12,33 tirs attendus pour St.Truiden, qui en tire 13,4 à l'extérieur et 15,1 sur 10 matchs.",
+          "reasoning": "Sa production à l'extérieur est nettement sous la ligne.",
+          "probability": 82
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 13.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 10,17 tirs cadrés attendus au total (5,17 + 5), loin de 13,5.",
+          "reasoning": "Les deux équipes cadrent 5,4 et 6,3 par match, soit environ 11,7 ensemble, donc sous la ligne. St.Truiden cadre beaucoup, ce qui laisse une petite marge de risque.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Anderlecht",
+          "pick": "Anderlecht — Moins de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 5,17 tirs cadrés attendus pour Anderlecht, qui en a 5,4 par match et 5,8 à domicile.",
+          "reasoning": "Sa moyenne reste bien sous 7,5, même à domicile.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — St.Truiden",
+          "pick": "St.Truiden — Moins de 6.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "75 % : 5 tirs cadrés attendus pour St.Truiden, mais il en cadre 6,3 sur 10 matchs et 6,2 à l'extérieur.",
+          "reasoning": "Sa moyenne est proche de la ligne, et son attaque est efficace (Sebaoui, Baždar). La marge est donc faible.",
+          "probability": 75
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin, c'est-à-dire du dernier match (29/11), et non du match à venir. Les dossiers sont un peu anciens (13/12 pour Anderlecht, 30/11 pour St.Truiden). St.Truiden a un nouvel entraîneur depuis novembre, donc peu de matchs sous sa direction. Les marchés de buts sont retirés, donc aucun avis n'est donné dessus."
+    },
+    "updatedAt": "2026-12-25T13:39:16.545Z",
+    "createdAt": "2026-12-25T13:39:16.545Z"
+  }
+]
