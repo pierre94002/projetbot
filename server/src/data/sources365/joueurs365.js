@@ -30,7 +30,7 @@ import { createHash } from 'node:crypto';
 // ===================================================================================== Constantes (R37, R42, R44)
 /** Rien en service en révision 1 (A3.4, A4.1) : la mise en service et le rattrapage sont à C-2 et C-4. */
 export const JOUEURS_365_EN_SERVICE = true;
-export const RATTRAPAGE_JOUEURS_365_EN_SERVICE = false;
+export const RATTRAPAGE_JOUEURS_365_EN_SERVICE = true;
 export const MISE_EN_SERVICE_JOUEURS_365 = '2026-12-28';
 /** R43 : le premier jour suivi, la borne de la dette, la frontière « courant » (M - 2). */
 export const DEBUT_JOUEURS_365 = '2026-11-30';
