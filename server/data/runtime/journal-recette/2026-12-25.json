@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 160,
+    "minutesObservees": 520,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 16,
-    "toursReussis": 16
+    "tours": 52,
+    "toursReussis": 52
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 3,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 3,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -47,6 +47,36 @@
             "resume": "Fins de saison : 27 championnats simulés 10 000 fois, 21 non calculés (La Liga 2 - Spain : table et magasin en désaccord : Almería (table 16, magasin 19), Castellón (table 15, magas ; Serie B - Italy : table et magasin en désaccord : Palermo (table 18, magasin 19), Modena (table 18, magasin  ; Premi"
           }
         ]
+      },
+      {
+        "id": "2026-12-25T04:30:37.004Z",
+        "raison": "périodique",
+        "debut": "2026-12-25T04:30:37.004Z",
+        "fin": "2026-12-25T04:31:58.310Z",
+        "dureeS": 81,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-25T07:31:58.556Z",
+        "raison": "périodique",
+        "debut": "2026-12-25T07:31:58.556Z",
+        "fin": "2026-12-25T07:34:35.132Z",
+        "dureeS": 157,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -58,7 +88,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-25T01:30:31.983Z",
+    "releves": "2026-12-25T07:34:31.846Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -92,7 +122,7 @@
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 160
+    "minutesSuspendu": 520
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -177,12 +207,42 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-25|etape-en-alerte|resultats365|04:31:58",
+      "le": "2026-12-25T04:31:58.310Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-25T04:30:37.004Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-25|etape-en-alerte|resultats365|07:34:35",
+      "le": "2026-12-25T07:34:35.132Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-25T07:31:58.556Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-25T01:56:37.294Z",
-      "2026-11-25T06:37:15.474Z",
       "2026-11-25T10:20:57.305Z",
       "2026-11-25T13:22:25.018Z",
       "2026-11-25T16:23:53.183Z",
@@ -380,7 +440,9 @@
       "2026-12-24T15:16:56.066Z",
       "2026-12-24T18:47:02.163Z",
       "2026-12-24T21:51:27.978Z",
-      "2026-12-25T00:54:14.218Z"
+      "2026-12-25T00:54:14.218Z",
+      "2026-12-25T04:30:37.004Z",
+      "2026-12-25T07:31:58.556Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
