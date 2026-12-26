@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1130,
+    "minutesObservees": 1310,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 113,
-    "toursReussis": 113
+    "tours": 131,
+    "toursReussis": 131
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -122,6 +122,21 @@
             "resume": "45 résultats écrits (45 contrôlés par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 45 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-26T20:42:37.773Z",
+        "raison": "périodique",
+        "debut": "2026-12-26T20:42:37.773Z",
+        "fin": "2026-12-26T20:48:55.809Z",
+        "dureeS": 378,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "6 résultats écrits (6 contrôlés par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 6 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -131,7 +146,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-26T17:42:35.117Z",
+    "releves": "2026-12-26T20:48:52.713Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -158,14 +173,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 46,
-    "ok": 46,
+    "appels": 54,
+    "ok": 54,
     "echecs": 0,
-    "tokens": 721596
+    "tokens": 864484
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 1130
+    "minutesSuspendu": 1310
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -994,11 +1009,111 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-26|etape-en-alerte|resultats365|20:48:55",
+      "le": "2026-12-26T20:48:55.809Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 6 résultats écrits (6 contrôlés par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 6 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-26T20:42:37.773Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-avellino-juve-stabia|20:48:52",
+      "le": "2026-12-26T20:48:52.713Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-avellino-juve-stabia",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Avellino – Juve Stabia du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T20:48:52.713Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-fleetwood-town-crewe-alexandra|20:48:52",
+      "le": "2026-12-26T20:48:52.713Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-fleetwood-town-crewe-alexandra",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Fleetwood Town – Crewe Alexandra du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T20:48:52.713Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-hull-city-liverpool|20:48:52",
+      "le": "2026-12-26T20:48:52.713Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-hull-city-liverpool",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hull City – Liverpool du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T20:48:52.713Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-kilmarnock-rangers|20:48:52",
+      "le": "2026-12-26T20:48:52.713Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-kilmarnock-rangers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kilmarnock – Rangers du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T20:48:52.713Z",
+        "league": "Premiership - Scotland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-oh-leuven-westerlo|20:48:52",
+      "le": "2026-12-26T20:48:52.713Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-oh-leuven-westerlo",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : OH Leuven – Westerlo du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T20:48:52.713Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-29T02:26:38.975Z",
       "2026-11-29T08:14:38.222Z",
       "2026-11-29T15:49:16.398Z",
       "2026-11-29T19:02:50.582Z",
@@ -1197,7 +1312,8 @@
       "2026-12-26T08:16:03.904Z",
       "2026-12-26T11:18:07.978Z",
       "2026-12-26T14:19:26.886Z",
-      "2026-12-26T17:20:46.478Z"
+      "2026-12-26T17:20:46.478Z",
+      "2026-12-26T20:42:37.773Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -2191,7 +2307,12 @@
       "rencontres-sans-identifiant:2026-12-26-sheffield-united-middlesbrough",
       "rencontres-sans-identifiant:2026-12-26-shrewsbury-town-swindon-town",
       "rencontres-sans-identifiant:2026-12-26-st-johnstone-aberdeen",
-      "rencontres-sans-identifiant:2026-12-26-stevenage-reading"
+      "rencontres-sans-identifiant:2026-12-26-stevenage-reading",
+      "rencontres-sans-identifiant:2026-12-26-avellino-juve-stabia",
+      "rencontres-sans-identifiant:2026-12-26-fleetwood-town-crewe-alexandra",
+      "rencontres-sans-identifiant:2026-12-26-hull-city-liverpool",
+      "rencontres-sans-identifiant:2026-12-26-kilmarnock-rangers",
+      "rencontres-sans-identifiant:2026-12-26-oh-leuven-westerlo"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-26T02:07:54.955Z",

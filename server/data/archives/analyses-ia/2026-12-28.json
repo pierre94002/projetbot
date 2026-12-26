@@ -1,0 +1,2751 @@
+[
+  {
+    "matchId": "cal-2026-12-28-maritimo-braga",
+    "homeName": "Marítimo",
+    "awayName": "Braga",
+    "league": "Primeira Liga - Portugal",
+    "commenceTime": "2026-12-28T18:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Marítimo vs Braga",
+      "expectedGoals": {
+        "home": 0.885,
+        "away": 1.795,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 5.78,
+        "draw": 4.23,
+        "away": 1.69
+      },
+      "market": {
+        "odds1": 5.09,
+        "oddsDraw": 3.8,
+        "odds2": 1.63
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.73,
+          "away": 5.13,
+          "total": 9.86
+        },
+        "shots": {
+          "home": 12.54,
+          "away": 14.45,
+          "total": 26.98
+        },
+        "shotsOnTarget": {
+          "home": 4.35,
+          "away": 5.04,
+          "total": 9.39
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Braga gagne",
+          "predictedOdds": 1.69,
+          "probability": 59,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.33,
+          "probability": 75,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.98,
+          "probability": 51,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "Braga & Plus de 1.5 buts",
+          "predictedOdds": 2.12,
+          "probability": 47,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Marítimo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Marítimo — Moins de 1.5 buts",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Braga",
+          "predictedOutcome": "over",
+          "predictedLabel": "Braga — Plus de 0.5 buts",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Marítimo",
+          "predictedOutcome": "over",
+          "predictedLabel": "Marítimo — Plus de 2.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Braga",
+          "predictedOutcome": "over",
+          "predictedLabel": "Braga — Plus de 2.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 32.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 32.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 16.5,
+            "side": "under"
+          },
+          "market": "Tirs — Marítimo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Marítimo — Moins de 16.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 9.5,
+            "side": "over"
+          },
+          "market": "Tirs — Braga",
+          "predictedOutcome": "over",
+          "predictedLabel": "Braga — Plus de 9.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Marítimo",
+          "predictedOutcome": "under",
+          "predictedLabel": "Marítimo — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Braga",
+          "predictedOutcome": "under",
+          "predictedLabel": "Braga — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.35,
+          "probability": 74,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10508,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2780,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10508,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2780,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10508,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10508
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.069836,
+    "analysedAt": "2026-12-26T20:44:07.914Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 497,
+      "tokens": 1591,
+      "lecons": [
+        "cal-2026-11-08-rio-ave-braga|totalShotsOnTarget",
+        "abfc6851b152aecbb4bf84a348967f69|teamShotsOnTarget:away",
+        "cal-2026-11-07-nacional-academico-viseu|teamShots:away"
+      ],
+      "dossiersDu": "2026-12-26T02:09:38.912Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-10212",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-10264",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Primeira Liga - Portugal",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Marítimo",
+        "teamId": "fotmob-10212",
+        "formation": "4-3-3",
+        "coach": "Mitchell van der Gaag",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-363485",
+            "name": "Igor Julião",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1248,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.21,
+              "rating": 6.37
+            }
+          },
+          {
+            "id": "fotmob-500934",
+            "name": "Raphael Guzzo",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1056,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.9,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-522771",
+            "name": "Paulo Henrique",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1145,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.69,
+              "rating": 6.24
+            }
+          },
+          {
+            "id": "fotmob-930288",
+            "name": "Francisco Vieites",
+            "number": 30,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 5,
+              "starts": 5,
+              "minutes": 450,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-937982",
+            "name": "Vladan Danilović",
+            "number": 18,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 9,
+              "starts": 9,
+              "minutes": 692,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.25,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-955806",
+            "name": "Romain Correia",
+            "number": 44,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1169,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.45,
+              "rating": 6.55
+            }
+          },
+          {
+            "id": "fotmob-1102246",
+            "name": "Adrián Butzke",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 932,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.54,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-1238148",
+            "name": "Simo Bouzaidi",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 10,
+              "starts": 7,
+              "minutes": 644,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.48,
+              "rating": 6.61
+            }
+          },
+          {
+            "id": "fotmob-1285510",
+            "name": "Rodrigo Andrade",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1077,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.27,
+              "rating": 6.47
+            }
+          },
+          {
+            "id": "fotmob-1289171",
+            "name": "Gábor Szalai",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 10,
+              "starts": 8,
+              "minutes": 707,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.44,
+              "rating": 6.1
+            }
+          },
+          {
+            "id": "fotmob-1437469",
+            "name": "Martín Tejón",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1137,
+              "goals": 1,
+              "assists": 1,
+              "xg": 2.66,
+              "rating": 7.05
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-520450",
+            "name": "Maxime Dominguez",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 355,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.14,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-950504",
+            "name": "Mons Bassouamina",
+            "number": 12,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 174,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.04,
+              "rating": 6.09
+            }
+          },
+          {
+            "id": "fotmob-950660",
+            "name": "Nathanael Ogbeta",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-976003",
+            "name": "Tomás Tavares",
+            "number": 15,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 124,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-1067744",
+            "name": "Bryan Limbombe",
+            "number": 35,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 188,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.22
+            }
+          },
+          {
+            "id": "fotmob-1097853",
+            "name": "Nilton Varela",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 1,
+              "minutes": 196,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.28
+            }
+          },
+          {
+            "id": "fotmob-1119163",
+            "name": "Alfonso Pastor",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 6,
+              "minutes": 540,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-1285780",
+            "name": "Goncalo Tabuaco",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 270,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-1422964",
+            "name": "Samuel Bamba",
+            "number": 27,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 0,
+              "minutes": 159,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1521007",
+            "name": "Maurice Boakye",
+            "number": 90,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 3,
+              "minutes": 407,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.62,
+              "rating": 6.27
+            }
+          },
+          {
+            "id": "fotmob-1670286",
+            "name": "Israel Isaac Ayuma",
+            "number": 66,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 1,
+              "minutes": 242,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.3,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-1872929",
+            "name": "Nelio Batista",
+            "number": 68,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1356327",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Rafael Fernandes",
+            "position": "Defender",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Primeira Liga - Portugal",
+          "home": "Marítimo",
+          "away": "Nacional",
+          "homeGoals": 1,
+          "awayGoals": 2
+        }
+      },
+      "away": {
+        "team": "Braga",
+        "teamId": "fotmob-10264",
+        "formation": "4-2-3-1",
+        "coach": "Franclim Carvalho",
+        "statsSince": "2026-07-01",
+        "teamMatches": 29,
+        "startXI": [
+          {
+            "id": "fotmob-37549",
+            "name": "João Moutinho",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 24,
+              "starts": 22,
+              "minutes": 1817,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.51,
+              "rating": 7.34
+            }
+          },
+          {
+            "id": "fotmob-432591",
+            "name": "Ricardo Horta",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 17,
+              "minutes": 1466,
+              "goals": 8,
+              "assists": 1,
+              "xg": 5.64,
+              "rating": 7.42
+            }
+          },
+          {
+            "id": "fotmob-671855",
+            "name": "Fran Navarro",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 20,
+              "starts": 10,
+              "minutes": 934,
+              "goals": 4,
+              "assists": 0,
+              "xg": 3.54,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-919848",
+            "name": "Gustaf Lagerbielke",
+            "number": 14,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1522,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.64,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-927647",
+            "name": "Víctor Gómez",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 24,
+              "starts": 20,
+              "minutes": 1934,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.22,
+              "rating": 7.2
+            }
+          },
+          {
+            "id": "fotmob-1159237",
+            "name": "Pau Víctor",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 24,
+              "starts": 21,
+              "minutes": 1824,
+              "goals": 8,
+              "assists": 5,
+              "xg": 7.24,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-1242261",
+            "name": "Adrian Barišić",
+            "number": 37,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 772,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.49,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-1287941",
+            "name": "Gabri Martínez",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 17,
+              "starts": 11,
+              "minutes": 910,
+              "goals": 2,
+              "assists": 1,
+              "xg": 2.27,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1292369",
+            "name": "Jean-Baptiste Gorby",
+            "number": 29,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1273,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.48,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1362439",
+            "name": "Bernardo Fontes",
+            "number": 31,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 23,
+              "starts": 23,
+              "minutes": 2070,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1521234",
+            "name": "Diogo Travassos",
+            "number": 7,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 18,
+              "starts": 12,
+              "minutes": 1076,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.7,
+              "rating": 6.83
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-470815",
+            "name": "Tiago Sá",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-889785",
+            "name": "Jonas Wind",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 206,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.19,
+              "rating": 6.38
+            }
+          },
+          {
+            "id": "fotmob-1173684",
+            "name": "Gabriel Silva",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 16,
+              "starts": 10,
+              "minutes": 874,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.64,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1203886",
+            "name": "Sergio Barcia",
+            "number": 22,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 1020,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.58
+            }
+          },
+          {
+            "id": "fotmob-1235068",
+            "name": "Denis Huseinbašić",
+            "number": 23,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 5,
+              "minutes": 478,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.42,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1300653",
+            "name": "Demir Tıknaz",
+            "number": 34,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 10,
+              "minutes": 998,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.77,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-1348741",
+            "name": "Adrian Bajrami",
+            "number": 44,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 788,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1366937",
+            "name": "Jovan Milošević",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 383,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.14,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1395939",
+            "name": "Mario Dorgeles",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 18,
+              "starts": 8,
+              "minutes": 823,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.76,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1524670",
+            "name": "Diego Rodrigues",
+            "number": 50,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 362,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.78,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1777474",
+            "name": "Tomás Marqués",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 1,
+              "minutes": 169,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.57
+            }
+          },
+          {
+            "id": "fotmob-1797160",
+            "name": "Flinto Costa",
+            "number": 98,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 0,
+              "minutes": 77,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.05,
+              "rating": 6.52
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-30",
+          "league": "Primeira Liga - Portugal",
+          "home": "Casa Pia AC",
+          "away": "Braga",
+          "homeGoals": 1,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Marítimo (17e, 9 pts en 14 matchs, relégable) reste sur 4 défaites sur 5 (nul 1-1 à Estrela le 20/12) et produit 1,2 but pour 1,9 concédé. Braga (6e, 24 pts) alterne : 2 victoires, 1 défaite 2-3 à Benfica et 1 nul sur les 5 derniers, avec 2 / 1,1 de moyenne, 18,9 tirs et 7,8 corners par match. Les compositions sont celles du dernier match (magasin), donc un onze probable ; aucun absent annoncé de part et d'autre.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Large écart entre une équipe relégable et une équipe de haut de tableau.",
+          "evidence": "Marítimo 17e, 9 pts, diff -15 ; Braga 6e, 24 pts, diff +3."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Marítimo en difficulté, Braga plus régulier.",
+          "evidence": "Marítimo : N D D D D ; Braga : V D V N V."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Braga domine en volume offensif, Marítimo concède peu de tirs à domicile.",
+          "evidence": "Braga 18,9 tirs, 6,1 cadrés, 7,8 corners (10 derniers) ; Marítimo à domicile 15,5 tirs produits / 9 concédés, 8,8 corners."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Braga complet avec ses cadres, Marítimo sans Rafael Fernandes dans le dernier onze.",
+          "evidence": "Braga : aucun titulaire habituel absent ; Pau Víctor 8+5, Horta 8+1. Marítimo : Fernandes (9 tit.) absent de la feuille."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Braga favori, nettement plus productif en tirs et corners. Les seuils de tirs cadrés de Braga à l'extérieur sont plus fragiles.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée (Marítimo le 27/11, Braga le 30/11), pas celle du match. Braga aligne ses cadres Pau Víctor (8+5), Horta (8+1) et Fran Navarro (4+0) ; aucun absent annoncé. Marítimo s'appuie sur Tejón (2,66 xG) et Butzke (2,54 xG), sans Rafael Fernandes (défenseur, 9 titularisations) dans ce onze. Cela soutient la supériorité offensive de Braga.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Braga gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "59 % : Braga (6e, 2 / 1,1 de moyenne) affronte un Marítimo 17e qui concède 1,9 but par match et perd 4 de ses 5 derniers.",
+          "reasoning": "L'écart de classement et de forme appuie Braga. Braga gagne seulement 2 de ses 8 sorties, ce qui explique que le pourcentage reste modéré.",
+          "probability": 59
+        },
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 9,86 corners, Braga en obtient 7,8 par match et Marítimo 6,3.",
+          "reasoning": "Les deux équipes cumulent largement plus de 6,5 corners ; la moyenne de la ligue est de 9,3. Mes avis forts sur ce marché tiennent bien.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Marítimo",
+          "pick": "Marítimo — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : Marítimo attend 4,73 corners, avec 6,3 par match sur 10 matchs et 8,8 à domicile.",
+          "reasoning": "Le seuil est bas par rapport à ses moyennes, même si Braga n'en concède que 3,3.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Braga",
+          "pick": "Braga — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Braga attend 5,13 corners, avec 7,8 par match, aussi bien en général qu'à l'extérieur.",
+          "reasoning": "Sa moyenne est très au-dessus du seuil, et Marítimo en concède 3,4.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 32.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 26,98 tirs, Braga en prend 18,9 et Marítimo 13,6, soit environ 32 en cumulé.",
+          "reasoning": "Les moyennes cumulées sont proches du seuil, mais les concédés (10,9 et 12,3) ramènent le total attendu nettement plus bas.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Marítimo",
+          "pick": "Marítimo — Moins de 16.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Marítimo attend 12,54 tirs, avec 13,6 par match, et Braga n'en concède que 10,9.",
+          "reasoning": "Seule sa moyenne à domicile (15,5) approche le seuil.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Braga",
+          "pick": "Braga — Plus de 9.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Braga attend 14,45 tirs, avec 18,9 par match et 16,8 à l'extérieur.",
+          "reasoning": "Même ses moyennes à l'extérieur sont largement au-dessus du seuil de 9,5.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 9,39 tirs cadrés, avec 6,1 pour Braga et 4,5 pour Marítimo en moyenne.",
+          "reasoning": "La somme des moyennes (10,6) laisse de la marge sous 12,5. Je reste mesuré, car la leçon sur Braga à l'extérieur invite à la prudence.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Marítimo",
+          "pick": "Marítimo — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Marítimo attend 4,35 tirs cadrés, avec 4,5 par match, et Braga en concède 3,9.",
+          "reasoning": "Seule sa moyenne à domicile (5,3) en est proche, toujours sous le seuil.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Braga",
+          "pick": "Braga — Moins de 6.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "74 % : Braga attend 5,04 tirs cadrés, avec 6,1 par match mais 4,4 à l'extérieur, et Marítimo en concède 5 par match.",
+          "reasoning": "Sa moyenne sur 10 matchs (6,1) est proche du seuil et Marítimo en concède 5, d'où le risque. Ma leçon du 08/11 (Rio Ave – Braga) a montré que ce type de seuil est fragile.",
+          "probability": 74
+        }
+      ],
+      "caveats": "Compositions de source magasin (derniers onze alignés, pas ceux du match). Les marchés de buts sont exclus de mon avis. Braga a changé d'entraîneur le 22/10 ; l'historique de changements peut être incomplet."
+    },
+    "updatedAt": "2026-12-26T20:44:07.914Z",
+    "createdAt": "2026-12-26T20:44:07.914Z"
+  },
+  {
+    "matchId": "cal-2026-12-28-gil-vicente-arouca",
+    "homeName": "Gil Vicente",
+    "awayName": "Arouca",
+    "league": "Primeira Liga - Portugal",
+    "commenceTime": "2026-12-28T18:45:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Gil Vicente vs Arouca",
+      "expectedGoals": {
+        "home": 1.449,
+        "away": 1.032,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 2.14,
+        "draw": 3.59,
+        "away": 3.94
+      },
+      "market": {
+        "odds1": 2.04,
+        "oddsDraw": 3.32,
+        "odds2": 3.61
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 4.84,
+          "away": 4.14,
+          "total": 8.98
+        },
+        "shots": {
+          "home": 13.64,
+          "away": 11.84,
+          "total": 25.48
+        },
+        "shotsOnTarget": {
+          "home": 3.91,
+          "away": 3.65,
+          "total": 7.55
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Gil Vicente gagne",
+          "predictedOdds": 2.14,
+          "probability": 47,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 2,
+          "probability": 50,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Gil Vicente & Plus de 1.5 buts",
+          "predictedOdds": 2.85,
+          "probability": 35,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Gil Vicente",
+          "predictedOutcome": "under",
+          "predictedLabel": "Gil Vicente — Moins de 2.5 buts",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Arouca",
+          "predictedOutcome": "under",
+          "predictedLabel": "Arouca — Moins de 1.5 buts",
+          "predictedOdds": 1.38,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 11.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 11.5 corners",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Gil Vicente",
+          "predictedOutcome": "over",
+          "predictedLabel": "Gil Vicente — Plus de 2.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Corners — Arouca",
+          "predictedOutcome": "under",
+          "predictedLabel": "Arouca — Moins de 5.5 corners",
+          "predictedOdds": 1.35,
+          "probability": 74,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 30.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 30.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 9.5,
+            "side": "over"
+          },
+          "market": "Tirs — Gil Vicente",
+          "predictedOutcome": "over",
+          "predictedLabel": "Gil Vicente — Plus de 9.5 tirs",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 7.5,
+            "side": "over"
+          },
+          "market": "Tirs — Arouca",
+          "predictedOutcome": "over",
+          "predictedLabel": "Arouca — Plus de 7.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 9.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 9.5 tirs cadrés",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Gil Vicente",
+          "predictedOutcome": "under",
+          "predictedLabel": "Gil Vicente — Moins de 5.5 tirs cadrés",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Arouca",
+          "predictedOutcome": "under",
+          "predictedLabel": "Arouca — Moins de 5.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 6407,
+      "cache_read_input_tokens": 14824,
+      "output_tokens": 3337,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6407,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2866,
+          "cache_read_input_tokens": 10354,
+          "cache_creation_input_tokens": 523,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 523
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.061970800000000006,
+    "analysedAt": "2026-12-26T20:44:36.089Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 482,
+      "tokens": 1516,
+      "lecons": [
+        "abfc6851b152aecbb4bf84a348967f69|teamShotsOnTarget:away",
+        "cal-2026-11-07-nacional-academico-viseu|teamShots:away"
+      ],
+      "dossiersDu": "2026-12-26T02:09:38.912Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9764",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-158085",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Primeira Liga - Portugal",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Gil Vicente",
+        "teamId": "fotmob-9764",
+        "formation": "4-2-3-1",
+        "coach": "Luís Pinto",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-201102",
+            "name": "Jonathan Buatu",
+            "number": 39,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1380,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.89
+            }
+          },
+          {
+            "id": "fotmob-300918",
+            "name": "Ricardo Esgaio",
+            "number": 47,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1143,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-586719",
+            "name": "Murilo",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 904,
+              "goals": 3,
+              "assists": 3,
+              "xg": 1.28,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-1088156",
+            "name": "Lucão",
+            "number": 30,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.22
+            }
+          },
+          {
+            "id": "fotmob-1190762",
+            "name": "Andreas Lausen",
+            "number": 12,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 14,
+              "starts": 11,
+              "minutes": 959,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.69,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1374498",
+            "name": "Diogo Prioste",
+            "number": 86,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 867,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.47,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-1425768",
+            "name": "Antonio Espigares",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 476,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 5.55
+            }
+          },
+          {
+            "id": "fotmob-1470001",
+            "name": "Santi García",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 1033,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.98,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1573564",
+            "name": "David Moreira",
+            "number": 45,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 1003,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.39,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-1574202",
+            "name": "Gil Martins",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 835,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.47,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1927905",
+            "name": "Walace França",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 459,
+              "goals": 4,
+              "assists": 0,
+              "xg": 2.85,
+              "rating": 7.04
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-493724",
+            "name": "Samuel Portugal",
+            "number": 94,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 3,
+              "minutes": 300,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.11
+            }
+          },
+          {
+            "id": "fotmob-575229",
+            "name": "Héctor Hernández",
+            "number": 23,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 485,
+              "goals": 4,
+              "assists": 1,
+              "xg": 4.52,
+              "rating": 7.06
+            }
+          },
+          {
+            "id": "fotmob-891744",
+            "name": "Weverson",
+            "number": 26,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 339,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.67
+            }
+          },
+          {
+            "id": "fotmob-1160747",
+            "name": "Joelson Fernandes",
+            "number": 11,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 601,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.37,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1287747",
+            "name": "Zé Carlos",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 4,
+              "minutes": 509,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1302813",
+            "name": "Martín Fernández",
+            "number": 32,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 199,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.14,
+              "rating": 5.96
+            }
+          },
+          {
+            "id": "fotmob-1436985",
+            "name": "Tidjany Touré",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 1,
+              "minutes": 224,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.65,
+              "rating": 6.52
+            }
+          },
+          {
+            "id": "fotmob-1469852",
+            "name": "Agustín Moreira",
+            "number": 27,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 307,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.93
+            }
+          },
+          {
+            "id": "fotmob-1553491",
+            "name": "José Silva",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 5,
+              "starts": 2,
+              "minutes": 235,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-1676895",
+            "name": "Mohamed Bamba",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1688253",
+            "name": "Guilherme Gomes",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 3,
+              "minutes": 307,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.16
+            }
+          },
+          {
+            "id": "fotmob-1802474",
+            "name": "Mohamed Kaba",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 428,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.72,
+              "rating": 6.14
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1242634",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Marvin Gilbert",
+            "position": "Defender",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Primeira Liga - Portugal",
+          "home": "Gil Vicente",
+          "away": "Estoril",
+          "homeGoals": 4,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Arouca",
+        "teamId": "fotmob-158085",
+        "formation": "4-3-3",
+        "coach": "Vitor Severino",
+        "statsSince": "2026-07-01",
+        "teamMatches": 17,
+        "startXI": [
+          {
+            "id": "fotmob-630168",
+            "name": "Ignacio de Arruabarrena",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1290,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.34
+            }
+          },
+          {
+            "id": "fotmob-683761",
+            "name": "Javi Sánchez",
+            "number": 15,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1179,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.24,
+              "rating": 7.21
+            }
+          },
+          {
+            "id": "fotmob-770328",
+            "name": "Naïs Djouahra",
+            "number": 7,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1222,
+              "goals": 0,
+              "assists": 6,
+              "xg": 1.67,
+              "rating": 7.4
+            }
+          },
+          {
+            "id": "fotmob-816222",
+            "name": "Tiago Esgaio",
+            "number": 28,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1288,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.4,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-864304",
+            "name": "Orest Lebedenko",
+            "number": 18,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1216,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.3,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1027396",
+            "name": "Barbero",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 964,
+              "goals": 6,
+              "assists": 0,
+              "xg": 4.1,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-1118703",
+            "name": "Pablo Gozálbez",
+            "number": 10,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 12,
+              "starts": 7,
+              "minutes": 639,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.12,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1139353",
+            "name": "Alfonso Trezza",
+            "number": 19,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1034,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.28,
+              "rating": 6.61
+            }
+          },
+          {
+            "id": "fotmob-1160390",
+            "name": "José Fontán",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1177,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.11,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-1269404",
+            "name": "Taichi Fukui",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1214,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.55,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-1526602",
+            "name": "Espen van Ee",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1133,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.91
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1218999",
+            "name": "Diogo Monteiro",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 107,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 4.88
+            }
+          },
+          {
+            "id": "fotmob-1280127",
+            "name": "Boris Popović",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 113,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-1286192",
+            "name": "Fally Mayulu",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 103,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1328820",
+            "name": "Hyun-Ju Lee",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 369,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.21,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-1350681",
+            "name": "Dylan Nandín",
+            "number": 23,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 0,
+              "minutes": 236,
+              "goals": 2,
+              "assists": 0,
+              "xg": 3.48,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-1353472",
+            "name": "Brian Mansilla",
+            "number": 24,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 0,
+              "minutes": 151,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-1386766",
+            "name": "Gabriel Rukavina",
+            "number": 20,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 258,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.17
+            }
+          },
+          {
+            "id": "fotmob-1414761",
+            "name": "Leo Shahar",
+            "number": 2,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1427016",
+            "name": "Jakub Vinarčík",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1589224",
+            "name": "Mario Climent",
+            "number": 37,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 3,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1664552",
+            "name": "Mateo Flores",
+            "number": 21,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 375,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.23,
+              "rating": 6.35
+            }
+          },
+          {
+            "id": "fotmob-1836748",
+            "name": "Si-Hoo Park",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "Primeira Liga - Portugal",
+          "home": "Arouca",
+          "away": "Rio Ave",
+          "homeGoals": 0,
+          "awayGoals": 0
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Gil Vicente (5e, 24 pts) reçoit Arouca (6e, 23 pts), sans victoire depuis 6 matchs. Gil Vicente vient de gagner à Alverca (1-0) après deux défaites, et produit 1,3 but par match pour 1,4 encaissé. Arouca enchaîne trois nuls et une défaite sur ses cinq derniers matchs, avec 12,5 tirs produits et concédés. Les compositions viennent du magasin : ce sont les derniers onzes alignés, pas ceux de ce match. Aucun absent n'est annoncé.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Gil Vicente est irrégulier et Arouca ne gagne plus.",
+          "evidence": "Gil Vicente : V D D V V sur ses 5 derniers matchs. Arouca : N N D N D, sans victoire depuis 6 matchs."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Gil Vicente produit peu à domicile, Arouca produit peu à l'extérieur. Les deux équipes tirent peu au cadre.",
+          "evidence": "Gil Vicente à domicile : 10,5 tirs, 3 cadrés et 2,3 corners par match. Arouca à l'extérieur : 11 tirs, 3,3 cadrés et 2,8 corners par match."
+        },
+        {
+          "factor": "classement",
+          "observation": "Les deux équipes sont au coude à coude.",
+          "evidence": "Gil Vicente 5e avec 24 pts, Arouca 6e avec 23 pts."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Le moteur ne trouve aucun edge sur le résultat et la mise est PASS (trop peu de bookmakers).",
+          "evidence": "Cotes justes : 1 à 2,14, N à 3,59, 2 à 3,94."
+        }
+      ],
+      "lineupImpact": "La source est le magasin : ce sont les derniers onzes alignés (Gil Vicente le 29/11, Arouca le 28/11), pas ceux de ce match. Gil Vicente aligne Walace França (4 buts) et Murilo (3+3). Marvin Gilbert, titulaire habituel (9 titularisations), n'était pas sur la feuille de match. Arouca garde son axe habituel, avec Barbero (6 buts) et Djouahra (6 passes décisives). FotMob n'annonce aucun absent des deux côtés.",
+      "caveats": "Les compositions sont celles du dernier match aligné, pas celles de ce match. Les marchés de buts sont retirés et je ne donne aucun avis dessus. Les échantillons de forme sont courts (5 matchs).",
+      "alignmentWithModel": "Le contexte va globalement dans le sens du moteur : match équilibré, avec un léger avantage à domicile et un faible volume de corners et de tirs cadrés. Le résultat reste le marché le plus incertain.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Gil Vicente gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "47 % : Gil Vicente a un xG attendu de 1,45 contre 1,03 pour Arouca, mais ses résultats à domicile sont mitigés (3 V, 2 N, 3 D).",
+          "reasoning": "Arouca est sans victoire depuis 6 matchs, ce qui joue pour Gil Vicente. Mais les deux équipes sont proches au classement et Gil Vicente concède 1,4 but par match, donc l'avantage reste mince.",
+          "probability": 47
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 11.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "79 % : le moteur attend 8,98 corners au total, et la moyenne du championnat est de 9,3 par match.",
+          "reasoning": "Gil Vicente fait 2,3 corners à domicile et Arouca 2,8 à l'extérieur, donc une marge confortable sous 11,5.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Gil Vicente",
+          "pick": "Gil Vicente — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : le moteur attend 4,84 corners pour Gil Vicente, et Arouca en concède 5,6 par match.",
+          "reasoning": "Gil Vicente n'en fait que 2,3 à domicile, ce qui nuance, mais la défense d'Arouca en concède beaucoup (7,5 à l'extérieur).",
+          "probability": 80
+        },
+        {
+          "market": "Corners — Arouca",
+          "pick": "Arouca — Moins de 5.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "74 % : le moteur attend 4,14 corners pour Arouca, qui en fait 2,8 à l'extérieur.",
+          "reasoning": "Arouca fait 4,8 corners par match sur 10 matchs et peu à l'extérieur, donc rester sous 5,5 est cohérent.",
+          "probability": 74
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 30.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 25,48 tirs au total, avec environ 12,6 tirs par match de chaque côté.",
+          "reasoning": "Gil Vicente tire 10,5 fois à domicile et Arouca 11 fois à l'extérieur, donc 30,5 est loin.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Gil Vicente",
+          "pick": "Gil Vicente — Plus de 9.5 tirs",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 13,64 tirs pour Gil Vicente, qui en tire 12,6 par match.",
+          "reasoning": "À domicile Gil Vicente tombe à 10,5 tirs, juste au-dessus de la ligne. La marge est donc plus mince que ne le suggère la moyenne sur 10 matchs.",
+          "probability": 79
+        },
+        {
+          "market": "Tirs — Arouca",
+          "pick": "Arouca — Plus de 7.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 11,84 tirs pour Arouca, qui en tire 12,5 par match et 11 à l'extérieur.",
+          "reasoning": "Arouca tire nettement plus de 7,5 fois dans toutes les moyennes, et Gil Vicente en concède 12,3 à domicile.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 9.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "76 % : le moteur attend 7,55 tirs cadrés au total, soit 3,91 pour Gil Vicente et 3,65 pour Arouca.",
+          "reasoning": "Les deux équipes cadrent peu (3,7 et 3,5 par match), donc rester sous 9,5 est cohérent.",
+          "probability": 76
+        },
+        {
+          "market": "Tirs cadrés — Gil Vicente",
+          "pick": "Gil Vicente — Moins de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 3,91 tirs cadrés pour Gil Vicente, qui en fait 3,7 par match et 3 à domicile.",
+          "reasoning": "Arouca en concède 3,4 par match, donc dépasser 5 tirs cadrés serait inhabituel pour Gil Vicente.",
+          "probability": 79
+        },
+        {
+          "market": "Tirs cadrés — Arouca",
+          "pick": "Arouca — Moins de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 3,65 tirs cadrés pour Arouca, qui en fait 3,5 par match et 3,3 à l'extérieur.",
+          "reasoning": "Gil Vicente en concède 4,7 par match, un peu plus, mais Arouca reste loin de 5,5 dans ses moyennes.",
+          "probability": 82
+        }
+      ]
+    },
+    "updatedAt": "2026-12-26T20:44:36.089Z",
+    "createdAt": "2026-12-26T20:44:36.089Z"
+  }
+]

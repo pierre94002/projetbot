@@ -31076,8 +31076,240 @@
       ],
       "caveats": "Compositions issues du magasin : dernière composition alignée (28/11 pour les deux équipes), pas celle du match. Aucun changement d'entraîneur n'est visible, mais l'historique peut être incomplet. Les marchés de buts sont retirés, donc aucun avis dessus. Les dossiers datent du 20/12 et s'arrêtent au 17/12, et le bilan du moteur sur chaque équipe porte sur peu de matchs."
     },
-    "updatedAt": "2026-12-24T15:41:00.557Z",
-    "createdAt": "2026-12-24T15:41:00.557Z"
+    "updatedAt": "2026-12-26T20:45:31.908Z",
+    "createdAt": "2026-12-24T15:41:00.557Z",
+    "postMatchReview": {
+      "summary": "Le 1-1 contredit le léger favori Fleetwood (52 %), mais l'écart était mince et mon avis était nuancé, avec peu de confiance. Les statistiques de match, le déroulé et les buts ne sont pas relevés. Les neuf marchés de volume ne peuvent donc pas être jugés.",
+      "whatWasRight": "J'avais jugé l'avantage de Fleetwood trop mince pour être solide, et le nul est un des scénarios que cette prudence laissait ouverts. Crewe avait marqué dans ses 10 derniers matchs, et il a de nouveau marqué (1-1). Pour les marchés de volume, rien ne peut être confirmé.",
+      "whatWasMissed": "J'ai sous-estimé le risque de nul entre deux équipes de milieu de tableau, avec Crewe capable de marquer partout. Le moteur donnait le nul à 4,02, soit environ 25 %, et je n'avais pas pesé cette issue assez explicitement. Le résultat ne permet pas d'évaluer le reste, faute de statistiques.",
+      "outcomeVsEngine": "Le score de 1-1 contredit le pronostic du moteur (victoire de Fleetwood). Il reste compatible avec des buts attendus assez proches (1,72 contre 1,08) et avec la mise en PASS. Sur les marchés de volume, aucune conclusion n'est possible.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Fleetwood Town gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Fleetwood n'a pas gagné : le match s'est terminé sur un 1-1. Les minutes des buts et les statistiques ne sont pas disponibles, donc on ne peut pas dire comment le match s'est déroulé.",
+          "lesson": "Mon avis nuancé à faible confiance était prudent et a tenu. Entre deux équipes proches au classement, un favori à environ 52 % laisse une vraie place au nul. Garder cette prudence, surtout quand la mise est en PASS."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Fleetwood Town & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Fleetwood Town",
+          "marketId": "teamGoals",
+          "pick": "Fleetwood Town — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Crewe Alexandra",
+          "marketId": "teamGoals",
+          "pick": "Crewe Alexandra — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Le nombre de corners n'a pas été relevé, donc l'issue est indéterminée. Je ne peux pas dire si le seuil de 6,5 a été dépassé.",
+          "lesson": "Aucune leçon fiable ici, faute de données. Il faut attendre un match avec des corners relevés avant de juger ce type de seuil bas."
+        },
+        {
+          "market": "Corners — Fleetwood Town",
+          "marketId": "teamCorners",
+          "pick": "Fleetwood Town — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners de Fleetwood n'ont pas été relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Ce marché ne peut être évalué qu'avec des statistiques de corners par équipe."
+        },
+        {
+          "market": "Corners — Crewe Alexandra",
+          "marketId": "teamCorners",
+          "pick": "Crewe Alexandra — Plus de 1.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners de Crewe n'ont pas été relevés, donc l'issue est indéterminée. Le fait que Crewe ait marqué ne dit rien sur son nombre de corners.",
+          "lesson": "Aucune conclusion possible. Je ne retiens pas ma forte confiance comme validée ou invalidée."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 21.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Le total de tirs n'a pas été relevé, donc l'issue est indéterminée.",
+          "lesson": "Aucune leçon fiable, faute de statistiques de tirs."
+        },
+        {
+          "market": "Tirs — Fleetwood Town",
+          "marketId": "teamShots",
+          "pick": "Fleetwood Town — Plus de 11.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Fleetwood n'ont pas été relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Il faudra vérifier plus tard si les absences de cadres ont réellement pesé sur le volume de tirs."
+        },
+        {
+          "market": "Tirs — Crewe Alexandra",
+          "marketId": "teamShots",
+          "pick": "Crewe Alexandra — Plus de 6.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Crewe n'ont pas été relevés, donc l'issue est indéterminée. Crewe a marqué, mais cela ne donne pas son volume de tirs.",
+          "lesson": "Aucune conclusion possible, faute de données."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 10.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés n'ont pas été relevés, donc l'issue est indéterminée. Avec seulement 2 buts, un match très ouvert n'est pas démontré, mais ce n'est pas une preuve.",
+          "lesson": "Aucune conclusion possible. Le seuil de 10,5 reste à juger sur des matchs avec statistiques."
+        },
+        {
+          "market": "Tirs cadrés — Fleetwood Town",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Fleetwood Town — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Fleetwood n'ont pas été relevés, donc l'issue est indéterminée. Le seul but de Fleetwood ne suffit pas à conclure.",
+          "lesson": "Aucune conclusion possible. Le risque lié aux absences offensives reste une hypothèse non vérifiée."
+        },
+        {
+          "market": "Tirs cadrés — Crewe Alexandra",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Crewe Alexandra — Moins de 4.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Crewe n'ont pas été relevés, donc l'issue est indéterminée. Crewe a marqué une fois.",
+          "lesson": "Aucune conclusion possible. Ma nuance reste non testée."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques : buts, minutes, tirs et corners ne sont pas relevés. Neuf marchés sur dix restent indéterminés. Le nul ne prouve ni n'infirme la qualité de la lecture de la forme et du domicile.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6339,
+        "cache_read_input_tokens": 8480,
+        "output_tokens": 3952,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6339,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1968,
+            "cache_read_input_tokens": 6392,
+            "cache_creation_input_tokens": 2035,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2035
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.06658,
+      "createdAt": "2026-12-26T20:45:31.908Z"
+    }
   },
   {
     "matchId": "cal-2026-12-26-fulham-brighton",
@@ -56150,8 +56382,240 @@
       ],
       "caveats": "Les compositions viennent du magasin (dernier match, 28/11), pas de FotMob pour ce match. Rochdale a un nouvel entraîneur depuis 1 match seulement, donc l'échantillon est très faible. Le dossier de Rochdale indique 21e avec 18 pts, alors que le classement fourni indique 16e avec 24 pts. Les marchés de buts ne sont pas commentés."
     },
-    "updatedAt": "2026-12-24T15:41:59.577Z",
-    "createdAt": "2026-12-24T15:41:59.577Z"
+    "updatedAt": "2026-12-26T20:47:31.463Z",
+    "createdAt": "2026-12-24T15:41:59.577Z",
+    "postMatchReview": {
+      "summary": "Rotherham, favori à 51 %, a perdu 2-3 à domicile contre Rochdale. Mon avis « nuance, faible » sur le 1N2 était prudent et s'est révélé justifié. Le match a eu 5 buts, ce qui contredit l'idée d'un match fermé à faible volume. Aucune statistique ni minute de but n'a été relevée, donc tous les marchés de corners, tirs et tirs cadrés restent invérifiables.",
+      "whatWasRight": "J'avais signalé la fragilité de Rotherham (trois défaites de suite, 24e) et le risque de nul ou de surprise malgré l'avantage du domicile. Rochdale a gagné, ce qui conforte cette prudence. J'avais aussi noté que Rochdale concédait beaucoup à l'extérieur (2,4 buts par match), et Rotherham a bien marqué deux fois.",
+      "whatWasMissed": "Je n'ai pas commenté les marchés de buts et je n'ai pas anticipé un match ouvert à 5 buts. Le moteur attendait déjà environ 2,9 buts au total (1,755 + 1,15). J'ai sous-estimé la capacité de Rochdale à marquer trois fois à l'extérieur malgré une production offensive jugée faible, et l'effet possible du nouvel entraîneur.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2, qui favorisait Rotherham à 51 %. Un favori à ce niveau perd souvent, donc ce n'est pas aberrant. Pour les marchés de volume, on ne peut rien confronter faute de statistiques relevées.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Rotherham United gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Rotherham a perdu 2-3 à domicile, donc le pick à 51 % est faux. Le déroulé n'est pas publié, je ne peux pas dater les buts. Le score montre un match ouvert où la défense de Rochdale a cédé deux fois mais où son attaque a marqué trois fois.",
+          "lesson": "Un favori autour de 50 % sur une série de trois défaites mérite un avis nuancé, comme je l'ai fait. Ne pas surpondérer le seul statut de domicile."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Rotherham United & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Rotherham United",
+          "marketId": "teamGoals",
+          "pick": "Rotherham United — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Rochdale",
+          "marketId": "teamGoals",
+          "pick": "Rochdale — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée. Un match à 5 buts ne dit rien de fiable sur les corners.",
+          "lesson": "Sans donnée, rien à conclure. Ne pas déduire les corners du score."
+        },
+        {
+          "market": "Corners — Rotherham United",
+          "marketId": "teamCorners",
+          "pick": "Rotherham United — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée.",
+          "lesson": "Rien à retenir faute de donnée. Garder le risque lié aux corners concédés par Rochdale."
+        },
+        {
+          "market": "Corners — Rochdale",
+          "marketId": "teamCorners",
+          "pick": "Rochdale — Moins de 5.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Rochdale a marqué trois fois, mais cela n'indique pas ses corners.",
+          "lesson": "Pas de leçon exploitable. Vérifier si les stats sont disponibles avant de s'appuyer sur ce marché."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 31.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés, issue indéterminée. Cinq buts suggèrent un match plus ouvert que prévu, sans le prouver.",
+          "lesson": "Un match à fort score doit faire douter des lignes de tirs trop confiantes, mais sans mesure on ne peut pas trancher."
+        },
+        {
+          "market": "Tirs — Rotherham United",
+          "marketId": "teamShots",
+          "pick": "Rotherham United — Moins de 19.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. Garder l'idée que la ligne était large par rapport aux moyennes."
+        },
+        {
+          "market": "Tirs — Rochdale",
+          "marketId": "teamShots",
+          "pick": "Rochdale — Moins de 15.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Trois buts de Rochdale n'impliquent pas un volume de tirs élevé.",
+          "lesson": "Ne pas confondre efficacité et volume. Aucune leçon chiffrée ici."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Cinq buts impliquent au moins cinq tirs cadrés, soit moins que la ligne de 6,5, donc le résultat reste ouvert.",
+          "lesson": "Ma prudence sur cet over était justifiée par le carnet. Un score élevé ne suffit pas à valider la ligne."
+        },
+        {
+          "market": "Tirs cadrés — Rotherham United",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Rotherham United — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Rotherham a marqué deux fois, ce qui est compatible avec la ligne sans la confirmer.",
+          "lesson": "Aucune conclusion possible sans donnée."
+        },
+        {
+          "market": "Tirs cadrés — Rochdale",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Rochdale — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Statistique non relevée, issue indéterminée. Rochdale a marqué trois fois, donc au moins trois tirs cadrés, mais la ligne de 5,5 reste non tranchée.",
+          "lesson": "Trois buts à l'extérieur montrent que Rochdale peut être efficace. Ne pas s'appuyer seulement sur ses moyennes de volume."
+        }
+      ],
+      "caveats": "Un seul match, dont les stats et le déroulé ne sont pas publiés : neuf marchés sur dix sont indéterminés et on ne peut dater aucun but. Le score final de 2-3 est la seule donnée sûre. Les compositions d'avant-match étaient celles du match précédent, pas les onzes réels.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5491,
+        "cache_read_input_tokens": 8049,
+        "output_tokens": 4641,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5491,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2005,
+            "cache_read_input_tokens": 5961,
+            "cache_creation_input_tokens": 1618,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1618
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.06999179999999999,
+      "createdAt": "2026-12-26T20:47:31.462Z"
+    }
   },
   {
     "matchId": "cal-2026-12-26-salford-city-grimsby-town",
@@ -71018,8 +71482,240 @@
         }
       ]
     },
-    "updatedAt": "2026-12-24T18:48:21.191Z",
-    "createdAt": "2026-12-24T18:48:21.191Z"
+    "updatedAt": "2026-12-26T20:45:04.289Z",
+    "createdAt": "2026-12-24T18:48:21.191Z",
+    "postMatchReview": {
+      "summary": "Avellino a battu Juve Stabia 6-0. Le favori à domicile était bien identifié, mais l'ampleur du score dépasse de loin ce que la lecture prudente prévoyait (1,7 xG contre 1,1). Le déroulé et les statistiques n'ont pas été publiés, donc on ne peut pas expliquer le score par des minutes, des cartons ou des tirs.",
+      "whatWasRight": "Le favori était le bon : Avellino était le mieux classé, jouait à domicile, et Juve Stabia concédait beaucoup à l'extérieur (2,5 buts par match). Le 6-0 confirme cette fragilité défensive visiteuse. Le verdict « confirme » sur le 1N2 s'est vérifié.",
+      "whatWasMissed": "Je n'avais pas vu la possibilité d'un écart aussi large. J'ai donné trop de poids à la baisse de forme d'Avellino (1 pt/match) et au possible retour de Di Nardo. Aucune donnée du match ne permet de dire si un facteur comme un carton rouge ou un but précoce a joué.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2, avec Avellino favori à 52 %. Il l'amplifie largement : 6 buts contre 1,7 attendu. Aucun edge n'était chiffré et la mise était PASS.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Avellino gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Avellino a gagné 6-0, donc le pronostic est juste. Le détail des buts n'est pas publié, on ne connaît donc ni leurs minutes ni le scénario.",
+          "lesson": "Quand une défense visiteuse concède beaucoup à l'extérieur face à un favori à domicile, la victoire peut être très large. La baisse de forme récente ne doit pas trop atténuer la confiance. Cet avis est à garder."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Avellino & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Avellino",
+          "marketId": "teamGoals",
+          "pick": "Avellino — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Juve Stabia",
+          "marketId": "teamGoals",
+          "pick": "Juve Stabia — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : les corners n'ont pas été relevés. Un 6-0 n'apprend rien de certain sur le nombre de corners.",
+          "lesson": "Ne rien conclure sans statistique. Un match déséquilibré peut gonfler les corners de l'équipe dominante, ce qui reste à vérifier quand les données existent."
+        },
+        {
+          "market": "Corners — Avellino",
+          "marketId": "teamCorners",
+          "pick": "Avellino — Moins de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : corners non relevés. Une domination écrasante pouvait pousser Avellino au-dessus de ses 5 corners habituels, mais on ne peut pas le vérifier.",
+          "lesson": "Pour une équipe dominante à domicile, le risque de dépasser sa moyenne existe. Il ne faut pas le tenir pour acquis sans chiffres."
+        },
+        {
+          "market": "Corners — Juve Stabia",
+          "marketId": "teamCorners",
+          "pick": "Juve Stabia — Moins de 6.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : corners non relevés. Une équipe menée largement peut obtenir plus de corners en poussant, ou moins en étant dominée.",
+          "lesson": "Sans donnée, aucune conclusion. L'effet d'un score très large sur les corners du perdant reste incertain."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 36.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs non relevés. Un 6-0 suggère un match très offensif côté Avellino, ce qui pouvait rapprocher le total du seuil de 36,5.",
+          "lesson": "Un score très large est un signal de volume de tirs élevé. Le risque sur le « moins de » est plus grand que ne le laissaient croire les moyennes."
+        },
+        {
+          "market": "Tirs — Avellino",
+          "marketId": "teamShots",
+          "pick": "Avellino — Plus de 11.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs non relevés. Six buts rendent très plausible une production d'Avellino au-dessus de 11,5 tirs, mais ce n'est pas démontré.",
+          "lesson": "La lecture reposait sur une production moyenne de 19,3 tirs à domicile. Le 6-0 va dans ce sens, sans le prouver."
+        },
+        {
+          "market": "Tirs — Juve Stabia",
+          "marketId": "teamShots",
+          "pick": "Juve Stabia — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs non relevés. Une équipe battue 6-0 a pu tirer peu, d'où le risque que j'avais signalé (« un match où elle subit »).",
+          "lesson": "Le risque d'un match subi était réel. Avec un favori nettement plus fort, la moyenne de tirs de l'outsider est moins fiable."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs cadrés non relevés. Six buts impliquent au moins six tirs cadrés, soit tout près du seuil de 6,5 avant même de compter les tirs de Juve Stabia.",
+          "lesson": "Le nombre de buts donne un plancher de tirs cadrés. Quand un blow-out est possible, le « plus de » gagne en probabilité."
+        },
+        {
+          "market": "Tirs cadrés — Avellino",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Avellino — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs cadrés non relevés. Six buts impliquent au moins six tirs cadrés. Dépasser 8,5 était donc plausible, mais non vérifiable.",
+          "lesson": "Mon avis « confirme » sur ce « moins de » était exposé à un match très offensif, comme je l'avais signalé. Ce risque s'est concrétisé via le score, sans que ce soit certain."
+        },
+        {
+          "market": "Tirs cadrés — Juve Stabia",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Juve Stabia — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Issue indéterminée : tirs cadrés non relevés. Une défaite 6-0 suggère une attaque peu dangereuse, mais rien n'est mesuré.",
+          "lesson": "Ne rien conclure sans donnée. Le risque lié à Di Nardo et à une défense fragile reste une hypothèse non testée ici."
+        }
+      ],
+      "caveats": "Un seul match. Le déroulé et les statistiques n'ont pas été publiés, donc aucun marché de corners, de tirs ou de tirs cadrés ne peut être jugé. Les leçons sur ces marchés sont des hypothèses fondées sur le score, pas des constats. On ignore aussi les compositions réelles et d'éventuels cartons.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6938,
+        "cache_read_input_tokens": 5859,
+        "output_tokens": 3056,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6938,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2199,
+            "cache_read_input_tokens": 5859,
+            "cache_creation_input_tokens": 1079,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1079
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0594918,
+      "createdAt": "2026-12-26T20:45:04.289Z"
+    }
   },
   {
     "matchId": "cal-2026-12-26-oh-leuven-westerlo",
@@ -72296,8 +72992,240 @@
       ],
       "caveats": "Compositions du magasin (dernier onze), pas officielles. Forme de Westerlo : dossier daté du 28/11, antérieur aux derniers matchs. Leuven n'a connu qu'un match sous Shoffner, donc l'échantillon tactique est mince. Pas d'edge ni de mise sur le résultat (trop peu de bookmakers). Marchés de buts non commentés, comme demandé."
     },
-    "updatedAt": "2026-12-24T18:48:52.973Z",
-    "createdAt": "2026-12-24T18:48:52.973Z"
+    "updatedAt": "2026-12-26T20:46:54.478Z",
+    "createdAt": "2026-12-24T18:48:52.973Z",
+    "postMatchReview": {
+      "summary": "Le match s'est terminé 0-0. La lecture d'avant-match était prudente sur le 1N2 (nuance, faible confiance, pas d'edge, PASS), et cette prudence a été utile, car la victoire de Leuven donnée à 50 % n'est pas arrivée. Les marchés de corners, tirs et cadrés ne peuvent pas être jugés, faute de statistiques relevées.",
+      "whatWasRight": "Je n'avais pas validé le pari sur Leuven. J'avais noté la défaite à Anvers, le nouvel entraîneur, l'absence d'edge et un bilan médiocre sur ce marché (720/1240). Un nul 0-0 va dans le sens de cette réserve. Le contexte d'un Westerlo peu productif en déplacement n'est pas contredit non plus, mais rien ne le confirme, puisqu'aucune statistique n'a été relevée.",
+      "whatWasMissed": "J'avais sous-estimé le scénario du match fermé. Le moteur attendait 1,9 but pour Leuven et 1,35 pour Westerlo, soit environ 3,3 buts, et un 0-0 contredit nettement ce niveau. Je n'avais pas assez pesé le risque de blocage lié à un 3-4-3 testé sous un nouvel entraîneur. Les marchés de buts n'étaient pas commentés, donc je n'avais pas de lecture sur ce point.",
+      "outcomeVsEngine": "Le résultat contredit le moteur sur le 1N2, où Leuven était donné favori à 50 %, et sur le volume de buts attendu. Pour les marchés de volume, on ne peut rien conclure, car les statistiques sont absentes.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "OH Leuven gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Le 0-0 invalide la victoire de Leuven (50 %). Le déroulé n'est pas publié, donc je ne connais ni les occasions ni les minutes clés. Le moteur voyait pourtant Leuven plus offensif (1,9 xG contre 1,35).",
+          "lesson": "Quand il n'y a pas d'edge et que l'équipe qui reçoit est en baisse avec un entraîneur nouveau, garder la nuance et ne pas confirmer un 50 %. Le nul reste un résultat sérieux pour un favori à 50 % seulement."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "OH Leuven & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — OH Leuven",
+          "marketId": "teamGoals",
+          "pick": "OH Leuven — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Westerlo",
+          "marketId": "teamGoals",
+          "pick": "Westerlo — Plus de 0.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Plus de 8.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les corners n'ont pas été relevés, donc l'issue est indéterminée. Un 0-0 ne dit rien sur les corners.",
+          "lesson": "Aucune leçon sûre. Un score nul et vierge ne suffit pas à juger un marché de corners ; il faut les statistiques du match."
+        },
+        {
+          "market": "Corners — OH Leuven",
+          "marketId": "teamCorners",
+          "pick": "OH Leuven — Plus de 3.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée. L'issue est indéterminée.",
+          "lesson": "Ne pas conclure. Je garde seulement la prudence sur la confiance forte, puisqu'un match sans but peut aussi être moins riche en volume."
+        },
+        {
+          "market": "Corners — Westerlo",
+          "marketId": "teamCorners",
+          "pick": "Westerlo — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés, issue indéterminée.",
+          "lesson": "Aucune conclusion possible. La ligne basse reposait sur la faible production de Westerlo en déplacement, plausible mais non vérifiée."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 25.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs n'ont pas été relevés, donc l'issue est indéterminée. Un 0-0 peut venir d'attaques peu efficaces comme de peu de tirs.",
+          "lesson": "Ne pas déduire le volume de tirs du score. Attendre les chiffres avant de tirer une leçon."
+        },
+        {
+          "market": "Tirs — OH Leuven",
+          "marketId": "teamShots",
+          "pick": "OH Leuven — Plus de 12.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique de tirs, issue indéterminée.",
+          "lesson": "Aucune correction possible. Le 0-0 ne dit pas si Leuven a tiré peu ou beaucoup."
+        },
+        {
+          "market": "Tirs — Westerlo",
+          "marketId": "teamShots",
+          "pick": "Westerlo — Moins de 17.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique de tirs, issue indéterminée. Un Westerlo muet est cohérent avec la ligne basse, mais non démontré.",
+          "lesson": "Aucune conclusion ferme. Le risque d'un match ouvert que j'avais signalé ne s'est pas produit sur le score."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 6.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés, issue indéterminée. Un 0-0 avec 7 cadrés ou plus reste possible si les gardiens ont été décisifs.",
+          "lesson": "Ne pas conclure. Les cadrés restent plus variables que les tirs, comme je l'avais déjà noté."
+        },
+        {
+          "market": "Tirs cadrés — OH Leuven",
+          "marketId": "teamShotsOnTarget",
+          "pick": "OH Leuven — Moins de 8.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique, issue indéterminée. Le 0-0 rend la ligne basse plausible mais non vérifiable.",
+          "lesson": "Aucune leçon sûre sans les chiffres de tirs cadrés."
+        },
+        {
+          "market": "Tirs cadrés — Westerlo",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Westerlo — Moins de 5.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Pas de statistique, issue indéterminée. Westerlo n'a pas marqué, ce qui va dans le sens d'une production faible, sans preuve chiffrée.",
+          "lesson": "Aucune conclusion ferme. Le score indique seulement que Westerlo n'a pas marqué."
+        }
+      ],
+      "caveats": "Un seul match. Le déroulé et les statistiques ne sont pas publiés, donc les dix marchés de volume sont indéterminés. Seul le score de 0-0 est connu. Il peut tenir à un facteur non modélisable : l'efficacité des gardiens, le nouvel entraîneur de Leuven ou la gestion d'un match de fin décembre.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6218,
+        "cache_read_input_tokens": 8167,
+        "output_tokens": 4251,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6218,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2075,
+            "cache_read_input_tokens": 6079,
+            "cache_creation_input_tokens": 2227,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2227
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0690234,
+      "createdAt": "2026-12-26T20:46:54.476Z"
+    }
   },
   {
     "matchId": "cal-2026-12-26-hull-city-liverpool",
@@ -73578,8 +74506,240 @@
       ],
       "caveats": "Les compositions sont issues du magasin (derniers onzes alignés), pas celles du match. Aucune information sur un éventuel changement d'entraîneur n'est disponible, et l'historique des entraîneurs peut manquer. Les marchés de buts sont retirés, donc je ne donne aucun avis dessus. Mes bilans passés sur Hull sont mitigés (avis tenus 56/76)."
     },
-    "updatedAt": "2026-12-24T18:49:20.344Z",
-    "createdAt": "2026-12-24T18:49:20.344Z"
+    "updatedAt": "2026-12-26T20:46:00.674Z",
+    "createdAt": "2026-12-24T18:49:20.344Z",
+    "postMatchReview": {
+      "summary": "Liverpool, favori à 63 % selon le moteur, n'a pas gagné : 1-1 à Hull. Ma lecture prudente (nuance, confiance faible, PASS) a été confirmée par le résultat. Hull a de nouveau tenu à domicile, ce qui prolonge sa série d'invincibilité. Les marchés de volume (corners, tirs, tirs cadrés) ne peuvent pas être jugés, car FotMob n'a publié ni statistiques ni déroulé.",
+      "whatWasRight": "J'avais insisté sur la solidité de Hull à domicile (invaincu depuis 14 matchs) et sur l'absence d'edge. Le nul 1-1 va dans ce sens : Hull n'a pas perdu, et l'avis nuancé sur le 1N2 était le bon réflexe. Le PASS sur la mise s'est aussi révélé prudent.",
+      "whatWasMissed": "Je n'ai pas assez pesé le risque de nul ou de non-victoire de Liverpool, malgré des xG de 2,07 contre 1,04. Je ne peux pas dire si le nul vient d'un déficit de finition ou d'un match fermé, faute de minutes de buts et de statistiques. Pour les marchés de volume, rien ne permet de dire si mes avis ont tenu.",
+      "outcomeVsEngine": "Le résultat contredit le pick du moteur (Liverpool gagne, 63 %). Il confirme la prudence de ma lecture, puisque le moteur ne signalait aucun edge. Pour les autres marchés, on ne peut pas juger le moteur : les données manquent.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Liverpool gagne",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": "nuance",
+          "aiConfidence": "faible",
+          "aiWasRight": null,
+          "explanation": "Le score est 1-1, donc Liverpool n'a pas gagné et le pick du moteur est faux. Le déroulé (minutes des buts) n'est pas publié, donc je ne peux pas dire comment le nul s'est construit. Hull a prolongé sa résistance à domicile.",
+          "lesson": "Garder la nuance quand un favori à environ 63 % joue chez une équipe invaincue à domicile depuis longtemps et que le moteur n'annonce aucun edge. Dans ce cas, le nul reste un scénario sérieux, à ne pas sous-estimer."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Liverpool & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Hull City",
+          "marketId": "teamGoals",
+          "pick": "Hull City — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Liverpool",
+          "marketId": "teamGoals",
+          "pick": "Liverpool — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 14.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners n'a été relevée, donc l'issue est indéterminée. Rien dans la fiche ne permet de dire si le seuil de 14,5 a été approché.",
+          "lesson": "Pas de leçon chiffrée possible. Il faudra revérifier ce marché quand les statistiques existeront. Ma forte confiance reposait sur la moyenne attendue de 11,45, loin du seuil."
+        },
+        {
+          "market": "Corners — Hull City",
+          "marketId": "teamCorners",
+          "pick": "Hull City — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners de Hull n'ont pas été relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Un seuil bas (2,5) est a priori peu risqué, mais cela reste à vérifier avec des données."
+        },
+        {
+          "market": "Corners — Liverpool",
+          "marketId": "teamCorners",
+          "pick": "Liverpool — Moins de 9.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les corners de Liverpool n'ont pas été relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Le seuil de 9,5 restait très au-dessus de la moyenne attendue (6,39)."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Plus de 24.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Les tirs ne sont pas relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Mon raisonnement (Liverpool tire beaucoup, Hull en concède 17,4) reste à confronter à des données réelles."
+        },
+        {
+          "market": "Tirs — Hull City",
+          "marketId": "teamShots",
+          "pick": "Hull City — Moins de 18.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Hull ne sont pas relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Un but de Hull ne dit rien sur son volume de tirs."
+        },
+        {
+          "market": "Tirs — Liverpool",
+          "marketId": "teamShots",
+          "pick": "Liverpool — Plus de 11.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs de Liverpool ne sont pas relevés, donc l'issue est indéterminée. Le nul 1-1 ne prouve rien sur leur volume.",
+          "lesson": "Aucune conclusion possible. Il ne faut pas déduire le nombre de tirs à partir du score seul."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Plus de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés ne sont pas relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. Ce marché est plus sensible à la variance que celui des tirs, et je l'avais déjà signalé."
+        },
+        {
+          "market": "Tirs cadrés — Hull City",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Hull City — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Hull ne sont pas relevés, donc l'issue est indéterminée. Hull a marqué une fois, donc au moins un tir cadré, mais cela ne suffit pas pour conclure sur le seuil.",
+          "lesson": "Aucune conclusion possible. Un seul but ne permet pas de juger un seuil de 2,5."
+        },
+        {
+          "market": "Tirs cadrés — Liverpool",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Liverpool — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Les tirs cadrés de Liverpool ne sont pas relevés, donc l'issue est indéterminée.",
+          "lesson": "Aucune conclusion possible. La marge réduite (6,1 de moyenne contre un seuil de 7,5) reste à vérifier."
+        }
+      ],
+      "caveats": "Un seul match. FotMob n'a publié ni déroulé ni statistiques, donc les 9 marchés de volume sont indéterminés. L'issue du 1N2 peut tenir à la variance (finition, gardien) plutôt qu'à une erreur de lecture. Les compositions réelles ne sont pas connues.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6093,
+        "cache_read_input_tokens": 8110,
+        "output_tokens": 4200,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6093,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2092,
+            "cache_read_input_tokens": 6022,
+            "cache_creation_input_tokens": 2159,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2159
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.068002,
+      "createdAt": "2026-12-26T20:46:00.674Z"
+    }
   },
   {
     "matchId": "cal-2026-12-26-kilmarnock-rangers",
@@ -74857,8 +76017,240 @@
       ],
       "caveats": "Compositions issues du magasin (dernier match du 28/11), pas de FotMob pour ce match. Les marchés de buts sont volontairement non commentés. Les dossiers des équipes datent du 18 et du 22/12."
     },
-    "updatedAt": "2026-12-24T18:50:08.803Z",
-    "createdAt": "2026-12-24T18:50:08.803Z"
+    "updatedAt": "2026-12-26T20:46:23.995Z",
+    "createdAt": "2026-12-24T18:50:08.803Z",
+    "postMatchReview": {
+      "summary": "Les Rangers se sont imposés 4-1 à Kilmarnock, ce qui confirme la lecture d'avant-match (supériorité nette, victoire visiteuse). Aucune statistique détaillée ni aucun déroulé n'est disponible : seul le 1N2 est évaluable, les marchés de corners et de tirs restent indéterminés.",
+      "whatWasRight": "J'avais confirmé la victoire des Rangers : le 4-1 va dans ce sens. La forme (5 victoires de suite), le classement (1er contre 12e) et le volume offensif des Rangers (2,6 buts par match sur 10 matchs) annonçaient un match à sens unique. Le xG du moteur (2,64 contre 0,9) allait dans le même sens.",
+      "whatWasMissed": "Je n'ai pas anticipé l'ampleur du score : 5 buts au total, 4 pour les Rangers, au-dessus du xG de 2,64. Sans minutes de buts ni statistiques, je ne peux pas dire ce qui explique l'écart, ni si mes réserves sur la rotation et sur un match ouvert se sont vérifiées.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur sur le 1N2 : les Rangers étaient à 76 % et gagnent largement. Pour les autres marchés, aucune comparaison n'est possible faute de données.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Rangers gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Les Rangers gagnent 4-1 à l'extérieur. La domination attendue (xG 2,64 contre 0,9, forme et classement) s'est traduite au score. Les minutes des buts ne sont pas publiées.",
+          "lesson": "Confirmer le leader en forme face à un mal classé qui concède beaucoup (1,8 but par match) a tenu. À garder, tout en rappelant que ce n'est qu'un match."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Rangers & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Kilmarnock",
+          "marketId": "teamGoals",
+          "pick": "Kilmarnock — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Rangers",
+          "marketId": "teamGoals",
+          "pick": "Rangers — Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Total corners",
+          "marketId": "totalCorners",
+          "pick": "Moins de 13.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun corner relevé : l'issue est indéterminée. Le score large ne dit rien sur le nombre de corners.",
+          "lesson": "Rien à conclure sur ce marché. Il faudra la statistique réelle pour juger la confiance forte que j'avais."
+        },
+        {
+          "market": "Corners — Kilmarnock",
+          "marketId": "teamCorners",
+          "pick": "Kilmarnock — Plus de 2.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Aucune statistique de corners relevée. Menés au score, ils ont pu en obtenir plus, mais rien ne le prouve.",
+          "lesson": "Rien à conclure. Garder à l'esprit qu'un score déséquilibré peut déplacer les corners, sans que ce soit établi ici."
+        },
+        {
+          "market": "Corners — Rangers",
+          "marketId": "teamCorners",
+          "pick": "Rangers — Moins de 7.5 corners",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Corners non relevés : issue indéterminée. Mon avis nuancé visait le risque d'un match à sens unique, et le 4-1 va dans ce sens, sans preuve chiffrée.",
+          "lesson": "Garder la nuance sur les équipes dominantes. Sans donnée, aucun enseignement chiffré."
+        },
+        {
+          "market": "Total tirs",
+          "marketId": "totalShots",
+          "pick": "Moins de 34.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Aucun tir relevé : issue indéterminée. Le score de 4-1 ne permet pas de conclure sur le volume de tirs.",
+          "lesson": "Rien à conclure. L'écart entre les moyennes brutes (~36) et le moteur (28,9) reste à vérifier sur des matchs avec statistiques."
+        },
+        {
+          "market": "Tirs — Kilmarnock",
+          "marketId": "teamShots",
+          "pick": "Kilmarnock — Plus de 8.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés : issue indéterminée.",
+          "lesson": "Rien à conclure. Un match où l'équipe est menée peut changer son volume de tirs, mais ce n'est pas démontré ici."
+        },
+        {
+          "market": "Tirs — Rangers",
+          "marketId": "teamShots",
+          "pick": "Rangers — Plus de 10.5 tirs",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "forte",
+          "aiWasRight": null,
+          "explanation": "Tirs non relevés : issue indéterminée. Quatre buts marqués rendent un volume élevé plausible, sans le prouver.",
+          "lesson": "Rien à conclure formellement."
+        },
+        {
+          "market": "Total tirs cadrés",
+          "marketId": "totalShotsOnTarget",
+          "pick": "Moins de 13.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés : issue indéterminée. Cinq buts au total montrent un match ouvert, que j'avais envisagé comme risque pour ce seuil.",
+          "lesson": "Quand le score est très large, le risque d'un total de tirs cadrés élevé est réel. À vérifier avec des données."
+        },
+        {
+          "market": "Tirs cadrés — Kilmarnock",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Kilmarnock — Plus de 2.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés : issue indéterminée. Kilmarnock a marqué une fois, ce qui implique au moins un tir cadré, sans plus.",
+          "lesson": "Rien à conclure sur le seuil de 2,5."
+        },
+        {
+          "market": "Tirs cadrés — Rangers",
+          "marketId": "teamShotsOnTarget",
+          "pick": "Rangers — Moins de 7.5 tirs cadrés",
+          "minOdds": 1.2,
+          "outcome": "indéterminé",
+          "aiVerdict": "nuance",
+          "aiConfidence": "moyenne",
+          "aiWasRight": null,
+          "explanation": "Tirs cadrés non relevés : issue indéterminée. Quatre buts rendent un total élevé plausible, ce qui allait dans le sens de ma nuance, sans preuve.",
+          "lesson": "Garder la nuance sur ce seuil : la moyenne des Rangers était proche de 7,5 et le match les a vus très efficaces, mais il faut la statistique pour trancher."
+        }
+      ],
+      "caveats": "Un seul match, sans déroulé ni statistiques publiés par FotMob. Seul le score final (1-4) est connu. Dix marchés sur onze lignes restent indéterminés, ce n'est pas un zéro. Les compositions d'avant-match n'étaient pas celles du jour.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4542,
+        "cache_read_input_tokens": 7962,
+        "output_tokens": 2654,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4542,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1940,
+            "cache_read_input_tokens": 5874,
+            "cache_creation_input_tokens": 756,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 756
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0463084,
+      "createdAt": "2026-12-26T20:46:23.994Z"
+    }
   },
   {
     "matchId": "cal-2026-12-26-raal-la-louviere-sk-beveren",
