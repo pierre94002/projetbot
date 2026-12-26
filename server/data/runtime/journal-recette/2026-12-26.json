@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 750,
+    "minutesObservees": 1130,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 75,
-    "toursReussis": 75
+    "tours": 113,
+    "toursReussis": 113
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 4,
+    "total": 6,
     "ok": 0,
-    "partielles": 4,
+    "partielles": 6,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -92,6 +92,36 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-26T14:19:26.886Z",
+        "raison": "périodique",
+        "debut": "2026-12-26T14:19:26.886Z",
+        "fin": "2026-12-26T14:20:46.272Z",
+        "dureeS": 79,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-26T17:20:46.478Z",
+        "raison": "périodique",
+        "debut": "2026-12-26T17:20:46.478Z",
+        "fin": "2026-12-26T17:42:37.516Z",
+        "dureeS": 1311,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "45 résultats écrits (45 contrôlés par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 45 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -101,7 +131,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-26T11:19:23.988Z",
+    "releves": "2026-12-26T17:42:35.117Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -128,14 +158,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 1,
-    "ok": 1,
+    "appels": 46,
+    "ok": 46,
     "echecs": 0,
-    "tokens": 4457
+    "tokens": 721596
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 750
+    "minutesSuspendu": 1130
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -252,12 +282,722 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-26|etape-en-alerte|resultats365|14:20:46",
+      "le": "2026-12-26T14:20:46.272Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-26T14:19:26.886Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|etape-en-alerte|resultats365|17:42:37",
+      "le": "2026-12-26T17:42:37.516Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 45 résultats écrits (45 contrôlés par ESPN, 0 non contrôlé), 3 en attente de contrôle, 0 déjà connu ; 45 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-26T17:20:46.478Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-aston-villa-leeds-united|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-aston-villa-leeds-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Aston Villa – Leeds United du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-barnet-colchester-united|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-barnet-colchester-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Barnet – Colchester United du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-blackburn-rovers-birmingham-city|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-blackburn-rovers-birmingham-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Blackburn Rovers – Birmingham City du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-bolton-wanderers-burnley|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-bolton-wanderers-burnley",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bolton Wanderers – Burnley du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-bradford-city-stockport-county|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-bradford-city-stockport-county",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bradford City – Stockport County du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-bristol-rovers-walsall|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-bristol-rovers-walsall",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bristol Rovers – Walsall du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-burton-albion-sheffield-wednesday|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-burton-albion-sheffield-wednesday",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Burton Albion – Sheffield Wednesday du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-cardiff-city-millwall|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-cardiff-city-millwall",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cardiff City – Millwall du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-celtic-motherwell|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-celtic-motherwell",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Celtic – Motherwell du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Premiership - Scotland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-charlton-athletic-southampton|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-charlton-athletic-southampton",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Charlton Athletic – Southampton du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-cheltenham-town-port-vale|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-cheltenham-town-port-vale",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cheltenham Town – Port Vale du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-chesterfield-northampton-town|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-chesterfield-northampton-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Chesterfield – Northampton Town du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-club-brugge-sporting-charleroi|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-club-brugge-sporting-charleroi",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Club Brugge – Sporting Charleroi du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-crawley-town-gillingham|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-crawley-town-gillingham",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Crawley Town – Gillingham du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-doncaster-rovers-wigan-athletic|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-doncaster-rovers-wigan-athletic",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Doncaster Rovers – Wigan Athletic du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-dundee-fc-st-mirren|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-dundee-fc-st-mirren",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Dundee FC – St. Mirren du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Premiership - Scotland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-everton-sunderland|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-everton-sunderland",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Everton – Sunderland du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-exeter-city-newport-county|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-exeter-city-newport-county",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Exeter City – Newport County du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-falkirk-dundee-united|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-falkirk-dundee-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Falkirk – Dundee United du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Premiership - Scotland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-fulham-brighton-hove-albion|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-fulham-brighton-hove-albion",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Fulham – Brighton & Hove Albion du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-huddersfield-town-blackpool|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-huddersfield-town-blackpool",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Huddersfield Town – Blackpool du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-ipswich-town-brentford|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-ipswich-town-brentford",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ipswich Town – Brentford du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-kortrijk-cercle-brugge|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-kortrijk-cercle-brugge",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Kortrijk – Cercle Brugge du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-leicester-city-afc-wimbledon|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-leicester-city-afc-wimbledon",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Leicester City – AFC Wimbledon du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-lincoln-city-west-bromwich-albion|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-lincoln-city-west-bromwich-albion",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Lincoln City – West Bromwich Albion du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-luton-town-bromley|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-luton-town-bromley",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Luton Town – Bromley du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-mansfield-town-barnsley|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-mansfield-town-barnsley",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Mansfield Town – Barnsley du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-milton-keynes-dons-leyton-orient|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-milton-keynes-dons-leyton-orient",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Milton Keynes Dons – Leyton Orient du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-notts-county-cambridge-united|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-notts-county-cambridge-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Notts County – Cambridge United du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-oldham-athletic-york-city|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-oldham-athletic-york-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Oldham Athletic – York City du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-oxford-united-plymouth-argyle|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-oxford-united-plymouth-argyle",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Oxford United – Plymouth Argyle du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-peterborough-united-wycombe-wanderers|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-peterborough-united-wycombe-wanderers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Peterborough United – Wycombe Wanderers du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-portsmouth-watford|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-portsmouth-watford",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Portsmouth – Watford du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-preston-north-end-derby-county|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-preston-north-end-derby-county",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Preston North End – Derby County du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-queens-park-rangers-bristol-city|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-queens-park-rangers-bristol-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Queens Park Rangers – Bristol City du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-salford-city-grimsby-town|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-salford-city-grimsby-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Salford City – Grimsby Town du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-sheffield-united-middlesbrough|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-sheffield-united-middlesbrough",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sheffield United – Middlesbrough du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-shrewsbury-town-swindon-town|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-shrewsbury-town-swindon-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Shrewsbury Town – Swindon Town du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-st-johnstone-aberdeen|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-st-johnstone-aberdeen",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : St. Johnstone – Aberdeen du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "Premiership - Scotland"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-26|constat-nouveau|rencontres-sans-identifiant:2026-12-26-stevenage-reading|17:42:35",
+      "le": "2026-12-26T17:42:35.117Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-26-stevenage-reading",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Stevenage – Reading du 26/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-26T17:42:35.117Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-11-28T01:50:36.592Z",
-      "2026-11-28T22:42:54.192Z",
       "2026-11-29T02:26:38.975Z",
       "2026-11-29T08:14:38.222Z",
       "2026-11-29T15:49:16.398Z",
@@ -455,7 +1195,9 @@
       "2026-12-26T01:53:08.531Z",
       "2026-12-26T05:14:03.303Z",
       "2026-12-26T08:16:03.904Z",
-      "2026-12-26T11:18:07.978Z"
+      "2026-12-26T11:18:07.978Z",
+      "2026-12-26T14:19:26.886Z",
+      "2026-12-26T17:20:46.478Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1409,7 +2151,47 @@
       "rencontres-sans-identifiant:2026-12-23-ofi-crete-asteras-tripolis",
       "rencontres-sans-identifiant:2026-12-23-olympiacos-aek-athens",
       "rencontres-sans-identifiant:2026-12-23-paok-thessaloniki-ae-larissa",
-      "rencontres-sans-identifiant:2026-12-24-keciorengucu-kocaelispor"
+      "rencontres-sans-identifiant:2026-12-24-keciorengucu-kocaelispor",
+      "rencontres-sans-identifiant:2026-12-26-aston-villa-leeds-united",
+      "rencontres-sans-identifiant:2026-12-26-barnet-colchester-united",
+      "rencontres-sans-identifiant:2026-12-26-blackburn-rovers-birmingham-city",
+      "rencontres-sans-identifiant:2026-12-26-bolton-wanderers-burnley",
+      "rencontres-sans-identifiant:2026-12-26-bradford-city-stockport-county",
+      "rencontres-sans-identifiant:2026-12-26-bristol-rovers-walsall",
+      "rencontres-sans-identifiant:2026-12-26-burton-albion-sheffield-wednesday",
+      "rencontres-sans-identifiant:2026-12-26-cardiff-city-millwall",
+      "rencontres-sans-identifiant:2026-12-26-celtic-motherwell",
+      "rencontres-sans-identifiant:2026-12-26-charlton-athletic-southampton",
+      "rencontres-sans-identifiant:2026-12-26-cheltenham-town-port-vale",
+      "rencontres-sans-identifiant:2026-12-26-chesterfield-northampton-town",
+      "rencontres-sans-identifiant:2026-12-26-club-brugge-sporting-charleroi",
+      "rencontres-sans-identifiant:2026-12-26-crawley-town-gillingham",
+      "rencontres-sans-identifiant:2026-12-26-doncaster-rovers-wigan-athletic",
+      "rencontres-sans-identifiant:2026-12-26-dundee-fc-st-mirren",
+      "rencontres-sans-identifiant:2026-12-26-everton-sunderland",
+      "rencontres-sans-identifiant:2026-12-26-exeter-city-newport-county",
+      "rencontres-sans-identifiant:2026-12-26-falkirk-dundee-united",
+      "rencontres-sans-identifiant:2026-12-26-fulham-brighton-hove-albion",
+      "rencontres-sans-identifiant:2026-12-26-huddersfield-town-blackpool",
+      "rencontres-sans-identifiant:2026-12-26-ipswich-town-brentford",
+      "rencontres-sans-identifiant:2026-12-26-kortrijk-cercle-brugge",
+      "rencontres-sans-identifiant:2026-12-26-leicester-city-afc-wimbledon",
+      "rencontres-sans-identifiant:2026-12-26-lincoln-city-west-bromwich-albion",
+      "rencontres-sans-identifiant:2026-12-26-luton-town-bromley",
+      "rencontres-sans-identifiant:2026-12-26-mansfield-town-barnsley",
+      "rencontres-sans-identifiant:2026-12-26-milton-keynes-dons-leyton-orient",
+      "rencontres-sans-identifiant:2026-12-26-notts-county-cambridge-united",
+      "rencontres-sans-identifiant:2026-12-26-oldham-athletic-york-city",
+      "rencontres-sans-identifiant:2026-12-26-oxford-united-plymouth-argyle",
+      "rencontres-sans-identifiant:2026-12-26-peterborough-united-wycombe-wanderers",
+      "rencontres-sans-identifiant:2026-12-26-portsmouth-watford",
+      "rencontres-sans-identifiant:2026-12-26-preston-north-end-derby-county",
+      "rencontres-sans-identifiant:2026-12-26-queens-park-rangers-bristol-city",
+      "rencontres-sans-identifiant:2026-12-26-salford-city-grimsby-town",
+      "rencontres-sans-identifiant:2026-12-26-sheffield-united-middlesbrough",
+      "rencontres-sans-identifiant:2026-12-26-shrewsbury-town-swindon-town",
+      "rencontres-sans-identifiant:2026-12-26-st-johnstone-aberdeen",
+      "rencontres-sans-identifiant:2026-12-26-stevenage-reading"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-26T02:07:54.955Z",
