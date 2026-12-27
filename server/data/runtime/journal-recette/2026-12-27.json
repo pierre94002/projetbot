@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 990,
+    "minutesObservees": 1180,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 99,
-    "toursReussis": 99
+    "tours": 118,
+    "toursReussis": 118
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -122,6 +122,21 @@
             "resume": "3 résultats écrits (3 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 3 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-27T18:27:32.677Z",
+        "raison": "périodique",
+        "debut": "2026-12-27T18:27:32.677Z",
+        "fin": "2026-12-27T18:35:32.790Z",
+        "dureeS": 480,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "10 résultats écrits (10 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 11 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -134,7 +149,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-27T15:27:29.227Z",
+    "releves": "2026-12-27T18:35:30.364Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -161,14 +176,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 8,
-    "ok": 8,
+    "appels": 23,
+    "ok": 23,
     "echecs": 0,
-    "tokens": 122547
+    "tokens": 356960
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 990
+    "minutesSuspendu": 1180
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -417,11 +432,213 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-27|etape-en-alerte|resultats365|18:35:32",
+      "le": "2026-12-27T18:35:32.790Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 10 résultats écrits (10 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 11 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-27T18:27:32.677Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-arezzo-vicenza|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-arezzo-vicenza",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Arezzo – Vicenza du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-catanzaro-empoli|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-catanzaro-empoli",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Catanzaro – Empoli du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-cesena-pisa|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-cesena-pisa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cesena – Pisa du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-coventry-city-chelsea|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-coventry-city-chelsea",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Coventry City – Chelsea du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-cremonese-ascoli|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-cremonese-ascoli",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Cremonese – Ascoli du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-genk-lommel|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-genk-lommel",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Genk – Lommel du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-mantova-padova|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-mantova-padova",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Mantova – Padova du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-santa-clara-estrela-da-amadora|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-santa-clara-estrela-da-amadora",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Santa Clara – Estrela da Amadora du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-sudtirol-carrarese|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-sudtirol-carrarese",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Südtirol – Carrarese du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-virtus-entella-benevento|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-virtus-entella-benevento",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Virtus Entella – Benevento du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8669|18:35:30",
+      "le": "2026-12-27T18:35:30.364Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8669",
+      "texte": "Constat nouveau (classement-officiel) : Coventry City · classement officiel — Coventry City : 17 matchs au magasin pour 16 au classement officiel — 1 rencontre en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T18:35:30.364Z",
+        "league": "EPL"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-01T03:22:38.715Z",
       "2026-12-01T22:32:18.207Z",
       "2026-12-02T01:36:16.420Z",
       "2026-12-02T05:20:54.363Z",
@@ -620,7 +837,8 @@
       "2026-12-27T06:18:38.904Z",
       "2026-12-27T09:20:52.178Z",
       "2026-12-27T12:23:25.159Z",
-      "2026-12-27T15:24:43.495Z"
+      "2026-12-27T15:24:43.495Z",
+      "2026-12-27T18:27:32.677Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1623,7 +1841,18 @@
       "rencontres-sans-identifiant:2026-12-26-newcastle-united-manchester-city",
       "rencontres-sans-identifiant:2026-12-27-anderlecht-st-truiden",
       "rencontres-sans-identifiant:2026-12-27-heart-of-midlothian-hibernian",
-      "rencontres-sans-identifiant:2026-12-27-modena-palermo"
+      "rencontres-sans-identifiant:2026-12-27-modena-palermo",
+      "rencontres-sans-identifiant:2026-12-27-arezzo-vicenza",
+      "rencontres-sans-identifiant:2026-12-27-catanzaro-empoli",
+      "rencontres-sans-identifiant:2026-12-27-cesena-pisa",
+      "rencontres-sans-identifiant:2026-12-27-coventry-city-chelsea",
+      "rencontres-sans-identifiant:2026-12-27-cremonese-ascoli",
+      "rencontres-sans-identifiant:2026-12-27-genk-lommel",
+      "rencontres-sans-identifiant:2026-12-27-mantova-padova",
+      "rencontres-sans-identifiant:2026-12-27-santa-clara-estrela-da-amadora",
+      "rencontres-sans-identifiant:2026-12-27-sudtirol-carrarese",
+      "rencontres-sans-identifiant:2026-12-27-virtus-entella-benevento",
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8669"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-27T00:09:09.421Z",
@@ -1746,7 +1975,8 @@
         "2026-12-07",
         "2026-12-19",
         "2026-12-20",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-27"
       ],
       "chiffres-non-publies": [
         "2026-11-20",
