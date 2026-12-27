@@ -2747,5 +2747,1353 @@
     },
     "updatedAt": "2026-12-26T20:44:36.089Z",
     "createdAt": "2026-12-26T20:44:36.089Z"
+  },
+  {
+    "matchId": "cal-2026-12-28-fc-porto-nacional",
+    "homeName": "FC Porto",
+    "awayName": "Nacional",
+    "league": "Primeira Liga - Portugal",
+    "commenceTime": "2026-12-28T20:45:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "FC Porto vs Nacional",
+      "expectedGoals": {
+        "home": 3.107,
+        "away": 0.556,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.1,
+        "draw": 15.55,
+        "away": 32.59
+      },
+      "market": {
+        "odds1": 1.09,
+        "oddsDraw": 10.71,
+        "odds2": 20.24
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 6.11,
+          "away": 3.56,
+          "total": 9.66
+        },
+        "shots": {
+          "home": 15.95,
+          "away": 10.44,
+          "total": 26.39
+        },
+        "shotsOnTarget": {
+          "home": 6.16,
+          "away": 3.33,
+          "total": 9.49
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 2.5 buts",
+          "predictedOdds": 1.41,
+          "probability": 71,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.69,
+          "probability": 59,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "FC Porto & Plus de 1.5 buts",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Buts — FC Porto",
+          "predictedOutcome": "over",
+          "predictedLabel": "FC Porto — Plus de 1.5 buts",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "under"
+          },
+          "market": "Buts — Nacional",
+          "predictedOutcome": "under",
+          "predictedLabel": "Nacional — Moins de 0.5 buts",
+          "predictedOdds": 1.74,
+          "probability": 57,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 6.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — FC Porto",
+          "predictedOutcome": "under",
+          "predictedLabel": "FC Porto — Moins de 8.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Corners — Nacional",
+          "predictedOutcome": "over",
+          "predictedLabel": "Nacional — Plus de 1.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 31.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 31.5 tirs",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 20.5,
+            "side": "under"
+          },
+          "market": "Tirs — FC Porto",
+          "predictedOutcome": "under",
+          "predictedLabel": "FC Porto — Moins de 20.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "over"
+          },
+          "market": "Tirs — Nacional",
+          "predictedOutcome": "over",
+          "predictedLabel": "Nacional — Plus de 6.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 3.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — FC Porto",
+          "predictedOutcome": "over",
+          "predictedLabel": "FC Porto — Plus de 3.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Nacional",
+          "predictedOutcome": "over",
+          "predictedLabel": "Nacional — Plus de 1.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 10877,
+      "cache_read_input_tokens": 10400,
+      "output_tokens": 2726,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10877,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2295,
+          "cache_read_input_tokens": 10400,
+          "cache_creation_input_tokens": 477,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 477
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.072856,
+    "analysedAt": "2026-12-26T23:52:52.308Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 500,
+      "tokens": 1589,
+      "lecons": [
+        "abfc6851b152aecbb4bf84a348967f69|teamShotsOnTarget:away",
+        "cal-2026-11-07-nacional-academico-viseu|teamShots:away"
+      ],
+      "dossiersDu": "2026-12-26T02:09:38.912Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-9773",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-10214",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Primeira Liga - Portugal",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "FC Porto",
+        "teamId": "fotmob-9773",
+        "formation": "4-3-3",
+        "coach": "Francesco Farioli",
+        "statsSince": "2026-07-01",
+        "teamMatches": 24,
+        "startXI": [
+          {
+            "id": "fotmob-490868",
+            "name": "Jan Bednarek",
+            "number": 5,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 16,
+              "starts": 15,
+              "minutes": 1275,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.17,
+              "rating": 7.57
+            }
+          },
+          {
+            "id": "fotmob-664226",
+            "name": "Pablo Rosario",
+            "number": 13,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "DOM",
+            "countryName": "Dominican Republic",
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 15,
+              "minutes": 1413,
+              "goals": 0,
+              "assists": 1,
+              "xg": 1.03,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-795630",
+            "name": "Diogo Costa",
+            "number": 99,
+            "position": "Goalkeeper",
+            "age": 27,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1530,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.23
+            }
+          },
+          {
+            "id": "fotmob-850356",
+            "name": "Pepê",
+            "number": 11,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 19,
+              "starts": 18,
+              "minutes": 1554,
+              "goals": 0,
+              "assists": 7,
+              "xg": 1.46,
+              "rating": 7.26
+            }
+          },
+          {
+            "id": "fotmob-1021834",
+            "name": "Jakub Kiwior",
+            "number": 4,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1530,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.81,
+              "rating": 7.36
+            }
+          },
+          {
+            "id": "fotmob-1079056",
+            "name": "Zaidu Sanusi",
+            "number": 12,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "NGA",
+            "countryName": "Nigeria",
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 787,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1116734",
+            "name": "Gabriel Veiga",
+            "number": 10,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 18,
+              "starts": 17,
+              "minutes": 1248,
+              "goals": 8,
+              "assists": 5,
+              "xg": 4.8,
+              "rating": 7.75
+            }
+          },
+          {
+            "id": "fotmob-1387439",
+            "name": "Alberto Costa",
+            "number": 20,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1268,
+              "goals": 0,
+              "assists": 2,
+              "xg": 2.24,
+              "rating": 7.21
+            }
+          },
+          {
+            "id": "fotmob-1414859",
+            "name": "Samuel Aghehowa",
+            "number": 9,
+            "position": "Forward",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 411,
+              "goals": 3,
+              "assists": 0,
+              "xg": 2.31,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1436856",
+            "name": "Victor Froholdt",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 16,
+              "starts": 15,
+              "minutes": 1317,
+              "goals": 3,
+              "assists": 1,
+              "xg": 3.71,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-1580427",
+            "name": "William Gomes",
+            "number": 7,
+            "position": "Forward",
+            "age": 20,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 678,
+              "goals": 2,
+              "assists": 2,
+              "xg": 2.56,
+              "rating": 7.07
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-181433",
+            "name": "Cláudio Ramos",
+            "number": 14,
+            "position": "Goalkeeper",
+            "age": 35,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.59
+            }
+          },
+          {
+            "id": "fotmob-388523",
+            "name": "André Silva",
+            "number": 19,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 17,
+              "starts": 12,
+              "minutes": 992,
+              "goals": 4,
+              "assists": 2,
+              "xg": 4.46,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-602211",
+            "name": "Seko Fofana",
+            "number": 42,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 239,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.06,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-623698",
+            "name": "In-Beom Hwang",
+            "number": 16,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "KOR",
+            "countryName": "South Korea",
+            "stats": {
+              "apps": 15,
+              "starts": 3,
+              "minutes": 544,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.28,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-902383",
+            "name": "Nehuén Pérez",
+            "number": 18,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 417,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.4,
+              "rating": 6.76
+            }
+          },
+          {
+            "id": "fotmob-919374",
+            "name": "Francisco Moura",
+            "number": 74,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 7,
+              "starts": 5,
+              "minutes": 462,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.22,
+              "rating": 6.5
+            }
+          },
+          {
+            "id": "fotmob-954092",
+            "name": "Santiago Giménez",
+            "number": 29,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "MEX",
+            "countryName": "Mexico",
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 269,
+              "goals": 2,
+              "assists": 1,
+              "xg": 3.03,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-1083204",
+            "name": "Borja Sainz",
+            "number": 17,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 17,
+              "starts": 6,
+              "minutes": 695,
+              "goals": 6,
+              "assists": 1,
+              "xg": 3.4,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-1186684",
+            "name": "Alan Varela",
+            "number": 22,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 550,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6.47
+            }
+          },
+          {
+            "id": "fotmob-1404949",
+            "name": "Martim Fernandes",
+            "number": 52,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 688,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.6
+            }
+          },
+          {
+            "id": "fotmob-1636513",
+            "name": "Souza",
+            "number": 33,
+            "position": "Midfielder",
+            "age": 20,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 4,
+              "starts": 2,
+              "minutes": 229,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.14,
+              "rating": 6.71
+            }
+          },
+          {
+            "id": "fotmob-1647807",
+            "name": "Oskar Pietuszewski",
+            "number": 77,
+            "position": "Forward",
+            "age": 18,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 196,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.11,
+              "rating": 6.69
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-388523",
+            "age": 31,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "name": "André Silva",
+            "position": "Forward",
+            "starts": 12,
+            "goals": 4,
+            "assists": 2,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "Primeira Liga - Portugal",
+          "home": "FC Porto",
+          "away": "Sporting CP",
+          "homeGoals": 2,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Nacional",
+        "teamId": "fotmob-10214",
+        "formation": "4-3-3",
+        "coach": "João Henriques",
+        "statsSince": "2026-07-01",
+        "teamMatches": 16,
+        "startXI": [
+          {
+            "id": "fotmob-927102",
+            "name": "Min-Kyu Song",
+            "number": 12,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.21,
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 558,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.51,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-982245",
+            "name": "William Kokolo",
+            "number": 21,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 11,
+              "starts": 9,
+              "minutes": 846,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.05,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1088053",
+            "name": "Miguel Baeza",
+            "number": 8,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 892,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.45,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1242656",
+            "name": "Chiheb Labidi",
+            "number": 15,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 9,
+              "starts": 7,
+              "minutes": 625,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.39,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1256692",
+            "name": "Zé Vítor",
+            "number": 38,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1125,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.78,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-1367941",
+            "name": "Markus Gustav Jensen",
+            "number": 7,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 759,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.35,
+              "rating": 6.91
+            }
+          },
+          {
+            "id": "fotmob-1380814",
+            "name": "Matheus Dias",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 11,
+              "minutes": 907,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1523092",
+            "name": "Francisco Gonçalves",
+            "number": 33,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 720,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.03,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-1536269",
+            "name": "Pablo Ruan",
+            "number": 99,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.79,
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 616,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.33,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-1602252",
+            "name": "Renato Marin",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1623143",
+            "name": "Njoya Kader",
+            "number": 29,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 616,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.78,
+              "rating": 6.84
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-575065",
+            "name": "José Gomes",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 76,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 6.29
+            }
+          },
+          {
+            "id": "fotmob-668699",
+            "name": "Ivanildo Fernandes",
+            "number": 14,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 135,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.07
+            }
+          },
+          {
+            "id": "fotmob-887683",
+            "name": "Wesley",
+            "number": 52,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 6,
+              "minutes": 519,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.2,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1060794",
+            "name": "Ulisses Rocha",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1069628",
+            "name": "Matchoi",
+            "number": 20,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 434,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.98,
+              "rating": 6.42
+            }
+          },
+          {
+            "id": "fotmob-1079220",
+            "name": "João Gonçalves",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1178054",
+            "name": "Stavros Gavriel",
+            "number": 11,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 12,
+              "starts": 5,
+              "minutes": 509,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.83,
+              "rating": 6.34
+            }
+          },
+          {
+            "id": "fotmob-1336918",
+            "name": "Daniel",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 6,
+              "minutes": 501,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.13,
+              "rating": 6.86
+            }
+          },
+          {
+            "id": "fotmob-1393748",
+            "name": "Joel da Silva",
+            "number": 26,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 72,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 5.17
+            }
+          },
+          {
+            "id": "fotmob-1482775",
+            "name": "Allen Obando",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 8,
+              "starts": 1,
+              "minutes": 211,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.56,
+              "rating": 6.13
+            }
+          },
+          {
+            "id": "fotmob-1535424",
+            "name": "Fernando Nava",
+            "number": 17,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 92,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.54
+            }
+          },
+          {
+            "id": "fotmob-1791597",
+            "name": "Deivison",
+            "number": 88,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 296,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.14,
+              "rating": 6.45
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-27",
+          "league": "Primeira Liga - Portugal",
+          "home": "Marítimo",
+          "away": "Nacional",
+          "homeGoals": 1,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Porto est leader (14V-1N, 43 pts), sur 4 victoires, mais ses derniers matchs sont ouverts (4-3, 3-2, 2-2). Nacional, 11e (17 pts), produit peu (0,8 but, 11 tirs par match) et a pris 0-4 contre Benfica. Les compositions sont celles du dernier match connu (onze probable, non officiel) : aucun absent annoncé de part et d'autre.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Écart énorme entre le leader et le 11e.",
+          "evidence": "Porto 1er, 43 pts en 15 J ; Nacional 11e, 17 pts, 5V-2N-8D"
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Porto produit plus de tirs que Nacional, qui en concède beaucoup.",
+          "evidence": "Porto 15,4 tirs, 5,4 cadrés ; Nacional 11 tirs, 3,4 cadrés, concède 13 tirs et 5 cadrés"
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Porto enchaîne les victoires, Nacional est irrégulier.",
+          "evidence": "Porto VVNVV ; Nacional NVDVV"
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Porto domine, Nacional produit peu. Les marchés de volume sont cohérents avec les moyennes.",
+      "marketViews": [
+        {
+          "market": "Total corners",
+          "pick": "Plus de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : le moteur attend 9,66 corners (6,11 + 3,56) et la Primeira Liga en compte 9,3 par match.",
+          "reasoning": "Le seuil de 6,5 est largement sous l'attendu et sous la moyenne du championnat. Les corners totaux ont bien tenu dans mon bilan.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — FC Porto",
+          "pick": "FC Porto — Moins de 8.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : Porto attend 6,11 corners et en obtient 5,9 par match sur ses 10 derniers matchs (4,7 à domicile).",
+          "reasoning": "Le seuil de 8,5 est bien au-dessus de ses moyennes. Un match à sens unique pourrait gonfler le total, d'où une confiance moyenne.",
+          "probability": 79
+        },
+        {
+          "market": "Corners — Nacional",
+          "pick": "Nacional — Plus de 1.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Nacional attend 3,56 corners et en obtient 4,6 par match, 4 à l'extérieur.",
+          "reasoning": "Le seuil de 1,5 est très bas face à ses moyennes. Même en étant dominé, il en obtient régulièrement quelques-uns.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 31.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 26,39 tirs au total, alors que Porto en tente 15,4 et Nacional 11 par match.",
+          "reasoning": "Le total attendu est nettement sous 31,5. Le risque vient d'un match ouvert, comme les derniers de Porto.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — FC Porto",
+          "pick": "FC Porto — Moins de 20.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Porto attend 15,95 tirs, avec 15,4 de moyenne sur 10 matchs et 18,3 à domicile.",
+          "reasoning": "Même sa moyenne à domicile reste sous 20,5. Un pic reste possible face à une défense qui concède 13 tirs.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Nacional",
+          "pick": "Nacional — Plus de 6.5 tirs",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "83 % : Nacional attend 10,44 tirs, mais n'en tente que 7,8 par match à l'extérieur.",
+          "reasoning": "La moyenne à l'extérieur est plus proche du seuil que celle sur 10 matchs (11). Le pronostic reste cohérent, avec une marge plus étroite.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 9,49 tirs cadrés (6,16 + 3,33) ; Porto en réussit 5,4 par match et Nacional 3,4.",
+          "reasoning": "Le total attendu est bien sous 12,5. Les sommes de cadrés restent assez stables d'un match à l'autre.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — FC Porto",
+          "pick": "FC Porto — Plus de 3.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Porto attend 6,16 tirs cadrés, avec 5,4 de moyenne et 7,3 à domicile, face à 5 cadrés concédés par Nacional.",
+          "reasoning": "Le seuil est bien sous ses moyennes. Le contexte le soutient nettement.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Nacional",
+          "pick": "Nacional — Plus de 1.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Nacional attend 3,33 tirs cadrés ; il en réussit 3,4 par match et 3 à l'extérieur.",
+          "reasoning": "Le seuil de 1,5 reste bas par rapport à ses moyennes. Un match très dominé par Porto est le principal risque.",
+          "probability": 83
+        }
+      ],
+      "caveats": "Compositions de source magasin (dernier match), pas celles de ce match. Le dossier de Nacional date du 28/11. Marchés de buts non commentés.",
+      "lineupImpact": "Source magasin : dernière composition alignée, pas celle du match. Porto aligne Gabriel Veiga (8+5), Pepê (0+7) et Diogo Costa. André Silva (4+2), titulaire habituel, était remplaçant. Nacional garde le même bloc, sans titulaire habituel absent."
+    },
+    "updatedAt": "2026-12-26T23:52:52.308Z",
+    "createdAt": "2026-12-26T23:52:52.308Z"
   }
 ]
