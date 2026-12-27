@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1180,
+    "minutesObservees": 1380,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 118,
-    "toursReussis": 118
+    "tours": 138,
+    "toursReussis": 138
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -137,6 +137,26 @@
             "resume": "10 résultats écrits (10 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 11 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-27T21:35:32.999Z",
+        "raison": "périodique",
+        "debut": "2026-12-27T21:35:32.999Z",
+        "fin": "2026-12-27T21:57:02.760Z",
+        "dureeS": 1290,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "5 résultats écrits (5 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 5 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "40 rencontres à venir entre 3 h et 48 h sans analyse : 33 analysées, 1 échec, 6 non favorites laissées sans analyse d'avance — Mode économe : 82,1 % du budget du jour (985 428 / 1 200 000 tokens)."
+          }
+        ]
       }
     ]
   },
@@ -149,7 +169,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-27T18:35:30.364Z",
+    "releves": "2026-12-27T21:56:59.810Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -176,14 +196,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 23,
-    "ok": 23,
-    "echecs": 0,
-    "tokens": 356960
+    "appels": 62,
+    "ok": 61,
+    "echecs": 1,
+    "tokens": 1069333
   },
   "direct": {
-    "suspensions": 0,
-    "minutesSuspendu": 1180
+    "suspensions": 1,
+    "minutesSuspendu": 1360
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -635,11 +655,157 @@
       "classe": "connue",
       "cause": "classement-officiel",
       "rodage": true
+    },
+    {
+      "id": "2026-12-27|direct-repris|direct|21:39:27",
+      "le": "2026-12-27T21:39:27.207Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 265
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|direct-suspendu|direct|21:49:27",
+      "le": "2026-12-27T21:49:27.216Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-27T22:09:38.852Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-27T22:09:38.852Z",
+        "erreursConsecutives": 266
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|etape-en-alerte|resultats365|21:57:02",
+      "le": "2026-12-27T21:57:02.760Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 5 résultats écrits (5 contrôlés par ESPN, 0 non contrôlé), 2 en attente de contrôle, 0 déjà connu ; 5 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-27T21:35:32.999Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|etape-en-alerte|iaAutoAvantMatch|21:57:02",
+      "le": "2026-12-27T21:57:02.760Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 40 rencontres à venir entre 3 h et 48 h sans analyse : 33 analysées, 1 échec, 6 non favorites laissées sans analyse d'avance — Mode économe : 82,1 % du budget du jour (985 428 / 1 200 000 tokens).",
+      "details": {
+        "passe": "2026-12-27T21:35:32.999Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-crystal-palace-arsenal|21:56:59",
+      "le": "2026-12-27T21:56:59.810Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-crystal-palace-arsenal",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Crystal Palace – Arsenal du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T21:56:59.810Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-gent-royal-antwerp|21:56:59",
+      "le": "2026-12-27T21:56:59.810Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-gent-royal-antwerp",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Gent – Royal Antwerp du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T21:56:59.810Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-kv-mechelen-zulte-waregem|21:56:59",
+      "le": "2026-12-27T21:56:59.810Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-kv-mechelen-zulte-waregem",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : KV Mechelen – Zulte Waregem du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T21:56:59.810Z",
+        "league": "Belgium First Div"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-manchester-united-nottingham-forest|21:56:59",
+      "le": "2026-12-27T21:56:59.810Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-manchester-united-nottingham-forest",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Manchester United – Nottingham Forest du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T21:56:59.810Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-27|constat-nouveau|rencontres-sans-identifiant:2026-12-27-sampdoria-hellas-verona|21:56:59",
+      "le": "2026-12-27T21:56:59.810Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-27-sampdoria-hellas-verona",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sampdoria – Hellas Verona du 27/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-27T21:56:59.810Z",
+        "league": "Serie B - Italy"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-01T22:32:18.207Z",
       "2026-12-02T01:36:16.420Z",
       "2026-12-02T05:20:54.363Z",
       "2026-12-02T08:26:10.821Z",
@@ -838,7 +1004,8 @@
       "2026-12-27T09:20:52.178Z",
       "2026-12-27T12:23:25.159Z",
       "2026-12-27T15:24:43.495Z",
-      "2026-12-27T18:27:32.677Z"
+      "2026-12-27T18:27:32.677Z",
+      "2026-12-27T21:35:32.999Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -1852,7 +2019,12 @@
       "rencontres-sans-identifiant:2026-12-27-santa-clara-estrela-da-amadora",
       "rencontres-sans-identifiant:2026-12-27-sudtirol-carrarese",
       "rencontres-sans-identifiant:2026-12-27-virtus-entella-benevento",
-      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8669"
+      "classement-officiel:doublon:classement-en-trop:EPL|2026|fotmob-8669",
+      "rencontres-sans-identifiant:2026-12-27-crystal-palace-arsenal",
+      "rencontres-sans-identifiant:2026-12-27-gent-royal-antwerp",
+      "rencontres-sans-identifiant:2026-12-27-kv-mechelen-zulte-waregem",
+      "rencontres-sans-identifiant:2026-12-27-manchester-united-nottingham-forest",
+      "rencontres-sans-identifiant:2026-12-27-sampdoria-hellas-verona"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-27T00:09:09.421Z",
@@ -1956,7 +2128,8 @@
         "2026-12-09",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-27"
       ],
       "classement-officiel": [
         "2026-11-20",
@@ -2012,7 +2185,8 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-18",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-27"
       ]
     },
     "fotmobPanne": null,
