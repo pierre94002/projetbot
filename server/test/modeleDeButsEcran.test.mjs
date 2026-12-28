@@ -673,24 +673,26 @@ test('la feuille de route : le bloc « Banc d’essai sur des matchs jamais vus 
   const etapes = etat.lots.flatMap((l) => l.etapes);
   assert.deepEqual(etapes.filter((e) => e.bancAvantApres).map((e) => e.id), ['27'], 'seulement l’étape 27');
   const e27 = etapes.find((e) => e.id === '27');
-  // L'étape n'est finie qu'à l'adoption : « en cours », ce qui reste dit, aucune date de fin ; la page compte 1 en cours
+  // Clôture du 29/12/2026 : l'étape finie à l'adoption (Pierre, 13/12/2026 à 20 h 05) — « terminée », sa date de fin, plus
+  // rien qui reste ; la 39 aussi (18/11/2026) : 10 en cours. Avant, la page comptait 1 en cours le 21/10/2026
   // — 2 depuis le 27/10/2026 : la 28, livrée à blanc, est elle aussi « en cours » (une ligne partielle de l'historique) ;
   // 3 depuis le 28/10/2026 : la 26, son lot 1 livré, l'est aussi ; 4 depuis le 29/10/2026 : la 32, son lot 1 en partie livré.
-  assert.deepEqual([e27.etat, e27.reste, e27.fin], ['en-cours', 'en essai à blanc, adoption à venir', null]);
+  assert.deepEqual([e27.etat, e27.reste, e27.fin, e27.heureFin], ['terminee', null, '2026-12-13', '20 h 05']);
   // 5 depuis le 03/11/2026 : la 33, son lot 1 livré ; 6 le même jour : la 34, son lot 1 livré ; 7 depuis le 04/11/2026 :
   // la 39, son lot 1a livré ; 8 le même jour : la 38, son lot 1 livré ; 9 depuis le 09/11/2026 : la 36, son lot 1 livré ;
   // 10 depuis le 10/11/2026 : la 35, son lot 1 livré ; 11 le même jour : la 40, son lot 1 livré.
   // Étape 46 (12/11/2026) : 12 depuis le 12/11/2026 : la 46, son lot 1 livré.
-  assert.equal(etat.avancement.enCours, 12);
-  assert.deepEqual(etapes.filter((e) => e.etat === 'en-cours').map((e) => e.id), ['26', '27', '28', '32', '33', '34', '35', '36', '38', '39', '40', '46']);
+  assert.equal(etat.avancement.enCours, 10);
+  assert.deepEqual(etapes.filter((e) => e.etat === 'en-cours').map((e) => e.id), ['26', '28', '32', '33', '34', '35', '36', '38', '40', '46']);
   const bloc = e27.bancAvantApres;
   assert.deepEqual(bloc, JSON.parse(JSON.stringify(blocDuBancEtape27())), 'lu dans le code');
   assert.deepEqual(bloc.lignes.map((l) => l.cle), LIGNES_DU_BANC_27);
   assert.equal(bloc.phrase, PHRASE_SANS_XG);
   const r = await rendre(composants.Etape, { etape: e27, reglages: etat.reglages, semaineCourante: 4 });
   assert.deepEqual(r.avertissements, []);
-  assert.match(r.texte, /^27 Modèle de score ancré sur le marché En cours /, 'la pastille « En cours »');
-  assert.match(r.texte, /Date de fin pas encore terminée en essai à blanc, adoption à venir /, 'ce qui reste, sous « pas encore terminée »');
+  assert.match(r.texte, /^27 Modèle de score ancré sur le marché Terminée /, 'la pastille « Terminée »');
+  assert.match(r.texte, /Date de fin 13\/12\/2026 · 20 h 05 /, 'la date et l’heure de l’adoption');
+  assert.ok(!r.texte.includes('pas encore terminée'), 'plus rien qui reste');
   const debut = r.html.indexOf('rstep__banc"');
   const html = r.html.slice(r.html.indexOf('>', debut) + 1, r.html.indexOf('</section>', debut));
   const texte = texteDe(html);

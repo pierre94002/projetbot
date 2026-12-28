@@ -298,6 +298,8 @@ test('historique : chaque ligne est complète (date réelle, ce qui a changé, c
       assert.ok(total >= totalPrecedent, `${nom} : le nombre de tests ne recule pas (${total} < ${totalPrecedent})`);
       assert.equal(echecs, 0, `${nom} : aucune étape n'est terminée avec un test rouge`);
       assert.match(duree, /s$/, nom);
+      // Clôture du 29/12/2026 : `le`, facultatif, le jour où ces tests ont tourné quand la ligne est écrite en retard (jamais avant sa fin).
+      if (h.tests.le !== undefined) assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(h.tests.le) && h.tests.le >= h.fin, `${nom} : tests.le, un jour AAAA-MM-JJ, pas avant la fin`);
       totalPrecedent = total;
     }
   }
@@ -364,7 +366,8 @@ test('état : la ligne « Tests » vient de la dernière ligne de l’historique
   assert.deepEqual(sans.avancement, { total: 49, terminees: 0, enCours: 0, miseDeCote: 0, aFaire: 49, part: 0 });
   const derniere = HISTORIQUE.at(-1);
   const reel = etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, mesure: MESURE_ABSENTE });
-  assert.deepEqual(reel.tests, { ...derniere.tests, le: derniere.fin, etape: derniere.etape });
+  // Clôture du 29/12/2026 : une ligne écrite en retard porte le jour où ses tests ont tourné (tests.le) ; sinon, son jour de fin.
+  assert.deepEqual(reel.tests, { ...derniere.tests, le: derniere.tests.le ?? derniere.fin, etape: derniere.etape });
   assert.ok(reel.tests.total >= 115 && reel.tests.echecs === 0);
   // Une étape suivante ajoute sa ligne ; une ligne sans tests ne remplace pas la précédente.
   // Étape 46 (12/11/2026) : la 46 « en cours » à son tour, une seule étape libre reste (la 47) ; la seconde est la 46, que la
@@ -386,50 +389,51 @@ test('état : la ligne « Tests » vient de la dernière ligne de l’historique
   assert.equal(e.lots[0].termine, true);
 });
 
-test('étape 27 — une ligne PARTIELLE ne finit pas l’étape : la 27 est « en cours » (« en essai à blanc, adoption à venir »), sans date de fin, son histoire racontée ; mise de côté prime ; une ligne qui la finit la rend « terminée »', () => {
+test('étape 27 — une ligne PARTIELLE ne finit pas l’étape, la ligne de l’adoption la finit : la 27 est « terminée » le 13/12/2026 à 20 h 05, ses deux lignes racontées, ses tests datés du jour où ils ont tourné ; sans cette ligne, « en cours » (« en essai à blanc, adoption à venir ») ; mise de côté prime sur une étape en cours, jamais sur une étape terminée', () => {
   const e = etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, mesure: MESURE_ABSENTE });
   const e27 = toutesLesEtapes(e).find((x) => x.id === '27');
-  assert.deepEqual([e27.etat, e27.reste, e27.fin, e27.heureFin], ['en-cours', 'en essai à blanc, adoption à venir', null, null], 'pas de date de fin : l’étape n’est pas finie');
-  assert.equal(e27.historique.length, 1);
+  // Clôture du 29/12/2026 : Pierre a adopté la candidate le 13/12/2026 à 20 h 05 ; la ligne de l'adoption FINIT l'étape.
+  assert.deepEqual([e27.etat, e27.reste, e27.fin, e27.heureFin], ['terminee', null, '2026-12-13', '20 h 05'], 'la date de fin : celle de l’adoption');
+  assert.equal(e27.historique.length, 2);
   assert.equal(e27.historique[0].partielle, 'en essai à blanc, adoption à venir');
   assert.match(e27.historique[0].change, /l’étape n’est pas finie/);
   assert.ok(e27.historique[0].mesure.length > 100, 'ce qui a été mesuré reste dit');
-  // La page compte la 27 « en cours », pas « terminée » (le 21/10/2026 : 29 terminées, 1 en cours ; depuis le 27/10/2026,
-  // la 28 aussi, livrée à blanc : 2 en cours ; depuis le 28/10/2026, la 26 aussi, son lot 1 livré : 3 en cours ; depuis le
-  // 29/10/2026, la 32 aussi, son lot 1 en partie livré : 4 en cours ; depuis le 03/11/2026, la 33 aussi, son lot 1 livré : 5 ;
-  // la 34 aussi, son lot 1 livré : 6 ; depuis le 04/11/2026, la 39 aussi, son lot 1a livré : 7 ; le même jour, la 38, son lot 1 livré : 8 ;
-  // depuis le 09/11/2026, la 36, son lot 1 livré : 9 ; depuis le 10/11/2026, la 35, son lot 1 livré : 10 ; le même jour, la 40,
-  // son lot 1 livré : 11 ; étape 46 (12/11/2026) : depuis le 12/11/2026, la 46, son lot 1 livré : 12).
-  assert.deepEqual([...PARTIELLES], ['27', '28', '26', '32', '33', '34', '39', '38', '36', '35', '40', '46']);
+  const adoptee = e27.historique[1];
+  assert.equal(adoptee.partielle, null);
+  assert.match(adoptee.titre, /^Fin de l’étape : l’adoption, d’un clic de Pierre/);
+  assert.match(adoptee.change, /la version 7 du moteur remplace la version 6/);
+  assert.match(adoptee.change, /le masque des buts, posé le 15\/11, est gardé par décision de Pierre du 23\/12/, 'les buts restent cachés, et c’est dit');
+  assert.match(adoptee.mesure, /0,8264 → 0,7668, soit 7,2 % de moins \(fourchette \+3,9 à \+10,5 %\), sur 1 239 matchs jamais vus/);
+  // Ses tests ont tourné le 29/12/2026, le jour où la ligne est écrite : la ligne « Tests » dit ce jour, jamais celui de l'adoption.
+  const ligne27 = HISTORIQUE.filter((h) => h.etape === '27').at(-1);
+  assert.equal(ligne27.tests.le, '2026-12-29');
+  assert.deepEqual([e.tests.le, e.tests.etape], ['2026-12-29', '27']);
+  // La page compte la 27 « terminée » ; la 39, finie le 18/11/2026 (sa ligne aussi écrite le 29/12/2026), de même : 10 en cours.
+  assert.deepEqual([...PARTIELLES], ['28', '26', '32', '33', '34', '38', '36', '35', '40', '46']);
   assert.equal(e.avancement.terminees, NB_TERMINEES);
-  assert.equal(e.avancement.enCours, 12);
-  assert.ok(!TERMINEES.has('27'));
+  assert.equal(e.avancement.enCours, 10);
+  assert.ok(TERMINEES.has('27') && TERMINEES.has('39'));
   assert.equal(toutesLesEtapes(e).filter((x) => x.etat === 'terminee').length, NB_TERMINEES);
   const lot5 = e.lots.find((l) => l.numero === 5);
-  assert.equal(lot5.enCours, 3);
+  assert.equal(lot5.enCours, 2);
   assert.equal(lot5.termine, false);
-  // Les autres étapes n'ont rien qui reste dit.
-  // Étape 38 (lot 1b, 04/11/2026) : la 38, son lot 1 livré, dit aussi ce qui lui reste.
-  // Étape 36 (lot 1, 09/11/2026) : la 36, son lot 1 livré, dit aussi ce qui lui reste.
-  // Étape 35 (lot 1b, 10/11/2026) : la 35, son lot 1 livré, dit aussi ce qui lui reste.
-  // Étape 40 (lot 1, 10/11/2026) : la 40, son lot 1 livré, dit aussi ce qui lui reste.
-  // Étape 46 (lot 1, 12/11/2026) : la 46, son lot 1 livré, dit aussi ce qui lui reste.
-  assert.deepEqual(toutesLesEtapes(e).filter((x) => x.reste).map((x) => x.id), ['26', '27', '28', '32', '33', '34', '35', '36', '38', '39', '40', '46']);
+  // Les étapes encore en cours disent ce qui leur reste ; la 27 et la 39, plus rien.
+  assert.deepEqual(toutesLesEtapes(e).filter((x) => x.reste).map((x) => x.id), ['26', '28', '32', '33', '34', '35', '36', '38', '40', '46']);
   // Chaque ligne partielle dit ce qui reste (une chaîne, au moins quelques mots) ; les autres valent null.
   for (const h of HISTORIQUE) {
     assert.ok(h.partielle === null || (typeof h.partielle === 'string' && h.partielle.trim().length >= 10), `étape ${h.etape} du ${h.fin} : « partielle » dit ce qui reste, ou vaut null`);
   }
-  // Mise de côté par Pierre : son choix prime sur une étape en cours par l'historique.
-  const pierre = { ...PIERRE_VIDE, source: 'enregistre', etapes: { 27: { note: null, noteLe: null, miseDeCote: { le: '2026-10-21T08:00:00.000Z', raison: 'plus tard' } } } };
-  const cote = toutesLesEtapes(etatFeuilleDeRoute({ maintenant: MIDI, pierre, mesure: MESURE_ABSENTE })).find((x) => x.id === '27');
-  assert.deepEqual([cote.etat, cote.reste], ['mise-de-cote', null]);
-  // L'adoption, plus tard : une ligne qui FINIT l'étape (pas partielle) la rend « terminée », avec sa date ; plus rien ne reste.
-  const adoption = { etape: '27', fin: '2026-11-15', heure: '~9 h', titre: 'Adoption', change: 'La candidate adoptée d’un clic : le modèle de buts unique en service.', mesure: 'ok', partielle: null, tests: null };
-  const fini = etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, historique: [...HISTORIQUE, adoption], mesure: MESURE_ABSENTE });
-  const f27 = toutesLesEtapes(fini).find((x) => x.id === '27');
-  assert.deepEqual([f27.etat, f27.fin, f27.heureFin, f27.reste, f27.historique.length], ['terminee', '2026-11-15', '~9 h', null, 2]);
-  // Étape 46 (12/11/2026) : la 46 aussi reste en cours (11).
-  assert.deepEqual([fini.avancement.terminees, fini.avancement.enCours], [NB_TERMINEES + 1, 11], 'la 26, la 28, la 32, la 33, la 34, la 35, la 36, la 38, la 39, la 40 et la 46 restent en cours');
+  // Mise de côté par Pierre : son choix prime sur une étape en cours par l'historique (la 28) ; une étape terminée le reste.
+  const miseDeCote = { le: '2026-10-21T08:00:00.000Z', raison: 'plus tard' };
+  const pierre = { ...PIERRE_VIDE, source: 'enregistre', etapes: { 27: { note: null, noteLe: null, miseDeCote }, 28: { note: null, noteLe: null, miseDeCote } } };
+  const cote = toutesLesEtapes(etatFeuilleDeRoute({ maintenant: MIDI, pierre, mesure: MESURE_ABSENTE }));
+  assert.deepEqual([cote.find((x) => x.id === '28').etat, cote.find((x) => x.id === '28').reste], ['mise-de-cote', null]);
+  assert.deepEqual([cote.find((x) => x.id === '27').etat, cote.find((x) => x.id === '27').fin], ['terminee', '2026-12-13']);
+  // Sans la ligne de l'adoption (l'historique d'avant la clôture) : la 27 « en cours », ce qui reste dit, aucune date de fin.
+  const enEssai = etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, historique: HISTORIQUE.filter((h) => h !== ligne27), mesure: MESURE_ABSENTE });
+  const a27 = toutesLesEtapes(enEssai).find((x) => x.id === '27');
+  assert.deepEqual([a27.etat, a27.reste, a27.fin, a27.heureFin, a27.historique.length], ['en-cours', 'en essai à blanc, adoption à venir', null, null, 1], 'pas de date de fin : l’étape n’est pas finie');
+  assert.deepEqual([enEssai.avancement.terminees, enEssai.avancement.enCours], [NB_TERMINEES - 1, 11]);
   // Une étape dans ETAPES_EN_COURS sans ligne reste « en cours », sans rien qui reste dit.
   const libre = LIBRES[0];
   const enCours = toutesLesEtapes(etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, enCours: [libre], mesure: MESURE_ABSENTE })).find((x) => x.id === libre);
@@ -464,8 +468,8 @@ test('étape 28 — livrée à blanc : « en cours » (« livrée à blanc, preu
   const fini = etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, historique: [...HISTORIQUE, verdict], mesure: MESURE_ABSENTE });
   const f28 = toutesLesEtapes(fini).find((x) => x.id === '28');
   assert.deepEqual([f28.etat, f28.fin, f28.reste, f28.historique.length], ['terminee', '2026-11-17', null, 2]);
-  // Étape 46 (12/11/2026) : la 46 aussi reste en cours (11).
-  assert.deepEqual([fini.avancement.terminees, fini.avancement.enCours], [NB_TERMINEES + 1, 11], 'la 26, la 27, la 32, la 33, la 34, la 35, la 36, la 38, la 39, la 40 et la 46 restent en cours');
+  // Étape 46 (12/11/2026) : la 46 aussi reste en cours ; clôture du 29/12/2026 : la 27 et la 39 finies (9).
+  assert.deepEqual([fini.avancement.terminees, fini.avancement.enCours], [NB_TERMINEES + 1, 9], 'la 26, la 32, la 33, la 34, la 35, la 36, la 38, la 40 et la 46 restent en cours');
 });
 
 test('étape 26 — lot 1 livré : « en cours » (« lot 1 livré : … ; lot 2 au verdict de l’étape 27 : … »), sans date de fin ; son histoire dit en mots simples le tri du mois, rien qui parte seul, rien pendant l’essai de la 27, le résumé du mois dans le plafond, les écrans et le moteur inchangé ; le lot 2 la finira', () => {
@@ -510,8 +514,8 @@ test('étape 26 — lot 1 livré : « en cours » (« lot 1 livré : … ; lot 2
   const fini = etatFeuilleDeRoute({ maintenant: MIDI, pierre: PIERRE_VIDE, historique: [...HISTORIQUE, lot2], mesure: MESURE_ABSENTE });
   const f26 = toutesLesEtapes(fini).find((x) => x.id === '26');
   assert.deepEqual([f26.etat, f26.fin, f26.reste, f26.historique.length], ['terminee', '2026-11-17', null, 2]);
-  // Étape 46 (12/11/2026) : la 46 aussi reste en cours (11).
-  assert.deepEqual([fini.avancement.terminees, fini.avancement.enCours], [NB_TERMINEES + 1, 11], 'la 27, la 28, la 32, la 33, la 34, la 35, la 36, la 38, la 39, la 40 et la 46 restent en cours');
+  // Étape 46 (12/11/2026) : la 46 aussi reste en cours ; clôture du 29/12/2026 : la 27 et la 39 finies (9).
+  assert.deepEqual([fini.avancement.terminees, fini.avancement.enCours], [NB_TERMINEES + 1, 9], 'la 28, la 32, la 33, la 34, la 35, la 36, la 38, la 40 et la 46 restent en cours');
 });
 
 test('étape 26 — vérification finale, constat 9 : le résumé du mois dit ses trois essais au plus (un seul appel réussi par mois) ; le temps du tri chez Pierre est une attente (« quelques secondes »), plus une extrapolation chiffrée', () => {

@@ -47,6 +47,7 @@ import { blocs46, sansBlocs46 } from './aides/ajouts46.mjs';
 import { octetsSansLesAjoutsDe46 } from './aides/ajouts46.mjs';
 import { fichiersDuMoteur, empreinteDuCode, empreinteDeLaCandidate, CANDIDATE_EN_ESSAI } from '../src/core/engine/engineVersions.js';
 import { EMPREINTE_EN_SERVICE, EMPREINTE_AVANT_LOTS_2, declarationsDe } from './aides/enService.mjs';
+import { sansLesLignesDeCloture } from './aides/ajoutsCloture.mjs'; // clôture du 29/12/2026 (AJOUT)
 
 const SRC = path.join(SERVEUR, 'src');
 const RACINE = path.join(SERVEUR, '..');
@@ -197,7 +198,8 @@ test('T-X3 — le manifeste de la partie 0 (11/11/2026, jamais touché) MOINS le
     assert.equal(f, HISTORIQUE, `${f} : retouché (gelé pendant l’essai 27)`);
     const texte = octets.toString('utf8');
     assert.equal(texte.split(DEBUT_ENTREE_46).length - 1, 1, 'historique.js : une seule entrée 46');
-    const avant = sansLEntree46(texte);
+    // Clôture du 29/12/2026 (AJOUT) : les fins des étapes 39 et 27, écrites après le gel, retirées d’abord (aides/ajoutsCloture.mjs).
+    const avant = sansLEntree46(sansLesLignesDeCloture(texte));
     assert.equal(sha1(Buffer.from(avant, 'utf8')), attendu, 'historique.js SANS son entrée 46 = le manifeste, à l’octet');
     const lignes = new Set(texte.split('\n'));
     assert.deepEqual(

@@ -608,6 +608,21 @@ export const HISTORIQUE = Object.freeze([
     tests: { total: 1954, reussis: 1937, todo: 17, echecs: 0, duree: '~490 s' }
   }),
   ligne({
+    etape: '39',
+    fin: '2026-11-18',
+    heure: '12 h 07',
+    titre: 'Fin de l’étape : le banc de la mise (lot 1b), puis une seule règle de mise dans le moteur (lot 2, version 6)',
+    // Ligne écrite le 29/12/2026, en retard sur le travail (vérifié le 25/12/2026) : le lot 1b (le banc de la mise, un seul
+    // passage sur des règles scellées le 09/11 à 22 h 38) est en service depuis le 10/11 (commit 40a426d) ; le lot 2, dans la
+    // version 6 du moteur, depuis le 18/11 (commit 416f3dd, serveur relancé par Pierre à 12 h 07). L'ombre de la mise sur vos
+    // matchs (lot 1c), facultative au dossier de l'étape, n'a pas été construite. Cette ligne FINIT l'étape.
+    change:
+      'La mise juste, fin de l’étape — la règle de mise ne change pas : le banc a répondu « pas prouvée », la règle d’aujourd’hui reste (1/8 de Kelly, 2 % du capital au plus). Le banc de la mise (en service le 10/11) a rejoué une seule fois, sur des règles écrites et scellées avant, les mêmes 555 paris de 2019-2023 avec chaque règle : miser plus quand l’avantage est plus grand fait mieux sur les deux mesures (la croissance du capital à la cote de clôture et le rendement réel), mais ne peut pas être confirmé, faute d’une garde d’utilité lisible ; l’écran le dit : « Miser plus quand l’avantage est plus grand : pas encore prouvé. La règle d’aujourd’hui est gardée. », avec le creux du capital à attendre selon la part de Kelly. Le 18/11, dans la version 6 du moteur : une seule règle de mise, dans le moteur — sans ce que l’appli a lu, la mise d’avant à l’octet ; avec ce qu’elle a lu (votre capital, vos paris déjà pris sur le même match, les plafonds, la fiche du compte, le plancher), la règle entière et le plafond qui a joué, nommé ; l’ancien calcul inutilisé et le réglage « écart maximal de buts attendus » retirés. Vos choix du 02/11 : un capital de départ de 300 €, ni mise maximale ni perte maximale par semaine en plus de la règle (2 % au plus, soit 6 € sur 300 €). Aucune probabilité ne change.',
+    mesure:
+      'Le banc, un seul passage (09/11, 22 h 40 ; règles scellées à 22 h 38 ; 555 paris de 2019-2023, 1 000 tirages) : la mise d’aujourd’hui retrouvée à l’octet (555 mises sur 555) ; « miser plus quand l’avantage est plus grand » retenu par les deux mesures (croissance à la clôture +1,119 × 10⁻⁴ par pari [+0,567 ; +1,672], rendement réel +4,66 × 10⁻⁴ par pari [+0,09 ; +9,23]), le témoin « faux » pas prouvé ; décision « pas prouvée ». Le creux du capital sous son plus haut, une fois sur cent : 15 % avec 1/16 de Kelly, 27 % avec 1/8, 43 % avec 1/4 ; la moitié du temps : 6 %, 12 % et 19 %. Version 6 du moteur : empreinte du code 16f2459d… → 0b091899…, aucune probabilité changée ; npm test du dépôt après la recopie : 2 013 tests, 1 998 réussis, 15 sautés avec leur raison ou constats « à faire », 0 échec, en 483 s.',
+    tests: { total: 2013, reussis: 1998, todo: 15, echecs: 0, duree: '~483 s' }
+  }),
+  ligne({
     etape: '46',
     fin: '2026-11-21',
     heure: '~21 h 30',
@@ -625,6 +640,21 @@ export const HISTORIQUE = Object.freeze([
     mesure:
       'Les faits de FotMob relus dans le magasin avant d’écrire le calcul (28 136 relevés de 1 403 matchs) : les arrêts de jeu s’écrivent en minutes pleines (46e à 50e, 91e à 105e), jamais « 45+2 » ; la liste publie rarement les cartons rouges, le détail toujours (1 402 matchs sur 1 403 avec un rouge lu). Le temps qui reste à jouer dans les arrêts de jeu, mesuré sur 55 816 rencontres de juillet 2023 à septembre 2026 (5 193 buts après la 45e, 11 089 après la 90e), et la moyenne de buts de 72 championnats. Le calcul : 30 matchs en un quart de seconde environ, aucun bloc au-delà de 7 millièmes de seconde. 2 351 tests (2 335 réussis ; 16 sautés avec leur raison ou constats « à faire »), dont 166 nouveaux ; 276 bugs volontaires détectés : les 187 du lot (51 au lot, un grâce à un test ajouté en route), de ses correctifs et du banc de la partie C (scellé le 15/11), tous rejoués ensemble le 13/11 ; 87 des 88 de la reconduction (aucun essai ne peut voir la 88e : les données fabriquées passent déjà le JSON sans changer) ; 2 sur 2 le 21/11, sur le contrôle de la note du banc ; aucun test n’ouvre la vraie base ni celle du bac ; deux fichiers gelés retouchés (cette feuille de route, et le registre de la mesure, où le scellement a posé la 46), chacun par ajout pur vérifié à l’octet ; empreintes du moteur (0b09189…) et de la candidate de l’étape 27 (ae993f5b…) inchangées par la 46.',
     tests: { total: 2351, reussis: 2335, todo: 16, echecs: 0, duree: '~650 s' }
+  }),
+  ligne({
+    etape: '27',
+    fin: '2026-12-13',
+    heure: '20 h 05',
+    titre: 'Fin de l’étape : l’adoption, d’un clic de Pierre — la version 7 du moteur en service',
+    // Ligne écrite le 29/12/2026 (la page montrait encore l'étape « en cours ») : Pierre a cliqué « Adopter la candidate »
+    // le 13/12/2026 à 20 h 05, après le verdict « retenu » de l'essai n° 3 ; aucun code changé ce jour-là. Cette ligne FINIT
+    // l'étape. Ses `tests` sont ceux de la suite complète lancée le 29/12/2026, le jour où la ligne est écrite : `tests.le`
+    // porte ce jour, et la page l'affiche (feuilleDeRoute.js), jamais celui de l'adoption.
+    change:
+      'Le modèle de buts unique, fin de l’étape — le 13/12 à 20 h 05, Pierre a adopté la candidate qui tournait à blanc : la version 7 du moteur remplace la version 6. Un seul modèle pour tous les marchés de buts et le score : les pourcentages partent des cotes (1N2, et plus/moins 2,5 buts quand il est relevé), ajustés par les xG des deux équipes. Les pourcentages de buts restent cachés à l’écran (plus / moins de buts dans le match et par équipe, « les deux marquent », résultat + total) : le masque des buts, posé le 15/11, est gardé par décision de Pierre du 23/12 ; derrière, les pronostics sont gelés et réglés comme avant, la justesse remesurée chaque semaine, et une seule question à Pierre vers la mi-janvier.',
+    mesure:
+      'L’essai n° 3 (la candidate contre la version 6, lancé le 18/11 ; horizon 800 matchs et 21 jours) : verdict « retenu » — erreur de prévision (perte log) 0,8264 → 0,7668, soit 7,2 % de moins (fourchette +3,9 à +10,5 %), sur 1 239 matchs jamais vus, en mieux sur chacune des trois périodes ; 4 familles de marchés retenues, la calibration « dans le hasard » partout. Après le clic : version 7 en service, origine « adoption », plus de candidate en essai. Essais du 29/12/2026, sur une copie du code du jour, fichier par fichier : 239 fichiers, 3 752 essais, 3 738 réussis, 14 sautés avec leur raison ou constats « à faire », 0 échec, en 2 367 s. Mis à part, 6 fichiers : 4 qui ont besoin de la vraie base, jamais lancés depuis une copie (g2Enregistreurs365, i1Passe365, i3Reglement365, i4Juge365) ; bacASable, 1 essai rouge connu, dû à la copie elle-même ; joueurs365Lecteurs, 2 essais rouges voulus (T46 garde les réglages d’avant la mise en service des joueurs de 365Scores, le 28/12 : rouges sur master depuis la séance E2b, comme prévu).',
+    tests: { total: 3752, reussis: 3738, todo: 14, echecs: 0, duree: '~2367 s', le: '2026-12-29' }
   })
 ]);
 

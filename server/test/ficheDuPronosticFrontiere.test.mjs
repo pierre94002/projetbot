@@ -354,7 +354,10 @@ test('T-G5 — la feuille de route : une seule entrée 40, la dernière, son lot
   const e = quarante[0];
   // Étape 46 (12/11/2026) : la dernière jusqu'au 12/11 ; depuis, seule l'entrée 46 (ajout pur, lot 1 de la 46) vient après elle.
   const apres40 = HISTORIQUE.slice(HISTORIQUE.indexOf(e) + 1);
-  assert.deepEqual(apres40.map((h) => h.etape), ['46'], 'la dernière, puis seulement l’entrée 46');
+  // Clôture du 29/12/2026 (AJOUT) : la fin de la 39 (datée du 18/11, avant l'entrée 46) et la fin de la 27 (datée du 13/12, la
+  // dernière) viennent aussi après elle, dans l'ordre des dates (aides/ajoutsCloture.mjs) ; rien d'autre.
+  assert.deepEqual(apres40.map((h) => h.etape), ['39', '46', '27'], 'la dernière, puis seulement l’entrée 46 et les deux lignes de la clôture');
+  assert.deepEqual([apres40[0].fin, apres40[0].partielle, apres40[2].fin, apres40[2].partielle], ['2026-11-18', null, '2026-12-13', null], 'les deux lignes de la clôture finissent la 39 et la 27');
   assert.ok(typeof e.partielle === 'string' && e.partielle.length >= 10, 'le lot livré, dit : l’étape reste en cours');
   assert.match(e.partielle, /lot 1/);
   assert.ok(e.fin >= '2026-11-10', e.fin);

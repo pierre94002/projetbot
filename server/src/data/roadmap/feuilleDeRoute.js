@@ -164,7 +164,8 @@ export function etatFeuilleDeRoute({
 
   // La dernière ligne de l'historique qui dit où en sont les tests.
   const ligneTests = [...historique].reverse().find((h) => h.tests) ?? null;
-  const tests = ligneTests ? { ...ligneTests.tests, le: ligneTests.fin, etape: ligneTests.etape } : null;
+  // Clôture du 29/12/2026 : une ligne écrite en retard porte le jour où ses tests ont tourné (`tests.le`) ; sinon, son jour de fin.
+  const tests = ligneTests ? { ...ligneTests.tests, le: ligneTests.tests.le ?? ligneTests.fin, etape: ligneTests.etape } : null;
 
   const jour = jourParis(maintenant);
   const numero = semaineDuJour(jour);
