@@ -1,0 +1,1279 @@
+[
+  {
+    "matchId": "cal-2027-01-02-rayo-vallecano-atletico-madrid",
+    "homeName": "Rayo Vallecano",
+    "awayName": "Atlético Madrid",
+    "league": "La Liga - Spain",
+    "commenceTime": "2027-01-02T13:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Rayo Vallecano vs Atlético Madrid",
+      "expectedGoals": {
+        "home": 1.06,
+        "away": 1.851,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 5.01,
+        "draw": 4.23,
+        "away": 1.77
+      },
+      "market": {
+        "odds1": 4.5,
+        "oddsDraw": 3.85,
+        "odds2": 1.71
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.61,
+          "away": 4.86,
+          "total": 10.47
+        },
+        "shots": {
+          "home": 16.67,
+          "away": 12.87,
+          "total": 29.54
+        },
+        "shotsOnTarget": {
+          "home": 5.45,
+          "away": 4.46,
+          "total": 9.9
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Atlético Madrid gagne",
+          "predictedOdds": 1.77,
+          "probability": 56,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 13.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 13.5 corners",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Rayo Vallecano",
+          "predictedOutcome": "under",
+          "predictedLabel": "Rayo Vallecano — Moins de 7.5 corners",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Atlético Madrid",
+          "predictedOutcome": "over",
+          "predictedLabel": "Atlético Madrid — Plus de 2.5 corners",
+          "predictedOdds": 1.24,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 23.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 23.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 11.5,
+            "side": "over"
+          },
+          "market": "Tirs — Rayo Vallecano",
+          "predictedOutcome": "over",
+          "predictedLabel": "Rayo Vallecano — Plus de 11.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "over"
+          },
+          "market": "Tirs — Atlético Madrid",
+          "predictedOutcome": "over",
+          "predictedLabel": "Atlético Madrid — Plus de 8.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 tirs cadrés",
+          "predictedOdds": 1.27,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Rayo Vallecano",
+          "predictedOutcome": "under",
+          "predictedLabel": "Rayo Vallecano — Moins de 7.5 tirs cadrés",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Atlético Madrid",
+          "predictedOutcome": "under",
+          "predictedLabel": "Atlético Madrid — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10394,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2855,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10394,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2855,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10394,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10394
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.07013,
+    "analysedAt": "2026-12-28T16:09:02.589Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 491,
+      "tokens": 1519,
+      "lecons": [
+        "b648a7246af1d3a839b0fcd212849a7c|teamShots:away",
+        "214a79b6e08dbe3f508844936158c038|totalShotsOnTarget"
+      ],
+      "dossiersDu": "2026-12-28T01:19:29.223Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8370",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-9906",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "La Liga - Spain",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Rayo Vallecano",
+        "teamId": "fotmob-8370",
+        "formation": "4-2-3-1",
+        "coach": "Beñat San José",
+        "statsSince": "2026-07-01",
+        "teamMatches": 19,
+        "startXI": [
+          {
+            "id": "fotmob-184521",
+            "name": "Florian Lejeune",
+            "number": 24,
+            "position": "Defender",
+            "age": 35,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1176,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.77,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-474658",
+            "name": "Álvaro García",
+            "number": 18,
+            "position": "Midfielder",
+            "age": 34,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 13,
+              "starts": 10,
+              "minutes": 893,
+              "goals": 3,
+              "assists": 4,
+              "xg": 2.91,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-571615",
+            "name": "Unai López",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 31,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1054,
+              "goals": 1,
+              "assists": 3,
+              "xg": 0.44,
+              "rating": 7.39
+            }
+          },
+          {
+            "id": "fotmob-602845",
+            "name": "Emil Audero",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": 29,
+            "countryCode": "IDN",
+            "countryName": "Indonesia",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 9,
+              "starts": 9,
+              "minutes": 810,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.96
+            }
+          },
+          {
+            "id": "fotmob-638010",
+            "name": "Isi Palazón",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 353,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.73,
+              "rating": 6.6
+            }
+          },
+          {
+            "id": "fotmob-797901",
+            "name": "Jorge de Frutos",
+            "number": 19,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 12,
+              "starts": 11,
+              "minutes": 906,
+              "goals": 4,
+              "assists": 2,
+              "xg": 1.66,
+              "rating": 7.09
+            }
+          },
+          {
+            "id": "fotmob-872396",
+            "name": "Pathé Ciss",
+            "number": 6,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "SEN",
+            "countryName": "Senegal",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1080,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.28,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-927646",
+            "name": "Adrià Pedrosa",
+            "number": 17,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 11,
+              "starts": 9,
+              "minutes": 807,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.27,
+              "rating": 6.92
+            }
+          },
+          {
+            "id": "fotmob-970578",
+            "name": "Andrei Rațiu",
+            "number": 2,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "ROU",
+            "countryName": "Romania",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 900,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.62,
+              "rating": 7.11
+            }
+          },
+          {
+            "id": "fotmob-980422",
+            "name": "Sergio Camello",
+            "number": 10,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 14,
+              "starts": 12,
+              "minutes": 954,
+              "goals": 7,
+              "assists": 2,
+              "xg": 4.16,
+              "rating": 7.31
+            }
+          },
+          {
+            "id": "fotmob-1889232",
+            "name": "Gnangoro Bouare",
+            "number": 36,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 11,
+              "starts": 4,
+              "minutes": 456,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.19,
+              "rating": 6.89
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-264885",
+            "name": "Iván Balliu",
+            "number": 20,
+            "position": "Defender",
+            "age": 34,
+            "countryCode": "ALB",
+            "countryName": "Albania",
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 419,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0,
+              "rating": 6.26
+            }
+          },
+          {
+            "id": "fotmob-715069",
+            "name": "Pedro Díaz",
+            "number": 4,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 638,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.61,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-872362",
+            "name": "Marash Kumbulla",
+            "number": 3,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ALB",
+            "countryName": "Albania",
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 80,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 7.41
+            }
+          },
+          {
+            "id": "fotmob-915264",
+            "name": "Randy Nteka",
+            "number": 11,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "ANG",
+            "countryName": "Angola",
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 282,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.09,
+              "rating": 6.15
+            }
+          },
+          {
+            "id": "fotmob-924300",
+            "name": "Alemão",
+            "number": 9,
+            "position": "Forward",
+            "age": 28,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 12,
+              "starts": 1,
+              "minutes": 328,
+              "goals": 2,
+              "assists": 0,
+              "xg": 3.31,
+              "rating": 6.31
+            }
+          },
+          {
+            "id": "fotmob-939061",
+            "name": "Giorgi Tsitaishvili",
+            "number": 14,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "GEO",
+            "countryName": "Georgia",
+            "stats": {
+              "apps": 11,
+              "starts": 5,
+              "minutes": 612,
+              "goals": 0,
+              "assists": 0,
+              "xg": 1.02,
+              "rating": 6.59
+            }
+          },
+          {
+            "id": "fotmob-939427",
+            "name": "Mujaid Sadick",
+            "number": 15,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 585,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.34,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-956622",
+            "name": "Óscar Valentín",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 32,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 591,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-1041445",
+            "name": "Dani Cárdenas",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 29,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 330,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.32
+            }
+          },
+          {
+            "id": "fotmob-1255090",
+            "name": "Jozhua Vertrouwd",
+            "number": 33,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "stats": {
+              "apps": 6,
+              "starts": 3,
+              "minutes": 248,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.19
+            }
+          },
+          {
+            "id": "fotmob-1284430",
+            "name": "Fran Pérez",
+            "number": 21,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 209,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-1553404",
+            "name": "Rayane Belaid",
+            "number": 37,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 80,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.54
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "La Liga - Spain",
+          "home": "Real Betis",
+          "away": "Rayo Vallecano",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Atlético Madrid",
+        "teamId": "fotmob-9906",
+        "formation": "4-4-2",
+        "coach": "Diego Simeone",
+        "statsSince": "2026-07-01",
+        "teamMatches": 24,
+        "startXI": [
+          {
+            "id": "fotmob-177126",
+            "name": "Jan Oblak",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": 33,
+            "countryCode": "SVN",
+            "countryName": "Slovenia",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 19,
+              "starts": 19,
+              "minutes": 1710,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-288406",
+            "name": "Alejandro Grimaldo",
+            "number": 22,
+            "position": "Defender",
+            "age": 31,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.357,
+            "y": 0.125,
+            "stats": {
+              "apps": 18,
+              "starts": 16,
+              "minutes": 1511,
+              "goals": 6,
+              "assists": 3,
+              "xg": 4.5,
+              "rating": 7.57
+            }
+          },
+          {
+            "id": "fotmob-602563",
+            "name": "Marcos Llorente",
+            "number": 14,
+            "position": "Defender",
+            "age": 31,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.357,
+            "y": 0.875,
+            "stats": {
+              "apps": 19,
+              "starts": 16,
+              "minutes": 1490,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.97,
+              "rating": 7.35
+            }
+          },
+          {
+            "id": "fotmob-727897",
+            "name": "Dávid Hancko",
+            "number": 17,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "SVK",
+            "countryName": "Slovakia",
+            "x": 0.357,
+            "y": 0.375,
+            "stats": {
+              "apps": 19,
+              "starts": 17,
+              "minutes": 1563,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.4,
+              "rating": 7.25
+            }
+          },
+          {
+            "id": "fotmob-940976",
+            "name": "Kang-In Lee",
+            "number": 7,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "KOR",
+            "countryName": "South Korea",
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 18,
+              "starts": 14,
+              "minutes": 1081,
+              "goals": 3,
+              "assists": 1,
+              "xg": 1.9,
+              "rating": 7.09
+            }
+          },
+          {
+            "id": "fotmob-942372",
+            "name": "Álex Baena",
+            "number": 10,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.125,
+            "stats": {
+              "apps": 19,
+              "starts": 15,
+              "minutes": 1206,
+              "goals": 6,
+              "assists": 5,
+              "xg": 3.09,
+              "rating": 7.28
+            }
+          },
+          {
+            "id": "fotmob-950199",
+            "name": "Morten Hjulmand",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": 0.613,
+            "y": 0.375,
+            "stats": {
+              "apps": 16,
+              "starts": 9,
+              "minutes": 794,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.47,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-974753",
+            "name": "Julián Álvarez",
+            "number": 19,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 15,
+              "starts": 10,
+              "minutes": 956,
+              "goals": 4,
+              "assists": 5,
+              "xg": 3.84,
+              "rating": 7.37
+            }
+          },
+          {
+            "id": "fotmob-1226147",
+            "name": "Giuliano Simeone",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "x": 0.613,
+            "y": 0.875,
+            "stats": {
+              "apps": 19,
+              "starts": 15,
+              "minutes": 1425,
+              "goals": 4,
+              "assists": 2,
+              "xg": 2.55,
+              "rating": 7.22
+            }
+          },
+          {
+            "id": "fotmob-1323897",
+            "name": "Marc Pubill",
+            "number": 18,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.357,
+            "y": 0.625,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1153,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.37,
+              "rating": 6.85
+            }
+          },
+          {
+            "id": "fotmob-1338192",
+            "name": "Pablo Barrios",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.625,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1100,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.66,
+              "rating": 7.24
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-184533",
+            "name": "Koke",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 34,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 14,
+              "starts": 8,
+              "minutes": 802,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 7.16
+            }
+          },
+          {
+            "id": "fotmob-389050",
+            "name": "Juan Musso",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 32,
+            "countryCode": "ARG",
+            "countryName": "Argentina",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-609516",
+            "name": "Robin Le Normand",
+            "number": 24,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 14,
+              "starts": 7,
+              "minutes": 649,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.53,
+              "rating": 6.63
+            }
+          },
+          {
+            "id": "fotmob-939569",
+            "name": "Jonathan David",
+            "number": 15,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "CAN",
+            "countryName": "Canada",
+            "stats": {
+              "apps": 14,
+              "starts": 6,
+              "minutes": 560,
+              "goals": 3,
+              "assists": 2,
+              "xg": 3.97,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1173678",
+            "name": "Johnny Cardoso",
+            "number": 5,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "USA",
+            "countryName": "USA",
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 599,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.67,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1254394",
+            "name": "Obed Vargas",
+            "number": 3,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "MEX",
+            "countryName": "Mexico",
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 12,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.1
+            }
+          },
+          {
+            "id": "fotmob-1297989",
+            "name": "Arnau Ortiz",
+            "number": 16,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 149,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.33,
+              "rating": 6.28
+            }
+          },
+          {
+            "id": "fotmob-1419969",
+            "name": "Rodrigo Mendoza",
+            "number": 4,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 217,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.46,
+              "rating": 6.47
+            }
+          },
+          {
+            "id": "fotmob-1531100",
+            "name": "Dani Martínez",
+            "number": 30,
+            "position": "Defender",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 135,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.26,
+              "rating": 7.29
+            }
+          },
+          {
+            "id": "fotmob-1553402",
+            "name": "Salvi Esquivel",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": 21,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1682315",
+            "name": "Romeo Hueso",
+            "number": 26,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-28",
+          "league": "La Liga - Spain",
+          "home": "Elche",
+          "away": "Atlético Madrid",
+          "homeGoals": 2,
+          "awayGoals": 3
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Rayo (11e, 21 pts) reçoit l'Atlético (3e, 38 pts). Rayo alterne : 3-2 contre Málaga mais 0-5 contre l'Athletic, 1 victoire en 8 à l'extérieur pour lui mais 5-1-3 à domicile. L'Atlético est solide dehors (8 V en 10), mais en baisse récente (1 point par match sur les 5 derniers). Les compositions viennent du magasin (dernier onze aligné, le 28/11), pas du match, et aucun absent n'est annoncé.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "L'Atlético domine nettement, surtout à l'extérieur.",
+          "evidence": "Atlético 3e, 38 pts, 8V-0N-2D dehors ; Rayo 11e, 21 pts, 5-1-3 à domicile."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Les deux équipes sont irrégulières.",
+          "evidence": "Rayo : V D D V V sur 5 ; Atlético : V N D D V (5-6 contre le Betis)."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Rayo tire beaucoup et l'Atlético reste plus économe.",
+          "evidence": "Rayo 18,3 tirs/match (18,2 à domicile) ; Atlético 14,1 tirs (15,2 dehors), 5,4 corners dehors."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onzes probables issus du magasin, sans absent annoncé.",
+          "evidence": "Usual starters missing : aucun des deux côtés ; Camello 7 buts, Álvarez 4+5, Grimaldo 6+3."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : l'Atlético est favori, et Rayo produit beaucoup de tirs. Le moteur ne signale aucun edge chiffré et la mise est en PASS, donc ce match reste à lire avec prudence.",
+      "lineupImpact": "Composition de source magasin : c'est le dernier onze aligné (28/11), pas celui du match. Chez Rayo, Camello (7 buts, xG 4,16) mène l'attaque, avec Álvaro García (3+4) et De Frutos (4+2). Chez l'Atlético, Oblak, Grimaldo, Baena et Julián Álvarez sont présents. Jonathan David est sur le banc (3+2). Aucun titulaire habituel n'est absent, et FotMob n'annonce aucun absent pour ce match.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Atlético Madrid gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "56 % : l'Atlético a gagné 8 de ses 10 matchs à l'extérieur, contre 1 victoire en 8 dehors pour Rayo, mais il est en baisse récente.",
+          "reasoning": "Le classement et les 2 buts marqués par match à l'extérieur soutiennent l'Atlético. Rayo à domicile et la baisse récente de l'Atlético tempèrent la confiance. Mon bilan sur ce marché est médiocre.",
+          "probability": 56
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 13.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 10,47 corners au total, et la moyenne de la Liga est de 10 par match.",
+          "reasoning": "Les moyennes de corners de chaque équipe (6,9 pour Rayo, 5,2 pour l'Atlético) restent loin de 13,5. Mon bilan sur ce marché est solide.",
+          "probability": 81
+        },
+        {
+          "market": "Corners — Rayo Vallecano",
+          "pick": "Rayo Vallecano — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "76 % : le moteur attend 5,61 corners pour Rayo, qui en tire 6,9 par match (7,4 à domicile).",
+          "reasoning": "La moyenne à domicile de 7,4 est proche du seuil, ce qui limite la marge. L'Atlético concède 3,3 corners par match.",
+          "probability": 76
+        },
+        {
+          "market": "Corners — Atlético Madrid",
+          "pick": "Atlético Madrid — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "81 % : le moteur attend 4,86 corners pour l'Atlético, qui en obtient 5,2 par match (5,4 dehors).",
+          "reasoning": "Le seuil est très bas par rapport aux moyennes. Seul un match fermé ferait passer sous 3 corners.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 23.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : le moteur attend 29,54 tirs au total, avec 18,3 tirs par match pour Rayo et 14,1 pour l'Atlético.",
+          "reasoning": "La somme des moyennes des deux équipes dépasse nettement le seuil. Mon bilan sur ce marché est solide.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Rayo Vallecano",
+          "pick": "Rayo Vallecano — Plus de 11.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : le moteur attend 16,67 tirs pour Rayo, qui en tente 18,3 par match, et l'Atlético en concède 12.",
+          "reasoning": "Rayo reste très au-dessus du seuil à domicile (18,2). Un score défavorable ne réduirait pas forcément ses tirs.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs — Atlético Madrid",
+          "pick": "Atlético Madrid — Plus de 8.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 12,87 tirs pour l'Atlético, qui en tente 14,1 par match (15,2 dehors).",
+          "reasoning": "Avec 15,2 tirs de moyenne dehors, le seuil est bas. Rayo en concède 14,5 par match.",
+          "probability": 82
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 12.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 9,9 tirs cadrés au total, avec 5,9 pour Rayo et 5,5 pour l'Atlético par match.",
+          "reasoning": "La somme des moyennes (environ 11,4) reste sous 12,5. Un match ouvert peut quand même dépasser ce seuil.",
+          "probability": 79
+        },
+        {
+          "market": "Tirs cadrés — Rayo Vallecano",
+          "pick": "Rayo Vallecano — Moins de 7.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 5,45 tirs cadrés pour Rayo, qui en cadre 5,9 par match (6,8 à domicile).",
+          "reasoning": "La moyenne à domicile de 6,8 est assez proche du seuil, ce qui laisse une marge faible. L'Atlético en concède 4 par match.",
+          "probability": 79
+        },
+        {
+          "market": "Tirs cadrés — Atlético Madrid",
+          "pick": "Atlético Madrid — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 4,46 tirs cadrés pour l'Atlético, qui en cadre 5,5 par match (6 dehors).",
+          "reasoning": "La moyenne de 6 dehors est proche du seuil, mais Rayo n'en concède que 4,4 par match.",
+          "probability": 82
+        }
+      ],
+      "caveats": "Les compositions sont de source magasin (dernier onze aligné le 28/11), pas celles du match. Le moteur ne signale aucun edge et la mise est PASS faute de bookmakers. Les marchés de buts sont retirés, donc je ne les commente pas."
+    },
+    "updatedAt": "2026-12-28T16:09:02.589Z",
+    "createdAt": "2026-12-28T16:09:02.589Z"
+  }
+]
