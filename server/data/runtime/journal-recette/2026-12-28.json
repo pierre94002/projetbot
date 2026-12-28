@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1015,
+    "minutesObservees": 1195,
     "minutesDeVeille": 0,
     "minutesArret": 21,
     "minutesEnErreur": 0,
-    "tours": 102,
-    "toursReussis": 102
+    "tours": 120,
+    "toursReussis": 120
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +25,9 @@
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -131,6 +131,21 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-28T19:05:48.142Z",
+        "raison": "périodique",
+        "debut": "2026-12-28T19:05:48.142Z",
+        "fin": "2026-12-28T19:10:00.879Z",
+        "dureeS": 253,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -140,7 +155,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2026-12-28T16:05:44.197Z",
+    "releves": "2026-12-28T19:09:55.520Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -167,14 +182,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 10,
-    "ok": 10,
+    "appels": 13,
+    "ok": 13,
     "echecs": 0,
-    "tokens": 179280
+    "tokens": 231945
   },
   "direct": {
     "suspensions": 2,
-    "minutesSuspendu": 861
+    "minutesSuspendu": 1041
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -404,11 +419,26 @@
       "classe": "connue",
       "cause": "direct-suspendu-fotmob",
       "rodage": true
+    },
+    {
+      "id": "2026-12-28|etape-en-alerte|resultats365|19:10:00",
+      "le": "2026-12-28T19:10:00.879Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-28T19:05:48.142Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-02T20:40:17.200Z",
       "2026-12-02T23:46:49.773Z",
       "2026-12-03T03:08:35.892Z",
       "2026-12-03T06:11:45.120Z",
@@ -607,7 +637,8 @@
       "2026-12-28T07:25:52.032Z",
       "2026-12-28T10:28:28.918Z",
       "2026-12-28T13:30:39.767Z",
-      "2026-12-28T16:01:44.514Z"
+      "2026-12-28T16:01:44.514Z",
+      "2026-12-28T19:05:48.142Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
