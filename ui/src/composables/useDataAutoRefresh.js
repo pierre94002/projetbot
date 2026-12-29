@@ -48,7 +48,13 @@ export function useDataAutoRefresh() {
   async function refreshLoadedStores() {
     const jobs = [];
     if (matches.matches.length) jobs.push(matches.fetchMatches());
-    if (predictions.entries.length) jobs.push(predictions.fetchPredictions());
+    // Lot V4 de la vitesse (29/12/2026) : le journal des pronostics (6,8 Mo) n'est re-téléchargé que si une page qui le
+    // montre est ouverte (l'historique, la page d'un pronostic) ; sinon il est oublié, et la prochaine page qui en a
+    // besoin le relira à son montage (l'historique le relit toujours ; la page d'un pronostic, s'il est vide).
+    if (predictions.entries.length) {
+      if (predictions.pagesOuvertes > 0) jobs.push(predictions.fetchPredictions());
+      else predictions.oublier();
+    }
     if (bets.bets.length) jobs.push(bets.fetchBets());
     // Lot V2a de la vitesse (29/12/2026) : les identifiants (les badges des listes), s'ils ont été demandés — même par une
     // lecture ratée —, et les seules analyses ouvertes, une par une ; plus jamais toutes les analyses (167 Mo) à chaque

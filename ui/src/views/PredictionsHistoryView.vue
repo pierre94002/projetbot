@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, onMounted } from 'vue';
+import { computed, reactive, ref, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePredictionsStore } from '@/stores/predictionsStore.js';
 import { useBetsStore } from '@/stores/betsStore.js';
@@ -302,6 +302,7 @@ function versCarte(group) {
 }
 
 onMounted(() => {
+  predictionsStore.ouvrirUnePage();
   predictionsStore.fetchPredictions();
   betsStore.fetchBets();
   // Une lecture ratée ne laisse que les badges déjà lus ; la liste est redemandée au prochain changement de données.
@@ -315,8 +316,9 @@ onMounted(() => {
   // session en cours — un match déjà réglé retrouvé via la recherche
   // affichait donc des champs "Score final" vides au lieu du vrai résultat
   // enregistré. Pré-rempli ici une seule fois depuis match-results.json.
+  // Lot V4 de la vitesse (29/12/2026) : les seuls résultats des pronostics du journal (pas les ~38 000).
   matchResultsApi
-    .list()
+    .desPronostics()
     .then(({ results }) => {
       for (const result of results) {
         scores[result.matchId] = { home: result.homeGoals, away: result.awayGoals };
@@ -325,6 +327,8 @@ onMounted(() => {
     })
     .catch(() => {});
 });
+
+onUnmounted(() => predictionsStore.fermerUnePage());
 </script>
 
 <template>
@@ -369,7 +373,13 @@ onMounted(() => {
               <span class="hist-ring__label">réussite</span>
             </div>
             <div class="hist-hero__text">
+              <!-- Lot V4 de la vitesse (29/12/2026) : le journal est relu à l'ouverture quand aucune page ne le montrait ;
+                   le message d'un journal vide attend la fin de la lecture, et une lecture ratée est dite. -->
               <p v-if="predictionSummary" class="hist-hero__summary">{{ predictionSummary }}</p>
+              <p v-else-if="predictionsStore.loading" class="hist-hero__summary is-muted">Lecture du journal des pronostics…</p>
+              <p v-else-if="predictionsStore.error" class="hist-hero__summary is-muted">
+                La lecture du journal a échoué ({{ predictionsStore.error }}) — clique sur « Actualiser ».
+              </p>
               <p v-else class="hist-hero__summary is-muted">
                 Aucun match scanné pour l'instant — lance un scan depuis <RouterLink to="/paris" class="cm-link">Mes paris</RouterLink>.
               </p>
@@ -507,7 +517,26 @@ onMounted(() => {
 
           <div class="hist-list__body">
             <EmptyState
-              v-if="predictionsStore.entries.length === 0"
+              v-if="predictionsStore.entries.length === 0 && predictionsStore.loading"
+              icon="clock"
+              title="Lecture du journal…"
+              description="Le journal des pronostics se charge."
+            />
+            <EmptyState
+              v-else-if="predictionsStore.entries.length === 0 && predictionsStore.error"
+              icon="alert"
+              title="Journal des pronostics illisible"
+              :description="'La lecture a échoué : ' + predictionsStore.error"
+            >
+              <template #action>
+                <AppButton variant="secondary" size="sm" @click="predictionsStore.fetchPredictions">
+                  <template #icon><AppIcon name="refresh" :size="14" /></template>
+                  Réessayer
+                </AppButton>
+              </template>
+            </EmptyState>
+            <EmptyState
+              v-else-if="predictionsStore.entries.length === 0"
               icon="target"
               title="Aucun match scanné"
               description="Va sur la page Mes paris et clique sur « Charger les value bets » pour lancer un scan."

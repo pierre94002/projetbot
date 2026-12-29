@@ -79,6 +79,12 @@ export function postPredictions(req, res) {
   if (!Array.isArray(entries) || entries.length === 0) throw new ApiError(400, 'Au moins une entrée ("entries") est requise.');
 
   const log = upsertPredictions(entries.map(validateEntry));
+  // Lot V4 de la vitesse (29/12/2026) : « ?reponse=courte » (Mes paris, à chaque scan, par paquets de 100) : le seul
+  // nombre d'entrées reçues, au lieu du journal entier (6,8 Mo par paquet). Sans elle, la réponse d'avant.
+  if (req.query?.reponse === 'courte') {
+    res.status(201).json({ enregistres: entries.length });
+    return;
+  }
   res.status(201).json({ entries: log });
 }
 

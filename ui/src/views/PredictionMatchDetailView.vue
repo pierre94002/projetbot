@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, onMounted } from 'vue';
+import { computed, reactive, onMounted, onUnmounted } from 'vue';
 import { usePredictionsStore } from '@/stores/predictionsStore.js';
 import { useBetsStore } from '@/stores/betsStore.js';
 import { useMatchesStore } from '@/stores/matchesStore.js';
@@ -91,30 +91,55 @@ const STATUTS = {
 const statutDe = (entry) => STATUTS[entry.status] ?? STATUTS.pending;
 
 onMounted(() => {
+  predictionsStore.ouvrirUnePage();
   if (predictionsStore.entries.length === 0) predictionsStore.fetchPredictions();
   if (betsStore.bets.length === 0) betsStore.fetchBets();
   if (!aiAnalysisStore.status) aiAnalysisStore.fetchStatus();
   matchAiAnalysisStore.fetchForMatch(props.matchId);
   if (matchesStore.matches.length === 0) matchesStore.fetchMatches();
+  // Lot V4 de la vitesse (29/12/2026) : les seuls résultats de ce match (pas les ~38 000).
   matchResultsApi
-    .list()
+    .duMatch(props.matchId)
     .then(({ results }) => {
       const result = results.find((r) => r.matchId === props.matchId);
       if (result) scores[props.matchId] = { home: result.homeGoals, away: result.awayGoals };
     })
     .catch(() => {});
 });
+
+onUnmounted(() => predictionsStore.fermerUnePage());
 </script>
 
 <template>
   <div class="cm-page pmd">
     <BackButton fallback="/historique-moteur" />
 
+    <!-- Lot V4 de la vitesse (29/12/2026) : le journal peut être relu à l'ouverture ; « introuvable » attend la fin de
+         la lecture, et une lecture ratée est dite. -->
     <EmptyState
-      v-if="!group"
+      v-if="!group && predictionsStore.loading"
+      icon="clock"
+      title="Lecture du journal…"
+      description="Le journal des pronostics se charge."
+    />
+    <EmptyState
+      v-else-if="!group && predictionsStore.error"
+      icon="alert"
+      title="Journal des pronostics illisible"
+      :description="'La lecture a échoué : ' + predictionsStore.error"
+    >
+      <template #action>
+        <AppButton variant="secondary" size="sm" @click="predictionsStore.fetchPredictions">
+          <template #icon><AppIcon name="refresh" :size="14" /></template>
+          Réessayer
+        </AppButton>
+      </template>
+    </EmptyState>
+    <EmptyState
+      v-else-if="!group"
       icon="target"
       title="Match introuvable"
-      description="Ce match ne fait partie d'aucun pronostic enregistré, ou les données sont encore en cours de chargement."
+      description="Ce match ne fait partie d'aucun pronostic enregistré."
     />
 
     <template v-else>
