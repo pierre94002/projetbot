@@ -1,0 +1,906 @@
+[
+  {
+    "matchId": "cal-2026-12-31-felgueiras-1932-estrela-da-amadora",
+    "homeName": "Felgueiras 1932",
+    "awayName": "Estrela da Amadora",
+    "league": "Taça de Portugal",
+    "commenceTime": "2026-12-31T12:00:00Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Felgueiras 1932 vs Estrela da Amadora",
+      "expectedGoals": {
+        "home": 2.026,
+        "away": 0.94,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.63,
+        "draw": 4.95,
+        "away": 5.43
+      },
+      "market": {
+        "odds1": null,
+        "oddsDraw": null,
+        "odds2": null
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "no_market_odds",
+        "candidates": []
+      },
+      "statExpectations": null,
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Felgueiras 1932 gagne",
+          "predictedOdds": 1.63,
+          "probability": 61,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.87,
+          "probability": 53,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Felgueiras 1932 & Plus de 1.5 buts",
+          "predictedOdds": 1.94,
+          "probability": 52,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "under"
+          },
+          "market": "Buts — Felgueiras 1932",
+          "predictedOutcome": "under",
+          "predictedLabel": "Felgueiras 1932 — Moins de 2.5 buts",
+          "predictedOdds": 1.49,
+          "probability": 67,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Estrela da Amadora",
+          "predictedOutcome": "under",
+          "predictedLabel": "Estrela da Amadora — Moins de 1.5 buts",
+          "predictedOdds": 1.32,
+          "probability": 76,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9120,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1616,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9120,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1616,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 9120,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9120
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.052643999999999996,
+    "analysedAt": "2026-12-29T14:30:41.972Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 308,
+      "tokens": 961,
+      "lecons": [
+        "cal-2026-10-14-santarem-gil-vicente|totalGoals"
+      ],
+      "dossiersDu": "2026-12-29T01:46:10.506Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-474326",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-1074320",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Taça de Portugal",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Felgueiras 1932",
+        "teamId": "fotmob-474326",
+        "formation": null,
+        "coach": null,
+        "statsSince": "2026-07-01",
+        "teamMatches": 3,
+        "startXI": [
+          {
+            "id": null,
+            "name": "Lucas Duarte",
+            "number": 19,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": null
+          },
+          {
+            "id": "fotmob-1259121",
+            "name": "Felipe Scheibig",
+            "number": 25,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": null,
+            "name": "Rui Pedro Ribeiro Sousa Peixoto",
+            "number": 24,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": null
+          },
+          {
+            "id": null,
+            "name": "Samuel Oliveira Vivas Castro",
+            "number": 22,
+            "position": null,
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": null
+          },
+          {
+            "id": "fotmob-1260011",
+            "name": "Bilal Ouacharaf",
+            "number": 70,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1355720",
+            "name": "Afonso Freitas",
+            "number": 23,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 2,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1795254",
+            "name": "Beni Jetour",
+            "number": 16,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1282420",
+            "name": "Francisco França",
+            "number": 77,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 2,
+              "starts": 2,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-777066",
+            "name": "Joãozinho",
+            "number": 13,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1532165",
+            "name": "Tiago Leite",
+            "number": 9,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1282454",
+            "name": "Tiago Ventura Silva",
+            "number": 80,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 1,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "bench": [],
+        "unavailable": [],
+        "usualStartersMissing": [],
+        "lastMatch": {
+          "date": "2026-11-21",
+          "league": "Taça de Portugal",
+          "home": "Estoril",
+          "away": "Felgueiras 1932",
+          "homeGoals": 2,
+          "awayGoals": 3
+        }
+      },
+      "away": {
+        "team": "Estrela da Amadora",
+        "teamId": "fotmob-1074320",
+        "formation": "4-2-3-1",
+        "coach": "Pepa",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-1210064",
+            "name": "Leo Linck",
+            "number": 24,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1350,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.5
+            }
+          },
+          {
+            "id": "fotmob-1526773",
+            "name": "Lucas Mincarelli",
+            "number": 3,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 6,
+              "starts": 4,
+              "minutes": 338,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-1362306",
+            "name": "Bernardo Schappo",
+            "number": 4,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 8,
+              "starts": 7,
+              "minutes": 615,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-1376137",
+            "name": "Stefan Leković",
+            "number": 5,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 10,
+              "starts": 10,
+              "minutes": 900,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.26,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-1118195",
+            "name": "Luan Patrick",
+            "number": 30,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1260,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.27,
+              "rating": 6.77
+            }
+          },
+          {
+            "id": "fotmob-1072454",
+            "name": "Kevin Höög Jansson",
+            "number": 6,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 485,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.14,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-574662",
+            "name": "Joan Jordan",
+            "number": 19,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 10,
+              "starts": 4,
+              "minutes": 482,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.27,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-957122",
+            "name": "Ianis Stoica",
+            "number": 10,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1081,
+              "goals": 5,
+              "assists": 2,
+              "xg": 2.86,
+              "rating": 7.16
+            }
+          },
+          {
+            "id": "fotmob-1259680",
+            "name": "Lovro Zvonarek",
+            "number": 14,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1158,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.83,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1362632",
+            "name": "Leandro Antonetti",
+            "number": 37,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1340,
+              "goals": 6,
+              "assists": 1,
+              "xg": 4.14,
+              "rating": 6.92
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1356804",
+            "name": "Tom Moustier",
+            "number": 28,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 6,
+              "starts": 1,
+              "minutes": 151,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-1897206",
+            "name": "Eddy Doué",
+            "number": 39,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 752,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.2,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-289254",
+            "name": "Rafa Soares",
+            "number": 55,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 14,
+              "starts": 11,
+              "minutes": 1012,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.22,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1797326",
+            "name": "Santiago Serra",
+            "number": 78,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 10,
+              "starts": 9,
+              "minutes": 714,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.47,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1525145",
+            "name": "David Grilo",
+            "number": 22,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1752161",
+            "name": "René Mitongo",
+            "number": 49,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 2,
+              "starts": 0,
+              "minutes": 16,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6
+            }
+          },
+          {
+            "id": "fotmob-1413844",
+            "name": "Diogo Pinto",
+            "number": 51,
+            "position": "Goalkeeper",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1808093",
+            "name": "Emerson Vanga",
+            "number": 71,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 66,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.22
+            }
+          },
+          {
+            "id": "fotmob-1796175",
+            "name": "Henrique Poniewas",
+            "number": 72,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1068297",
+            "name": "Atanas Chernev",
+            "number": 79,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 5,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1187131",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Abraham Marcus",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 4,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-289254",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Rafa Soares",
+            "position": "Defender",
+            "starts": 11,
+            "goals": 0,
+            "assists": 3,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1413926",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Max Scholze",
+            "position": "Defender",
+            "starts": 11,
+            "goals": 1,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1897206",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Eddy Doué",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 0,
+            "assists": 3,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1797326",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "name": "Santiago Serra",
+            "position": "Midfielder",
+            "starts": 9,
+            "goals": 0,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-12-20",
+          "league": "Primeira Liga - Portugal",
+          "home": "Estrela da Amadora",
+          "away": "Marítimo",
+          "homeGoals": 1,
+          "awayGoals": 1
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Felgueiras 1932 (4e, 3 victoires en 3 matchs, 6-2) reçoit Estrela da Amadora, club de Primeira Liga en difficulté (13e, 15 pts en 16 matchs, 3 V, 2 N, 5 D sur 10 matchs, 11 buts marqués et 17 encaissés). Felgueiras marque 1,88 et concède 1 par match sur ses 8 derniers matchs relevés. Estrela produit 1,1 but et en concède 1,7, et n'a pas gagné à l'extérieur en championnat depuis 6 matchs. La composition de Felgueiras est celle du dernier match, avec plusieurs joueurs inconnus du magasin. Celle d'Estrela est le onze probable, tiré du nul 1-1 contre Marítimo.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Felgueiras sur une série de victoires. Estrela irrégulier, avec une seule victoire sur ses 5 derniers matchs de championnat.",
+          "evidence": "Felgueiras : V V V sur ses 3 derniers matchs. Estrela : DNDVNVDDDV sur 10 matchs."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Estrela concède beaucoup à l'extérieur et produit peu. Le niveau des adversaires de Felgueiras est inconnu.",
+          "evidence": "Estrela à l'extérieur : 1,2 / 2,2 buts, 8,7 tirs produits contre 16 concédés. Felgueiras à domicile : 2 / 1."
+        },
+        {
+          "factor": "niveau des divisions",
+          "observation": "Estrela évolue en division supérieure, ce qui tempère l'avantage chiffré de Felgueiras.",
+          "evidence": "Estrela 13e de Primeira Liga ; le classement de Felgueiras est celui de la compétition de coupe."
+        },
+        {
+          "factor": "edge du modèle",
+          "observation": "Aucune cote de marché : pas de comparaison possible, mise PASS.",
+          "evidence": "Buts attendus 2,03 contre 0,94 ; Felgueiras gagne à 61 %."
+        }
+      ],
+      "lineupImpact": "Source magasin : ce sont les dernières compositions alignées, pas celles du match. Felgueiras aligne un onze du 21/11 dont plusieurs joueurs sont inconnus du magasin, donc difficiles à évaluer. Afonso Freitas a 2 buts. Estrela a un 4-2-3-1 avec Pepa, Stoica (5+2) et Antonetti (6+1) devant, mais plusieurs habituels manquaient au dernier match : Abraham Marcus et Max Scholze étaient absents de la feuille, Rafa Soares, Doué et Serra étaient remplaçants. Aucune absence annoncée par FotMob. Une rotation est possible avant la coupe.",
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : forme et moyennes à domicile favorables à Felgueiras, Estrela fragile à l'extérieur. Il le nuance un peu, car Estrela joue à un niveau supérieur et Felgueiras a peu de matchs récents relevés.",
+      "caveats": "Pas de cote de marché ni de statExpectations. Les stats de Felgueiras sont partielles (8 matchs, sans xG ni tirs). Plusieurs joueurs de Felgueiras sont inconnus du magasin et son entraîneur n'est pas renseigné. Le dossier de Felgueiras repose sur un seul match analysé. Le bilan sur la Taça de Portugal est récent et sur peu de matchs. Les marchés de buts sont retirés.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Felgueiras 1932 gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "61 % : Felgueiras marque 2 et concède 1 à domicile, Estrela concède 2,2 buts par match à l'extérieur et n'y a pas gagné en championnat depuis 6 matchs.",
+          "reasoning": "Forme, moyennes et fragilité d'Estrela en déplacement soutiennent le moteur. Le niveau supérieur d'Estrela et le format de coupe, avec ses surprises possibles, justifient de rester mesuré.",
+          "probability": 61
+        }
+      ]
+    },
+    "updatedAt": "2026-12-29T14:30:41.974Z",
+    "createdAt": "2026-12-29T14:30:41.974Z"
+  }
+]
