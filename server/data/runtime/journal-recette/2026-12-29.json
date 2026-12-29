@@ -4,21 +4,30 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 730,
+    "minutesObservees": 744,
     "minutesDeVeille": 0,
-    "minutesArret": 0,
+    "minutesArret": 11,
     "minutesEnErreur": 0,
-    "tours": 73,
-    "toursReussis": 73
+    "tours": 75,
+    "toursReussis": 75
   },
   "serveur": {
-    "demarrages": [],
+    "demarrages": [
+      {
+        "le": "2026-12-29T11:25:54.058Z",
+        "pid": 24476,
+        "commit": "b3ff65c5febf0db5874e451b7110af308b4f9f4e",
+        "type": "arret-du-serveur",
+        "id": "2026-12-29|arret-du-serveur|24476|11:25:54",
+        "empreinteDesCauses": "e63436e62cc37f4729eeaa77ad4e6cf73958ed4d"
+      }
+    ],
     "trous": []
   },
   "passes": {
-    "total": 4,
+    "total": 5,
     "ok": 0,
-    "partielles": 4,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -102,6 +111,26 @@
             "resume": "7 compétitions lues sur 7 à lire (4 identiques, 2 vérifiées, 1 refusée), 7 requêtes."
           }
         ]
+      },
+      {
+        "id": "2026-12-29T11:26:54.090Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-29T11:26:54.090Z",
+        "fin": "2026-12-29T11:28:53.058Z",
+        "dureeS": 119,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 0 à lire, 0 requête."
+          }
+        ]
       }
     ]
   },
@@ -115,7 +144,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-29T10:57:40.986Z",
+    "releves": "2026-12-29T11:28:50.014Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -869,11 +898,78 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-29|arret-du-serveur|24476|11:25:54",
+      "le": "2026-12-29T11:25:54.058Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "24476",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 8504,
+        "commitAvant": "9769351edfba49b64038ceb118f8856a4c50000f",
+        "commit": "b3ff65c5febf0db5874e451b7110af308b4f9f4e",
+        "code": "change",
+        "ecartMin": 11,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|resultats365|11:28:53",
+      "le": "2026-12-29T11:28:53.058Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-29T11:26:54.090Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|classements365|11:28:53",
+      "le": "2026-12-29T11:28:53.058Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 0 à lire, 0 requête.",
+      "details": {
+        "passe": "2026-12-29T11:26:54.090Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|direct-repris|direct|11:30:00",
+      "le": "2026-12-29T11:30:00.138Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 3
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-03T15:23:12.644Z",
       "2026-12-03T18:34:22.492Z",
       "2026-12-03T21:40:49.419Z",
       "2026-12-04T00:48:23.167Z",
@@ -1072,7 +1168,8 @@
       "2026-12-29T01:21:06.534Z",
       "2026-12-29T04:51:17.075Z",
       "2026-12-29T07:52:59.906Z",
-      "2026-12-29T10:56:24.282Z"
+      "2026-12-29T10:56:24.282Z",
+      "2026-12-29T11:26:54.090Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -2127,7 +2224,7 @@
     "fotmob": "coupe",
     "sauvegarde": "2026-12-29T01:38:03.872Z",
     "restauration": "2026-12-29T01:44:08.927Z",
-    "direct": true,
+    "direct": false,
     "ia": {
       "2026-11-25": {
         "deSuite": true,
