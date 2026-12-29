@@ -4,21 +4,21 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 360,
+    "minutesObservees": 730,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 36,
-    "toursReussis": 36
+    "tours": 73,
+    "toursReussis": 73
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 2,
+    "total": 4,
     "ok": 0,
-    "partielles": 2,
+    "partielles": 4,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -62,6 +62,46 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-29T07:52:59.906Z",
+        "raison": "périodique",
+        "debut": "2026-12-29T07:52:59.906Z",
+        "fin": "2026-12-29T07:56:24.026Z",
+        "dureeS": 204,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "45 compétitions lues sur 52 à lire (3 écrites (dont 3 avec les tableaux de nos résultats), 22 identiques, 10 vérifiées, 9 refusées), 57 requêtes, 7 pour la passe suivante. Plafond de D pour la passe : 57 requêtes faites, 60 au plus : la suite à la passe suivante."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-29T10:56:24.282Z",
+        "raison": "périodique",
+        "debut": "2026-12-29T10:56:24.282Z",
+        "fin": "2026-12-29T10:57:43.212Z",
+        "dureeS": 79,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "7 compétitions lues sur 7 à lire (4 identiques, 2 vérifiées, 1 refusée), 7 requêtes."
+          }
+        ]
       }
     ]
   },
@@ -69,11 +109,13 @@
     "posees": [],
     "levees": [],
     "changees": [
+      "classements365",
+      "classements365",
       "classements365"
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-29T04:52:56.347Z",
+    "releves": "2026-12-29T10:57:40.986Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -109,14 +151,14 @@
     "dureeMs": 356421
   },
   "ia": {
-    "appels": 1,
-    "ok": 1,
+    "appels": 2,
+    "ok": 2,
     "echecs": 0,
-    "tokens": 7122
+    "tokens": 11771
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 360
+    "minutesSuspendu": 730
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -255,12 +297,582 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|resultats365|07:56:24",
+      "le": "2026-12-29T07:56:24.026Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-29T07:52:59.906Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|classements365|07:56:24",
+      "le": "2026-12-29T07:56:24.026Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 45 compétitions lues sur 52 à lire (3 écrites (dont 3 avec les tableaux de nos résultats), 22 identiques, 10 vérifiées, 9 refusées), 57 requêtes, 7 pour la passe suivante. Plafond de D pour la passe : 57 requêtes faites, 60 au plus : la suite à la passe suivante.",
+      "details": {
+        "passe": "2026-12-29T07:52:59.906Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|alerte-changee|classements365|08:04:48",
+      "le": "2026-12-29T08:04:48.685Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "classements365",
+      "texte": "Alerte « classements365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"lignes\":[{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Allsvenskan - Sweden\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1909, 1902.\"},{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (Viborg : victoires 6 + 5 ≠ 10, nuls 1 + 1 ≠ 3, buts pour 15 + 14 ≠ 28 ; Sønderjyske : nuls 1 + 2 ≠ 4, défaites 6 + 6 ≠ 11, buts contre 19 + 20 ≠ 38). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 12 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20 ; 365Scores se contredit pour 2 clubs : Tenerife (générale : joués 20, nuls 10, buts pour 23, buts contre 26 ; domicile + extérieur et nos résultats : joués 19, nuls 9, buts pour 21, buts contre 24) ; FC Andorra (générale : joués 20, nuls 3, buts pour 27, buts contre 34 ; domicile + extérieur et nos résultats : joués 19, nuls 2, buts pour 25, buts contre 32)\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7 ; 365Scores se contredit pour 2 clubs : Maccabi Netanya (générale : victoires 7, nuls 5, buts pour 27, buts contre 15 ; domicile + extérieur et nos résultats : victoires 6, nuls 6, buts pour 25, buts contre 16) ; Hapoel Petah Tikva (générale : nuls 3, défaites 9, buts pour 11, buts contre 24 ; domicile + extérieur et nos résultats : nuls 4, défaites 8, buts pour 12, buts contre 22)\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera A - Colombia\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 8636, 8635.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera División - Argentina\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 11917, 873.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59 ; pas comparé à nos résultats : phase finie\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 57844, 83318.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (FC Voluntari : buts contre 14 + 30 ≠ 43 ; Csikszereda Miercurea Ciuc : buts pour 8 + 5 ≠ 12). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 36 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}",
+        "avant": "{\"lignes\":[{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 36 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9865|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9865",
+      "texte": "Constat nouveau (classement-officiel) : Almería · classement officiel — Almería : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-10279|19:14:23",
+      "le": "2026-12-06T19:14:23.621Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-10279",
+      "texte": "Constat nouveau (classement-officiel) : Castellón · classement officiel — Castellón : 19 matchs au magasin pour 15 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T19:14:23.621Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7878|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7878",
+      "texte": "Constat nouveau (classement-officiel) : Granada · classement officiel — Granada : 19 matchs au magasin pour 15 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7732|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7732",
+      "texte": "Constat nouveau (classement-officiel) : Girona · classement officiel — Girona : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8372|18:20:37",
+      "le": "2026-12-05T18:20:37.735Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8372",
+      "texte": "Constat nouveau (classement-officiel) : Eibar · classement officiel — Eibar : 19 matchs au magasin pour 15 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T18:20:37.735Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7876|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7876",
+      "texte": "Constat nouveau (classement-officiel) : Burgos CF · classement officiel — Burgos CF : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7869|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7869",
+      "texte": "Constat nouveau (classement-officiel) : Córdoba · classement officiel — Córdoba : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8306|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8306",
+      "texte": "Constat nouveau (classement-officiel) : Las Palmas · classement officiel — Las Palmas : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8661|16:06:57",
+      "le": "2026-12-06T16:06:57.268Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8661",
+      "texte": "Constat nouveau (classement-officiel) : Mallorca · classement officiel — Mallorca : 19 matchs au magasin pour 15 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T16:06:57.268Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9869|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9869",
+      "texte": "Constat nouveau (classement-officiel) : Sporting Gijón · classement officiel — Sporting Gijón : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-10281|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-10281",
+      "texte": "Constat nouveau (classement-officiel) : Real Valladolid · classement officiel — Real Valladolid : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8670|21:26:54",
+      "le": "2026-12-05T21:26:54.135Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8670",
+      "texte": "Constat nouveau (classement-officiel) : Real Oviedo · classement officiel — Real Oviedo : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T21:26:54.135Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-4033|18:20:37",
+      "le": "2026-12-05T18:20:37.735Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-4033",
+      "texte": "Constat nouveau (classement-officiel) : Sabadell · classement officiel — Sabadell : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T18:20:37.735Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8288|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8288",
+      "texte": "Constat nouveau (classement-officiel) : Eldense · classement officiel — Eldense : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9867|00:55:06",
+      "le": "2026-12-06T00:55:06.889Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9867",
+      "texte": "Constat nouveau (classement-officiel) : Tenerife · classement officiel — Tenerife : 19 matchs au magasin pour 15 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T00:55:06.889Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7854|15:12:56",
+      "le": "2026-12-05T15:12:56.458Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7854",
+      "texte": "Constat nouveau (classement-officiel) : Leganés · classement officiel — Leganés : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T15:12:56.458Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8393|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8393",
+      "texte": "Constat nouveau (classement-officiel) : Albacete · classement officiel — Albacete : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-161743|16:06:57",
+      "le": "2026-12-06T16:06:57.268Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-161743",
+      "texte": "Constat nouveau (classement-officiel) : Celta Fortuna · classement officiel — Celta Fortuna : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T16:06:57.268Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-07|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8385|20:27:04",
+      "le": "2026-12-07T20:27:04.205Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8385",
+      "texte": "Constat nouveau (classement-officiel) : Cádiz · classement officiel — Cádiz : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-07T20:27:04.205Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-161744|15:12:56",
+      "le": "2026-12-05T15:12:56.458Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-161744",
+      "texte": "Constat nouveau (classement-officiel) : Real Sociedad B · classement officiel — Real Sociedad B : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T15:12:56.458Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-05|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-494050|21:26:54",
+      "le": "2026-12-05T21:26:54.135Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-494050",
+      "texte": "Constat nouveau (classement-officiel) : FC Andorra · classement officiel — FC Andorra : 19 matchs au magasin pour 15 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-05T21:26:54.135Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-06|constat-nouveau|classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-357259|22:21:32",
+      "le": "2026-12-06T22:21:32.261Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-357259",
+      "texte": "Constat nouveau (classement-officiel) : AD Ceuta FC · classement officiel — AD Ceuta FC : 19 matchs au magasin pour 16 au classement officiel — 3 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-06T22:21:32.261Z",
+        "league": "La Liga 2 - Spain"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|classement-officiel:doublon:classement-en-trop:Liga 1 - Peru|2026|fotmob-6398|04:12:48",
+      "le": "2026-12-09T04:12:48.148Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Liga 1 - Peru|2026|fotmob-6398",
+      "texte": "Constat nouveau (classement-officiel) : Alianza Lima · classement officiel — Alianza Lima : 36 matchs au magasin pour 34 ou 17 au classement officiel — 2 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T04:12:48.148Z",
+        "league": "Liga 1 - Peru"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-09|constat-nouveau|classement-officiel:doublon:classement-en-trop:Liga 1 - Peru|2026|fotmob-4409|04:12:48",
+      "le": "2026-12-09T04:12:48.148Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Liga 1 - Peru|2026|fotmob-4409",
+      "texte": "Constat nouveau (classement-officiel) : Universitario de Deportes · classement officiel — Universitario de Deportes : 36 matchs au magasin pour 34 ou 17 au classement officiel — 2 rencontres en trop (doublon, ou match annulé par la fédérati",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-09T04:12:48.148Z",
+        "league": "Liga 1 - Peru"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-7855|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-7855",
+      "texte": "Constat nouveau (classement-officiel) : Maccabi Tel Aviv · classement officiel — Maccabi Tel Aviv : 15 matchs au magasin pour 11 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-10181|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-10181",
+      "texte": "Constat nouveau (classement-officiel) : Hapoel Tel Aviv · classement officiel — Hapoel Tel Aviv : 15 matchs au magasin pour 11 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-9754|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-9754",
+      "texte": "Constat nouveau (classement-officiel) : Hapoel Beer Sheva · classement officiel — Hapoel Beer Sheva : 15 matchs au magasin pour 11 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-04|constat-nouveau|classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-8173|20:21:51",
+      "le": "2026-12-04T20:21:51.680Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-8173",
+      "texte": "Constat nouveau (classement-officiel) : Beitar Jerusalem · classement officiel — Beitar Jerusalem : 15 matchs au magasin pour 11 au classement officiel — 4 rencontres en trop (doublon, ou match annulé par la fédération).",
+      "details": {
+        "controle": "classement-officiel",
+        "classe": "orange",
+        "trouveLe": "2026-12-04T20:21:51.680Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "connue",
+      "cause": "classement-officiel",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|resultats365|10:57:43",
+      "le": "2026-12-29T10:57:43.212Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-29T10:56:24.282Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|classements365|10:57:43",
+      "le": "2026-12-29T10:57:43.212Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 7 compétitions lues sur 7 à lire (4 identiques, 2 vérifiées, 1 refusée), 7 requêtes.",
+      "details": {
+        "passe": "2026-12-29T10:56:24.282Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|alerte-changee|classements365|11:04:48",
+      "le": "2026-12-29T11:04:48.854Z",
+      "type": "alerte-changee",
+      "signal": "S3",
+      "cle": "classements365",
+      "texte": "Alerte « classements365 » : son contenu a changé.",
+      "details": {
+        "signature": "{\"lignes\":[{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Allsvenskan - Sweden\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1909, 1902.\"},{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (Viborg : victoires 6 + 5 ≠ 10, nuls 1 + 1 ≠ 3, buts pour 15 + 14 ≠ 28 ; Sønderjyske : nuls 1 + 2 ≠ 4, défaites 6 + 6 ≠ 11, buts contre 19 + 20 ≠ 38). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 12 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20 ; 365Scores se contredit pour 2 clubs : Tenerife (générale : joués 20, nuls 10, buts pour 23, buts contre 26 ; domicile + extérieur et nos résultats : joués 19, nuls 9, buts pour 21, buts contre 24) ; FC Andorra (générale : joués 20, nuls 3, buts pour 27, buts contre 34 ; domicile + extérieur et nos résultats : joués 19, nuls 2, buts pour 25, buts contre 32)\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7 ; 365Scores se contredit pour 2 clubs : Maccabi Netanya (générale : victoires 7, nuls 5, buts pour 27, buts contre 15 ; domicile + extérieur et nos résultats : victoires 6, nuls 6, buts pour 25, buts contre 16) ; Hapoel Petah Tikva (générale : nuls 3, défaites 9, buts pour 11, buts contre 24 ; domicile + extérieur et nos résultats : nuls 4, défaites 8, buts pour 12, buts contre 22)\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera A - Colombia\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 8636, 8635.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera División - Argentina\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 11917, 873.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59 ; pas comparé à nos résultats : phase finie\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 57844, 83318.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (FC Voluntari : buts contre 14 + 30 ≠ 43 ; Csikszereda Miercurea Ciuc : buts pour 8 + 5 ≠ 12). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}",
+        "avant": "{\"lignes\":[{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Allsvenskan - Sweden\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1909, 1902.\"},{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (Viborg : victoires 6 + 5 ≠ 10, nuls 1 + 1 ≠ 3, buts pour 15 + 14 ≠ 28 ; Sønderjyske : nuls 1 + 2 ≠ 4, défaites 6 + 6 ≠ 11, buts contre 19 + 20 ≠ 38). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 12 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20 ; 365Scores se contredit pour 2 clubs : Tenerife (générale : joués 20, nuls 10, buts pour 23, buts contre 26 ; domicile + extérieur et nos résultats : joués 19, nuls 9, buts pour 21, buts contre 24) ; FC Andorra (générale : joués 20, nuls 3, buts pour 27, buts contre 34 ; domicile + extérieur et nos résultats : joués 19, nuls 2, buts pour 25, buts contre 32)\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7 ; 365Scores se contredit pour 2 clubs : Maccabi Netanya (générale : victoires 7, nuls 5, buts pour 27, buts contre 15 ; domicile + extérieur et nos résultats : victoires 6, nuls 6, buts pour 25, buts contre 16) ; Hapoel Petah Tikva (générale : nuls 3, défaites 9, buts pour 11, buts contre 24 ; domicile + extérieur et nos résultats : nuls 4, défaites 8, buts pour 12, buts contre 22)\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera A - Colombia\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 8636, 8635.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera División - Argentina\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 11917, 873.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59 ; pas comparé à nos résultats : phase finie\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 57844, 83318.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (FC Voluntari : buts contre 14 + 30 ≠ 43 ; Csikszereda Miercurea Ciuc : buts pour 8 + 5 ≠ 12). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 36 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-03T09:16:13.626Z",
-      "2026-12-03T12:20:00.104Z",
       "2026-12-03T15:23:12.644Z",
       "2026-12-03T18:34:22.492Z",
       "2026-12-03T21:40:49.419Z",
@@ -458,13 +1070,15 @@
       "2026-12-28T19:05:48.142Z",
       "2026-12-28T22:10:01.232Z",
       "2026-12-29T01:21:06.534Z",
-      "2026-12-29T04:51:17.075Z"
+      "2026-12-29T04:51:17.075Z",
+      "2026-12-29T07:52:59.906Z",
+      "2026-12-29T10:56:24.282Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
       "controle365": "{\"autres\":9,\"count\":19,\"parSorte\":{\"abandonne\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
-      "classements365": "{\"lignes\":[{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 1833 : gamesWon domicile 6 + extérieur 5 ≠ générale 10\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-incoherentes\",\"texte\":\"vue domicile : autres clubs que la générale\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 9142 : gamePlayed domicile 5 + extérieur 5 ≠ générale 40\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 14432 : against domicile 14 + extérieur 30 ≠ générale 43\"},{\"depuis\":\"2026-12-22T10:55:52.988Z\",\"league\":\"UEFA Champions League\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 36 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}"
+      "classements365": "{\"lignes\":[{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Allsvenskan - Sweden\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1909, 1902.\"},{\"depuis\":\"2026-12-22T08:43:01.566Z\",\"league\":\"Brazil Série A\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 23765, 1782.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Denmark Superliga\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (Viborg : victoires 6 + 5 ≠ 10, nuls 1 + 1 ≠ 3, buts pour 15 + 14 ≠ 28 ; Sønderjyske : nuls 1 + 2 ≠ 4, défaites 6 + 6 ≠ 11, buts contre 19 + 20 ≠ 38). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 12 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"First League - Czechia\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux de 365Scores refusés (vue domicile : autres clubs que la générale). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues non comparées : tableaux refusés.\"},{\"depuis\":\"2026-12-18T23:08:45.187Z\",\"league\":\"La Liga 2 - Spain\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 160 : gamePlayed domicile 10 + extérieur 9 ≠ générale 20 ; 365Scores se contredit pour 2 clubs : Tenerife (générale : joués 20, nuls 10, buts pour 23, buts contre 26 ; domicile + extérieur et nos résultats : joués 19, nuls 9, buts pour 21, buts contre 24) ; FC Andorra (générale : joués 20, nuls 3, buts pour 27, buts contre 34 ; domicile + extérieur et nos résultats : joués 19, nuls 2, buts pour 25, buts contre 32)\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"League of Ireland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 837, 843.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Ligat ha'Al - Israel\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 560 : gamesWon domicile 4 + extérieur 2 ≠ générale 7 ; 365Scores se contredit pour 2 clubs : Maccabi Netanya (générale : victoires 7, nuls 5, buts pour 27, buts contre 15 ; domicile + extérieur et nos résultats : victoires 6, nuls 6, buts pour 25, buts contre 16) ; Hapoel Petah Tikva (générale : nuls 3, défaites 9, buts pour 11, buts contre 24 ; domicile + extérieur et nos résultats : nuls 4, défaites 8, buts pour 12, buts contre 22)\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera A - Colombia\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 8636, 8635.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Primera División - Argentina\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 11917, 873.\"},{\"depuis\":\"2026-12-18T19:55:18.411Z\",\"league\":\"Primera División - Bolivia\",\"motif\":\"vues-incoherentes\",\"texte\":\"club 365Scores 8543 : for domicile 36 + extérieur 22 ≠ générale 59 ; pas comparé à nos résultats : phase finie\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Serie A - Ecuador\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 57844, 83318.\"},{\"depuis\":\"2026-12-29T07:53:38.320Z\",\"league\":\"Superliga - Romania\",\"motif\":\"vues-du-magasin\",\"texte\":\"Tableaux domicile et extérieur de 365Scores incohérents pour 2 clubs (FC Voluntari : buts contre 14 + 30 ≠ 43 ; Csikszereda Miercurea Ciuc : buts pour 8 + 5 ≠ 12). Générale de 365Scores écrite, domicile et extérieur recalculés sur nos résultats (mêmes six nombres pour les 16 clubs). Vues cohérentes mais différentes de nos résultats : aucun club.\"},{\"depuis\":\"2026-12-19T02:34:50.711Z\",\"league\":\"Veikkausliiga - Finland\",\"motif\":\"club-inconnu\",\"texte\":\"Clubs inconnus de l'annuaire 365Scores : 1936.\"}]}"
     },
     "controles": {
       "score-football-data": "vert",
@@ -1480,7 +2094,35 @@
       "rencontres-sans-identifiant:2026-12-27-sampdoria-hellas-verona",
       "rencontres-sans-identifiant:2026-12-28-gil-vicente-arouca",
       "rencontres-sans-identifiant:2026-12-28-maritimo-braga",
-      "rencontres-sans-identifiant:2026-12-28-fc-porto-nacional"
+      "rencontres-sans-identifiant:2026-12-28-fc-porto-nacional",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9865",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-10279",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7878",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7732",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8372",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7876",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7869",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8306",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8661",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9869",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-10281",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8670",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-4033",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8288",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-9867",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-7854",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8393",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-161743",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-8385",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-161744",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-494050",
+      "classement-officiel:doublon:classement-en-trop:La Liga 2 - Spain|2026|fotmob-357259",
+      "classement-officiel:doublon:classement-en-trop:Liga 1 - Peru|2026|fotmob-6398",
+      "classement-officiel:doublon:classement-en-trop:Liga 1 - Peru|2026|fotmob-4409",
+      "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-7855",
+      "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-10181",
+      "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-9754",
+      "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-8173"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-29T01:38:03.872Z",
@@ -1605,7 +2247,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-09"
       ],
       "chiffres-non-publies": [
         "2026-11-20",
