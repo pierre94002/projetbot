@@ -5,7 +5,7 @@ REM tant que ces deux fenetres restent ouvertes, l'appli tourne, meme si tu
 REM fermes Claude Code ou changes de conversation.
 
 start "CoteMaster - Serveur (port 4000)" cmd /k "cd /d %~dp0server && npm run dev"
-start "CoteMaster - Interface (port 5173)" cmd /k "cd /d %~dp0ui && npm run dev"
+start "CoteMaster - Interface (port 5173)" cmd /k "cd /d %~dp0ui && node scripts\lancer-interface.mjs"
 
 echo.
 echo CoteMaster demarre dans deux nouvelles fenetres.
