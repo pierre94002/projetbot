@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1114,
+    "minutesObservees": 1168,
     "minutesDeVeille": 0,
-    "minutesArret": 11,
+    "minutesArret": 16,
     "minutesEnErreur": 0,
-    "tours": 112,
-    "toursReussis": 112
+    "tours": 118,
+    "toursReussis": 118
   },
   "serveur": {
     "demarrages": [
@@ -19,6 +19,14 @@
         "commit": "b3ff65c5febf0db5874e451b7110af308b4f9f4e",
         "type": "arret-du-serveur",
         "id": "2026-12-29|arret-du-serveur|24476|11:25:54",
+        "empreinteDesCauses": "e63436e62cc37f4729eeaa77ad4e6cf73958ed4d"
+      },
+      {
+        "le": "2026-12-29T18:35:02.085Z",
+        "pid": 26316,
+        "commit": "5c7fe7f8f96dafe5d371163d94ca713d000f138d",
+        "type": "arret-du-serveur",
+        "id": "2026-12-29|arret-du-serveur|26316|18:35:02",
         "empreinteDesCauses": "e63436e62cc37f4729eeaa77ad4e6cf73958ed4d"
       }
     ],
@@ -1125,6 +1133,42 @@
         "figeeParLaVeille": false
       },
       "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|arret-du-serveur|26316|18:35:02",
+      "le": "2026-12-29T18:35:02.085Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "26316",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 24476,
+        "commitAvant": "b3ff65c5febf0db5874e451b7110af308b4f9f4e",
+        "commit": "5c7fe7f8f96dafe5d371163d94ca713d000f138d",
+        "code": "change",
+        "ecartMin": 5,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|direct-repris|direct|18:39:20",
+      "le": "2026-12-29T18:39:20.542Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "suspenduJusqua": null,
+        "erreursConsecutives": 3
+      },
+      "classe": "info",
       "cause": null,
       "rodage": true
     }
@@ -2385,7 +2429,7 @@
     "fotmob": "coupe",
     "sauvegarde": "2026-12-29T01:38:03.872Z",
     "restauration": "2026-12-29T01:44:08.927Z",
-    "direct": true,
+    "direct": false,
     "ia": {
       "2026-11-25": {
         "deSuite": true,
