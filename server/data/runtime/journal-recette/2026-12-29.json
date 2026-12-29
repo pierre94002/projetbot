@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1168,
+    "minutesObservees": 1358,
     "minutesDeVeille": 0,
     "minutesArret": 16,
     "minutesEnErreur": 0,
-    "tours": 118,
-    "toursReussis": 118
+    "tours": 137,
+    "toursReussis": 137
   },
   "serveur": {
     "demarrages": [
@@ -33,9 +33,9 @@
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 9,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 9,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -189,6 +189,56 @@
             "resume": "0 compétition lue sur 0 à lire, 0 requête."
           }
         ]
+      },
+      {
+        "id": "2026-12-29T18:36:02.052Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-29T18:36:02.052Z",
+        "fin": "2026-12-29T18:39:39.413Z",
+        "dureeS": 217,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "2 matchs complétés (60 chiffres écrits) ; 2 requêtes (20 au plus par passe ; 17 sur 300 aujourd’hui). 6 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 4 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht"
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 0 à lire, 0 requête."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-29T21:39:39.990Z",
+        "raison": "périodique",
+        "debut": "2026-12-29T21:39:39.990Z",
+        "fin": "2026-12-29T21:47:11.185Z",
+        "dureeS": 451,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "8 résultats écrits (4 contrôlés par ESPN, 4 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 27 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "1 match complété (36 chiffres écrits) ; 1 match avec ses xG de 365Scores ; 1 requête (20 au plus par passe ; 18 sur 300 aujourd’hui). 12 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 11 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sa"
+          },
+          {
+            "cle": "classements365",
+            "statut": "warn",
+            "resume": "0 compétition lue sur 0 à lire, 0 requête."
+          }
+        ]
       }
     ]
   },
@@ -202,7 +252,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-29T17:34:29.934Z",
+    "releves": "2026-12-29T21:47:06.028Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -238,14 +288,14 @@
     "dureeMs": 356421
   },
   "ia": {
-    "appels": 3,
-    "ok": 3,
+    "appels": 12,
+    "ok": 12,
     "echecs": 0,
-    "tokens": 22509
+    "tokens": 183863
   },
   "direct": {
-    "suspensions": 1,
-    "minutesSuspendu": 1090
+    "suspensions": 2,
+    "minutesSuspendu": 1270
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1171,12 +1221,257 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|resultats365|18:39:39",
+      "le": "2026-12-29T18:39:39.413Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-29T18:36:02.052Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|statistiques365|18:39:39",
+      "le": "2026-12-29T18:39:39.413Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 2 matchs complétés (60 chiffres écrits) ; 2 requêtes (20 au plus par passe ; 17 sur 300 aujourd’hui). 6 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 4 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht",
+      "details": {
+        "passe": "2026-12-29T18:36:02.052Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|classements365|18:39:39",
+      "le": "2026-12-29T18:39:39.413Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 0 à lire, 0 requête.",
+      "details": {
+        "passe": "2026-12-29T18:36:02.052Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|direct-suspendu|direct|18:49:20",
+      "le": "2026-12-29T18:49:20.551Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct suspendu jusqu'à 2026-12-29T19:11:20.561Z ([object Object]).",
+      "details": {
+        "suspenduJusqua": "2026-12-29T19:11:20.561Z",
+        "erreursConsecutives": 5
+      },
+      "classe": "connue",
+      "cause": "direct-suspendu-fotmob",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|resultats365|21:47:11",
+      "le": "2026-12-29T21:47:11.185Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 8 résultats écrits (4 contrôlés par ESPN, 4 non contrôlés), 1 en attente de contrôle, 0 déjà connu ; 27 feuilles lues. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-29T21:39:39.990Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|statistiques365|21:47:11",
+      "le": "2026-12-29T21:47:11.185Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 1 match complété (36 chiffres écrits) ; 1 match avec ses xG de 365Scores ; 1 requête (20 au plus par passe ; 18 sur 300 aujourd’hui). 12 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 11 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sa",
+      "details": {
+        "passe": "2026-12-29T21:39:39.990Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|etape-en-alerte|classements365|21:47:11",
+      "le": "2026-12-29T21:47:11.185Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "classements365",
+      "texte": "classements365 : 0 compétition lue sur 0 à lire, 0 requête.",
+      "details": {
+        "passe": "2026-12-29T21:39:39.990Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-beitar-jerusalem-bnei-sakhnin|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-beitar-jerusalem-bnei-sakhnin",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Beitar Jerusalem – Bnei Sakhnin du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-casa-pia-ac-famalicao|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-casa-pia-ac-famalicao",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Casa Pia AC – Famalicão du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "Primeira Liga - Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-hapoel-ironi-kiryat-shmona-hapoel-jerusalem-fc|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-hapoel-ironi-kiryat-shmona-hapoel-jerusalem-fc",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Ironi Kiryat Shmona – Hapoel Jerusalem FC du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-hapoel-petah-tikva-maccabi-haifa|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-hapoel-petah-tikva-maccabi-haifa",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hapoel Petah Tikva – Maccabi Haifa du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-hull-city-leeds-united|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-hull-city-leeds-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Hull City – Leeds United du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-ironi-tiberias-maccabi-petach-tikva|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-ironi-tiberias-maccabi-petach-tikva",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Ironi Tiberias – Maccabi Petach Tikva du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "Ligat ha'Al - Israel"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-tottenham-hotspur-brighton-hove-albion|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-tottenham-hotspur-brighton-hove-albion",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Tottenham Hotspur – Brighton & Hove Albion du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "EPL"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-29|constat-nouveau|rencontres-sans-identifiant:2026-12-29-wrexham-blackburn-rovers|21:47:06",
+      "le": "2026-12-29T21:47:06.028Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-29-wrexham-blackburn-rovers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wrexham – Blackburn Rovers du 29/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-29T21:47:06.028Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-04T00:48:23.167Z",
-      "2026-12-04T04:08:54.946Z",
       "2026-12-04T07:12:11.051Z",
       "2026-12-04T10:16:54.719Z",
       "2026-12-04T13:21:30.581Z",
@@ -1374,7 +1669,9 @@
       "2026-12-29T10:56:24.282Z",
       "2026-12-29T11:26:54.090Z",
       "2026-12-29T14:28:53.326Z",
-      "2026-12-29T17:32:29.796Z"
+      "2026-12-29T17:32:29.796Z",
+      "2026-12-29T18:36:02.052Z",
+      "2026-12-29T21:39:39.990Z"
     ],
     "alertes": {
       "audit": "{\"parType\":[\"buteurs\"]}",
@@ -2424,12 +2721,20 @@
       "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-7855",
       "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-10181",
       "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-9754",
-      "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-8173"
+      "classement-officiel:doublon:classement-en-trop:Ligat ha'Al - Israel|2026|fotmob-8173",
+      "rencontres-sans-identifiant:2026-12-29-beitar-jerusalem-bnei-sakhnin",
+      "rencontres-sans-identifiant:2026-12-29-casa-pia-ac-famalicao",
+      "rencontres-sans-identifiant:2026-12-29-hapoel-ironi-kiryat-shmona-hapoel-jerusalem-fc",
+      "rencontres-sans-identifiant:2026-12-29-hapoel-petah-tikva-maccabi-haifa",
+      "rencontres-sans-identifiant:2026-12-29-hull-city-leeds-united",
+      "rencontres-sans-identifiant:2026-12-29-ironi-tiberias-maccabi-petach-tikva",
+      "rencontres-sans-identifiant:2026-12-29-tottenham-hotspur-brighton-hove-albion",
+      "rencontres-sans-identifiant:2026-12-29-wrexham-blackburn-rovers"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-29T01:38:03.872Z",
     "restauration": "2026-12-29T01:44:08.927Z",
-    "direct": false,
+    "direct": true,
     "ia": {
       "2026-11-25": {
         "deSuite": true,

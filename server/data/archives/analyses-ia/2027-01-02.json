@@ -1275,5 +1275,1296 @@
     },
     "updatedAt": "2026-12-28T16:09:02.589Z",
     "createdAt": "2026-12-28T16:09:02.589Z"
+  },
+  {
+    "matchId": "cal-2027-01-02-espanyol-barcelona",
+    "homeName": "Espanyol",
+    "awayName": "Barcelona",
+    "league": "La Liga - Spain",
+    "commenceTime": "2027-01-02T20:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Espanyol vs Barcelona",
+      "expectedGoals": {
+        "home": 0.985,
+        "away": 3.207,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 14.95,
+        "draw": 9.61,
+        "away": 1.21
+      },
+      "market": {
+        "odds1": 11,
+        "oddsDraw": 7.5,
+        "odds2": 1.19
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.61,
+          "away": 5.81,
+          "total": 11.42
+        },
+        "shots": {
+          "home": 11.33,
+          "away": 15.71,
+          "total": 27.04
+        },
+        "shotsOnTarget": {
+          "home": 4.29,
+          "away": 6.03,
+          "total": 10.32
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 14.5 corners",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 7.5,
+            "side": "under"
+          },
+          "market": "Corners — Espanyol",
+          "predictedOutcome": "under",
+          "predictedLabel": "Espanyol — Moins de 7.5 corners",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — Barcelona",
+          "predictedOutcome": "under",
+          "predictedLabel": "Barcelona — Moins de 8.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 21.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 21.5 tirs",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 15.5,
+            "side": "under"
+          },
+          "market": "Tirs — Espanyol",
+          "predictedOutcome": "under",
+          "predictedLabel": "Espanyol — Moins de 15.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 10.5,
+            "side": "over"
+          },
+          "market": "Tirs — Barcelona",
+          "predictedOutcome": "over",
+          "predictedLabel": "Barcelona — Plus de 10.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 13.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 13.5 tirs cadrés",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Espanyol",
+          "predictedOutcome": "over",
+          "predictedLabel": "Espanyol — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.29,
+          "probability": 78,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Barcelona",
+          "predictedOutcome": "under",
+          "predictedLabel": "Barcelona — Moins de 8.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 13760,
+      "cache_read_input_tokens": 10448,
+      "output_tokens": 6512,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 13760,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2822,
+          "cache_read_input_tokens": 10448,
+          "cache_creation_input_tokens": 3312,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3312
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.1222576,
+    "analysedAt": "2026-12-29T19:22:18.098Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 499,
+      "tokens": 1603,
+      "lecons": [
+        "cal-2026-11-07-espanyol-deportivo-a-coruna|result",
+        "cal-2026-11-03-barcelona-aston-villa|resultAndTotal",
+        "b648a7246af1d3a839b0fcd212849a7c|teamShots:away",
+        "214a79b6e08dbe3f508844936158c038|totalShotsOnTarget"
+      ],
+      "dossiersDu": "2026-12-29T01:46:10.506Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8558",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8634",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "La Liga - Spain",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Espanyol",
+        "teamId": "fotmob-8558",
+        "formation": "5-3-2",
+        "coach": "Eder Sarabia",
+        "statsSince": "2026-07-01",
+        "teamMatches": 18,
+        "startXI": [
+          {
+            "id": "fotmob-169586",
+            "name": "Leandro Cabrera",
+            "number": 6,
+            "position": "Defender",
+            "age": 35,
+            "countryCode": "URU",
+            "countryName": "Uruguay",
+            "x": 0.357,
+            "y": 0.5,
+            "stats": {
+              "apps": 12,
+              "starts": 12,
+              "minutes": 1110,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.71,
+              "rating": 6.99
+            }
+          },
+          {
+            "id": "fotmob-750031",
+            "name": "Pol Lozano",
+            "number": 10,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.5,
+            "stats": {
+              "apps": 11,
+              "starts": 7,
+              "minutes": 678,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.19,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-846966",
+            "name": "Javi Puado",
+            "number": 7,
+            "position": "Forward",
+            "age": 28,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.87,
+            "y": 0.3,
+            "stats": {
+              "apps": 5,
+              "starts": 1,
+              "minutes": 102,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.25,
+              "rating": 6.13
+            }
+          },
+          {
+            "id": "fotmob-1184772",
+            "name": "Ángel Fortuño",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 7,
+              "starts": 7,
+              "minutes": 630,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.93
+            }
+          },
+          {
+            "id": "fotmob-1202525",
+            "name": "Bryan Zaragoza",
+            "number": 15,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.371,
+            "y": 0.11,
+            "stats": {
+              "apps": 11,
+              "starts": 6,
+              "minutes": 587,
+              "goals": 1,
+              "assists": 2,
+              "xg": 0.37,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1208708",
+            "name": "Omar El Hilali",
+            "number": 23,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "MAR",
+            "countryName": "Morocco",
+            "x": 0.357,
+            "y": 0.695,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1275,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.02,
+              "rating": 6.98
+            }
+          },
+          {
+            "id": "fotmob-1252373",
+            "name": "Roberto Fernández",
+            "number": 9,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.87,
+            "y": 0.7,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1302,
+              "goals": 8,
+              "assists": 0,
+              "xg": 6.31,
+              "rating": 7
+            }
+          },
+          {
+            "id": "fotmob-1393669",
+            "name": "Quilindschy Hartman",
+            "number": 3,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "x": 0.357,
+            "y": 0.305,
+            "stats": {
+              "apps": 9,
+              "starts": 6,
+              "minutes": 587,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.18,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-1609364",
+            "name": "Rafel Bauzà",
+            "number": 26,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.79,
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 363,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.77,
+              "rating": 6.57
+            }
+          },
+          {
+            "id": "fotmob-1727689",
+            "name": "Roger Hinojo",
+            "number": 21,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.613,
+            "y": 0.21,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 960,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.09,
+              "rating": 6.69
+            }
+          },
+          {
+            "id": "fotmob-1813700",
+            "name": "Alejandro Santiago",
+            "number": 36,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "x": 0.371,
+            "y": 0.89,
+            "stats": {
+              "apps": 4,
+              "starts": 4,
+              "minutes": 311,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.12,
+              "rating": 6.82
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-280818",
+            "name": "Marko Dmitrović",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": 34,
+            "countryCode": "SRB",
+            "countryName": "Serbia",
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 750,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-593129",
+            "name": "Pere Milla",
+            "number": 11,
+            "position": "Forward",
+            "age": 34,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 8,
+              "starts": 2,
+              "minutes": 212,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.24,
+              "rating": 6.39
+            }
+          },
+          {
+            "id": "fotmob-805352",
+            "name": "Unai Núñez",
+            "number": 14,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 455,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.81
+            }
+          },
+          {
+            "id": "fotmob-837089",
+            "name": "Edu Expósito",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 14,
+              "starts": 11,
+              "minutes": 1032,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.32,
+              "rating": 7.15
+            }
+          },
+          {
+            "id": "fotmob-839893",
+            "name": "Andoni Gorosabel",
+            "number": 2,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-955204",
+            "name": "Vanja Drkušić",
+            "number": 16,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "SVN",
+            "countryName": "Slovenia",
+            "stats": {
+              "apps": 8,
+              "starts": 4,
+              "minutes": 385,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.75
+            }
+          },
+          {
+            "id": "fotmob-1181101",
+            "name": "Tyrhys Dolan",
+            "number": 24,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 12,
+              "starts": 8,
+              "minutes": 732,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.57,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1184777",
+            "name": "Jofre Carreras",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 4,
+              "starts": 0,
+              "minutes": 34,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.21,
+              "rating": 6.04
+            }
+          },
+          {
+            "id": "fotmob-1407741",
+            "name": "Marcos Fernández",
+            "number": 18,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 12,
+              "starts": 2,
+              "minutes": 371,
+              "goals": 2,
+              "assists": 1,
+              "xg": 2.56,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-1427828",
+            "name": "Javi Hernández",
+            "number": 28,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 999,
+              "goals": 0,
+              "assists": 6,
+              "xg": 1.07,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-1503655",
+            "name": "Gabriel Moscardo",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 21,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 9,
+              "starts": 2,
+              "minutes": 285,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.9,
+              "rating": 6.2
+            }
+          },
+          {
+            "id": "fotmob-2470065",
+            "name": "Makar Kotovshchikov",
+            "number": 34,
+            "position": "Forward",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1427828",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "name": "Javi Hernández",
+            "position": "Midfielder",
+            "starts": 12,
+            "goals": 0,
+            "assists": 6,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-837089",
+            "age": 30,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "name": "Edu Expósito",
+            "position": "Midfielder",
+            "starts": 11,
+            "goals": 1,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-30",
+          "league": "La Liga - Spain",
+          "home": "Espanyol",
+          "away": "Getafe",
+          "homeGoals": 0,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Barcelona",
+        "teamId": "fotmob-8634",
+        "formation": "4-2-3-1",
+        "coach": "Hans-Dieter Flick",
+        "statsSince": "2026-07-01",
+        "teamMatches": 25,
+        "startXI": [
+          {
+            "id": "fotmob-361757",
+            "name": "João Cancelo",
+            "number": 2,
+            "position": "Defender",
+            "age": 32,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": 0.292,
+            "y": 0.125,
+            "stats": {
+              "apps": 16,
+              "starts": 11,
+              "minutes": 951,
+              "goals": 2,
+              "assists": 3,
+              "xg": 0.75,
+              "rating": 7.18
+            }
+          },
+          {
+            "id": "fotmob-614834",
+            "name": "Dani Olmo",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.678,
+            "y": 0.5,
+            "stats": {
+              "apps": 15,
+              "starts": 7,
+              "minutes": 640,
+              "goals": 2,
+              "assists": 4,
+              "xg": 2.11,
+              "rating": 7.21
+            }
+          },
+          {
+            "id": "fotmob-638622",
+            "name": "Frenkie de Jong",
+            "number": 21,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "x": 0.485,
+            "y": 0.7,
+            "stats": {
+              "apps": 7,
+              "starts": 4,
+              "minutes": 382,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.07,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-696679",
+            "name": "Raphinha",
+            "number": 11,
+            "position": "Forward",
+            "age": 30,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": 0.87,
+            "y": 0.5,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1208,
+              "goals": 22,
+              "assists": 3,
+              "xg": 14.45,
+              "rating": 8.28
+            }
+          },
+          {
+            "id": "fotmob-906937",
+            "name": "Anthony Gordon",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": 0.678,
+            "y": 0.163,
+            "stats": {
+              "apps": 18,
+              "starts": 13,
+              "minutes": 1131,
+              "goals": 5,
+              "assists": 5,
+              "xg": 6.54,
+              "rating": 7.46
+            }
+          },
+          {
+            "id": "fotmob-940573",
+            "name": "Eric García",
+            "number": 24,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.292,
+            "y": 0.875,
+            "stats": {
+              "apps": 12,
+              "starts": 10,
+              "minutes": 842,
+              "goals": 1,
+              "assists": 0,
+              "xg": 1.97,
+              "rating": 7.33
+            }
+          },
+          {
+            "id": "fotmob-1083323",
+            "name": "Pedri",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.485,
+            "y": 0.3,
+            "stats": {
+              "apps": 19,
+              "starts": 17,
+              "minutes": 1337,
+              "goals": 1,
+              "assists": 5,
+              "xg": 1.06,
+              "rating": 7.62
+            }
+          },
+          {
+            "id": "fotmob-1167220",
+            "name": "Joan García",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 25,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.1,
+            "y": 0.5,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1575,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.22
+            }
+          },
+          {
+            "id": "fotmob-1467236",
+            "name": "Lamine Yamal",
+            "number": 10,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.678,
+            "y": 0.837,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1535,
+              "goals": 14,
+              "assists": 15,
+              "xg": 10.88,
+              "rating": 8.66
+            }
+          },
+          {
+            "id": "fotmob-1532137",
+            "name": "Pau Cubarsí",
+            "number": 5,
+            "position": "Defender",
+            "age": 19,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.292,
+            "y": 0.625,
+            "stats": {
+              "apps": 14,
+              "starts": 14,
+              "minutes": 1232,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.63,
+              "rating": 7.17
+            }
+          },
+          {
+            "id": "fotmob-1598982",
+            "name": "Gerard Martín",
+            "number": 18,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": 0.292,
+            "y": 0.375,
+            "stats": {
+              "apps": 17,
+              "starts": 15,
+              "minutes": 1299,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.56,
+              "rating": 7.21
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-169718",
+            "name": "Wojciech Szczęsny",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": 36,
+            "countryCode": "POL",
+            "countryName": "Poland",
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 45,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 4.92
+            }
+          },
+          {
+            "id": "fotmob-383971",
+            "name": "Dominik Livaković",
+            "number": 25,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "CRO",
+            "countryName": "Croatia",
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.79
+            }
+          },
+          {
+            "id": "fotmob-449232",
+            "name": "Andreas Christensen",
+            "number": 15,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "stats": {
+              "apps": 9,
+              "starts": 5,
+              "minutes": 547,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.54,
+              "rating": 6.94
+            }
+          },
+          {
+            "id": "fotmob-576165",
+            "name": "Gabriel Jesus",
+            "number": 9,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "stats": {
+              "apps": 11,
+              "starts": 3,
+              "minutes": 376,
+              "goals": 5,
+              "assists": 1,
+              "xg": 3.69,
+              "rating": 7.54
+            }
+          },
+          {
+            "id": "fotmob-675088",
+            "name": "Rodri",
+            "number": 16,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 15,
+              "starts": 11,
+              "minutes": 978,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.05,
+              "rating": 7.5
+            }
+          },
+          {
+            "id": "fotmob-705450",
+            "name": "Jules Koundé",
+            "number": 23,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 11,
+              "starts": 5,
+              "minutes": 579,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.12,
+              "rating": 7.02
+            }
+          },
+          {
+            "id": "fotmob-959594",
+            "name": "Karim Adeyemi",
+            "number": 14,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "stats": {
+              "apps": 18,
+              "starts": 7,
+              "minutes": 710,
+              "goals": 5,
+              "assists": 2,
+              "xg": 6.57,
+              "rating": 7.22
+            }
+          },
+          {
+            "id": "fotmob-1279040",
+            "name": "Gavi",
+            "number": 6,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 12,
+              "starts": 3,
+              "minutes": 346,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.15,
+              "rating": 6.62
+            }
+          },
+          {
+            "id": "fotmob-1820574",
+            "name": "Álex Campos",
+            "number": 41,
+            "position": "Defender",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 1,
+              "starts": 0,
+              "minutes": 26,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 5.97
+            }
+          },
+          {
+            "id": "fotmob-1821727",
+            "name": "Brian Fariñas",
+            "number": 4,
+            "position": "Defender",
+            "age": 20,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "stats": {
+              "apps": 4,
+              "starts": 3,
+              "minutes": 221,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-1834445",
+            "name": "Orian Goren",
+            "number": 32,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1404415",
+            "age": 23,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "name": "Fermín López",
+            "position": "Midfielder",
+            "starts": 13,
+            "goals": 9,
+            "assists": 7,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-11-29",
+          "league": "La Liga - Spain",
+          "home": "Deportivo A Coruña",
+          "away": "Barcelona",
+          "homeGoals": 1,
+          "awayGoals": 5
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Barcelona (1er, 17V-0N-1D, 12 victoires de suite, 3,4 buts marqués et 0,8 encaissé sur 10 matchs, 8 victoires en 8 à l'extérieur) affronte un Espanyol 10e, invaincu depuis 7 matchs mais peu prolifique (1,1 but par match, 0,25 à domicile sur 4 matchs). Barcelona domine le volume (19,7 tirs, 66 % de possession) et Espanyol produit peu (12 tirs). Les compositions sont celles des derniers matchs, pas des onze officiels.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Barcelona est sur une série parfaite, Espanyol sur une série de nuls.",
+          "evidence": "Barcelona : 5 victoires sur 5 (3-0, 6-0, 4-1, 2-1, 5-1). Espanyol : V N N N V."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Barcelona tire beaucoup et concède peu ; Espanyol est modeste des deux côtés.",
+          "evidence": "Barcelona à l'extérieur : 19,4 tirs, 9,6 cadrés, 5,2 corners. Espanyol à domicile : 13,5 tirs, 3,8 cadrés, 7 corners."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Barcelona garde ses cadres offensifs ; seul Fermín López est absent de la feuille de match.",
+          "evidence": "Raphinha 22+3, Yamal 14+15. Fermín López : 13 titularisations, 9+7."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Barcelona domine le volume, Espanyol produit peu. Les marchés de corners, de tirs et de tirs cadrés sont cohérents avec les moyennes des 10 derniers matchs, sauf une nuance sur les tirs cadrés de Barcelona.",
+      "lineupImpact": "Source magasin : ce sont les derniers onze alignés (Espanyol le 30/11, Barcelona le 29/11), pas ceux du match. Chez Barcelona, Raphinha (22+3), Yamal (14+15), Olmo et Gordon restent offensivement décisifs. Fermín López est absent de la feuille de match, mais Gabriel Jesus et Adeyemi sont sur le banc. Espanyol aligne Roberto Fernández (8 buts) devant. Javi Hernández (0+6) et Edu Expósito sont remplaçants dans ce onze. FotMob n'annonce aucun absent pour ce match.",
+      "caveats": "Compositions non officielles (dernier onze connu). Entraîneur Espanyol récent (Sarabia depuis le 07/11, 3 matchs seulement), donc peu de recul. Corners, tirs et tirs cadrés reposent sur 10 matchs. Le moteur ne donne aucun edge ni mise sur le 1N2.",
+      "marketViews": [
+        {
+          "market": "Total corners",
+          "pick": "Moins de 14.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "80 % : le moteur attend 11,42 corners au total, et la moyenne de la Liga est d'environ 10 par match.",
+          "reasoning": "Le total attendu est bien sous 14,5. Barcelona n'obtient que 5,2 corners par match à l'extérieur et Espanyol 6,3 sur 10 matchs.",
+          "probability": 80
+        },
+        {
+          "market": "Corners — Espanyol",
+          "pick": "Espanyol — Moins de 7.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "76 % : 5,61 corners attendus pour Espanyol, qui en obtient 6,3 par match, contre 3,9 concédés par Barcelona.",
+          "reasoning": "Espanyol à domicile fait 7 corners, donc la ligne n'est pas lointaine. Barcelona n'en concède que 3,9 par match, ce qui limite Espanyol.",
+          "probability": 76
+        },
+        {
+          "market": "Corners — Barcelona",
+          "pick": "Barcelona — Moins de 8.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : 5,81 corners attendus pour Barcelona, qui en fait 5,2 à l'extérieur et 5,4 sur 10 matchs.",
+          "reasoning": "Barcelona domine mais obtient peu de corners. Espanyol en concède 7,5 par match, ce qui laisse une marge sous 8,5.",
+          "probability": 82
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : 27,04 tirs attendus au total, avec Barcelona à 19,7 tirs et Espanyol à 12 par match.",
+          "reasoning": "La somme des moyennes dépasse nettement 21,5. Il faudrait un match très fermé ou une gestion précoce de Barcelona pour passer sous la ligne.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs — Espanyol",
+          "pick": "Espanyol — Moins de 15.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 11,33 tirs attendus pour Espanyol, qui en tente 12 par match et 13,5 à domicile.",
+          "reasoning": "Espanyol dépasse rarement 15 tirs. Barcelona n'en concède que 8,6 par match, donc la ligne paraît large.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Barcelona",
+          "pick": "Barcelona — Plus de 10.5 tirs",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : 15,71 tirs attendus pour Barcelona, qui en tente 19,7 par match, dont 19,4 à l'extérieur.",
+          "reasoning": "La ligne est très basse par rapport à ses moyennes, avec 66 % de possession. Seul un but précoce suivi d'une gestion prudente la mettrait en danger.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 13.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : 10,32 tirs cadrés attendus au total, soit 6,03 pour Barcelona et 4,29 pour Espanyol.",
+          "reasoning": "Barcelona cadre 9,6 tirs par match à l'extérieur, donc le total peut monter. Espanyol en cadre 3,9, et la somme des moyennes reste proche de 13,5 sans la dépasser.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs cadrés — Espanyol",
+          "pick": "Espanyol — Plus de 2.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "moyenne",
+          "explanation": "78 % : 4,29 tirs cadrés attendus pour Espanyol, qui en cadre 3,9 par match et 3,8 à domicile.",
+          "reasoning": "Les moyennes soutiennent le pronostic, mais Barcelona n'en concède que 3,9 et Espanyol ne marque que 0,25 but par match à domicile. Si Barcelona prend le contrôle, le volume d'Espanyol peut chuter.",
+          "probability": 78
+        },
+        {
+          "market": "Tirs cadrés — Barcelona",
+          "pick": "Barcelona — Moins de 8.5 tirs cadrés",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "82 % : 6,03 tirs cadrés attendus pour Barcelona, contre 9,6 par match de moyenne à l'extérieur.",
+          "reasoning": "Le moteur attend 6,03 tirs cadrés, mais Barcelona en cadre 8,3 par match sur 10 matchs et 9,6 à l'extérieur. Le risque de dépassement est donc plus élevé que le pourcentage ne le laisse penser.",
+          "probability": 82
+        }
+      ]
+    },
+    "updatedAt": "2026-12-29T19:22:18.099Z",
+    "createdAt": "2026-12-29T19:22:18.099Z"
   }
 ]
