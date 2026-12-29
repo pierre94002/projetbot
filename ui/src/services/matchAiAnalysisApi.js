@@ -3,6 +3,8 @@ import { httpClient } from './httpClient.js';
 export const matchAiAnalysisApi = {
   getStatus: () => httpClient.get('/match-ai-analysis/status'),
   getAll: () => httpClient.get('/match-ai-analysis'),
+  // Lot V2a de la vitesse (29/12/2026) : les seuls identifiants des matchs qui ont une analyse (le badge « IA » des listes).
+  ids: () => httpClient.get('/match-ai-analysis/ids'),
   getForMatch: (matchId) => httpClient.get(`/match-ai-analysis/match/${encodeURIComponent(matchId)}`),
   // Page de match : retrouvée par équipes, compétition et date (cf. getForFixture côté serveur). Étape 40 (lot 1b) : avec `matchKey`
   // (la clé de la rencontre au magasin, page d'un match joué), la réponse porte aussi la fiche d'après-match (`fiche`).

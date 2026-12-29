@@ -304,7 +304,8 @@ function versCarte(group) {
 onMounted(() => {
   predictionsStore.fetchPredictions();
   betsStore.fetchBets();
-  matchAiAnalysisStore.fetchAll();
+  // Une lecture ratée ne laisse que les badges déjà lus ; la liste est redemandée au prochain changement de données.
+  matchAiAnalysisStore.fetchIds().catch(() => {});
   // Nécessaire pour que le clic sur une équipe puisse résoudre la compo en
   // direct (teamStatsModalStore croise le matchId avec matchesStore) — sans
   // ça, arriver ici directement (sans passer par Matchs/Mes paris avant)
@@ -549,7 +550,7 @@ onMounted(() => {
                           class="hist-match__card"
                         >
                           <template #aside>
-                            <span v-if="matchAiAnalysisStore.byMatchId[group.matchId]" class="hist-ai-badge" title="Analyse IA disponible pour ce match">
+                            <span v-if="matchAiAnalysisStore.avecAnalyse[group.matchId]" class="hist-ai-badge" title="Analyse IA disponible pour ce match">
                               <AppIcon name="bolt" :size="9" />IA
                             </span>
                             <MatchStatusBadge :commence-time="matchKickoff(group.matchId)" />

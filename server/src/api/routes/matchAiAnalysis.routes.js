@@ -3,6 +3,7 @@ import { asyncHandler } from '../middlewares/asyncHandler.js';
 import { getForMatch, getForFixture, getAll, getStatus, postPreMatch, postPostMatch } from '../controllers/matchAiAnalysis.controller.js';
 import { getBulletins } from '../controllers/bulletins.controller.js';
 import { getDossiers, getApercu, getResume } from '../controllers/aiDossiers.controller.js';
+import { getIdsDesAnalyses } from '../controllers/matchAiAnalysisIds.controller.js';
 
 const router = Router();
 
@@ -15,6 +16,8 @@ router.get('/dossiers/apercu', asyncHandler(getApercu));
 // Étape 45 du plan : l'index des dossiers (les championnats, les équipes, toutes les leçons) pour la page « Bulletin » — lecture seule.
 router.get('/dossiers/resume', asyncHandler(getResume));
 router.get('/', asyncHandler(getAll));
+// Lot V2a de la vitesse (29/12/2026) : les seuls identifiants des matchs analysés, pour les badges des listes (plus toutes les analyses).
+router.get('/ids', asyncHandler(getIdsDesAnalyses));
 router.get('/fixture', asyncHandler(getForFixture));
 router.get('/match/:matchId', asyncHandler(getForMatch));
 router.post('/match/:matchId', asyncHandler(postPreMatch));

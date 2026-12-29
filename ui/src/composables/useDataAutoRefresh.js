@@ -50,7 +50,11 @@ export function useDataAutoRefresh() {
     if (matches.matches.length) jobs.push(matches.fetchMatches());
     if (predictions.entries.length) jobs.push(predictions.fetchPredictions());
     if (bets.bets.length) jobs.push(bets.fetchBets());
-    if (Object.keys(matchAiAnalysis.byMatchId).length) jobs.push(matchAiAnalysis.fetchAll());
+    // Lot V2a de la vitesse (29/12/2026) : les identifiants (les badges des listes), s'ils ont été demandés — même par une
+    // lecture ratée —, et les seules analyses ouvertes, une par une ; plus jamais toutes les analyses (167 Mo) à chaque
+    // changement de données.
+    if (matchAiAnalysis.idsDemandes) jobs.push(matchAiAnalysis.fetchIds());
+    for (const matchId of Object.keys(matchAiAnalysis.byMatchId)) jobs.push(matchAiAnalysis.fetchForMatch(matchId));
     if (sources.sources.length) jobs.push(sources.fetchSources());
 
     // allSettled : un store en erreur ne doit pas empêcher les autres de se

@@ -332,7 +332,8 @@ watch(
 onMounted(() => {
   if (!sourcesStore.sources.length) sourcesStore.fetchSources();
   if (!aiAnalysisStore.status) aiAnalysisStore.fetchStatus();
-  matchAiAnalysisStore.fetchAll();
+  // Une lecture ratée ne laisse que les badges déjà lus ; la liste est redemandée au prochain changement de données.
+  matchAiAnalysisStore.fetchIds().catch(() => {});
   matchAiAnalysisStore.fetchStatus();
   loadMatches();
   matchStatsApi
@@ -435,7 +436,7 @@ onMounted(() => {
             :matches="filteredMatches"
             :selected-match-id="props.matchId"
             :form-by-match-id="matchesStore.formByMatchId"
-            :ai-analysis-by-match-id="matchAiAnalysisStore.byMatchId"
+            :ai-analysis-by-match-id="matchAiAnalysisStore.avecAnalyse"
             :incomplete-stats-leagues="incompleteStatsLeagues"
             @select="(match) => openMatch(match.matchId)"
             @team-click="handleTeamClick"
