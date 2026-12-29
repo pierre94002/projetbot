@@ -46,6 +46,7 @@ import { finDeMatch365 } from './finsDeMatch.js';
 import { competitionDe365, competitionDuMagasin, COMPETITIONS_365 } from './competitions365.js';
 import { meta365 } from './meta365.js';
 import { identiteDuMatch365, jourUtc365, IDENTITE_TABLE, IDENTITE_CALENDRIER } from './identiteDuMatch365.js';
+import { retenirLesHeures365 } from './heuresDuCoupDEnvoi365.js';
 
 /**
  * execFile de node en promesse, écrit à la main : rend { stdout, stderr }, ou rejette avec stdout et stderr posés sur
@@ -356,6 +357,42 @@ async function traduire(lectures, { calendrierGarde, ctx, lecteurs }) {
   return entreesDuCalendrier365(games, { lecteurs, calendrierGarde, matchs365DuJour });
 }
 
+/**
+ * 29/12/2026 : les heures de coup d'envoi des journées proches lues sans faute, retenues pour l'analyse IA d'avant coup
+ * d'envoi (heuresDuCoupDEnvoi365.js) : chaque match « scheduled » sous le jour et les noms qu'entreesDuCalendrier365
+ * envoie à la fusion du calendrier (ceux qu'elle écrit pour une entrée nouvelle ; une entrée gardée sous une autre
+ * graphie n'a pas d'heure, comme avant), match par match (rien de recopié). Aucune lecture de plus ; une faute ici ne
+ * touche jamais l'étape (l'analyse d'avant coup d'envoi laisse alors ces matchs comme avant). Les lecteurs du magasin
+ * sont synchrones et
+ * l'étape tourne dans le serveur : la main lui est rendue tous les MATCHS_PAR_TOUR_365 matchs, pour que ce second
+ * passage ne le tienne jamais d'un seul tenant ; les heures ne sont retenues qu'une fois tout lu.
+ */
+const MATCHS_PAR_TOUR_365 = 20;
+
+async function retenirLesHeuresDesJournees365(lectures, { calendrierGarde, ctx, lecteurs, maintenant }) {
+  try {
+    const idCtx = { lecteurs, calendrierGarde, matchs365DuJour: await matchs365DuJourDuMemo(ctx) };
+    const journees = [];
+    let vus = 0;
+    for (const l of lectures) {
+      if (!l.ok || l.enEchec) continue;
+      const heures = [];
+      for (const game of Array.isArray(l.games) ? l.games : []) {
+        const kickoff = Date.parse(game?.startTime ?? '');
+        if (!Number.isFinite(kickoff)) continue;
+        if (++vus % MATCHS_PAR_TOUR_365 === 0) await new Promise((rendre) => setImmediate(rendre));
+        for (const e of entreesDuCalendrier365([game], idCtx).entrees) {
+          if (e.status === 'scheduled') heures.push({ league: e.league, date: e.date, homeName: e.homeName, awayName: e.awayName, kickoff });
+        }
+      }
+      journees.push({ date: l.date, heures });
+    }
+    retenirLesHeures365(journees, maintenant);
+  } catch {
+    // jamais l'étape
+  }
+}
+
 const enBref = (l) => ({ date: l.date, ok: l.ok && !l.enEchec, matchs: l.ok ? l.games.length : null, nature: l.ok ? (l.enEchec ? 'vide' : null) : l.nature, message: l.ok ? l.enEchec : l.message, requetes: l.requetes });
 
 /**
@@ -370,6 +407,7 @@ export async function lireLesJourneesProches365({ client, calendrierGarde, derni
   for (const d of plan.proches) lectures.push(await lireJour365({ client, ctx, date: d }));
   marquerLesEchecs(lectures, attendusDuCalendrier365(calendrierGarde));
   const { entrees, bilan } = await traduire(lectures, { calendrierGarde, ctx, lecteurs });
+  await retenirLesHeuresDesJournees365(lectures, { calendrierGarde, ctx, lecteurs, maintenant });
   const failedDates = lectures.filter((l) => !l.ok || l.enEchec).map((l) => l.date).sort();
   return { plan, jours: lectures.map(enBref), entrees, bilan, failedDates, resumeFrom: failedDates[0] ?? null };
 }

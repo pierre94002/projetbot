@@ -47,6 +47,7 @@ import { recentlyFinished, openDb } from '../../data/db/matchStatsDb.js';
 import { clubDuMagasin } from '../../data/db/oddsProfileRead.js';
 import { fetchMatchesByDate, FOTMOB_LEAGUES, leagueKeyMatches } from '../../data/providers/fotMobProvider.js';
 import { intituleDeLaTable } from '../../data/providers/intitulesFotmob.js';
+import { heureDuCoupDEnvoi365 } from '../../data/sources365/heuresDuCoupDEnvoi365.js';
 import { teamNamesLikelyMatch } from '../../utils/teamNameMatch.js';
 import { getByMatchId, findPreMatchAnalysisByTeams, listAll } from '../../data/repositories/matchAiAnalysisRepository.js';
 import { enregistrerUsage, jourParis, finDuJourParis } from '../../data/repositories/autoAiAnalysisRepository.js';
@@ -433,6 +434,11 @@ export function idFotmobDUnMatchCote(m, kickoffMs, listeFotmob, database, { club
  * liste du jour FotMob (la même que lit la boucle des compositions). Un match
  * du calendrier introuvable chez FotMob n'a pas d'heure sûre : il est laissé
  * de côté ici (l'analyse d'avance le couvre).
+ * 29/12/2026 : FotMob est fermé aux programmes depuis le 01/12/2026
+ * (interrupteur.js) ; sans lui, l'heure vient de la liste du jour 365Scores
+ * lue par la dernière passe (heuresDuCoupDEnvoi365.js), sans identifiant
+ * FotMob (la composition : la dernière connue du magasin). Sans heure sûre là
+ * non plus, le match est laissé de côté comme avant.
  *
  * @returns {Promise<Array<{ m: object, kickoff: number, fotmobMatchId: string|null }>>}
  */
@@ -466,7 +472,11 @@ async function matchsAvecCoupDEnvoi(maintenant = Date.now()) {
       const clubId = clubDuMagasin(m.home, m.league ?? null, database);
       f = fotmob.find((x) => procheEnDate(x) && ((clubId && x.homeId === clubId) || teamNamesLikelyMatch(x.homeName, m.home)) && teamNamesLikelyMatch(x.awayName, m.away));
     }
-    if (!f) continue;
+    if (!f) {
+      const kickoff365 = heureDuCoupDEnvoi365(m, maintenant);
+      if (kickoff365 !== null) resultat.push({ m: { ...m, commenceTime: new Date(kickoff365).toISOString() }, kickoff: kickoff365, fotmobMatchId: null });
+      continue;
+    }
     const kickoff = Date.parse(f.kickoff);
     resultat.push({ m: { ...m, commenceTime: new Date(kickoff).toISOString() }, kickoff, fotmobMatchId: f.matchId });
   }
