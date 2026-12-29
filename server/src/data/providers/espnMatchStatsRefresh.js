@@ -40,7 +40,8 @@ import { FOTMOB_LEAGUES } from './fotMobProvider.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RUNTIME_DIR = path.resolve(__dirname, '../../../data/runtime');
 const MATCH_STATS_DIR = path.join(RUNTIME_DIR, 'match-stats');
-const CALENDAR_FILE = path.join(RUNTIME_DIR, 'season-calendar.json');
+// Exporté pour etatsAPart.js (lot V1 de la vitesse, 29/12/2026) : le calendrier fait partie de la clé de la couverture.
+export const CALENDAR_FILE = path.join(RUNTIME_DIR, 'season-calendar.json');
 const STATUS_FILE = path.join(RUNTIME_DIR, 'espn-refresh-status.json');
 const LOCK_FILE = path.join(RUNTIME_DIR, 'espn-refresh.lock');
 // Journees de match par (championnat, saison), decouvertes chez ESPN. Le
@@ -71,8 +72,8 @@ function slug(text) {
 // qu'OneDrive le tenait, le calendrier faisait passer un import pour terminé
 // sans rien faire, et privait l'harmonisation des noms de ses références —
 // les statistiques seraient entrées sous l'orthographe d'ESPN, en double.
-function readCalendar() {
-  return readJsonFile(CALENDAR_FILE, []);
+function readCalendar(fichier = CALENDAR_FILE) {
+  return readJsonFile(fichier, []);
 }
 
 function shiftDate(isoDate, days) {
@@ -134,14 +135,18 @@ export function listMissing({ leagues = null, since = null, until = null, force 
   return missing;
 }
 
-/** Couverture actuelle, par championnat. */
-export function getCoverage() {
-  const calendar = readCalendar();
+/**
+ * Couverture actuelle, par championnat. `database` : la base à lire (etatsAPart.js la donne ouverte en lecture seule, dans
+ * un processus à part) ; absente, celle du serveur, comme avant. `calendrier` : pour les essais (un calendrier fabriqué) ;
+ * absent, celui du serveur.
+ */
+export function getCoverage({ database, calendrier = CALENDAR_FILE } = {}) {
+  const calendar = readCalendar(calendrier);
   // Les faits viennent de la base, pas d'une relecture des 482 Mo de JSON :
   // celle-ci coûtait 17 s SYNCHRONES à chaque appel, pendant lesquelles tout
   // le serveur restait bloqué — et la page Réglages renonçait avant la fin,
   // affichant « Couverture indisponible » alors que la donnée était là.
-  const facts = coverageFacts();
+  const facts = coverageFacts({ database });
   const byLeague = new Map();
 
   for (const fixture of Array.isArray(calendar) ? calendar : []) {
@@ -179,7 +184,7 @@ export function getCoverage() {
   );
   totals.coverage = totals.finished ? Math.round((100 * totals.withStats) / totals.finished) : 0;
 
-  return { totals, leagues, seasons: seasonSummary() };
+  return { totals, leagues, seasons: seasonSummary({ database }) };
 }
 
 /**

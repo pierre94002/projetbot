@@ -9,9 +9,9 @@
  *
  *   T-CF1 (statique) aucun fichier sous server/src n'écoute 'exit' d'un enfant ou d'un fil (hors `process`), sauf la LISTE
  *         BLANCHE ci-dessous, exacte (chaque entrée écoute encore 'exit') ; chaque fichier qui lance un enfant (fork) hors de
- *         cette liste écoute 'close' et y conclut « sans réponse » ; les quinze corrigés (treize le 14/11, coupes et débuts
- *         avant) nommés un à un ; l'appel optionnel (`enfant?.on('exit'`) compris ; garde de repli (vérification du 14/11,
- *         constat 6) : aucun littéral 'exit' hors commentaires (hors `process.on` / `process.once`) dans les quinze corrigés,
+ *         cette liste écoute 'close' et y conclut « sans réponse » ; les seize corrigés (treize le 14/11, coupes et débuts
+ *         avant, les états du magasin le 29/12) nommés un à un ; l'appel optionnel (`enfant?.on('exit'`) compris ; garde de repli (vérification du 14/11,
+ *         constat 6) : aucun littéral 'exit' hors commentaires (hors `process.on` / `process.once`) dans les seize corrigés,
  *         exactement un (son écoute) par entrée de la liste blanche ;
  *   T-CF2 la raison de l'entrée « fil » de la liste blanche (bench/jugeAPart.js) : un Worker (worker_threads) n'émet jamais
  *         'close', et ses messages arrivent tous AVANT son 'exit' (Node vide ses ports avant de le signaler) — trois essais ;
@@ -63,7 +63,8 @@ const ECOUTE_DU_PROCESSUS = Object.freeze({
   'data/recette/journalDeLaRecette.js': 'CR-14 : écoute du processus lui-même'
 });
 
-/** Les quinze calculs à part qui concluent sur 'close' : les coupes (09/11), les débuts (10/11), puis les treize du 14/11. */
+/** Les seize calculs à part qui concluent sur 'close' : les coupes (09/11), les débuts (10/11), les treize du 14/11, puis les états
+ * du magasin (lot V1 de la vitesse, 29/12/2026). */
 const CORRIGES = Object.freeze([
   'data/coupes/coupesNuit.js',
   'data/debutsDeSaison/debutsNuit.js',
@@ -79,7 +80,9 @@ const CORRIGES = Object.freeze([
   'data/db/teamStyle.js',
   'data/db/valeurStatsAPart.js',
   'data/joueurs/joueursNuit.js',
-  'data/marketKnowledge.js'
+  'data/marketKnowledge.js',
+  // Lot V1 de la vitesse (29/12/2026) : les états du magasin calculés à part ; son essai « rafale » : V1-14 de etatsAPart.test.mjs.
+  'data/etatsAPart.js'
 ]);
 
 /** Le code sans ses commentaires (blocs et lignes entières) : un commentaire qui cite 'exit' n'est pas une écoute. */
@@ -156,16 +159,16 @@ test('T-CF1 (statique) : aucune écoute de « exit » pour conclure, hors de la 
     assert.ok(closes.length >= 1, `${f} : lance un enfant sans écouter « close »`);
     assert.ok(closes.some((c) => c.includes('sans réponse')), `${f} : « close » écouté, mais la conclusion « sans réponse » n’y est pas`);
   }
-  // 4. Les quinze corrigés, un à un (un relevé qui ne trouverait rien ne passe pas en silence).
+  // 4. Les seize corrigés, un à un (un relevé qui ne trouverait rien ne passe pas en silence).
   for (const f of CORRIGES) {
     const l = lus.get(f);
     assert.ok(l, `${f} : absent`);
     assert.equal(l.exits.length, 0, `${f} : écoute encore « exit »`);
     assert.ok(l.enfant && l.closes.some((c) => c.includes('sans réponse')), `${f} : ne conclut pas « sans réponse » sur « close »`);
   }
-  assert.deepEqual([...enfants].sort(), [...CORRIGES].sort(), 'les calculs à part (fork) hors liste blanche : exactement les quinze corrigés (un nouveau ? l’ajouter ici, avec son essai)');
+  assert.deepEqual([...enfants].sort(), [...CORRIGES].sort(), 'les calculs à part (fork) hors liste blanche : exactement les seize corrigés (un nouveau ? l’ajouter ici, avec son essai)');
   // 5. La garde de repli (vérification du 14/11, constat 6) : aucun littéral 'exit' hors commentaires (hors `process`) dans les
-  //    quinze corrigés ; exactement un, son écoute, dans chaque entrée de la liste blanche.
+  //    seize corrigés ; exactement un, son écoute, dans chaque entrée de la liste blanche.
   for (const f of CORRIGES) assert.equal(litterauxExit(f), 0, `${f} : un littéral « exit » hors commentaires (une écoute cachée : events.once, une constante ?) — conclure sur « close »`);
   for (const f of Object.keys(LISTE_BLANCHE)) assert.equal(litterauxExit(f), 1, `${f} : exactement un littéral « exit » attendu (son écoute de la liste blanche)`);
 });

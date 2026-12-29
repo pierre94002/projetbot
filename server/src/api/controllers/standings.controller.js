@@ -1,5 +1,5 @@
 import { getStandingsByLeagueLabel } from '../../data/providers/standingsService.js';
-import { storeStatus } from '../../data/db/matchStatsRead.js';
+import { lireEtat } from '../../data/etatsAPart.js';
 import { provenanceDesClassements } from '../../data/db/matchStatsDb.js';
 import { hasStandings } from '../../data/providers/leagueCups.js';
 import { seasonLabel, seasonBounds, currentSeason } from '../../data/providers/seasonWindows.js';
@@ -15,14 +15,17 @@ import { ApiError, requireStringParam, optionalPositiveInt } from '../middleware
  * `getStandings` par construction. Le magasin est la seule source : le
  * fichier de recherche web qui s'y ajoutait ne venait pas de FotMob.
  */
-export function getStandingsLeagues(req, res) {
-  const leagues = storeStatus().leagues
+export async function getStandingsLeagues(req, res) {
+  // Lot V1 de la vitesse (29/12/2026) : l'état du magasin, calculé dans un processus à part (etatsAPart.js).
+  const { valeur, calculeLe } = await lireEtat('magasin');
+  const leagues = valeur.leagues
     // Une coupe à élimination directe n'a pas de classement. Sans ce filtre,
     // la FA Cup en produisait un de 124 équipes, Port Vale troisième — une
     // table qui n'existe pas. Elle se consulte par son tableau, dans
     // l'onglet Coupes. Les compétitions à phase de groupes, elles, restent.
     .filter(hasStandings)
     .sort();
+  res.set('X-Calcule-Le', calculeLe);
   res.json({ leagues });
 }
 

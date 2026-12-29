@@ -5,8 +5,6 @@ import {
   getTeamMatchStatsAverages,
   getLeagueAverages,
   getMatchStats,
-  getMatchStatsInfo,
-  getMatchStatsCoverage,
   postMatchStatsRefresh,
   getPlayerStats,
   getPlayerProfile,
@@ -30,11 +28,13 @@ import {
 } from '../controllers/matchStats.controller.js';
 import { getDerouleDuMatch } from '../controllers/derouleMatch.controller.js';
 import { getEffectif } from '../controllers/effectif.controller.js';
+// Lot V1 de la vitesse (29/12/2026) : l'état et la couverture du magasin, calculés à part (etatsDuMagasin.controller.js).
+import { getEtatDuMagasin, getCouvertureDuMagasin } from '../controllers/etatsDuMagasin.controller.js';
 
 const router = Router();
 
-router.get('/status', asyncHandler(getMatchStatsInfo));
-router.get('/coverage', asyncHandler(getMatchStatsCoverage));
+router.get('/status', asyncHandler(getEtatDuMagasin));
+router.get('/coverage', asyncHandler(getCouvertureDuMagasin));
 // Le carnet de santé des données (étape 12 du plan) : un état préparé, en lecture seule.
 router.get('/health', asyncHandler(getMatchStatsHealth));
 // L'historique football-data depuis 2000 (étape 13 du plan) : un résumé préparé, en lecture seule.

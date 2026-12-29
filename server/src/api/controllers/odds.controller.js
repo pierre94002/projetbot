@@ -1,7 +1,8 @@
 import { openDb } from '../../data/db/matchStatsDb.js';
 import { clubDuMagasin } from '../../data/db/oddsProfileRead.js';
-import { quotesForFixture, quotesSummary, SOURCES_ECHANGE } from '../../data/db/oddsQuotesRepository.js';
-import { collectUpcomingOdds, finalizeOdds, backfillProgress, FOURNISSEURS } from '../../data/providers/freeOdds.js';
+import { quotesForFixture, SOURCES_ECHANGE } from '../../data/db/oddsQuotesRepository.js';
+import { collectUpcomingOdds, finalizeOdds, FOURNISSEURS } from '../../data/providers/freeOdds.js';
+import { lireEtat } from '../../data/etatsAPart.js';
 import { invalidateFreeMarketOdds, NOMS_DES_SOURCES } from '../../data/freeMarketOdds.js';
 import { getOddsWatchStatus } from '../../jobs/oddsWatch.js';
 import { removeMargin } from '../../core/market/marginRemoval.js';
@@ -122,15 +123,20 @@ export async function getFixtureOdds(req, res) {
   });
 }
 
-export function getOddsStatus(req, res) {
-  const database = openDb();
+// Lot V1 de la vitesse (29/12/2026) : les comptes des cotes, calculés dans un processus à part (etatsAPart.js, CALCULS.cotes :
+// le même calcul qu'ici avant, base d'avant les cotes gratuites comprise). Comme avant, la route ne casse pas quand ce
+// calcul échoue (l'enfant arrêté, trop long) : des comptes vides, sans X-Calcule-Le, rien de gardé, l'échec écrit dans le
+// journal du serveur ; une base impossible à ouvrir fait toujours échouer la demande.
+export async function getOddsStatus(req, res) {
+  openDb();
   let summary = { sources: [] };
   let backfill = [];
   try {
-    summary = quotesSummary({ database, withQuotes: true });
-    backfill = backfillProgress({ database });
+    const { valeur, calculeLe } = await lireEtat('cotes');
+    ({ summary, backfill } = valeur);
+    res.set('X-Calcule-Le', calculeLe);
   } catch {
-    // Base d'avant les cotes gratuites : rien à dire, rien de cassé.
+    // Rien à dire, rien de cassé (comme avant le 29/12/2026).
   }
   res.json({
     providers: FOURNISSEURS.map((f) => ({ key: f.cle, name: f.nom })),
