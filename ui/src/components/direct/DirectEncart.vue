@@ -6,7 +6,7 @@ import DirectMatchCard from '@/components/direct/DirectMatchCard.vue';
 import { directApi } from '@/services/directApi.js';
 import { liveNow } from '@/utils/liveClock.js';
 import { surVisible } from '@/composables/usePageVisible.js';
-import { adresseDuDirect, nonSuiviDit, noteDite, RAISONS_NON_SUIVI_DITES, relireAuTic } from '@/utils/direct.js';
+import { adresseDuDirect, nomDeLaBoucle, nomDeLaSource, nonSuiviDit, noteDite, RAISONS_NON_SUIVI_DITES, relireAuTic } from '@/utils/direct.js';
 
 /**
  * L'ENCART « EN DIRECT » DE LA PAGE DU MATCH (étape 46 du plan, lot 1, partie D, 12/11/2026 ; décision P6, question 2 :
@@ -46,6 +46,13 @@ const cache = () => typeof document !== 'undefined' && document.hidden;
 const termine = computed(() => reponse.value && !reponse.value.suivi && ['fini', 'coupure-4h'].includes(reponse.value.raison));
 const maintenantMs = computed(() => (props.instant ? Date.parse(props.instant) : liveNow.value));
 const interrupteur = computed(() => (reponse.value ? noteDite(reponse.value.note) : null));
+// Étape F (30/12/2026) : la source dite — celle du match (son identifiant), sinon celle de la boucle. Relecture du 30/12
+// (retenu 6) : sans l'une ni l'autre (pas d'identifiant du direct, lecture en cours ou ratée), AUCUNE source nommée
+// (« relevés en direct ») : jamais « FotMob » par défaut quand la boucle lit peut-être 365Scores. Relecture du 30/12 (N6) :
+// une boucle sans source dite (`boucle.source` absent ou null) ne nomme rien non plus.
+const source = computed(() =>
+  reponse.value?.match ? nomDeLaSource(reponse.value.match) : parId.value ? nomDeLaSource(props.fotmobId) : reponse.value?.boucle?.source ? nomDeLaBoucle(reponse.value.boucle) : null
+);
 const etat = computed(() => (!avecIds.value ? 'sans-identifiants' : erreur.value && !reponse.value ? 'erreur' : !reponse.value ? 'chargement' : reponse.value.suivi ? 'suivi' : 'non-suivi'));
 
 async function lire() {
@@ -84,7 +91,7 @@ watch(
 <template>
   <div class="direct-encart" data-bloc="direct-encart" :data-etat="etat">
     <p class="direct-encart__texte">
-      Le direct de ce match : le score, la minute et les cartons rouges relevés chez FotMob.
+      Le direct de ce match : le score, la minute et les cartons rouges relevés {{ source ? `chez ${source}` : 'en direct' }}.
       <RouterLink :to="adresse" class="cm-link" data-lien="direct">Ouvrir la page Direct, sur ce match</RouterLink>
     </p>
     <p v-if="etat === 'sans-identifiants'" class="direct-encart__gris">{{ RAISONS_NON_SUIVI_DITES['sans-identifiants'] }}</p>

@@ -74,6 +74,25 @@ export function heureDuCoupDEnvoi365(m, maintenant = Date.now()) {
   return heure;
 }
 
+/**
+ * Le PROCHAIN coup d'envoi (ms) des journées retenues, pour la boucle du Direct (étape F, liveWatch.js) : le plus tôt des
+ * coups d'envoi lus il y a moins de AGE_MAX_365 et pas plus de 30 minutes avant `maintenant` (ms ou ISO) — un match en
+ * retard compte encore une demi-heure, comme dans la boucle ; null s'il n'y en a pas, ou si l'instant est illisible. Une
+ * heure ambiguë (NaN) ne compte jamais. Aucun identifiant 365 ici : cette heure dit seulement QUAND relire la liste.
+ */
+export function prochainCoupDEnvoi365(maintenant = Date.now()) {
+  const quand = new Date(maintenant ?? NaN).getTime();
+  if (!Number.isFinite(quand)) return null;
+  let prochain = null;
+  for (const { lu, heures } of parJournee.values()) {
+    if (!(quand - lu <= AGE_MAX_365)) continue; // même règle que heureDuCoupDEnvoi365
+    for (const t of heures.values()) {
+      if (Number.isFinite(t) && t >= quand - 30 * 60_000 && (prochain === null || t < prochain)) prochain = t;
+    }
+  }
+  return prochain;
+}
+
 /** Les journées retenues (dates triées) : pour les essais et le relevé. */
 export function journeesRetenues365() {
   return [...parJournee.keys()].sort();

@@ -377,7 +377,7 @@ onMounted(() => {
             :to="lienDuDirect"
             class="cm-chip is-danger matches-hero__direct"
             data-direct-link
-            title="Matchs que la boucle du direct suit en cours (FotMob) : la page Direct montre le score, la minute et les cartons rouges relevés chez FotMob"
+            title="Matchs que la boucle du direct suit en cours : la page Direct montre le score, la minute et les cartons rouges, avec leur source (FotMob ou 365Scores)"
           >
             <span class="cm-live-dot"></span>{{ resume.enDirect }} en direct
           </RouterLink>

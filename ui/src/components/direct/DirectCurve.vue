@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import TeamCrest from '@/components/matches/TeamCrest.vue';
-import { geometrieDuDirect, heureCourte } from '@/utils/direct.js';
+import { geometrieDuDirect, heureCourte, nomDeLaSource, rougesAnciensDits } from '@/utils/direct.js';
 
 /**
  * LA COURBE DU 1N2 AU FIL DU MATCH (étape 46 du plan, lot 1, partie D, 12/11/2026 ; conception § 3.3) : les minutes en
@@ -17,9 +17,32 @@ const props = defineProps({
 
 // Mise en service, écrans 4 (verification.md § 2.6) : sans calcul lu, la courbe reste à blanc (jamais « tout passe »).
 const aBlanc = computed(() => props.match?.calcul?.aBlanc !== false);
-const g = computed(() => (aBlanc.value ? null : geometrieDuDirect(props.courbe)));
+// Étape F, D4 étendu (relecture du 30/12/2026, retenu 5) : quand les rouges cachent les pourcentages du moment
+// (rougesAnciensDits : rouges lus il y a plus de 6 minutes, ou jamais lus, sur 365Scores), la courbe ne trace pas le
+// point « courant » : son 1N2 se lirait sur l'axe 25 / 50 / 75 %. Les relevés passés restent, sauf un cas (2e relecture du
+// 30/12, N2) : quand les rouges n'ont JAMAIS été lus (`etat.rouges.connus` faux), les relevés passés aux rouges inconnus
+// (`p.rouges` null) ne sont pas tracés non plus ; le point d'avant-match reste (aucun rouge avant le coup d'envoi).
+// 3e relecture du 30/12 (constat 1) : de même sur 365Scores quand les rouges sont LUS avec au moins un carton, frais ou
+// anciens — un relevé passé aux rouges inconnus a été calculé à 11 contre 11 ; le point du moment suit la règle du dessus
+// (gardé si les rouges sont frais : il est calculé avec les rouges lus). Rouges lus à 0-0 : les relevés aux rouges lus
+// restent. FotMob : rien n'est ôté.
+// 4e tour (relecture Fable du 30/12 à 21 h, nouveau 1) : sur 365Scores, un relevé aux rouges REPORTÉS (recopiés d'une
+// lecture d'avant, `rougesReportes` vrai) n'est jamais tracé : calculé avec des rouges vieux de 5 à 15 minutes, il peut être
+// à 11 contre 11 après un carton (et contourner D4). L'avant-match et le point du moment ne sont jamais reportés.
+const sansLeMoment = computed(() => Boolean(rougesAnciensDits(props.match)));
+const rougesJamaisLus = computed(() => sansLeMoment.value && !props.match?.etat?.rouges?.connus);
+const rougesLusAvecCarton = computed(() => {
+  const r = props.match?.etat?.rouges;
+  return nomDeLaSource(props.match) === '365Scores' && Boolean(r?.connus) && (r.home ?? 0) + (r.away ?? 0) > 0;
+});
+const garde = (p) =>
+  (!sansLeMoment.value || p?.type !== 'courant') &&
+  (!(rougesJamaisLus.value || rougesLusAvecCarton.value) || p?.type === 'avant-match' || p?.type === 'courant' || p?.rouges != null) &&
+  (nomDeLaSource(props.match) !== '365Scores' || p?.rougesReportes !== true);
+const courbeMontree = computed(() => (props.courbe ? { ...props.courbe, points: (props.courbe.points ?? []).filter(garde) } : props.courbe));
+const g = computed(() => (aBlanc.value ? null : geometrieDuDirect(courbeMontree.value)));
 const etat = computed(() => (aBlanc.value ? 'a-blanc' : g.value ? 'ok' : 'vide'));
-const chiffres = computed(() => (props.courbe?.points ?? []).filter((p) => p?.un2).length);
+const chiffres = computed(() => (courbeMontree.value?.points ?? []).filter((p) => p?.un2).length);
 const trous = computed(() => props.courbe?.trous ?? []);
 const nom = (c) => props.match?.[c]?.nom ?? (c === 'home' ? 'Domicile' : 'Extérieur');
 const decrit = computed(

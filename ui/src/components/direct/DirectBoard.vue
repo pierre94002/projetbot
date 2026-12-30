@@ -25,10 +25,11 @@ import {
   lienDuFini,
   noteDite,
   nonSuiviDit,
-  PHRASE_DU_BANDEAU,
-  PHRASE_DU_RETARD,
-  PHRASE_SANS_PAGE_DU_FINI,
+  nomDeLaBoucle,
+  phraseDuBandeau,
+  phraseDuRetard,
   provenanceDeLEnTete,
+  sansPageDuFiniDite,
   rejeuDit,
   relireAuTic,
   resumeDuTableau
@@ -79,7 +80,9 @@ const finis = computed(() => reponse.value?.finis ?? []);
 const resume = computed(() => resumeDuTableau(reponse.value));
 const interrupteur = computed(() => noteDite(reponse.value?.note));
 const laBoucle = computed(() => (reponse.value ? boucleDite(reponse.value.boucle, { matchs: matchs.value.length }) : null));
-const laCharge = computed(() => chargeDite(reponse.value?.boucle?.charge));
+const laCharge = computed(() => chargeDite(reponse.value?.boucle?.charge, { charge365: reponse.value?.boucle?.charge365 ?? null }));
+// Étape F (30/12/2026) : le nom de la source de la boucle (« 365Scores » quand elle la lit ; sans source, FotMob).
+const laSource = computed(() => nomDeLaBoucle(reponse.value?.boucle));
 const enAttente = computed(() => reponse.value?.calculs?.enAttente ?? 0);
 const maintenantMs = computed(() => (instant.value ? Date.parse(instant.value) : liveNow.value));
 const decalageS = computed(() => {
@@ -89,7 +92,7 @@ const decalageS = computed(() => {
 const listeLue = computed(() => reponse.value?.boucle?.listeLueLe ?? null);
 const rejeu = computed(() => (reponse.value?.rejeu || instant.value ? rejeuDit(reponse.value?.rejeu?.instant ?? instant.value) : null));
 // Point 4 : en rejeu, « instantanés rangés · rejeu du 07/11 à 16 h 40 » ; en direct, la liste du jour de FotMob.
-const provenance = computed(() => provenanceDeLEnTete({ instant: reponse.value?.rejeu?.instant ?? instant.value, listeLueLe: listeLue.value }));
+const provenance = computed(() => provenanceDeLEnTete({ instant: reponse.value?.rejeu?.instant ?? instant.value, listeLueLe: listeLue.value, source: laSource.value }));
 
 function carteDuFini(f) {
   return {
@@ -199,7 +202,7 @@ watch(
           </AppButton>
         </div>
       </div>
-      <p class="cm-hero__subtitle">{{ PHRASE_DU_BANDEAU }}</p>
+      <p class="cm-hero__subtitle">{{ phraseDuBandeau(laSource) }}</p>
       <p v-if="rejeu" class="direct-board__bandeau is-warning" data-rejeu>
         <AppIcon name="clock" :size="14" />
         <span>{{ rejeu }}</span>
@@ -216,7 +219,7 @@ watch(
         <AppIcon name="alert" :size="14" />
         <span>Dernière lecture ratée{{ heureCourte(erreurLe) ? ` à ${heureCourte(erreurLe)}` : '' }} ({{ erreur }}) : chiffres de la lecture précédente.</span>
       </p>
-      <p class="direct-board__retard" data-phrase="retard">{{ PHRASE_DU_RETARD }}</p>
+      <p class="direct-board__retard" data-phrase="retard">{{ phraseDuRetard(laSource) }}</p>
     </section>
 
     <p v-if="cibleAbsente" class="direct-board__bandeau is-info direct-board__cible" data-cible-absente>
@@ -265,7 +268,7 @@ watch(
           <p class="direct-board__fin">{{ finDite(f) }}</p>
           <p class="direct-board__fin" data-page-du-fini>
             <RouterLink v-if="lienDuFini(f, instant)" :to="lienDuFini(f, instant)" class="cm-link" data-lien="page-du-fini">Page du match terminé</RouterLink>
-            <template v-else>{{ PHRASE_SANS_PAGE_DU_FINI }}</template>
+            <template v-else>{{ sansPageDuFiniDite(f) }}</template>
           </p>
         </div>
       </div>

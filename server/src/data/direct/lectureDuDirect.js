@@ -142,7 +142,21 @@ export const RAISONS_NON_SUIVI = Object.freeze(['fini', 'coupure-4h', 'boucle-co
 /** Pourquoi la boucle ne suit pas, ou plus (R10) ; `null` quand elle tourne. */
 export const POURQUOI_DE_LA_BOUCLE = Object.freeze(['coupee', 'bac-a-sable', 'pas-demarree', 'suspendue', 'plus-de-tour']);
 /** Les causes d'un relevé périmé, par match (R10 point 3). */
-export const CAUSES_DU_PERIME = Object.freeze(['plus-de-tour', 'suspendue', 'boucle-coupee', 'fotmob-erreurs', 'absent-de-la-liste', 'rejeu', 'inconnue']);
+export const CAUSES_DU_PERIME = Object.freeze(['plus-de-tour', 'suspendue', 'boucle-coupee', 'fotmob-erreurs', '365-erreurs', 'absent-de-la-liste', 'rejeu', 'inconnue']);
+/**
+ * Étape F (30/12/2026, phase 2 du Direct sur 365Scores, conception F-direct v2 § 2.4) : la source de la boucle (« 365Scores »
+ * ou « FotMob », lue dans getLiveWatchStatus, sinon dans getEtatMinute ; null si aucune ne la dit), les natures d'un arrêt
+ * (getLiveWatchStatus().arret) et la raison d'un fini sans page.
+ */
+export const SOURCES_DE_LA_BOUCLE = Object.freeze(['365Scores', 'FotMob']);
+export const NATURES_DE_L_ARRET = Object.freeze(['erreurs', 'ferme', 'plafond', 'pannes']);
+export const RAISONS_SANS_PAGE = Object.freeze(['clubs-non-reconnus']);
+/** Un identifiant du Direct 365 : « 365 » suivi de 10 chiffres (direct365.js, idDuDirect365). */
+const ID_DU_DIRECT_365 = /^365\d{10}$/;
+/** La source d'un match par son identifiant seul (13 chiffres commençant par 365 → 365Scores ; sinon FotMob). */
+export const sourceDuMatch = (id) => (ID_DU_DIRECT_365.test(String(id ?? '')) ? '365Scores' : 'FotMob');
+/** Une fin aux tirs au but, lue au libellé de fin de la liste (365 : « After Penalties », « Pen. », « After Pen. »). */
+const FIN_AUX_TIRS_AU_BUT = /penalt|^pen\.?$|^after pen\.?$/i;
 
 const fini = (x) => typeof x === 'number' && Number.isFinite(x);
 const iso = (t) => (fini(t) ? new Date(t).toISOString() : null);
@@ -550,7 +564,11 @@ function laBoucle(ctx, em, statut) {
       erreurs: { consecutives: null, derniere: null, depuis: null },
       suivi46: { module: null, raison: null, pannes: null, dernierePanne: null },
       charge: chargeVide(),
-      rejeu: { instant: iso(ctx.instant), fenetreMinutes: REJEU_FENETRE_MS / MINUTE_MS, source: 'live_snapshots' }
+      rejeu: { instant: iso(ctx.instant), fenetreMinutes: REJEU_FENETRE_MS / MINUTE_MS, source: 'live_snapshots' },
+      // Étape F : en rejeu, la source est celle de chaque match (son identifiant), jamais celle de la boucle d'aujourd'hui.
+      source: null,
+      arret: null,
+      charge365: null
     };
   }
   const coupure = appeler(ctx.sources.coupure);
@@ -565,7 +583,10 @@ function laBoucle(ctx, em, statut) {
   } else if (inter.direct === false) {
     pourquoi = 'coupee';
     phrase = 'boucle du direct coupée (ENREGISTREURS_DIRECT=false)';
-  } else if (statut.suspendu) {
+  } else if (statut.suspendu || statut.arret?.nature === 'ferme' || statut.arret?.nature === 'pannes') {
+    // Étape F : « 365Scores fermé » sans heure de reprise est un arrêt aussi (aucune requête jusqu'à la prochaine actualisation) ;
+    // et « 365Scores ne répond plus » reste un arrêt jusqu'à la prochaine liste reçue, même après l'heure de l'essai
+    // (relecture du 30/12, retenu 12 : liveWatch.js, arretDuDirectF).
     pourquoi = 'suspendue';
   } else if (!statut.running) {
     pourquoi = 'coupee';
@@ -576,6 +597,10 @@ function laBoucle(ctx, em, statut) {
   }
   const active = pourquoi === null || pourquoi === 'plus-de-tour';
   const listeA = enMs(em.listeFotmobA);
+  // Étape F : sur 365Scores, les compteurs de la liste FotMob ne disent rien du Direct (fotMobProvider.js:865 compte une
+  // lecture lancée même sans requête, et oddsWatch.js:104 le fait monter) : null ; les compteurs du lecteur 365 à part.
+  const source = sourceDeLaBoucle(statut, em);
+  const sur365 = source === '365Scores';
   return {
     active,
     pourquoi,
@@ -605,13 +630,63 @@ function laBoucle(ctx, em, statut) {
       depuis: statut.startedAt ?? em.startedAt ?? null,
       tours: em.charge?.tours ?? null,
       listesDuDirect: em.charge?.listes ?? null,
-      listesFotmob: em.charge?.listesFotmob ?? null,
-      listesServies: em.charge?.listesServies ?? null,
-      listesEnEchec: em.charge?.listesEnEchec ?? null,
+      listesFotmob: sur365 ? null : em.charge?.listesFotmob ?? null,
+      listesServies: sur365 ? null : em.charge?.listesServies ?? null,
+      listesEnEchec: sur365 ? null : em.charge?.listesEnEchec ?? null,
       details: em.charge?.details ?? null,
       horsPlafond: em.charge?.horsPlafond ?? null
     },
-    rejeu: null
+    rejeu: null,
+    source,
+    arret: arretDeLaBoucle(statut.arret),
+    charge365: sur365 ? chargeDe365(statut.charge365 ?? em.charge365) : null
+  };
+}
+
+/** Étape F : la source de la boucle, « 365Scores » ou « FotMob » (statut, sinon état de la minute), ou null. */
+function sourceDeLaBoucle(statut, em) {
+  const s = statut?.source ?? em?.source ?? null;
+  return SOURCES_DE_LA_BOUCLE.includes(s) ? s : null;
+}
+
+const texteOuNull = (x) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, 300) : null);
+const entierOuNull = (x) => (Number.isSafeInteger(x) && x >= 0 ? x : null);
+
+/** Étape F : l'arrêt de la boucle (getLiveWatchStatus().arret), recopié champ par champ ; null quand elle tourne. */
+function arretDeLaBoucle(a) {
+  if (!a || typeof a !== 'object' || !NATURES_DE_L_ARRET.includes(a.nature)) return null;
+  return {
+    nature: a.nature,
+    depuis: iso(enMs(a.depuis)),
+    jusqua: iso(enMs(a.jusqua)),
+    raison: texteOuNull(a.raison),
+    message: texteOuNull(a.message),
+    erreurs: entierOuNull(a.erreurs),
+    requetesDuJour: entierOuNull(a.requetesDuJour),
+    plafondParJour: entierOuNull(a.plafondParJour)
+  };
+}
+
+/**
+ * Étape F : les compteurs du lecteur du Direct 365 (lecteurDuDirect365.js, etat()) que l'écran dit : listes lues, en
+ * échec ou refusées ; statistiques lues, et les lectures de repli (la fin d'un match sorti de la liste) ; les requêtes
+ * du jour sur le plafond (depuis la dernière relance du serveur), la réserve et l'économie. Null s'ils sont illisibles.
+ */
+function chargeDe365(c) {
+  if (!c || typeof c !== 'object') return null;
+  return {
+    depuis: texteOuNull(c.plafondDepuis),
+    jourUtc: texteOuNull(c.jourUtc),
+    listesLues: entierOuNull(c.listes?.lues),
+    listesEnEchec: entierOuNull(c.listes?.echecs),
+    listesRefusees: entierOuNull(c.listes?.refus),
+    statistiquesLues: entierOuNull(c.statistiques?.lues),
+    statistiquesEnEchec: entierOuNull(c.statistiques?.echecs),
+    replis: entierOuNull(c.repli?.lectures),
+    requetesDuJour: entierOuNull(c.requetesDuJour),
+    plafondParJour: entierOuNull(c.plafondParJour),
+    reserve: entierOuNull(c.reserve),
+    economie: typeof c.economie === 'boolean' ? c.economie : null
   };
 }
 
@@ -663,7 +738,7 @@ function releveDuMatch(e, ctx, { em, boucle, statut }) {
     else if (boucle.pourquoi === 'plus-de-tour') cause = 'plus-de-tour';
     else if (boucle.pourquoi === 'suspendue') cause = 'suspendue';
     else if (boucle.pourquoi) cause = 'boucle-coupee';
-    else if (fini(statut.erreursConsecutives) && statut.erreursConsecutives > 0) cause = 'fotmob-erreurs';
+    else if (fini(statut.erreursConsecutives) && statut.erreursConsecutives > 0) cause = boucle.source === '365Scores' ? '365-erreurs' : 'fotmob-erreurs';
     else if (fini(listeFotmobA) && fini(lueA) && listeFotmobA > lueA) cause = 'absent-de-la-liste';
     else cause = 'inconnue';
   }
@@ -760,7 +835,7 @@ function calculVide(nm, complet) {
 
 /** LES FAITS d'un match (tous les matchs, avant tout calcul) : son état, sa ligne d'avant-match, la note appliquée. */
 function faitsDuMatch(m, ctx, { nuit, em, boucle, statut, note, complet = false }) {
-  const e = etatDuMatch({ match: { liste: m.liste ?? null, memoire: m.memoire ?? null }, maintenant: ctx.heure });
+  const e = etatDuMatch({ match: { id: m.id ?? null, liste: m.liste ?? null, memoire: m.memoire ?? null }, maintenant: ctx.heure });
   const tranche = trancheDuCreneau(e.minute.creneau);
   const lb = ligneDuMatch(m, ctx, nuit);
   const nm = noteDuMatch(note, lb, tranche, ctx.reconductions);
@@ -1050,10 +1125,17 @@ async function calculerLesMatchs(xs, ctx, complet) {
  * Correctifs D3, point 2 : `page` (la dernière clé) = la page « match terminé » de l'appli (pageDuFini), avec `ctx` ; sinon null.
  */
 function finiDe(f, ctx = null) {
-  const e = etatDuMatch({ match: { liste: f.liste ?? null, memoire: f.memoire ?? null }, maintenant: enMs(f.at) });
+  const e = etatDuMatch({ match: { id: f.id ?? null, liste: f.liste ?? null, memoire: f.memoire ?? null }, maintenant: enMs(f.at) });
   const statut = f.fin?.status ?? null;
   const vraiFin = statut === 'terminé' || statut === 'annulé';
   const butsFin = Number.isInteger(f.fin?.homeGoals) && Number.isInteger(f.fin?.awayGoals) ? { home: f.fin.homeGoals, away: f.fin.awayGoals } : null;
+  // Étape F, relecture du 30/12/2026 (retenu 4, D5) : sur 365Scores, une fin aux tirs au but (libellé de fin, ou tirs au
+  // but vus en direct) ne prend JAMAIS le score de la rangée de fin, qui peut contenir la séance (« Just Ended » 4-5 pour
+  // 1-1) : le score est celui de la mémoire (le dernier lu en jeu, avant la séance), sinon « score non lu ». FotMob
+  // inchangé (son score de fin ne contient pas la séance).
+  const tirsAuButVus365 = sourceDuMatch(f.id) === '365Scores' && (FIN_AUX_TIRS_AU_BUT.test(String(f.liste?.reason ?? '').trim()) || Number.isFinite(e.prolongation?.tirsAuButVusA));
+  // Sans mémoire, etatDuMatch prend le score de la rangée de fin (memoire null) : aux tirs au but, jamais (« score non lu »).
+  const scoreDuJeu = e.score.connu && (!tirsAuButVus365 || f.memoire) ? { home: e.score.h, away: e.score.a } : null;
   const fin = {
     fotmobId: String(f.id),
     league: f.league ?? null,
@@ -1065,13 +1147,22 @@ function finiDe(f, ctx = null) {
     statut,
     raison: vraiFin ? 'fini' : 'coupure-4h',
     phase: e.phase,
-    score: butsFin ?? (e.score.connu ? { home: e.score.h, away: e.score.a } : { home: null, away: null }),
+    score: (tirsAuButVus365 ? null : butsFin) ?? scoreDuJeu ?? { home: null, away: null },
     finReleveeLe: iso(enMs(f.at)),
     score90: e.score90 ? { home: e.score90.h, away: e.score90.a, sur: e.score90.sur, vuLe: iso(e.score90.vuA), libelle: e.score90.libelle } : null,
     score90Absent: e.score90Absent,
     prolongation: { vueLe: iso(e.prolongation.vueA), joueeLe: iso(e.prolongation.joueeA), tirsAuButVusLe: iso(e.prolongation.tirsAuButVusA) }
   };
   fin.page = ctx ? pageDuFini(fin, ctx) : null;
+  // Étape F (30/12/2026, § 2.4) : un fini d'un club sans identifiant FotMob n'aura jamais de page par ce chemin (pageDuFini
+  // les cherche par les identifiants des deux clubs) : la raison est dite, au lieu de « elle arrive avec une prochaine
+  // actualisation » pendant trois heures. Puis D5 : une fin aux tirs au but (libellé de fin de la liste, ou tirs au but vus
+  // en direct) → true ; sinon null (inconnu, jamais deviné).
+  // Seulement quand l'identifiant du match ne peut pas la trouver non plus : un match 365Scores (les fiches 365 ont
+  // fotmob_id NULL), ou sans identifiant ; un match FotMob garde « elle arrive avec une prochaine actualisation ».
+  const parLIdentifiant = sourceDuMatch(fin.fotmobId) === 'FotMob' && /^[1-9]\d*$/.test(fin.fotmobId);
+  fin.sansPage = ctx && !fin.page && !parLIdentifiant && (!idFotmob(fin.home.id) || !idFotmob(fin.away.id)) ? 'clubs-non-reconnus' : null;
+  fin.tirsAuBut = FIN_AUX_TIRS_AU_BUT.test(String(f.liste?.reason ?? '').trim()) || fin.prolongation.tirsAuButVusLe !== null ? true : null;
   return fin;
 }
 
@@ -1702,7 +1793,7 @@ export async function enCoursDuDirect(options = {}) {
   const boucle = laBoucle(ctx, em, statut);
   const matchs = [];
   for (const m of trier(em.matchs ?? [])) {
-    const e = etatDuMatch({ match: { liste: m.liste ?? null, memoire: m.memoire ?? null }, maintenant: ctx.heure });
+    const e = etatDuMatch({ match: { id: m.id ?? null, liste: m.liste ?? null, memoire: m.memoire ?? null }, maintenant: ctx.heure });
     const rl = releveDuMatch(e, ctx, { em, boucle, statut });
     matchs.push({
       fotmobId: String(m.id),

@@ -924,7 +924,7 @@ const prixJuste = usePrixJuste(
           v-if="encartMonte"
           id="upcoming-direct"
           title="En direct"
-          subtitle="Score, minute et cartons rouges relevés chez FotMob ; les probabilités ne sont montrées que si le banc d'essai les a jugées."
+          :subtitle="`Score, minute et cartons rouges relevés ${String(fotmobIdDuDirect ?? '').length === 13 && String(fotmobIdDuDirect).startsWith('365') ? 'chez 365Scores' : fotmobIdDuDirect ? 'chez FotMob' : 'en direct'} ; les probabilités ne sont montrées que si le banc d'essai les a jugées.`"
           icon="bolt"
         >
           <DirectEncart :fotmob-id="fotmobIdDuDirect" :home-id="clubsDeLaPage.home" :away-id="clubsDeLaPage.away" :coup-d-envoi="coupDEnvoi" :match-id="matchId" :instant="instantDuRejeu" />

@@ -19,6 +19,7 @@ import AppButton from '@/components/common/AppButton.vue';
 import AppIcon from '@/components/common/AppIcon.vue';
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import { recordersApi } from '@/services/recordersApi.js';
+import { tourSansListe365Dit } from '@/utils/direct.js';
 import { formatDateTime } from '@/utils/format.js';
 
 const props = defineProps({
@@ -82,6 +83,35 @@ const direct = computed(() => lignes.value.find((l) => l.cle === 'direct')?.deta
 const absents = computed(() => lignes.value.find((l) => l.cle === 'absents')?.detail ?? null);
 const payantes = computed(() => lignes.value.find((l) => l.cle === 'cotes-payantes')?.detail ?? null);
 const gel = computed(() => lignes.value.find((l) => l.cle === 'gel')?.detail ?? null);
+
+// Étape F (30/12/2026, conception F-direct v2 § 2.4) : la boucle du direct sur 365Scores (detail.source, posé par
+// enregistreurs/etat.js) ; sans source, FotMob, mot pour mot. La liste du jour FotMob n'est montrée que pour la boucle sur
+// FotMob ; sur 365Scores, les lectures du Direct viennent du lecteur 365 (detail.charge365), jamais de la santé de 365Scores.
+const direct365 = computed(() => direct.value?.source === '365Scores');
+const charge365 = computed(() => (direct365.value ? direct.value?.charge365 ?? null : null));
+const arretDuDirect = computed(() => {
+  const jusqua = formatDateTime(direct.value?.dernierTour?.suspendu);
+  if (!direct365.value) return `arrêté jusqu'au ${jusqua} après des erreurs FotMob`;
+  switch (direct.value?.arret?.nature) {
+    case 'plafond':
+      // Relecture du 30/12/2026 (retenu 10) : la réserve des passes ou le budget du client 365Scores arrêtent aussi le Direct.
+      if (direct.value.arret.raison === 'reserve') return `arrêté jusqu'au ${jusqua} : réserve des passes atteinte`;
+      if (direct.value.arret.raison === 'budget') return `arrêté jusqu'au ${jusqua} : budget du jour de 365Scores atteint`;
+      return `arrêté jusqu'au ${jusqua} : plafond du Direct atteint`;
+    case 'pannes':
+      return `arrêté jusqu'au ${jusqua} : 365Scores ne répond plus (un essai toutes les 10 minutes)`;
+    case 'ferme':
+      return `arrêté jusqu'au ${jusqua} : 365Scores fermé pour l'appli`;
+    default:
+      return `arrêté jusqu'au ${jusqua} après des erreurs 365Scores`;
+  }
+});
+
+// Relecture du 30/12/2026 (retenu 7) : sur 365Scores, un tour sans liste lue ni arrêt daté (attente de la liste, 365Scores
+// fermé sans heure, refus sans heure) le dit, au lieu de « aucun match en cours » sous des matchs suivis ; FotMob : rien.
+const tourSansListe365 = computed(() =>
+  direct365.value ? tourSansListe365Dit(direct.value?.dernierTour, { enDirect: direct.value?.enDirect ?? null, arret: direct.value?.arret ?? null }) : null
+);
 
 /** Ce que dit la colonne « Dernier relevé » quand il n'y en a pas encore. */
 const sansReleve = (l) => (l.nonLu ? 'état non lu' : l.etat === 'coupé' ? 'aucun (coupé)' : 'pas encore');
@@ -223,12 +253,17 @@ const sansReleve = (l) => (l.nonLu ? 'état non lu' : l.etat === 'coupé' ? 'auc
           <strong>Matchs en direct :</strong>
           <template v-if="direct?.dernierTour">
             dernier tour le {{ formatDateTime(direct.dernierTour.at) }} —
-            {{ direct.dernierTour.suspendu ? `arrêté jusqu'au ${formatDateTime(direct.dernierTour.suspendu)} après des erreurs FotMob` : direct.dernierTour.listeLue ? `${nombre(direct.dernierTour.enDirect)} match(s) en cours, ${nombre(direct.dernierTour.details)} détail(s) lu(s), ${nombre(direct.dernierTour.instantanes)} instantané(s)${direct.dernierTour.horsPlafond ? `, ${nombre(direct.dernierTour.horsPlafond)} détail(s) remis à la minute suivante (plafond)` : ''}` : direct.dernierTour.attente ? `aucun match en cours ; prochain coup d'envoi suivi le ${formatDateTime(direct.dernierTour.attente)}` : 'aucun match en cours' }}.
+            {{ direct.dernierTour.suspendu ? arretDuDirect : direct.dernierTour.listeLue ? `${nombre(direct.dernierTour.enDirect)} match(s) en cours, ${nombre(direct.dernierTour.details)} ${direct365 ? 'statistique(s) lue(s)' : 'détail(s) lu(s)'}, ${nombre(direct.dernierTour.instantanes)} instantané(s)${direct.dernierTour.horsPlafond ? `, ${nombre(direct.dernierTour.horsPlafond)} détail(s) remis à la minute suivante (plafond)` : ''}` : direct.dernierTour.attente ? `aucun match en cours ; prochain coup d'envoi suivi le ${formatDateTime(direct.dernierTour.attente)}` : tourSansListe365 ?? 'aucun match en cours' }}.
             Depuis le démarrage : {{ nombre(direct.totaux?.listes) }} lecture(s) de la liste du jour, {{ nombre(direct.totaux?.details) }} détail(s), {{ nombre(direct.totaux?.erreurs) }} erreur(s).
+            <template v-if="charge365">
+              Chez 365Scores, depuis {{ charge365.plafondDepuis ?? 'la dernière relance du serveur' }} : {{ nombre(charge365.listes?.lues) }} lecture(s) de la liste des matchs en cours,
+              {{ nombre(charge365.statistiques?.lues) }} lecture(s) des statistiques de match, {{ nombre(charge365.requetesDuJour) }} requête(s) du Direct aujourd'hui (jour UTC) sur un plafond de
+              {{ nombre(charge365.plafondParJour) }}<template v-if="charge365.economie"> — en économie : les matchs prioritaires seulement</template>.
+            </template>
           </template>
           <template v-else>pas encore de tour (la boucle tourne chaque minute quand les enregistreurs sont démarrés).</template>
         </li>
-        <li v-if="d.listeDuJour">
+        <li v-if="d.listeDuJour && !direct365">
           <strong>Liste du jour FotMob (partagée) :</strong>
           depuis le démarrage du serveur, {{ nombre(d.listeDuJour.requetes) }} lecture(s) faite(s) chez FotMob, {{ nombre(d.listeDuJour.servies) }} servie(s)
           par le partage (une liste lue il y a moins d'une minute sert toutes les boucles), {{ nombre(d.listeDuJour.echecs) }} en échec.

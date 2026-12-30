@@ -211,7 +211,9 @@ export function etatEnregistreurs({ database = openDb(), maintenant = Date.now()
         ligne.erreurDepuis = direct.erreur?.depuis ?? null;
       }
       // [365, séance 1 : ajout pur, début]
-      ligneDirectCoupee365(ligne, { coupure });
+      // Étape F (30/12/2026) : la boucle sur 365Scores n'est plus « coupée » ; sa ligne dit 365Scores et la nature de son arrêt.
+      ligneDirectCoupee365(ligne, { coupure, direct });
+      ligneDuDirect365(ligne, { coupure, direct });
       // [365, séance 1 : ajout pur, fin]
     }
     if (e.cle === 'absents') {
@@ -284,12 +286,79 @@ export function etatEnregistreurs({ database = openDb(), maintenant = Date.now()
 // relever. Sa ligne est « coupée » (jamais « en erreur ») et reste hors des problèmes de l'alerte « enregistreurs ».
 // Une coupure générale, ou le direct coupé par réglage (ENREGISTREURS_DIRECT=false), gardent leur propre raison.
 export const RAISON_DIRECT_COUPE_365 = "FotMob fermé aux programmes depuis le 01/12 (décision 75) : relevé arrêté jusqu'à l'étape F";
-/** La ligne « direct » coupée tant que FotMob est fermé (modifiée sur place et rendue). */
-export function ligneDirectCoupee365(ligne, { coupure = null, ouvert = fotmobOuvert() } = {}) {
-  if (!ligne || coupure || ouvert || ligne.etat === 'coupé') return ligne;
+/**
+ * La ligne « direct » coupée tant que FotMob est fermé (modifiée sur place et rendue). Étape F (30/12/2026, conception
+ * F-direct v2 § 2.4) : plus jamais quand la boucle lit 365Scores (`direct.source`, getLiveWatchStatus) — une panne de
+ * 365Scores ne se cache plus derrière la fermeture de FotMob.
+ */
+export function ligneDirectCoupee365(ligne, { coupure = null, ouvert = fotmobOuvert(), direct = null } = {}) {
+  if (!ligne || coupure || ouvert || ligne.etat === 'coupé' || direct?.source === '365Scores') return ligne;
   ligne.etat = 'coupé';
   ligne.raison = RAISON_DIRECT_COUPE_365;
   delete ligne.erreurDepuis;
+  return ligne;
+}
+
+/** Étape F : ce que relève la boucle sur 365Scores (le fournisseur et le quoi de communs.js:32, gelé, remplacés APRÈS la recopie). */
+export const FOURNISSEUR_DU_DIRECT_365 = '365Scores — liste des matchs en cours (toutes les 2 minutes au plus, chaque minute pour un match prioritaire) et statistiques du match';
+export const QUOI_DU_DIRECT_365 = 'score, minute, cartons rouges et statistiques du moment (xG compris quand 365Scores les donne), au plus toutes les 5 min par match ; les statistiques toutes les 15 min (toutes les 5 pour un match prioritaire)';
+/** « 2026-12-31T00:00:00.000Z » → « 01 h 00 » (heure de Paris) ; null si illisible. */
+function heureDeParis365(t) {
+  const d = new Date(typeof t === 'string' ? Date.parse(t) : Number.NaN);
+  if (!Number.isFinite(d.getTime())) return null;
+  const [h, m] = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d).split(':');
+  return `${h} h ${m}`;
+}
+/** Le vrai texte de l'arrêt de la boucle sur 365Scores (getLiveWatchStatus().arret), ou null. */
+export function raisonDuDirect365(direct) {
+  const a = direct?.arret ?? null;
+  if (!a || typeof a !== 'object') return null;
+  const jusqua = heureDeParis365(a.jusqua);
+  const message = a.message ? ` (${String(a.message).slice(0, 160)})` : '';
+  switch (a.nature) {
+    case 'erreurs': {
+      const n = a.erreurs ?? direct.erreur?.erreurs ?? direct.erreursConsecutives;
+      return `${Number.isInteger(n) ? n : '?'} erreurs 365Scores d’affilée : arrêtée jusqu’à ${direct.suspenduJusqua ?? a.jusqua ?? '?'}${message}`;
+    }
+    case 'plafond': {
+      // Relecture du 30/12/2026 (retenu 10) : la raison du lecteur (« reserve », « budget », « plafond ») dit qui arrête ; le
+      // nombre écrit à la française (« 1 800 »).
+      const n = Number.isInteger(a.requetesDuJour) ? a.requetesDuJour.toLocaleString('fr-FR') : '?';
+      if (a.raison === 'reserve') return `réserve des passes atteinte (${n} requêtes du Direct aujourd’hui) : le Direct s’arrête jusqu’à ${jusqua ?? '?'}`;
+      if (a.raison === 'budget') return `budget du jour de 365Scores atteint : le Direct s’arrête jusqu’à ${jusqua ?? '?'}`;
+      return `plafond du Direct atteint (${n} requêtes aujourd’hui) : reprise à ${jusqua ?? '?'}`;
+    }
+    case 'pannes':
+      return `365Scores ne répond plus : un essai toutes les 10 minutes${jusqua ? ` (prochain à ${jusqua})` : ''}`;
+    case 'ferme': {
+      const depuis = heureDeParis365(a.depuis);
+      return `365Scores fermé pour l’appli${depuis ? ` depuis ${depuis}` : ''} ; reprise ${jusqua ? `à ${jusqua}` : 'à la prochaine actualisation'}`;
+    }
+    default:
+      return null;
+  }
+}
+/**
+ * La ligne « direct » quand la boucle lit 365Scores (modifiée sur place et rendue) : le vrai fournisseur ; la source, l'arrêt
+ * et les compteurs du lecteur 365 dans le détail ; puis, sans coupure générale ni réglage qui la coupe, la nature de l'arrêt :
+ * erreurs, pannes ou « fermé » → « en erreur », le vrai texte ; plafond → « coupé » (ce n'est pas une erreur : hors alerte).
+ */
+export function ligneDuDirect365(ligne, { coupure = null, direct = null } = {}) {
+  if (!ligne || direct?.source !== '365Scores') return ligne;
+  ligne.fournisseur = FOURNISSEUR_DU_DIRECT_365;
+  ligne.quoi = QUOI_DU_DIRECT_365;
+  ligne.detail = { ...(ligne.detail ?? {}), source: '365Scores', arret: direct.arret ?? null, charge365: direct.charge365 ?? null };
+  if (coupure || ligne.etat === 'coupé') return ligne;
+  const raison = raisonDuDirect365(direct);
+  if (!raison) return ligne;
+  if (direct.arret.nature === 'plafond') {
+    ligne.etat = 'coupé';
+    delete ligne.erreurDepuis;
+  } else {
+    ligne.etat = 'en erreur';
+    ligne.erreurDepuis = direct.arret.depuis ?? direct.erreur?.depuis ?? null;
+  }
+  ligne.raison = raison;
   return ligne;
 }
 /** Les problèmes sans le direct coupé par l'interrupteur (pure) : ni « en erreur », ni « ne tourne plus ». */

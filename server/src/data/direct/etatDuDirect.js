@@ -179,8 +179,12 @@ const rougesConnus = (r) => Boolean(r) && estEntier(r.home) && estEntier(r.away)
  * La phrase (R3 point 2) : 'pas-encore-lus' (aucun détail lu pour ce match), 'non-publies' (détail lu, rouges absents),
  * 'lus' ; `avantLaPause` quand ils ont été lus avant la pause et que le match y est. `depuisA` : le tour où CE compte a été
  * vu pour la première fois (R2 point 2).
+ * `ambre` : lus il y a 6 minutes ou plus (ROUGES_AMBRE_MS) ; jamais à la mi-temps (FotMob, l'ancienne règle). Étape F,
+ * 2e relecture du 30/12/2026 (N4) : avec `ageVuALaPause` (un match du Direct 365Scores, etatDuMatch), à la mi-temps, l'âge
+ * qui compte est celui qu'avaient les rouges QUAND LA PAUSE A ÉTÉ VUE (`pauseVueA` − `vuA`, aucune statistique n'étant lue
+ * pendant la pause) : 6 minutes ou plus → `ambre` toute la pause ; moins → jamais `ambre` pendant la pause.
  */
-export function rougesRetenus({ rougesListe = null, rougesDetail = null, detailLu = false, pauseVueA = null, phase = null, maintenant }) {
+export function rougesRetenus({ rougesListe = null, rougesDetail = null, detailLu = false, pauseVueA = null, phase = null, maintenant, ageVuALaPause = false }) {
   const l = rougesConnus(rougesListe) ? rougesListe : null;
   const d = rougesConnus(rougesDetail) ? rougesDetail : null;
   let choisi = null;
@@ -216,7 +220,7 @@ export function rougesRetenus({ rougesListe = null, rougesDetail = null, detailL
     vuA: choisi.vuA,
     depuisA: choisi.depuisA ?? choisi.vuA,
     ageS: ageMs === null ? null : Math.round(ageMs / 1000),
-    ambre: !pause && ageMs !== null && ageMs >= ROUGES_AMBRE_MS,
+    ambre: ageMs !== null && (pause ? ageVuALaPause && Number.isFinite(pauseVueA) && pauseVueA - choisi.vuA >= ROUGES_AMBRE_MS : ageMs >= ROUGES_AMBRE_MS),
     desaccord,
     phrase: 'lus',
     avantLaPause: pause && pauseVueA !== null && choisi.vuA < pauseVueA
@@ -225,11 +229,15 @@ export function rougesRetenus({ rougesListe = null, rougesDetail = null, detailL
 
 // ------------------------------------------------------------ l'état d'un match (la boucle, getEtatMinute)
 
+/** Un match du Direct 365Scores : son identifiant « 365 » + 10 chiffres (sourceDuMatch de lectureDuDirect, la même règle). */
+const ID_DU_DIRECT_365 = /^365\d{10}$/;
+
 /**
  * L'ÉTAT D'UN MATCH : `match` = une entrée de getEtatMinute() ({ liste, memoire, … }) ; `maintenant` en millisecondes.
  * Rend { v, phase, raison, calculable, depart: { creneau, part, h, a, rh, ra } | null, minute, score, rouges, releve,
  * prolongation, score90, fin, memoire }. Sans mémoire (module de la 46 indisponible dans la boucle) : le score et les
- * rouges de la liste, sans âge ni règle de R4 (`memoire: false`).
+ * rouges de la liste, sans âge ni règle de R4 (`memoire: false`). `match.id` (ou `liste.matchId`) : l'identifiant du match,
+ * lu pour la seule règle N4 des rouges à la mi-temps (365Scores) ; absent, la règle de FotMob.
  */
 export function etatDuMatch({ match, maintenant } = {}) {
   const L = match?.liste ?? null;
@@ -258,7 +266,8 @@ export function etatDuMatch({ match, maintenant } = {}) {
     detailLu: Boolean(M?.detail),
     pauseVueA: M?.pauseVueA ?? null,
     phase: ph.phase,
-    maintenant: t
+    maintenant: t,
+    ageVuALaPause: ID_DU_DIRECT_365.test(String(match?.id ?? L?.matchId ?? ''))
   });
 
   // Les âges (R3 point 1, R4 points 1 et 3) : depuis la dernière VRAIE lecture de la liste.

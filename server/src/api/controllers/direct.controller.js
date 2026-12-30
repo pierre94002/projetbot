@@ -91,7 +91,7 @@ export async function getDirectMatch(req, res) {
   const query = req.query ?? {};
   let cible;
   if (query.id !== undefined && query.id !== '') {
-    if (typeof query.id !== 'string' || !/^[1-9]\d*$/.test(query.id.trim())) throw new ApiError(400, 'Le paramètre "id" doit être un identifiant de match FotMob (chiffres).');
+    if (typeof query.id !== 'string' || !/^[1-9]\d*$/.test(query.id.trim())) throw new ApiError(400, 'Le paramètre "id" doit être un identifiant de match FotMob ou 365Scores (chiffres ; chez 365Scores, « 365 » suivi de 10 chiffres).');
     cible = { id: query.id.trim() };
   } else {
     for (const nom of ['home', 'away']) {

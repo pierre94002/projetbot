@@ -292,7 +292,7 @@ export const CAUSES_CONNUES = Object.freeze([
   cause({
     id: 'direct-suspendu-fotmob',
     titre: 'Le direct suspendu 30 min après 5 erreurs FotMob',
-    explication: 'La ligne « direct » suspendue pendant un épisode FotMob (FotMob « à surveiller » ou « en panne » au même tour). Sinon « à expliquer ». P4b-1 (RC-5, décision 26 d) : l’alerte « enregistreurs » posée ou changée au même moment est reconnue aussi, si le SEUL relevé ajouté est celui du direct (lu par sa clé « direct », ou par son texte « erreurs FotMob d’affilée » quand il n’a pas de clé) ; à vérifier au rodage sur la première vraie alerte, relevée en brut.',
+    explication: 'La ligne « direct » suspendue pendant un épisode FotMob (FotMob « à surveiller » ou « en panne » au même tour). Sinon « à expliquer ». P4b-1 (RC-5, décision 26 d) : l’alerte « enregistreurs » posée ou changée au même moment est reconnue aussi, si le SEUL relevé ajouté est celui du direct (lu par sa clé « direct », ou par son texte « erreurs FotMob d’affilée » quand il n’a pas de clé) ; à vérifier au rodage sur la première vraie alerte, relevée en brut. Étape F (30/12/2026) : un direct suspendu en lisant 365Scores (son texte dit « erreurs 365Scores d’affilée », « plafond du Direct », « 365Scores ne répond plus » ou « 365Scores fermé ») n’est jamais cette cause : « à expliquer ».',
     statut: 'active',
     depuis: '2026-11-17',
     reconnait: { direct: [{ pendantFotmob: true }], alertes: [{ cle: 'enregistreurs', seulementLeDirect: true }] },

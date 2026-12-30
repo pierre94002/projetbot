@@ -284,6 +284,35 @@ test('T-E7 les quatre règles des rouges : inconnus jamais 0 ; en désaccord, la
   assert.deepEqual([pause.ambre, pause.avantLaPause], [false, true]);
 });
 
+test('T-E7b (2e relecture du 30/12/2026, N4) — sur 365Scores (ageVuALaPause), à la mi-temps, l’âge des rouges QUAND LA PAUSE A ÉTÉ VUE : 6 minutes ou plus → ambre toute la pause, moins → jamais ; la règle d’avant hors pause ; sans le drapeau (FotMob), jamais ambre à la pause ; etatDuMatch le pose par l’identifiant « 365 » + 10 chiffres (du match, sinon de la rangée), jamais pour FotMob', () => {
+  const lus = { home: 0, away: 1, vuA: T0, depuisA: T0 };
+  const a365 = (pauseVueA, maintenant, phase = 'mi-temps') => rougesRetenus({ rougesDetail: lus, phase, pauseVueA, maintenant, ageVuALaPause: true });
+  assert.deepEqual([a365(T0 + 7 * MIN, T0 + 20 * MIN).ambre, a365(T0 + 7 * MIN, T0 + 20 * MIN).avantLaPause], [true, true], 'pause vue 7 minutes après');
+  assert.equal(a365(T0 + ROUGES_AMBRE_MS, T0 + 8 * MIN).ambre, true, '6 minutes tout juste');
+  assert.equal(a365(T0 + ROUGES_AMBRE_MS - 1, T0 + 30 * MIN).ambre, false, 'une milliseconde de moins : frais toute la pause');
+  assert.equal(a365(T0 + 4 * MIN, T0 + 20 * MIN).ambre, false, 'pause vue 4 minutes après');
+  assert.equal(a365(T0 + MIN, T0 + 20 * MIN).ambre, false, 'le cas de T-E6, en 365Scores');
+  assert.equal(a365(null, T0 + 20 * MIN).ambre, false, 'heure de la pause inconnue : jamais ambre');
+  assert.equal(a365(1, T0 + 20 * MIN).ambre, false, 'le simple drapeau d’un instantané (pauseVueA = 1)');
+  assert.equal(a365(T0 + 7 * MIN, null).ambre, false, 'sans heure : jamais ambre');
+  assert.deepEqual([a365(T0 + 2 * MIN, T0 + ROUGES_AMBRE_MS, 'jeu').ambre, a365(T0 + 2 * MIN, T0 + ROUGES_AMBRE_MS - 1, 'jeu').ambre], [true, false], 'hors pause : la règle d’avant');
+  // Témoin FotMob (sans le drapeau) : la même pause, vue 7 minutes après, jamais ambre.
+  const fm7 = rougesRetenus({ rougesDetail: lus, phase: 'mi-temps', pauseVueA: T0 + 7 * MIN, maintenant: T0 + 20 * MIN });
+  assert.deepEqual([fm7.ambre, fm7.avantLaPause], [false, true]);
+  // etatDuMatch : l'identifiant du Direct 365 (match.id, sinon liste.matchId) pose le drapeau ; FotMob jamais.
+  const HT = (matchId) => ({ liveLabel: 'HT', halfTime: true, homeGoals: 0, awayGoals: 0, ...(matchId === undefined ? {} : { matchId }) });
+  let m = suivre(null, { liste: { liveLabel: fm(38), homeGoals: 0, awayGoals: 0 }, detail: { liveLabel: fm(38), homeGoals: 0, awayGoals: 0, homeRedCards: 0, awayRedCards: 1 }, maintenant: T0 });
+  m = suivre(m, { liste: HT(), maintenant: T0 + 7 * MIN });
+  assert.equal(m.pauseVueA, T0 + 7 * MIN);
+  const ambreDe = (match) => etatDuMatch({ match: { ...match, memoire: m }, maintenant: T0 + 20 * MIN }).rouges.ambre;
+  assert.equal(ambreDe({ liste: HT('3650004000001') }), true, 'par la rangée');
+  assert.equal(ambreDe({ id: '3650004000001', liste: HT() }), true, 'par le match');
+  assert.equal(ambreDe({ liste: HT('4700001') }), false, 'FotMob par la rangée');
+  assert.equal(ambreDe({ id: 4700001, liste: HT() }), false, 'FotMob par le match');
+  assert.equal(ambreDe({ liste: HT() }), false, 'sans identifiant : la règle de FotMob');
+  assert.equal(ambreDe({ id: '365000400000', liste: HT() }), false, '« 365 » + 9 chiffres : pas un identifiant du Direct 365');
+});
+
 test('T-E7 (K1) un rouge que la liste FotMob publie pour UN SEUL camp (elle n’écrit que le camp sanctionné) : retenu tout de suite, l’autre camp à 0 ; la liste muette oubliée ; le détail plus récent l’emporte ; sans détail, sans mémoire, dans la courbe (les 8 scénarios de verif/calcul/rouges-liste-corrigee.mjs)', () => {
   const APO = RSQ;
   const LR = (minute, rh = null, ra = null) => ({ matchId: '4700001', started: true, finished: false, cancelled: false, awarded: false, homeGoals: 0, awayGoals: 0, liveLabel: `${minute}${APO}`, liveMinute: null, liveAddedTime: null, liveMaxTime: 90, halfTime: false, homeRedCards: rh, awayRedCards: ra });

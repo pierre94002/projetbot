@@ -434,6 +434,10 @@ export function causeReconnait(cause, ev, contexte = {}, causes = CAUSES_CONNUES
   // [365, séance 1 : ajout pur, début]
   // Reprise 1 du lot C-6 (décision de l'orchestrateur, 03/12) : FotMob « coupé » par l'interrupteur (décision 75) vaut
   // une panne de FotMob pour le direct suspendu (liveWatch.js ignore l'interrupteur jusqu'à l'étape F et se suspend).
+  // Étape F (30/12/2026, conception F-direct v2 § 2.4) : seulement si le direct lisait encore FotMob. Un direct suspendu
+  // en lisant 365Scores (details.source, écrit par journalDeLaRecette.js) n'est jamais une panne de FotMob : à expliquer,
+  // par ce chemin comme par l'ancien (FotMob « à surveiller » ou « en panne », la ligne qui suit ce bloc).
+  if (sorte === 'direct' && ev?.details?.source === '365Scores' && (r.direct ?? []).some((x) => x.pendantFotmob)) return { ok: false, raison: raison ?? 'direct suspendu en lisant 365Scores : pas une panne de FotMob' };
   if (sorte === 'direct' && contexte?.fotmob === 'coupe' && (r.direct ?? []).some((x) => x.pendantFotmob)) return { ok: true };
   // [365, séance 1 : ajout pur, fin]
   if (sorte === 'direct' && (r.direct ?? []).some((x) => x.pendantFotmob && ['a-surveiller', 'en-panne'].includes(contexte?.fotmob))) return { ok: true };

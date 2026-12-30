@@ -48,6 +48,7 @@ import { octetsSansLesAjoutsDe46 } from './aides/ajouts46.mjs';
 import { fichiersDuMoteur, empreinteDuCode, empreinteDeLaCandidate, CANDIDATE_EN_ESSAI } from '../src/core/engine/engineVersions.js';
 import { EMPREINTE_EN_SERVICE, EMPREINTE_AVANT_LOTS_2, declarationsDe } from './aides/enService.mjs';
 import { sansLesLignesDeCloture } from './aides/ajoutsCloture.mjs'; // clôture du 29/12/2026 (AJOUT)
+import { blocsF, sansBlocsF, DEBUT_F, FIN_F } from './aides/ajoutsF.mjs'; // étape F, phase 2 du Direct sur 365Scores (30/12/2026, AJOUT)
 
 const SRC = path.join(SERVEUR, 'src');
 const RACINE = path.join(SERVEUR, '..');
@@ -273,7 +274,48 @@ test('T-X8 — jobs/liveWatch.js SANS ses blocs « étape 46 » = le fichier qui
   const avant = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'direct-boucle-avant-46.json'), 'utf8'));
   assert.equal(avant.liveWatch.sha1, 'e811e6f5360e0ca31b88fc780374eeb8e097d07a');
   assert.notEqual(sha1(Buffer.from(texte, 'utf8')), avant.liveWatch.sha1, 'les blocs de la 46 sont là');
-  assert.equal(sha1(Buffer.from(sansBlocs46(texte), 'utf8')), avant.liveWatch.sha1, 'sans ses blocs, le fichier d’avant la 46 à l’octet');
+  // Étape F (30/12/2026, phase 2 du Direct sur 365Scores, AJOUT) : les blocs « étape F » d'abord retirés (aides/ajoutsF.mjs),
+  // puis ceux de la 46 ; sans les blocs F, les blocs de la 46 seuls ne refont plus le fichier d'avant (ils sont là).
+  const blocsDeF = blocsF(texte);
+  assert.ok(Array.isArray(blocsDeF), 'les repères « étape F » vont par paires bien formées');
+  assert.ok(blocsDeF.length >= 23, `${blocsDeF.length} blocs F (23 posés : 21 en phase 2, 2 après la relecture du 30/12)`);
+  assert.notEqual(sha1(Buffer.from(sansBlocs46(texte), 'utf8')), avant.liveWatch.sha1, 'les blocs de l’étape F sont là');
+  assert.equal(sha1(Buffer.from(sansBlocs46(sansBlocsF(texte)), 'utf8')), avant.liveWatch.sha1, 'sans ses blocs F puis 46, le fichier d’avant la 46 à l’octet');
+});
+
+test('T-X8 bis (étape F) — rouge connu, rejoué sur le texte du jour : un octet changé hors bloc se voit ; dans un bloc F, non ; un début F sans fin, une marque F sur une ligne de code : texte tel quel', () => {
+  const texte = fs.readFileSync(path.join(SRC, 'jobs', 'liveWatch.js'), 'utf8');
+  const avant = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'direct-boucle-avant-46.json'), 'utf8'));
+  const retirer = (t) => sha1(Buffer.from(sansBlocs46(sansBlocsF(t)), 'utf8'));
+  assert.equal(retirer(texte), avant.liveWatch.sha1, 'le texte du jour doit d’abord être vert');
+  const lignes = texte.split('\n');
+  // 1. Un octet changé HORS de tout bloc (la ligne de OUBLI_MS, du fichier d'avant la 46) : vu.
+  const i = lignes.findIndex((l) => l.startsWith('const OUBLI_MS = '));
+  assert.ok(i > 0, 'la ligne de OUBLI_MS');
+  const hors = [...lignes];
+  hors[i] = hors[i].replace('30 * MINUTE_MS', '31 * MINUTE_MS');
+  assert.notEqual(hors[i], lignes[i]);
+  assert.notEqual(retirer(hors.join('\n')), avant.liveWatch.sha1, 'un octet changé hors bloc n’est pas vu');
+  // 2. Un octet changé DANS un bloc F (la ligne après son début) : retiré avec lui, le fichier d'avant revient.
+  const j = lignes.findIndex((l) => DEBUT_F.test(l));
+  assert.ok(j > 0, 'un début de bloc F');
+  const dedans = [...lignes];
+  dedans[j + 1] = `${dedans[j + 1]}#`;
+  assert.equal(retirer(dedans.join('\n')), avant.liveWatch.sha1, 'un octet changé dans un bloc F doit se retirer avec lui');
+  // 3. Un début F sans sa fin : à la fin du fichier (jamais fermé), ou dans le fichier (la fin du premier bloc ôtée : le
+  //    début suivant tombe dans un bloc ouvert) ; une fin sans début. Rien n'est retiré, l'égalité tombe.
+  const jamaisFerme = `${texte}// ---- étape F (début) : jamais fermé ----\nvoid 0;\n`;
+  assert.equal(blocsF(jamaisFerme), null, 'un début jamais fermé doit rendre null');
+  assert.notEqual(retirer(jamaisFerme), avant.liveWatch.sha1, 'un début F jamais fermé accepté');
+  assert.equal(blocsF(`${texte}// ---- étape F (fin) ----\n`), null, 'une fin sans début doit rendre null');
+  const k = lignes.findIndex((l, n) => n > j && FIN_F.test(l));
+  const orphelin = lignes.filter((_, n) => n !== k);
+  assert.equal(blocsF(orphelin.join('\n')), null, 'un début dans un bloc ouvert doit rendre null');
+  assert.notEqual(retirer(orphelin.join('\n')), avant.liveWatch.sha1, 'un début F sans fin accepté');
+  // 4. Une marque F portée par une ligne de code n'est pas une marque : la ligne reste, l'égalité tombe.
+  const code = [...lignes];
+  code[j] = `void 0; ${code[j].trim()}`;
+  assert.notEqual(retirer(code.join('\n')), avant.liveWatch.sha1, 'une marque F sur une ligne de code prise pour une marque');
 });
 
 /**

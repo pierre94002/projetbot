@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import ProvenanceChip from '@/components/common/ProvenanceChip.vue';
 import TeamCrest from '@/components/matches/TeamCrest.vue';
-import { aBlancDit, ecartsDeLaMinute0, heureCourte, lignesDuDetail, PHRASE_DU_RETARD, referenceAbsenteDite, referenceDite } from '@/utils/direct.js';
+import { aBlancDit, ecartsDeLaMinute0, heureCourte, lignesDuDetail, nomDeLaSource, phraseDuRetard, referenceAbsenteDite, referenceDite } from '@/utils/direct.js';
 
 /**
  * TOUS LES MARCHÉS D'UN MATCH EN COURS (étape 46 du plan, lot 1, partie D, 12/11/2026 ; conception § 1.2, critique R2,
@@ -96,7 +96,7 @@ const references = computed(() =>
       </li>
     </ul>
 
-    <p class="direct-markets__gris" data-phrase="retard">{{ PHRASE_DU_RETARD }}</p>
+    <p class="direct-markets__gris" data-phrase="retard">{{ phraseDuRetard(nomDeLaSource(match)) }}</p>
 
     <section class="direct-markets__reference" data-reference :data-trouvee="reference?.trouvee ? 'oui' : 'non'">
       <h5 class="direct-markets__sous-titre">Cotes en direct relevées, pour référence</h5>

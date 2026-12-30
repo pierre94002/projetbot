@@ -652,10 +652,12 @@ test('rien de ce que montrait le Résumé d’avant ne disparaît : le détail l
   // Étape 46 (12/11/2026, P6 question 2, R26) : la carte payante d'API-Football (« Voir le direct ») est remplacée par
   // l'encart « En direct » de FotMob, monté de 10 minutes avant le coup d'envoi (18 h 30 UTC) à 4 heures après. Rendu côté
   // serveur, il ne lit rien (il lit le direct au montage seulement) : son texte fixe et son lien vers la page Direct.
+  // Étape F (30/12/2026, relecture Fable du code, retenu 6) : rendu côté serveur, l'encart n'a ni identifiant du direct ni
+  // source de la boucle ; il ne nomme donc plus aucune source (« relevés en direct »), ni FotMob ni 365Scores.
   const detailEnCours = enCours.html.slice(position(enCours.html, 'upcoming-detail'));
   assert.match(
     texteDe(detailEnCours),
-    /En direct Score, minute et cartons rouges relevés chez FotMob ; les probabilités ne sont montrées que si le banc d'essai les a jugées\. Le direct de ce match : le score, la minute et les cartons rouges relevés chez FotMob\. Ouvrir la page Direct, sur ce match/
+    /En direct Score, minute et cartons rouges relevés en direct ; les probabilités ne sont montrées que si le banc d'essai les a jugées\. Le direct de ce match : le score, la minute et les cartons rouges relevés en direct\. Ouvrir la page Direct, sur ce match/
   );
   // P6 bis : l'encart ouvre la page Direct sur CE match, par les identifiants FotMob des deux clubs (jamais un nom).
   const LIEN = 'href="/direct?home=fotmob-8456&amp;away=fotmob-8650&amp;coup=2026-10-05T18:30:00.000Z&amp;page=essai-a';

@@ -855,6 +855,10 @@ export function creerJournal({
   /** S8 : le direct suspendu (getLiveWatchStatus, état en mémoire du serveur). */
   function noterDirect(direct, deltaMs, maintenant, phase) {
     if (!direct || typeof direct !== 'object') return;
+    // [365, séance 1 : ajout pur, début]
+    // Étape F (30/12/2026) : la boucle sur 365Scores a son propre texte (la nature de l'arrêt) et sa source dans les détails.
+    if (direct.source === '365Scores') return noterDirect365(direct, deltaMs, maintenant, phase);
+    // [365, séance 1 : ajout pur, fin]
     const suspendu = Boolean(direct.suspendu);
     if (suspendu && etat.vus.direct === true) etat.resume.direct.minutesSuspendu += minutes(deltaMs);
     if (suspendu !== (etat.vus.direct === true)) {
@@ -864,6 +868,43 @@ export function creerJournal({
       etat.aEcrireEtat = true;
     }
   }
+  // [365, séance 1 : ajout pur, début]
+  /**
+   * Étape F (30/12/2026, conception F-direct v2 § 2.4) : S8 quand le direct lit 365Scores. Arrêté = suspendu (erreurs,
+   * plafond, pannes : getLiveWatchStatus().arret dit laquelle) ou « 365Scores fermé » sans heure (un état à part, sans
+   * suspension). Le vrai texte de chaque nature ; `details.source` = « 365Scores » : le classeur ne la prend jamais pour une
+   * panne de FotMob (classerLesEvenements.js, causeReconnait).
+   */
+  function noterDirect365(direct, deltaMs, maintenant, phase) {
+    const a = direct.arret && typeof direct.arret === 'object' ? direct.arret : null;
+    // Relecture du 30/12/2026 (retenu 12) : « pannes » reste un arrêt après l'heure de l'essai, jusqu'à la prochaine liste
+    // reçue (liveWatch.js, arretDuDirectF) : jamais un faux « Direct repris » entre l'essai raté et le tour suivant.
+    const suspendu = Boolean(direct.suspendu) || a?.nature === 'ferme' || a?.nature === 'pannes';
+    if (suspendu && etat.vus.direct === true) etat.resume.direct.minutesSuspendu += minutes(deltaMs);
+    if (suspendu === (etat.vus.direct === true)) return;
+    if (suspendu) etat.resume.direct.suspensions += 1;
+    const jusqua = direct.suspenduJusqua ?? a?.jusqua ?? null;
+    const n = Number.isInteger(a?.erreurs) ? a.erreurs : direct.erreur?.erreurs ?? direct.erreursConsecutives ?? null;
+    const message = a?.message ?? direct.erreur?.message ?? direct.derniereErreur?.message ?? null;
+    const textes = {
+      erreurs: `Direct suspendu jusqu'à ${jusqua ?? '?'} (${n ?? '?'} erreurs 365Scores d'affilée${message ? ` : ${message}` : ''}).`,
+      // Relecture du 30/12/2026 (retenu 10) : la raison du lecteur dit qui arrête (la réserve des passes, le budget du client).
+      plafond:
+        a?.raison === 'reserve'
+          ? `Direct arrêté jusqu'à ${jusqua ?? '?'} : réserve des passes atteinte (${a?.requetesDuJour ?? '?'} requêtes du Direct aujourd'hui).`
+          : a?.raison === 'budget'
+            ? `Direct arrêté jusqu'à ${jusqua ?? '?'} : budget du jour de 365Scores atteint.`
+            : `Direct arrêté jusqu'à ${jusqua ?? '?'} : plafond du Direct atteint (${a?.requetesDuJour ?? '?'} requêtes aujourd'hui).`,
+      pannes: `Direct arrêté jusqu'à ${jusqua ?? '?'} : 365Scores ne répond plus (un essai toutes les 10 minutes).`,
+      ferme: `Direct arrêté : 365Scores fermé pour l'appli depuis ${a?.depuis ?? '?'} ; reprise ${a?.jusqua ? `à ${a.jusqua}` : 'à la prochaine actualisation'}.`
+    };
+    const texte = suspendu ? textes[a?.nature] ?? `Direct suspendu jusqu'à ${jusqua ?? '?'} (365Scores).` : 'Direct repris.';
+    const details = { source: '365Scores', nature: suspendu ? a?.nature ?? null : null, suspenduJusqua: direct.suspenduJusqua ?? null, erreursConsecutives: direct.erreursConsecutives ?? null, requetesDuJour: a?.requetesDuJour ?? null };
+    noter({ type: suspendu ? 'direct-suspendu' : 'direct-repris', signal: 'S8', cle: 'direct', le: maintenant, texte, classe: suspendu ? undefined : 'info', details }, phase);
+    etat.vus.direct = suspendu;
+    etat.aEcrireEtat = true;
+  }
+  // [365, séance 1 : ajout pur, fin]
 
   /**
    * Écrit le fichier d'un jour (au plus une fois par tour pour le jour en cours). RC-9 : si ce fichier est illisible

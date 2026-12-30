@@ -55,6 +55,8 @@ import { BLOC_MAX_MS, BUDGET_CALCUL_MS, VARIANTE_AFFICHEE } from '../src/data/di
 import { removeMargin } from '../src/core/market/marginRemoval.js';
 import { __reglerControleurDuDirect, getDirect, getDirectMatch, getDirectEnCours } from '../src/api/controllers/direct.controller.js';
 import * as RF from './aides/reconductionFabriquee.mjs';
+import { suivre } from '../src/data/direct/memoireDuDirect.js'; // relecture du 30/12/2026 (retenu 4) : une vraie mémoire du Direct
+import { ligneDuDirect365 } from '../src/data/sources365/direct365.js'; // 2e relecture du 30/12/2026 (N5) : de vraies rangées 365Scores
 
 const MIN = 60_000;
 const T = Date.parse('2026-11-14T20:34:40.000Z');
@@ -220,7 +222,9 @@ test('T-L2 chaque raison d’absence (7) : la structure complète, de ligneDeSer
 const CLES = Object.freeze({
   tableau: ['version', 'versionDuDirect', 'genereLe', 'rejeu', 'boucle', 'note', 'varianteReglee', 'matchs', 'finis', 'calculs'],
   detail: ['version', 'versionDuDirect', 'genereLe', 'rejeu', 'boucle', 'note', 'varianteReglee', 'suivi', 'raison', 'fin', 'match', 'reference', 'courbe', 'calculs'],
-  boucle: ['active', 'pourquoi', 'phrase', 'etat', 'rythme', 'vivante', 'dernierTourLe', 'dernierTourAgeS', 'listeLueLe', 'listeAgeS', 'listeRecueLe', 'prochainCoupDEnvoi', 'suspendueJusqua', 'erreurs', 'suivi46', 'charge', 'rejeu'],
+  // Étape F (30/12/2026, conception F-direct v2 § 2.3-2.4) : `source` (365Scores, FotMob ou null), `arret` (sa nature) et
+  // `charge365` (les compteurs du lecteur 365) ajoutés en dernier ; les clés d'avant intactes (listesFotmob compris).
+  boucle: ['active', 'pourquoi', 'phrase', 'etat', 'rythme', 'vivante', 'dernierTourLe', 'dernierTourAgeS', 'listeLueLe', 'listeAgeS', 'listeRecueLe', 'prochainCoupDEnvoi', 'suspendueJusqua', 'erreurs', 'suivi46', 'charge', 'rejeu', 'source', 'arret', 'charge365'],
   erreurs: ['consecutives', 'derniere', 'depuis'],
   suivi46: ['module', 'raison', 'pannes', 'dernierePanne'],
   charge: ['depuis', 'tours', 'listesDuDirect', 'listesFotmob', 'listesServies', 'listesEnEchec', 'details', 'horsPlafond'],
@@ -239,7 +243,8 @@ const CLES = Object.freeze({
   noteMatch: ['applique', 'raison', 'verdict', 'regard', 'tranche', 'trancheNonMontree', 'famillesNonMontrees', 'ecartees', 'aSurveiller', 'reconduite'],
   ancrage: ['fait', 'raison', 'lambda', 'mu', 'borne', 'cible', 'ecart'],
   // Correctifs D3 (12/11/2026, point 2) : `page` ajoutée en dernier — la page « match terminé » de l'appli, ou null.
-  fini: ['fotmobId', 'league', 'leagueKey', 'kickoff', 'date', 'home', 'away', 'statut', 'raison', 'phase', 'score', 'finReleveeLe', 'score90', 'score90Absent', 'prolongation', 'page'],
+  // Étape F (30/12/2026) : `sansPage` (« clubs-non-reconnus » ou null) et `tirsAuBut` (true ou null) ajoutés en dernier.
+  fini: ['fotmobId', 'league', 'leagueKey', 'kickoff', 'date', 'home', 'away', 'statut', 'raison', 'phase', 'score', 'finReleveeLe', 'score90', 'score90Absent', 'prolongation', 'page', 'sansPage', 'tirsAuBut'],
   calculs: ['faits', 'deTable', 'enAttente', 'sansCalcul', 'ancrages', 'c0', 'courbe', 'rendus', 'ms', 'blocMaxMs', 'budgetMs'],
   reference: ['trouvee', 'raison', 'gardeeLe', 'lignes'],
   ligneRef: ['marche', 'ligne', 'issue', 'source', 'bookmaker', 'provenance', 'echange', 'prix', 'proba', 'releveLe', 'ageS', 'avantLeDernierBut', 'avantLeRouge', 'ecartPt', 'raison', 'alerte'],
@@ -908,6 +913,155 @@ test('T-L10 la boucle (R10) : coupée, bac à sable, pas démarrée, suspendue, 
   // La charge et le suivi de la 46 viennent de la boucle.
   assert.deepEqual(calme.boucle.suivi46, { module: 'charge', raison: null, pannes: 0, dernierePanne: null });
   assert.deepEqual(calme.boucle.charge.listesFotmob, 30);
+});
+
+// ------------------------------------------------------------ T-L10 bis (étape F, 30/12/2026)
+
+test('T-L10 bis (étape F) la boucle sur 365Scores : sa source, les compteurs du lecteur 365 (jamais ceux de la liste FotMob), l’arrêt recopié, « 365Scores fermé » sans heure = suspendue, « 365-erreurs » ; les finis : « clubs non reconnus » et les tirs au but ; témoins : FotMob et une réponse sans source, inchangés', async () => {
+  L.viderLesTables();
+  const db = F.baseDuDirect();
+  const B = (em, sources = {}) => lire(db, em, { ligneDe: (q) => F.ligneFabriquee(q), ...sources });
+  const ID = '3650004000001';
+  const vieux = (id, dtMin) => suivi(id, 'fotmob-1180', 'fotmob-1181', { minute: 34, lectures: [{ t: T - dtMin * MIN, liste: F.listeEnJeu({ id, homeId: 'fotmob-1180', awayId: 'fotmob-1181', kickoff: iso(T - 34 * MIN), label: lbl(34), maxTime: 45 }) }] });
+  const CHARGE = { source: '365Scores', jourUtc: '2026-11-14', requetesDuJour: 1500, plafondParJour: 1800, plafondDepuis: 'la dernière relance du serveur', reserve: 800, restantAuPlafond: 300, economie: true, listes: { lues: 400, echecs: 2, refus: 1 }, statistiques: { lues: 120, echecs: 3, refus: 0, vides: 0, introuvables: 0 }, repli: { lectures: 4 } };
+  const vide = F.etatMinute({ maintenant: T, matchs: [] });
+
+  // La boucle sur 365Scores qui tourne : sa source, les compteurs du lecteur 365 ; ceux de la liste FotMob à null.
+  const tourne = await B(vide, { statut: { ...F.statut(), source: '365Scores', arret: null, charge365: CHARGE } });
+  forme(tourne.boucle, CLES.boucle, '365');
+  assert.deepEqual([tourne.boucle.source, tourne.boucle.arret, tourne.boucle.pourquoi, tourne.boucle.active], ['365Scores', null, null, true]);
+  assert.deepEqual([tourne.boucle.charge.listesFotmob, tourne.boucle.charge.listesServies, tourne.boucle.charge.listesEnEchec, tourne.boucle.charge.listesDuDirect, tourne.boucle.charge.details], [null, null, null, 58, 12]);
+  assert.deepEqual(tourne.boucle.charge365, { depuis: 'la dernière relance du serveur', jourUtc: '2026-11-14', listesLues: 400, listesEnEchec: 2, listesRefusees: 1, statistiquesLues: 120, statistiquesEnEchec: 3, replis: 4, requetesDuJour: 1500, plafondParJour: 1800, reserve: 800, economie: true });
+  // Témoins : la boucle sur FotMob, et une réponse sans source (d'avant l'étape F) : les compteurs de la liste FotMob, rien du lecteur 365.
+  for (const [qui, statut, source] of [['FotMob', { ...F.statut(), source: 'FotMob', charge365: CHARGE }, 'FotMob'], ['sans source', F.statut(), null]]) {
+    const r = await B(vide, { statut });
+    forme(r.boucle, CLES.boucle, qui);
+    assert.deepEqual([r.boucle.source, r.boucle.charge365, r.boucle.arret, r.boucle.charge.listesFotmob, r.boucle.charge.listesServies, r.boucle.charge.listesEnEchec], [source, null, null, 30, 28, 0], qui);
+  }
+
+  // L'arrêt recopié champ par champ (le plafond, jusqu'à 00:00 UTC) ; la boucle « suspendue ».
+  const MINUIT = '2026-11-15T00:00:00.000Z';
+  const plafond = { nature: 'plafond', depuis: iso(T - 5 * MIN), jusqua: MINUIT, raison: null, fermeLe: null, message: 'plafond du Direct atteint', requetesDuJour: 1800, plafondParJour: 1800 };
+  const arretee = await B(vide, { statut: { ...F.statut({ suspendu: true, suspenduJusqua: MINUIT }), source: '365Scores', arret: plafond, charge365: CHARGE } });
+  assert.deepEqual([arretee.boucle.pourquoi, arretee.boucle.active, arretee.boucle.suspendueJusqua], ['suspendue', false, MINUIT]);
+  assert.deepEqual(arretee.boucle.arret, { nature: 'plafond', depuis: iso(T - 5 * MIN), jusqua: MINUIT, raison: null, message: 'plafond du Direct atteint', erreurs: null, requetesDuJour: 1800, plafondParJour: 1800 });
+  // « 365Scores fermé » SANS heure de reprise : pas suspendue au sens du statut, mais la boucle est arrêtée (« suspendue »).
+  const ferme = { nature: 'ferme', depuis: iso(T - 3 * MIN), jusqua: null, raison: 'acces-refuse', message: '403' };
+  const fermee = await B(F.etatMinute({ maintenant: T, matchs: [vieux(ID, 8)], listeFotmobA: T - 8 * MIN }), { statut: { ...F.statut(), source: '365Scores', arret: ferme } });
+  assert.deepEqual([fermee.boucle.pourquoi, fermee.boucle.active, fermee.boucle.suspendueJusqua], ['suspendue', false, null]);
+  assert.deepEqual(fermee.boucle.arret, { nature: 'ferme', depuis: iso(T - 3 * MIN), jusqua: null, raison: 'acces-refuse', message: '403', erreurs: null, requetesDuJour: null, plafondParJour: null });
+  assert.deepEqual([fermee.matchs[0].etat.perime, fermee.matchs[0].etat.perimeCause], [true, 'suspendue']);
+
+  // Trois erreurs de suite sur 365Scores, la boucle vivante : le relevé de 6 min est périmé « 365-erreurs » (FotMob : « fotmob-erreurs », T-L10).
+  const statutErr = F.statut({ erreursConsecutives: 3, derniereErreur: { at: iso(T - 30_000), message: 'HTTP 503' } });
+  const err = await B(F.etatMinute({ maintenant: T, matchs: [vieux(ID, 6)], listeFotmobA: T - 6 * MIN }), { statut: { ...statutErr, source: '365Scores' } });
+  assert.deepEqual([err.boucle.pourquoi, err.matchs[0].etat.perime, err.matchs[0].etat.perimeCause], [null, true, '365-erreurs']);
+  const errSans = await B(F.etatMinute({ maintenant: T, matchs: [vieux(ID, 6)], listeFotmobA: T - 6 * MIN }), { statut: statutErr });
+  assert.equal(errSans.matchs[0].etat.perimeCause, 'fotmob-erreurs', 'témoin : une réponse sans source dit FotMob');
+
+  // Les finis (R11) : un match 365Scores dont un club n'a pas d'identifiant FotMob → « clubs-non-reconnus » (jamais de page par
+  // ce chemin) ; un match FotMob sans identifiants (témoin) garde la phrase d'avant (null) ; les deux clubs connus → null. D5 :
+  // la fin aux tirs au but (« After Penalties » de la liste) → true ; sans libellé ni tirs au but vus → null, jamais deviné.
+  const fini = (id, { homeId, awayId, reason = null, fin = { status: 'terminé', homeGoals: 1, awayGoals: 1 }, memoire = null }) => ({
+    id,
+    league: 'Premier League - England',
+    leagueKey: 'ENG|Premier League',
+    date: '2026-11-14',
+    kickoff: iso(T - 150 * MIN),
+    homeId,
+    awayId,
+    homeName: 'Ville A',
+    awayName: 'Ville B',
+    at: T - 10 * MIN,
+    liste: { ...F.listeEnJeu({ id, homeId, awayId, kickoff: iso(T - 150 * MIN), label: 'FT', finished: true, h: 1, a: 1 }), ...(reason ? { reason } : {}) },
+    fin,
+    memoire
+  });
+  const em = F.etatMinute({ maintenant: T, matchs: [], finis: [fini(ID, { homeId: null, awayId: 'fotmob-1183' }), fini('5809', { homeId: null, awayId: null }), fini('3650004000002', { homeId: 'fotmob-1184', awayId: 'fotmob-1185', reason: 'After Penalties' }), fini('3650004000003', { homeId: 'fotmob-1186', awayId: 'fotmob-1187', reason: 'Ended' })] });
+  const r = await B(em);
+  const parId = Object.fromEntries(r.finis.map((f) => [f.fotmobId, f]));
+  for (const f of r.finis) forme(f, CLES.fini, f.fotmobId);
+  assert.deepEqual([parId[ID].sansPage, parId[ID].tirsAuBut, parId[ID].page], ['clubs-non-reconnus', null, null]);
+  assert.deepEqual([parId['5809'].sansPage, parId['5809'].tirsAuBut], [null, null]);
+  // Relecture du 30/12/2026 (retenu 4, D5) : une fin 365Scores aux tirs au but ne prend JAMAIS le score de la rangée de fin ;
+  // sans mémoire, « score non lu » (null), jamais le 1-1 de la rangée.
+  assert.deepEqual([parId['3650004000002'].sansPage, parId['3650004000002'].tirsAuBut, parId['3650004000002'].score], [null, true, { home: null, away: null }]);
+  assert.deepEqual([parId['3650004000003'].sansPage, parId['3650004000003'].tirsAuBut, parId['3650004000003'].score], [null, null, { home: 1, away: 1 }]);
+
+  // Relecture du 30/12/2026 (retenu 4, D5) : tirs au but VUS en direct (la mémoire), puis « Just Ended » 4-5 (le score
+  // publié contient la séance) → le score de fin est celui de la mémoire, 1-1, et la fin dit « aux tirs au but » ; témoins :
+  // le même match sans séance vue garde le 4-5 de sa fin ; un match FotMob, même mémoire, garde sa fin (FotMob inchangé).
+  const IDS = ['fotmob-1188', 'fotmob-1189'];
+  const enJeu = (id, h, a, minute) => F.listeEnJeu({ id, homeId: IDS[0], awayId: IDS[1], kickoff: iso(T - 150 * MIN), label: lbl(minute), minute, maxTime: 90, h, a });
+  const memoireDe = (id, { seance = true } = {}) => {
+    let m = suivre(null, { liste: enJeu(id, 1, 1, 88), maintenant: T - 40 * MIN });
+    m = suivre(m, { liste: enJeu(id, 1, 1, 90), maintenant: T - 38 * MIN });
+    if (seance) m = suivre(m, { liste: { ...F.listeEnJeu({ id, homeId: IDS[0], awayId: IDS[1], kickoff: iso(T - 150 * MIN), label: 'Pen.', maxTime: null, h: null, a: null }) }, maintenant: T - 15 * MIN });
+    return m;
+  };
+  const QUATRE_CINQ = { status: 'terminé', homeGoals: 4, awayGoals: 5 };
+  const em2 = F.etatMinute({
+    maintenant: T,
+    matchs: [],
+    finis: [
+      fini('3650004000004', { homeId: IDS[0], awayId: IDS[1], reason: 'Just Ended', fin: QUATRE_CINQ, memoire: memoireDe('3650004000004') }),
+      fini('3650004000005', { homeId: IDS[0], awayId: IDS[1], reason: 'Just Ended', fin: QUATRE_CINQ, memoire: memoireDe('3650004000005', { seance: false }) }),
+      fini('5811', { homeId: IDS[0], awayId: IDS[1], reason: 'FT', fin: QUATRE_CINQ, memoire: memoireDe('5811') })
+    ]
+  });
+  const r2 = Object.fromEntries((await B(em2)).finis.map((f) => [f.fotmobId, f]));
+  assert.deepEqual([r2['3650004000004'].score, r2['3650004000004'].tirsAuBut, r2['3650004000004'].prolongation.tirsAuButVusLe], [{ home: 1, away: 1 }, true, iso(T - 15 * MIN)]);
+  assert.deepEqual([r2['3650004000005'].score, r2['3650004000005'].tirsAuBut], [{ home: 4, away: 5 }, null], 'témoin sans séance vue : le score de la fin');
+  assert.deepEqual([r2['5811'].score, r2['5811'].tirsAuBut], [{ home: 4, away: 5 }, true], 'témoin FotMob : la fin d’avant, mot pour mot');
+});
+
+test('T-L10 ter (2e relecture du 30/12/2026, N5) — de VRAIES rangées 365Scores : une séance de tirs au but « PSO » dit « Pen. » (le libellé que la mémoire lit comme des tirs au but) ; la mémoire voit la séance, et la fin « Just Ended » 4-5 (le score publié contient la séance) est « décidée aux tirs au but », 1-1 ; témoin : sans séance, le 4-5 de la fin', async () => {
+  L.viderLesTables();
+  const db = F.baseDuDirect();
+  const B = (em) => lire(db, em, { ligneDe: (q) => F.ligneFabriquee(q) });
+  const IDS = ['fotmob-1190', 'fotmob-1191'];
+  const KICK = iso(T - 150 * MIN);
+  const jeu365 = (gameId, statut, h, a, { gameTime = 120, gameTimeDisplay = '' } = {}) => ({ id: gameId, competitionId: 7, startTime: KICK, ...statut, gameTime, gameTimeDisplay, isHomeAwayInverted: false, homeCompetitor: { id: 9101, name: 'Club Alpha 365', score: h }, awayCompetitor: { id: 9102, name: 'Club Beta 365', score: a } });
+  const rangee = (game) => ligneDuDirect365(game, { leagueKey: 'ENG|Premier League', home: { teamId: IDS[0] }, away: { teamId: IDS[1] } });
+  const EN_JEU = { statusGroup: 3, statusText: '2nd Half', shortStatusText: '2nd Half' };
+  const PSO = { statusGroup: 3, statusText: 'Penalty Shoot-out', shortStatusText: 'PSO' };
+  const JUSTE_FINI = { statusGroup: 4, statusText: 'Just Ended', shortStatusText: 'Just Ended' };
+  const seance = rangee(jeu365(4000006, PSO, 4, 3));
+  assert.deepEqual([seance.matchId, seance.liveLabel, seance.homeGoals, seance.awayGoals, seance.started, seance.finished], ['3650004000006', 'Pen.', null, null, true, false], 'N5 : la rangée « PSO » dit « Pen. »');
+  const memoireDe = (gameId, { avecSeance = true } = {}) => {
+    let m = suivre(null, { liste: rangee(jeu365(gameId, EN_JEU, 1, 1, { gameTime: 88, gameTimeDisplay: "88'" })), maintenant: T - 40 * MIN, listeReelle: true });
+    if (avecSeance) m = suivre(m, { liste: rangee(jeu365(gameId, PSO, 4, 3)), maintenant: T - 15 * MIN, listeReelle: true });
+    return m;
+  };
+  const fini = (gameId, memoire) => {
+    const liste = rangee(jeu365(gameId, JUSTE_FINI, 4, 5));
+    return { id: liste.matchId, league: 'Premier League - England', leagueKey: 'ENG|Premier League', date: '2026-11-14', kickoff: KICK, homeId: IDS[0], awayId: IDS[1], homeName: 'Ville A', awayName: 'Ville B', at: T - 10 * MIN, liste, fin: { status: 'terminé', homeGoals: 4, awayGoals: 5 }, memoire };
+  };
+  const m6 = memoireDe(4000006);
+  assert.equal(m6.tirsAuButVusA, T - 15 * MIN, 'la mémoire voit la séance');
+  const r = Object.fromEntries((await B(F.etatMinute({ maintenant: T, matchs: [], finis: [fini(4000006, m6), fini(4000007, memoireDe(4000007, { avecSeance: false }))] }))).finis.map((x) => [x.fotmobId, x]));
+  assert.deepEqual([r['3650004000006'].score, r['3650004000006'].tirsAuBut, r['3650004000006'].prolongation.tirsAuButVusLe], [{ home: 1, away: 1 }, true, iso(T - 15 * MIN)]);
+  assert.deepEqual([r['3650004000007'].score, r['3650004000007'].tirsAuBut], [{ home: 4, away: 5 }, null], 'témoin sans séance : le score de la fin');
+});
+
+test('T-L10 quater (2e relecture du 30/12/2026, N4) — la lecture passe l’identifiant du match à l’état : un match 365Scores à la mi-temps dont la rangée n’a pas d’identifiant (comme en rejeu, listeDeLInstantane), rouges lus 7 minutes avant que la pause soit vue → ambre ; témoin FotMob : la même suite, jamais ambre à la pause', async () => {
+  L.viderLesTables();
+  const db = F.baseDuDirect();
+  const B = (em) => lire(db, em, { ligneDe: (q) => F.ligneFabriquee(q) });
+  const KICK = iso(T - 62 * MIN);
+  const CLUBS = ['fotmob-1192', 'fotmob-1193'];
+  const sansId = ({ matchId: _id, ...reste }) => reste;
+  const enJeu = (id, minute) => sansId(F.listeEnJeu({ id, homeId: CLUBS[0], awayId: CLUBS[1], kickoff: KICK, label: lbl(minute), minute, maxTime: 45 }));
+  const pause = (id) => sansId(F.listeEnJeu({ id, homeId: CLUBS[0], awayId: CLUBS[1], kickoff: KICK, label: 'HT', maxTime: null, halfTime: true }));
+  const LU = T - 17 * MIN;
+  const entree = (id) =>
+    F.matchSuivi({ id, homeId: CLUBS[0], awayId: CLUBS[1], kickoff: KICK, lectures: [{ t: LU, liste: enJeu(id, 38), detail: { ...enJeu(id, 38), homeRedCards: 0, awayRedCards: 0 } }, { t: LU + 7 * MIN, liste: pause(id) }, { t: T - 20_000, liste: pause(id) }] });
+  const e365 = entree('3650004000008');
+  assert.equal(e365.liste.matchId, undefined, 'la rangée sans identifiant');
+  const r = await B(F.etatMinute({ maintenant: T, matchs: [e365, entree('5812')] }));
+  const par = Object.fromEntries(r.matchs.map((x) => [x.fotmobId, x]));
+  assert.deepEqual([par['3650004000008'].etat.phase, par['3650004000008'].etat.rouges.ambre, par['3650004000008'].etat.rouges.avantLaPause], ['mi-temps', true, true]);
+  assert.deepEqual([par['5812'].etat.phase, par['5812'].etat.rouges.ambre, par['5812'].etat.rouges.avantLaPause], ['mi-temps', false, true], 'témoin FotMob');
 });
 
 // ------------------------------------------------------------ T-L11
