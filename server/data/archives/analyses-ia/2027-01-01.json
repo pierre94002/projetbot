@@ -1,0 +1,1317 @@
+[
+  {
+    "matchId": "cal-2027-01-01-millwall-wolves",
+    "homeName": "Millwall",
+    "awayName": "Wolves",
+    "league": "Championship",
+    "commenceTime": "2027-01-01T12:30:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Millwall vs Wolves",
+      "expectedGoals": {
+        "home": 1.135,
+        "away": 1.612,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 3.9,
+        "draw": 3.96,
+        "away": 2.04
+      },
+      "market": {
+        "odds1": 3.6,
+        "oddsDraw": 3.65,
+        "odds2": 1.96
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.06,
+          "away": 6.08,
+          "total": 11.13
+        },
+        "shots": {
+          "home": 11.06,
+          "away": 16.7,
+          "total": 27.75
+        },
+        "shotsOnTarget": {
+          "home": 3.47,
+          "away": 4.86,
+          "total": 8.33
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "away"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "away",
+          "predictedLabel": "Wolves gagne",
+          "predictedOdds": 2.04,
+          "probability": 49,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 1.5,
+            "side": "over"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 1.5 buts",
+          "predictedOdds": 1.31,
+          "probability": 76,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "yes"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "yes",
+          "predictedLabel": "Oui",
+          "predictedOdds": 1.82,
+          "probability": 55,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "awayOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "awayOver",
+          "predictedLabel": "Wolves & Plus de 1.5 buts",
+          "predictedOdds": 2.56,
+          "probability": 39,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Millwall",
+          "predictedOutcome": "under",
+          "predictedLabel": "Millwall — Moins de 1.5 buts",
+          "predictedOdds": 1.46,
+          "probability": 68,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Wolves",
+          "predictedOutcome": "over",
+          "predictedLabel": "Wolves — Plus de 0.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 14.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Millwall",
+          "predictedOutcome": "over",
+          "predictedLabel": "Millwall — Plus de 2.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 8.5,
+            "side": "under"
+          },
+          "market": "Corners — Wolves",
+          "predictedOutcome": "under",
+          "predictedLabel": "Wolves — Moins de 8.5 corners",
+          "predictedOdds": 1.26,
+          "probability": 79,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 33.5,
+            "side": "under"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 33.5 tirs",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 14.5,
+            "side": "under"
+          },
+          "market": "Tirs — Millwall",
+          "predictedOutcome": "under",
+          "predictedLabel": "Millwall — Moins de 14.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 11.5,
+            "side": "over"
+          },
+          "market": "Tirs — Wolves",
+          "predictedOutcome": "over",
+          "predictedLabel": "Wolves — Plus de 11.5 tirs",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 5.5,
+            "side": "over"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 5.5 tirs cadrés",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 4.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Millwall",
+          "predictedOutcome": "under",
+          "predictedLabel": "Millwall — Moins de 4.5 tirs cadrés",
+          "predictedOdds": 1.38,
+          "probability": 72,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Tirs cadrés — Wolves",
+          "predictedOutcome": "over",
+          "predictedLabel": "Wolves — Plus de 2.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10407,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2714,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10407,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2714,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 10407,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10407
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.068772,
+    "analysedAt": "2026-12-30T14:53:42.931Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 485,
+      "tokens": 1520,
+      "lecons": [
+        "cal-2026-10-24-portsmouth-millwall|totalShots",
+        "cal-2026-11-07-birmingham-swansea|bothTeamsScore"
+      ],
+      "dossiersDu": "2026-12-30T02:34:46.467Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-10004",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8602",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "Championship",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Millwall",
+        "teamId": "fotmob-10004",
+        "formation": "4-2-3-1",
+        "coach": "Alex Neil",
+        "statsSince": "2026-07-01",
+        "teamMatches": 27,
+        "startXI": [
+          {
+            "id": "fotmob-937535",
+            "name": "Lukas Jensen",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 27,
+            "countryCode": "DEN",
+            "countryName": "Denmark",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 8,
+              "starts": 8,
+              "minutes": 720,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-759589",
+            "name": "Jordi Osei-Tutu",
+            "number": 2,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 1006,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.56,
+              "rating": 6.53
+            }
+          },
+          {
+            "id": "fotmob-568577",
+            "name": "Jake Cooper",
+            "number": 5,
+            "position": "Defender",
+            "age": 31,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 23,
+              "starts": 23,
+              "minutes": 2062,
+              "goals": 4,
+              "assists": 2,
+              "xg": 1.16,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1130766",
+            "name": "Tristan Crama",
+            "number": 4,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 6,
+              "starts": 4,
+              "minutes": 354,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.59,
+              "rating": 6.6
+            }
+          },
+          {
+            "id": "fotmob-198265",
+            "name": "Ryan Leonard",
+            "number": 18,
+            "position": "Defender",
+            "age": 34,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 7,
+              "starts": 4,
+              "minutes": 350,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-688991",
+            "name": "Casper De Norre",
+            "number": 24,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 9,
+              "starts": 9,
+              "minutes": 657,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 6.66
+            }
+          },
+          {
+            "id": "fotmob-1249605",
+            "name": "Jenson Metcalfe",
+            "number": 14,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 22,
+              "starts": 20,
+              "minutes": 1629,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.41,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1203447",
+            "name": "Camiel Neghli",
+            "number": 10,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "NED",
+            "countryName": "Netherlands",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 23,
+              "starts": 21,
+              "minutes": 1947,
+              "goals": 3,
+              "assists": 3,
+              "xg": 2.63,
+              "rating": 7.19
+            }
+          },
+          {
+            "id": "fotmob-1215608",
+            "name": "Mathis Servais",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "BEL",
+            "countryName": "Belgium",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 3,
+              "starts": 1,
+              "minutes": 89,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-552569",
+            "name": "Mark Sykes",
+            "number": 17,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "IRL",
+            "countryName": "Ireland",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 20,
+              "starts": 12,
+              "minutes": 1219,
+              "goals": 2,
+              "assists": 0,
+              "xg": 1.05,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1234653",
+            "name": "Tairyk Arconte",
+            "number": 7,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "GLP",
+            "countryName": "Guadeloupe",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 941,
+              "goals": 3,
+              "assists": 1,
+              "xg": 3.83,
+              "rating": 6.66
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-768635",
+            "name": "Lyndon Dykes",
+            "number": 13,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "SCO",
+            "countryName": "Scotland",
+            "stats": {
+              "apps": 22,
+              "starts": 16,
+              "minutes": 1393,
+              "goals": 4,
+              "assists": 2,
+              "xg": 4.42,
+              "rating": 6.72
+            }
+          },
+          {
+            "id": "fotmob-1469332",
+            "name": "Kyrell Lisbie",
+            "number": 22,
+            "position": "Forward",
+            "age": 23,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 16,
+              "starts": 11,
+              "minutes": 910,
+              "goals": 3,
+              "assists": 0,
+              "xg": 5.79,
+              "rating": 6.56
+            }
+          },
+          {
+            "id": "fotmob-968944",
+            "name": "Luke Cundle",
+            "number": 25,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 18,
+              "starts": 8,
+              "minutes": 863,
+              "goals": 3,
+              "assists": 1,
+              "xg": 2.81,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-956169",
+            "name": "Alfie Doughty",
+            "number": 45,
+            "position": "Midfielder",
+            "age": 27,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 7,
+              "starts": 1,
+              "minutes": 180,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.16,
+              "rating": 6.38
+            }
+          },
+          {
+            "id": "fotmob-1285497",
+            "name": "Derek Mazou-Sacko",
+            "number": 49,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 16,
+              "starts": 12,
+              "minutes": 1040,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.32,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-1439831",
+            "name": "Mihailo Ivanović",
+            "number": 9,
+            "position": "Forward",
+            "age": 22,
+            "countryCode": "SRB",
+            "countryName": "Serbia",
+            "stats": {
+              "apps": 6,
+              "starts": 2,
+              "minutes": 158,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.07,
+              "rating": 6.36
+            }
+          },
+          {
+            "id": "fotmob-1428401",
+            "name": "Romain Esse",
+            "number": 11,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 10,
+              "starts": 3,
+              "minutes": 295,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.87,
+              "rating": 6.16
+            }
+          },
+          {
+            "id": "fotmob-1193997",
+            "name": "Elkan Baggott",
+            "number": 12,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "IDN",
+            "countryName": "Indonesia",
+            "stats": {
+              "apps": 9,
+              "starts": 3,
+              "minutes": 348,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.26,
+              "rating": 6.51
+            }
+          },
+          {
+            "id": "fotmob-315201",
+            "name": "Max Crocombe",
+            "number": 15,
+            "position": "Goalkeeper",
+            "age": 33,
+            "countryCode": "NZL",
+            "countryName": "New Zealand",
+            "stats": {
+              "apps": 11,
+              "starts": 10,
+              "minutes": 945,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.14
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-1194286",
+            "age": 23,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "name": "Caleb Taylor",
+            "position": "Defender",
+            "starts": 21,
+            "goals": 2,
+            "assists": 3,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1421813",
+            "age": 22,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "name": "Zak Sturge",
+            "position": "Midfielder",
+            "starts": 18,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-768635",
+            "age": 31,
+            "countryCode": "SCO",
+            "countryName": "Scotland",
+            "name": "Lyndon Dykes",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 4,
+            "assists": 2,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-12-26",
+          "league": "Championship",
+          "home": "Cardiff City",
+          "away": "Millwall",
+          "homeGoals": 0,
+          "awayGoals": 1
+        }
+      },
+      "away": {
+        "team": "Wolves",
+        "teamId": "fotmob-8602",
+        "formation": "4-2-3-1",
+        "coach": "César Peixoto",
+        "statsSince": "2026-07-01",
+        "teamMatches": 27,
+        "startXI": [
+          {
+            "id": "fotmob-416175",
+            "name": "José Sá",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 33,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 20,
+              "starts": 20,
+              "minutes": 1800,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 6.87
+            }
+          },
+          {
+            "id": "fotmob-1116391",
+            "name": "Hugo Bueno",
+            "number": 3,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 20,
+              "starts": 17,
+              "minutes": 1539,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.55,
+              "rating": 7.13
+            }
+          },
+          {
+            "id": "fotmob-1013277",
+            "name": "Toti Gomes",
+            "number": 24,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 12,
+              "minutes": 1072,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.17,
+              "rating": 7.09
+            }
+          },
+          {
+            "id": "fotmob-1200657",
+            "name": "Yerson Mosquera",
+            "number": 15,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "COL",
+            "countryName": "Colombia",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 10,
+              "starts": 7,
+              "minutes": 694,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.2,
+              "rating": 7.46
+            }
+          },
+          {
+            "id": "fotmob-191869",
+            "name": "Kieran Trippier",
+            "number": 2,
+            "position": "Defender",
+            "age": 36,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1174,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.03,
+              "rating": 7.51
+            }
+          },
+          {
+            "id": "fotmob-1174296",
+            "name": "André",
+            "number": 7,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "BRA",
+            "countryName": "Brazil",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 21,
+              "starts": 21,
+              "minutes": 1787,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.75,
+              "rating": 7.38
+            }
+          },
+          {
+            "id": "fotmob-940442",
+            "name": "Tommy Doyle",
+            "number": 20,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 22,
+              "starts": 7,
+              "minutes": 814,
+              "goals": 0,
+              "assists": 4,
+              "xg": 1.66,
+              "rating": 6.64
+            }
+          },
+          {
+            "id": "fotmob-1192166",
+            "name": "Rodrigo Gomes",
+            "number": 21,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 17,
+              "starts": 14,
+              "minutes": 1002,
+              "goals": 3,
+              "assists": 3,
+              "xg": 2.14,
+              "rating": 6.95
+            }
+          },
+          {
+            "id": "fotmob-1573122",
+            "name": "Fer López",
+            "number": 28,
+            "position": "Midfielder",
+            "age": 22,
+            "countryCode": "ESP",
+            "countryName": "Spain",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 21,
+              "starts": 19,
+              "minutes": 1570,
+              "goals": 7,
+              "assists": 3,
+              "xg": 5.28,
+              "rating": 7.55
+            }
+          },
+          {
+            "id": "fotmob-1609213",
+            "name": "Mateus Mané",
+            "number": 36,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 22,
+              "starts": 16,
+              "minutes": 1417,
+              "goals": 2,
+              "assists": 3,
+              "xg": 2.75,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-519835",
+            "name": "Adam Armstrong",
+            "number": 10,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 21,
+              "starts": 17,
+              "minutes": 1594,
+              "goals": 9,
+              "assists": 0,
+              "xg": 5.49,
+              "rating": 6.98
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-786580",
+            "name": "Marshall Munetsi",
+            "number": 5,
+            "position": "Midfielder",
+            "age": 30,
+            "countryCode": "ZIM",
+            "countryName": "Zimbabwe",
+            "stats": {
+              "apps": 21,
+              "starts": 16,
+              "minutes": 1260,
+              "goals": 2,
+              "assists": 0,
+              "xg": 2.58,
+              "rating": 6.8
+            }
+          },
+          {
+            "id": "fotmob-1054122",
+            "name": "Boubacar Traoré",
+            "number": 12,
+            "position": "Midfielder",
+            "age": 25,
+            "countryCode": "MLI",
+            "countryName": "Mali",
+            "stats": {
+              "apps": 7,
+              "starts": 2,
+              "minutes": 216,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.22,
+              "rating": 6.65
+            }
+          },
+          {
+            "id": "fotmob-1177313",
+            "name": "Rafiki Saïd",
+            "number": 19,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "COM",
+            "countryName": "Comoros",
+            "stats": {
+              "apps": 13,
+              "starts": 7,
+              "minutes": 651,
+              "goals": 1,
+              "assists": 1,
+              "xg": 2.28,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-1111392",
+            "name": "Tawanda Chirewa",
+            "number": 23,
+            "position": "Midfielder",
+            "age": 23,
+            "countryCode": "ZIM",
+            "countryName": "Zimbabwe",
+            "stats": {
+              "apps": 13,
+              "starts": 2,
+              "minutes": 277,
+              "goals": 1,
+              "assists": 0,
+              "xg": 0.5,
+              "rating": 6.41
+            }
+          },
+          {
+            "id": "fotmob-303059",
+            "name": "Bertrand Traoré",
+            "number": 11,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "BFA",
+            "countryName": "Burkina Faso",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 38,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.12
+            }
+          },
+          {
+            "id": "fotmob-959247",
+            "name": "João Virginia",
+            "number": 13,
+            "position": "Goalkeeper",
+            "age": 27,
+            "countryCode": "POR",
+            "countryName": "Portugal",
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-1443841",
+            "name": "Sean Neave",
+            "number": 14,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 13,
+              "starts": 3,
+              "minutes": 285,
+              "goals": 2,
+              "assists": 1,
+              "xg": 2.09,
+              "rating": 6.83
+            }
+          },
+          {
+            "id": "fotmob-740997",
+            "name": "Ghislain Konan",
+            "number": 33,
+            "position": "Defender",
+            "age": 31,
+            "countryCode": "CIV",
+            "countryName": "Ivory Coast",
+            "stats": {
+              "apps": 3,
+              "starts": 2,
+              "minutes": 187,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.05,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-1210943",
+            "name": "Jackson Tchatchoua",
+            "number": 38,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "CMR",
+            "countryName": "Cameroon",
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 812,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.34,
+              "rating": 6.67
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-786580",
+            "age": 30,
+            "countryCode": "ZIM",
+            "countryName": "Zimbabwe",
+            "name": "Marshall Munetsi",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 2,
+            "assists": 0,
+            "status": "remplaçant"
+          },
+          {
+            "id": "fotmob-1273707",
+            "age": 24,
+            "countryCode": "BFA",
+            "countryName": "Burkina Faso",
+            "name": "Nasser Djiga",
+            "position": "Defender",
+            "starts": 15,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-12-26",
+          "league": "Championship",
+          "home": "Wolverhampton Wanderers",
+          "away": "Swansea City",
+          "homeGoals": 2,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Millwall (16e, 30 pts) est invaincu depuis 6 matchs (2 victoires, 4 nuls sur les 5 derniers cités) mais concède beaucoup de tirs (15,8 par match). Wolves (3e, 44 pts) domine les statistiques (21,4 tirs, xG 1,78, 56 % de possession) mais reste sans victoire depuis 4 matchs (3 nuls, 1 défaite). Les compositions sont celles du dernier match (source magasin), pas celles de ce match. Aucun absent n'est annoncé par FotMob.",
+      "keyFactors": [
+        {
+          "factor": "classement",
+          "observation": "Wolves nettement devant, mais le match aller a fini nul.",
+          "evidence": "Wolves 3e, 44 pts (diff +14) ; Millwall 16e, 30 pts (diff -3) ; 1-1 le 12/12."
+        },
+        {
+          "factor": "forme récente",
+          "observation": "Millwall en hausse, Wolves en baisse.",
+          "evidence": "Millwall V-V-N-N-N sur les 5 derniers ; Wolves N-N-D-N-V."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Wolves produit beaucoup de tirs et en concède peu.",
+          "evidence": "Wolves 21,4 tirs produits / 8,1 concédés ; Millwall 12 / 15,8 ; tirs cadrés 5,3 contre 3,9."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onze probables sans absent annoncé, avec quelques cadres sur le banc.",
+          "evidence": "Millwall : Dykes (4+2) remplaçant, Taylor absent de la feuille. Wolves : Munetsi remplaçant, Djiga absent de la feuille."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Wolves est supérieur en volume de jeu et au classement. Mais la série sans victoire des Wolves et la bonne forme de Millwall nuancent un peu le résultat. Le marché 1N2 n'a pas de mise (trop peu de bookmakers).",
+      "caveats": "Compositions issues du magasin (dernier match), pas de CE match. Les marchés de buts sont exclus de l'avis, comme demandé. Échantillon de 5 matchs pour les statistiques à domicile et à l'extérieur.",
+      "lineupImpact": "Ce sont les dernières compositions alignées (26/12), pas celles du match. Millwall alignait Neghli (3+3) et Arconte (3+1) avec Dykes (4+2) sur le banc, sans Taylor ni Sturge. Wolves alignait Armstrong (9 buts) et Fer López (7+3) en attaque, avec Munetsi sur le banc et Djiga hors feuille. Rien ne change fortement le volume de tirs attendu.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Wolves gagne",
+          "verdict": "nuance",
+          "confidence": "faible",
+          "explanation": "49 % : Wolves produit 1,78 xG et concède 0,92 par match, mais n'a pas gagné depuis 4 matchs et le match aller a fini 1-1.",
+          "reasoning": "La supériorité statistique des Wolves soutient le pronostic. Leur série de nuls et la forme de Millwall (invaincu depuis 6 matchs) empêchent d'y voir une certitude. Le bilan du moteur sur ce marché est modeste (1412/2750).",
+          "probability": 49
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 14.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : le moteur attend 11,13 corners au total et la moyenne du Championship est de 10,5 par match.",
+          "reasoning": "Le total attendu est bien sous la barre. Il faudrait un match très ouvert pour dépasser 14 corners.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Millwall",
+          "pick": "Millwall — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : Millwall produit 5,8 corners par match (8 à domicile) et le moteur en attend 5,06.",
+          "reasoning": "Même avec peu de possession, Millwall dépasse largement 2,5 corners.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Wolves",
+          "pick": "Wolves — Moins de 8.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "79 % : le moteur attend 6,08 corners pour Wolves, qui en produit 7,1 en moyenne (7,5 à l'extérieur).",
+          "reasoning": "Le seuil est au-dessus de leurs moyennes. Leur domination peut tout de même pousser le total vers le haut.",
+          "probability": 79
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Moins de 33.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 27,75 tirs au total (11,06 pour Millwall, 16,7 pour Wolves).",
+          "reasoning": "Le total attendu reste nettement sous 33,5. Les moyennes de Wolves (21,4) et de Millwall (15,8 concédés) laissent un risque d'un match plus chargé.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Millwall",
+          "pick": "Millwall — Moins de 14.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Millwall tire 12 fois par match (14,8 à domicile) et le moteur en attend 11,06.",
+          "reasoning": "Sa moyenne à domicile est proche du seuil, mais Wolves n'en concède que 8,1 par match.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Wolves",
+          "pick": "Wolves — Plus de 11.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Wolves tire 21,4 fois par match (21 à l'extérieur) et le moteur en attend 16,7.",
+          "reasoning": "Le seuil est très inférieur à leur volume habituel, même en cas de match bloqué.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Plus de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "82 % : le moteur attend 8,33 tirs cadrés au total (3,47 pour Millwall, 4,86 pour Wolves).",
+          "reasoning": "Les deux équipes cadrent en moyenne 5,3 et 3,9 tirs, donc le total dépasse nettement 5,5.",
+          "probability": 82
+        },
+        {
+          "market": "Tirs cadrés — Millwall",
+          "pick": "Millwall — Moins de 4.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "72 % : Millwall cadre 3,9 tirs par match (4 à domicile) et Wolves en concède 2,6.",
+          "reasoning": "Le seuil est juste au-dessus des moyennes de Millwall. Wolves concède peu, mais le pourcentage reste le plus bas de la liste.",
+          "probability": 72
+        },
+        {
+          "market": "Tirs cadrés — Wolves",
+          "pick": "Wolves — Plus de 2.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Wolves cadre 5,3 tirs par match (4,5 à l'extérieur) et le moteur en attend 4,86.",
+          "reasoning": "Leur moyenne est le double du seuil. Millwall concède 4,9 tirs cadrés par match, ce qui renforce ce pronostic.",
+          "probability": 83
+        }
+      ]
+    },
+    "updatedAt": "2026-12-30T14:53:42.931Z",
+    "createdAt": "2026-12-30T14:53:42.931Z"
+  }
+]
