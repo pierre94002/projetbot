@@ -17551,5 +17551,1271 @@
     },
     "updatedAt": "2026-12-30T18:02:06.587Z",
     "createdAt": "2026-12-30T18:02:06.587Z"
+  },
+  {
+    "matchId": "cal-2027-01-01-leeds-everton",
+    "homeName": "Leeds",
+    "awayName": "Everton",
+    "league": "EPL",
+    "commenceTime": "2027-01-01T20:00:00.000Z",
+    "model": "claude-code:sonnet",
+    "engineSnapshot": {
+      "label": "Leeds vs Everton",
+      "expectedGoals": {
+        "home": 1.617,
+        "away": 0.907,
+        "source": "fotmob"
+      },
+      "trueOdds": {
+        "home": 1.86,
+        "draw": 3.84,
+        "away": 4.95
+      },
+      "market": {
+        "odds1": 1.8,
+        "oddsDraw": 3.58,
+        "odds2": 4.55
+      },
+      "edgePercent": null,
+      "staking": {
+        "action": "PASS",
+        "stake": null,
+        "reason": "trop_peu_de_bookmakers",
+        "candidates": []
+      },
+      "statExpectations": {
+        "corners": {
+          "home": 5.12,
+          "away": 4.37,
+          "total": 9.48
+        },
+        "shots": {
+          "home": 16.01,
+          "away": 11.38,
+          "total": 27.39
+        },
+        "shotsOnTarget": {
+          "home": 4.51,
+          "away": 3.55,
+          "total": 8.06
+        }
+      },
+      "marketPredictions": [
+        {
+          "marketId": "result",
+          "params": {
+            "outcome": "home"
+          },
+          "market": "Résultat",
+          "predictedOutcome": "home",
+          "predictedLabel": "Leeds gagne",
+          "predictedOdds": 1.86,
+          "probability": 54,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalGoals",
+          "params": {
+            "line": 3.5,
+            "side": "under"
+          },
+          "market": "Total buts",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 3.5 buts",
+          "predictedOdds": 1.33,
+          "probability": 75,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "bothTeamsScore",
+          "params": {
+            "outcome": "no"
+          },
+          "market": "Les 2 équipes marquent",
+          "predictedOutcome": "no",
+          "predictedLabel": "Non",
+          "predictedOdds": 1.94,
+          "probability": 52,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "resultAndTotal",
+          "params": {
+            "line": 1.5,
+            "key": "homeOver"
+          },
+          "market": "Résultat + Total buts",
+          "predictedOutcome": "homeOver",
+          "predictedLabel": "Leeds & Plus de 1.5 buts",
+          "predictedOdds": 2.42,
+          "probability": 41,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "home",
+            "line": 0.5,
+            "side": "over"
+          },
+          "market": "Buts — Leeds",
+          "predictedOutcome": "over",
+          "predictedLabel": "Leeds — Plus de 0.5 buts",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamGoals",
+          "params": {
+            "team": "away",
+            "line": 1.5,
+            "side": "under"
+          },
+          "market": "Buts — Everton",
+          "predictedOutcome": "under",
+          "predictedLabel": "Everton — Moins de 1.5 buts",
+          "predictedOdds": 1.3,
+          "probability": 77,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalCorners",
+          "params": {
+            "line": 12.5,
+            "side": "under"
+          },
+          "market": "Total corners",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 12.5 corners",
+          "predictedOdds": 1.22,
+          "probability": 82,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "home",
+            "line": 2.5,
+            "side": "over"
+          },
+          "market": "Corners — Leeds",
+          "predictedOutcome": "over",
+          "predictedLabel": "Leeds — Plus de 2.5 corners",
+          "predictedOdds": 1.21,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamCorners",
+          "params": {
+            "team": "away",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Corners — Everton",
+          "predictedOutcome": "under",
+          "predictedLabel": "Everton — Moins de 6.5 corners",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShots",
+          "params": {
+            "line": 21.5,
+            "side": "over"
+          },
+          "market": "Total tirs",
+          "predictedOutcome": "over",
+          "predictedLabel": "Plus de 21.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "home",
+            "line": 20.5,
+            "side": "under"
+          },
+          "market": "Tirs — Leeds",
+          "predictedOutcome": "under",
+          "predictedLabel": "Leeds — Moins de 20.5 tirs",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShots",
+          "params": {
+            "team": "away",
+            "line": 15.5,
+            "side": "under"
+          },
+          "market": "Tirs — Everton",
+          "predictedOutcome": "under",
+          "predictedLabel": "Everton — Moins de 15.5 tirs",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "totalShotsOnTarget",
+          "params": {
+            "line": 10.5,
+            "side": "under"
+          },
+          "market": "Total tirs cadrés",
+          "predictedOutcome": "under",
+          "predictedLabel": "Moins de 10.5 tirs cadrés",
+          "predictedOdds": 1.25,
+          "probability": 80,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "home",
+            "line": 6.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Leeds",
+          "predictedOutcome": "under",
+          "predictedLabel": "Leeds — Moins de 6.5 tirs cadrés",
+          "predictedOdds": 1.23,
+          "probability": 81,
+          "minOdds": 1.2
+        },
+        {
+          "marketId": "teamShotsOnTarget",
+          "params": {
+            "team": "away",
+            "line": 5.5,
+            "side": "under"
+          },
+          "market": "Tirs cadrés — Everton",
+          "predictedOutcome": "under",
+          "predictedLabel": "Everton — Moins de 5.5 tirs cadrés",
+          "predictedOdds": 1.2,
+          "probability": 83,
+          "minOdds": 1.2
+        }
+      ],
+      "baseDuCalcul": {
+        "montant": 280.72,
+        "origine": "capital-regle"
+      },
+      "engineVersion": 7
+    },
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 10561,
+      "cache_read_input_tokens": 10135,
+      "output_tokens": 3243,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10561,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2895,
+          "cache_read_input_tokens": 10135,
+          "cache_creation_input_tokens": 426,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 426
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "costUsd": 0.076709,
+    "analysedAt": "2026-12-30T21:07:42.108Z",
+    "timing": "avance",
+    "fiche": "compacte",
+    "memoire": {
+      "mots": 440,
+      "tokens": 1356,
+      "lecons": [
+        "cal-2026-11-08-crystal-palace-liverpool|totalGoals"
+      ],
+      "dossiersDu": "2026-12-30T02:34:46.467Z",
+      "equipes": {
+        "home": {
+          "id": "fotmob-8463",
+          "dossier": true
+        },
+        "away": {
+          "id": "fotmob-8668",
+          "dossier": true
+        }
+      },
+      "championnat": {
+        "league": "EPL",
+        "dossier": true
+      }
+    },
+    "lineupSnapshot": {
+      "source": "magasin",
+      "home": {
+        "team": "Leeds",
+        "teamId": "fotmob-8463",
+        "formation": "3-4-2-1",
+        "coach": "Daniel Farke",
+        "statsSince": "2026-07-01",
+        "teamMatches": 20,
+        "startXI": [
+          {
+            "id": "fotmob-1187213",
+            "name": "James Trafford",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 24,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 15,
+              "minutes": 1350,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.54
+            }
+          },
+          {
+            "id": "fotmob-1250485",
+            "name": "Tarik Muharemovic",
+            "number": 5,
+            "position": "Defender",
+            "age": 23,
+            "countryCode": "BIH",
+            "countryName": "Bosnia and Herzegovina",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1440,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.13,
+              "rating": 7.32
+            }
+          },
+          {
+            "id": "fotmob-517346",
+            "name": "Nico Elvedi",
+            "number": 30,
+            "position": "Defender",
+            "age": 30,
+            "countryCode": "SUI",
+            "countryName": "Switzerland",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 13,
+              "starts": 12,
+              "minutes": 1132,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.57,
+              "rating": 7.09
+            }
+          },
+          {
+            "id": "fotmob-710158",
+            "name": "James Justin",
+            "number": 24,
+            "position": "Defender",
+            "age": 28,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1395,
+              "goals": 2,
+              "assists": 1,
+              "xg": 1.29,
+              "rating": 7.35
+            }
+          },
+          {
+            "id": "fotmob-1092403",
+            "name": "Melvin Bard",
+            "number": 26,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 9,
+              "starts": 4,
+              "minutes": 411,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.02,
+              "rating": 6.68
+            }
+          },
+          {
+            "id": "fotmob-935728",
+            "name": "Ao Tanaka",
+            "number": 22,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "JPN",
+            "countryName": "Japan",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 13,
+              "minutes": 1040,
+              "goals": 0,
+              "assists": 1,
+              "xg": 2.56,
+              "rating": 6.84
+            }
+          },
+          {
+            "id": "fotmob-1080983",
+            "name": "Ilia Gruev",
+            "number": 44,
+            "position": "Midfielder",
+            "age": 26,
+            "countryCode": "BUL",
+            "countryName": "Bulgaria",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 2,
+              "starts": 1,
+              "minutes": 63,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-789646",
+            "name": "Jayden Bogle",
+            "number": 2,
+            "position": "Defender",
+            "age": 26,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 15,
+              "starts": 14,
+              "minutes": 1189,
+              "goals": 1,
+              "assists": 0,
+              "xg": 2.17,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-494417",
+            "name": "Harry Wilson",
+            "number": 10,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "WAL",
+            "countryName": "Wales",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 14,
+              "starts": 6,
+              "minutes": 624,
+              "goals": 0,
+              "assists": 3,
+              "xg": 0.26,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-820024",
+            "name": "Sean Longstaff",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 29,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 12,
+              "starts": 7,
+              "minutes": 607,
+              "goals": 2,
+              "assists": 2,
+              "xg": 1.37,
+              "rating": 6.88
+            }
+          },
+          {
+            "id": "fotmob-612150",
+            "name": "Dominic Calvert-Lewin",
+            "number": 9,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 16,
+              "starts": 14,
+              "minutes": 1244,
+              "goals": 9,
+              "assists": 1,
+              "xg": 6.59,
+              "rating": 7.21
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-717176",
+            "name": "Daniel James",
+            "number": 7,
+            "position": "Forward",
+            "age": 29,
+            "countryCode": "WAL",
+            "countryName": "Wales",
+            "stats": {
+              "apps": 8,
+              "starts": 3,
+              "minutes": 310,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.64,
+              "rating": 6.33
+            }
+          },
+          {
+            "id": "fotmob-861197",
+            "name": "Lukas Nmecha",
+            "number": 14,
+            "position": "Forward",
+            "age": 28,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "stats": {
+              "apps": 14,
+              "starts": 3,
+              "minutes": 378,
+              "goals": 0,
+              "assists": 2,
+              "xg": 1.31,
+              "rating": 6.48
+            }
+          },
+          {
+            "id": "fotmob-915797",
+            "name": "Noah Okafor",
+            "number": 19,
+            "position": "Forward",
+            "age": 26,
+            "countryCode": "SUI",
+            "countryName": "Switzerland",
+            "stats": {
+              "apps": 14,
+              "starts": 9,
+              "minutes": 747,
+              "goals": 4,
+              "assists": 1,
+              "xg": 1.6,
+              "rating": 7.05
+            }
+          },
+          {
+            "id": "fotmob-717174",
+            "name": "Joe Rodon",
+            "number": 6,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "WAL",
+            "countryName": "Wales",
+            "stats": {
+              "apps": 5,
+              "starts": 3,
+              "minutes": 219,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.03,
+              "rating": 6.82
+            }
+          },
+          {
+            "id": "fotmob-861805",
+            "name": "Jaka Bijol",
+            "number": 15,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "SVN",
+            "countryName": "Slovenia",
+            "stats": {
+              "apps": 6,
+              "starts": 4,
+              "minutes": 348,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.14,
+              "rating": 6.74
+            }
+          },
+          {
+            "id": "fotmob-432435",
+            "name": "Michael Zetterer",
+            "number": 16,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "stats": {
+              "apps": 1,
+              "starts": 1,
+              "minutes": 90,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 3.99
+            }
+          },
+          {
+            "id": "fotmob-1393672",
+            "name": "Jean Bahoya",
+            "number": 23,
+            "position": "Forward",
+            "age": 21,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "stats": {
+              "apps": 3,
+              "starts": 0,
+              "minutes": 11,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.04,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1559625",
+            "name": "Alfie Cresswell",
+            "number": 50,
+            "position": "Midfielder",
+            "age": null,
+            "countryCode": null,
+            "countryName": null,
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-780432",
+            "age": 26,
+            "countryCode": "WAL",
+            "countryName": "Wales",
+            "name": "Ethan Ampadu",
+            "position": "Midfielder",
+            "starts": 15,
+            "goals": 0,
+            "assists": 1,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-744494",
+            "age": 27,
+            "countryCode": "SWE",
+            "countryName": "Sweden",
+            "name": "Gabriel Gudmundsson",
+            "position": "Midfielder",
+            "starts": 11,
+            "goals": 0,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-12-26",
+          "league": "EPL",
+          "home": "Aston Villa",
+          "away": "Leeds United",
+          "homeGoals": 2,
+          "awayGoals": 0
+        }
+      },
+      "away": {
+        "team": "Everton",
+        "teamId": "fotmob-8668",
+        "formation": "4-2-3-1",
+        "coach": "David Moyes",
+        "statsSince": "2026-07-01",
+        "teamMatches": 22,
+        "startXI": [
+          {
+            "id": "fotmob-303919",
+            "name": "Jordan Pickford",
+            "number": 1,
+            "position": "Goalkeeper",
+            "age": 32,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1620,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": 7.07
+            }
+          },
+          {
+            "id": "fotmob-874025",
+            "name": "Vitaliy Mykolenko",
+            "number": 16,
+            "position": "Defender",
+            "age": 27,
+            "countryCode": "UKR",
+            "countryName": "Ukraine",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 17,
+              "starts": 17,
+              "minutes": 1493,
+              "goals": 0,
+              "assists": 2,
+              "xg": 0.25,
+              "rating": 7.27
+            }
+          },
+          {
+            "id": "fotmob-1030829",
+            "name": "Jarrad Branthwaite",
+            "number": 4,
+            "position": "Defender",
+            "age": 24,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 13,
+              "starts": 13,
+              "minutes": 1161,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.41,
+              "rating": 7.06
+            }
+          },
+          {
+            "id": "fotmob-243138",
+            "name": "James Tarkowski",
+            "number": 6,
+            "position": "Defender",
+            "age": 34,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 16,
+              "starts": 16,
+              "minutes": 1390,
+              "goals": 2,
+              "assists": 1,
+              "xg": 0.27,
+              "rating": 7.3
+            }
+          },
+          {
+            "id": "fotmob-1210384",
+            "name": "Merlin Röhl",
+            "number": 34,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "GER",
+            "countryName": "Germany",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 14,
+              "starts": 13,
+              "minutes": 1026,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.08,
+              "rating": 7.03
+            }
+          },
+          {
+            "id": "fotmob-982394",
+            "name": "Hayden Hackney",
+            "number": 30,
+            "position": "Midfielder",
+            "age": 24,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 16,
+              "starts": 6,
+              "minutes": 565,
+              "goals": 1,
+              "assists": 2,
+              "xg": 1.17,
+              "rating": 6.7
+            }
+          },
+          {
+            "id": "fotmob-1559637",
+            "name": "Harrison Armstrong",
+            "number": 45,
+            "position": "Midfielder",
+            "age": 19,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 17,
+              "starts": 14,
+              "minutes": 1308,
+              "goals": 1,
+              "assists": 1,
+              "xg": 0.76,
+              "rating": 6.9
+            }
+          },
+          {
+            "id": "fotmob-312765",
+            "name": "Jack Grealish",
+            "number": 10,
+            "position": "Forward",
+            "age": 31,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 675,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.28,
+              "rating": 6.93
+            }
+          },
+          {
+            "id": "fotmob-886016",
+            "name": "Kiernan Dewsbury-Hall",
+            "number": 8,
+            "position": "Midfielder",
+            "age": 28,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1557,
+              "goals": 3,
+              "assists": 3,
+              "xg": 2.6,
+              "rating": 7.4
+            }
+          },
+          {
+            "id": "fotmob-1292833",
+            "name": "Tyler Dibling",
+            "number": 20,
+            "position": "Forward",
+            "age": 20,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 11,
+              "starts": 8,
+              "minutes": 595,
+              "goals": 0,
+              "assists": 1,
+              "xg": 0.48,
+              "rating": 7.08
+            }
+          },
+          {
+            "id": "fotmob-1398392",
+            "name": "Thierno Barry",
+            "number": 11,
+            "position": "Forward",
+            "age": 24,
+            "countryCode": "FRA",
+            "countryName": "France",
+            "x": null,
+            "y": null,
+            "stats": {
+              "apps": 18,
+              "starts": 18,
+              "minutes": 1490,
+              "goals": 12,
+              "assists": 3,
+              "xg": 11.16,
+              "rating": 7.39
+            }
+          }
+        ],
+        "bench": [
+          {
+            "id": "fotmob-1098607",
+            "name": "Jake O'Brien",
+            "number": 15,
+            "position": "Defender",
+            "age": 25,
+            "countryCode": "IRL",
+            "countryName": "Ireland",
+            "stats": {
+              "apps": 12,
+              "starts": 6,
+              "minutes": 673,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.32,
+              "rating": 6.61
+            }
+          },
+          {
+            "id": "fotmob-1424875",
+            "name": "Tyrique George",
+            "number": 19,
+            "position": "Forward",
+            "age": 20,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 18,
+              "starts": 11,
+              "minutes": 1022,
+              "goals": 2,
+              "assists": 0,
+              "xg": 0.84,
+              "rating": 6.78
+            }
+          },
+          {
+            "id": "fotmob-604089",
+            "name": "Ainsley Maitland-Niles",
+            "number": 2,
+            "position": "Defender",
+            "age": 29,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 12,
+              "starts": 9,
+              "minutes": 733,
+              "goals": 2,
+              "assists": 2,
+              "xg": 0.8,
+              "rating": 7.12
+            }
+          },
+          {
+            "id": "fotmob-290410",
+            "name": "Michael Keane",
+            "number": 5,
+            "position": "Defender",
+            "age": 33,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "stats": {
+              "apps": 8,
+              "starts": 5,
+              "minutes": 480,
+              "goals": 0,
+              "assists": 0,
+              "xg": 0.1,
+              "rating": 7.06
+            }
+          },
+          {
+            "id": "fotmob-731855",
+            "name": "Mark Travers",
+            "number": 12,
+            "position": "Goalkeeper",
+            "age": 27,
+            "countryCode": "IRL",
+            "countryName": "Ireland",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1076756",
+            "name": "Brennan Johnson",
+            "number": 22,
+            "position": "Forward",
+            "age": 25,
+            "countryCode": "WAL",
+            "countryName": "Wales",
+            "stats": {
+              "apps": 17,
+              "starts": 5,
+              "minutes": 521,
+              "goals": 1,
+              "assists": 1,
+              "xg": 1.93,
+              "rating": 6.46
+            }
+          },
+          {
+            "id": "fotmob-581530",
+            "name": "Tom King",
+            "number": 31,
+            "position": "Goalkeeper",
+            "age": 31,
+            "countryCode": "WAL",
+            "countryName": "Wales",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          },
+          {
+            "id": "fotmob-1589726",
+            "name": "Braiden Graham",
+            "number": 58,
+            "position": "Forward",
+            "age": 19,
+            "countryCode": "NIR",
+            "countryName": "Northern Ireland",
+            "stats": {
+              "apps": 0,
+              "starts": 0,
+              "minutes": 0,
+              "goals": 0,
+              "assists": 0,
+              "xg": null,
+              "rating": null
+            }
+          }
+        ],
+        "unavailable": [],
+        "usualStartersMissing": [
+          {
+            "id": "fotmob-950474",
+            "age": 25,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "name": "James Garner",
+            "position": "Midfielder",
+            "starts": 16,
+            "goals": 1,
+            "assists": 2,
+            "status": "absent de la feuille de match"
+          },
+          {
+            "id": "fotmob-1424875",
+            "age": 20,
+            "countryCode": "ENG",
+            "countryName": "England",
+            "name": "Tyrique George",
+            "position": "Midfielder",
+            "starts": 11,
+            "goals": 2,
+            "assists": 0,
+            "status": "remplaçant"
+          }
+        ],
+        "lastMatch": {
+          "date": "2026-12-26",
+          "league": "EPL",
+          "home": "Everton",
+          "away": "Sunderland",
+          "homeGoals": 0,
+          "awayGoals": 2
+        }
+      },
+      "matchInfo": null
+    },
+    "analysis": {
+      "summary": "Leeds (4e, 30 pts) est invaincu à domicile en championnat depuis 12 matchs et vient de gagner 5-0 à Hull. Il tourne à 1,8 but marqué et 0,8 encaissé sur ses 10 derniers matchs, et à 2,25 / 0,25 à domicile. Everton (13e, 19 pts) n'a gagné que 2 de ses 10 derniers matchs, n'a pas marqué lors de ses 2 derniers, et encaisse 2 buts par match à l'extérieur. Les compositions sont celles du dernier match, donc des onzes probables.",
+      "keyFactors": [
+        {
+          "factor": "forme récente",
+          "observation": "Leeds est en bonne dynamique, Everton est en difficulté.",
+          "evidence": "Leeds : V-D-V-N-V sur 5 matchs. Everton : N-D-D-D-N, avec 0-0 face à City."
+        },
+        {
+          "factor": "statistiques et moyennes",
+          "observation": "Leeds est très solide à domicile, et Everton est fragile à l'extérieur.",
+          "evidence": "Leeds à domicile : 2,25 / 0,25 en buts, 15,8 tirs produits et 6,5 concédés. Everton à l'extérieur : 1,4 / 2 en buts, 11,2 tirs produits et 15,4 concédés."
+        },
+        {
+          "factor": "classement",
+          "observation": "Écart net entre les deux équipes.",
+          "evidence": "Leeds 4e avec 30 pts, Everton 13e avec 19 pts."
+        },
+        {
+          "factor": "compositions",
+          "observation": "Onze probable seulement : le dernier onze aligné, pas celui de ce match.",
+          "evidence": "Absents du dernier onze de Leeds : Ampadu (15 titularisations) et Gudmundsson (11). Absent du dernier onze d'Everton : Garner (16 titularisations). Calvert-Lewin a 9 buts et Barry 12 buts."
+        }
+      ],
+      "alignmentWithModel": "Le contexte va dans le sens du moteur : Leeds est favori à domicile et produit plus de tirs que ce qu'Everton en génère à l'extérieur. Les chiffres de tirs et de corners d'Everton restent plus nuancés.",
+      "lineupImpact": "Source magasin : c'est la dernière composition alignée, pas celle du match. Leeds, en 3-4-2-1 avec Calvert-Lewin (9 buts) en pointe, a joué sans Ampadu ni Gudmundsson, deux titulaires habituels. Everton, en 4-2-3-1 avec Barry (12 buts, 11,16 xG) et Pickford, a joué sans Garner, et Tyrique George était remplaçant. Aucun absent n'est annoncé par FotMob pour ce match. Les avis sur les tirs et les corners reposent sur les onzes habituels, donc ils pèsent moins si un changement survient.",
+      "marketViews": [
+        {
+          "market": "Résultat",
+          "pick": "Leeds gagne",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "54 % : Leeds est invaincu à domicile (4 V sur 4 récents, 2,25 / 0,25) face à un Everton qui a perdu 3 de ses 5 derniers matchs à l'extérieur.",
+          "reasoning": "La forme et le classement favorisent Leeds. Les 54 % restent mesurés, car Everton vient de tenir City et que le nul est toujours possible.",
+          "probability": 54
+        },
+        {
+          "market": "Total corners",
+          "pick": "Moins de 12.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "82 % : le moteur attend 9,48 corners au total, et la moyenne de la ligue est de 9,8 par match.",
+          "reasoning": "Le total attendu laisse environ 3 corners de marge sous la ligne. Mes avis forts sur ce marché ont tenu 958 fois sur 1182.",
+          "probability": 82
+        },
+        {
+          "market": "Corners — Leeds",
+          "pick": "Leeds — Plus de 2.5 corners",
+          "verdict": "confirme",
+          "confidence": "forte",
+          "explanation": "83 % : Leeds attend 5,12 corners, il en produit 4,7 sur 10 matchs et 5,8 à domicile.",
+          "reasoning": "Leeds obtient largement plus de 2,5 corners dans ses profils récents, à domicile surtout. La marge est confortable.",
+          "probability": 83
+        },
+        {
+          "market": "Corners — Everton",
+          "pick": "Everton — Moins de 6.5 corners",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Everton attend 4,37 corners, après 4,6 de moyenne à l'extérieur, et Leeds en concède 4 par match.",
+          "reasoning": "Everton dépasse parfois 5 corners en moyenne globale (5,8), mais à l'extérieur il reste bas. La ligne de 6,5 laisse de la marge.",
+          "probability": 81
+        },
+        {
+          "market": "Total tirs",
+          "pick": "Plus de 21.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : le moteur attend 27,39 tirs au total, avec Leeds à 16,01 et Everton à 11,38.",
+          "reasoning": "Leeds produit 15,8 tirs à domicile et Everton en concède 15,4 à l'extérieur. Le total attendu dépasse nettement la ligne.",
+          "probability": 83
+        },
+        {
+          "market": "Tirs — Leeds",
+          "pick": "Leeds — Moins de 20.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : Leeds attend 16,01 tirs, avec 13,8 de moyenne sur 10 matchs et 15,8 à domicile.",
+          "reasoning": "Même à domicile, Leeds reste bien sous 20 tirs en moyenne. Un match à sens unique pourrait pourtant faire monter le total.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs — Everton",
+          "pick": "Everton — Moins de 15.5 tirs",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Everton attend 11,38 tirs, avec 11,2 de moyenne à l'extérieur, et Leeds en concède 6,5 à domicile.",
+          "reasoning": "Le profil de tirs d'Everton à l'extérieur et la solidité défensive de Leeds à domicile soutiennent ce pronostic.",
+          "probability": 83
+        },
+        {
+          "market": "Total tirs cadrés",
+          "pick": "Moins de 10.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "80 % : le moteur attend 8,06 tirs cadrés au total, avec Leeds à 4,51 et Everton à 3,55.",
+          "reasoning": "Les deux équipes cadrent environ 4 tirs par match. Le total attendu laisse près de 2,5 tirs de marge.",
+          "probability": 80
+        },
+        {
+          "market": "Tirs cadrés — Leeds",
+          "pick": "Leeds — Moins de 6.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "81 % : Leeds attend 4,51 tirs cadrés, avec 3,9 de moyenne sur 10 matchs et 5 à domicile.",
+          "reasoning": "Même sa moyenne à domicile (5) reste sous la ligne. Seul un match très dominant la ferait dépasser.",
+          "probability": 81
+        },
+        {
+          "market": "Tirs cadrés — Everton",
+          "pick": "Everton — Moins de 5.5 tirs cadrés",
+          "verdict": "confirme",
+          "confidence": "moyenne",
+          "explanation": "83 % : Everton attend 3,55 tirs cadrés, avec 3,4 de moyenne à l'extérieur, et Leeds en concède 2,5 à domicile.",
+          "reasoning": "Everton cadre peu à l'extérieur et affronte une défense qui concède peu. La ligne de 5,5 est loin de ses moyennes.",
+          "probability": 83
+        }
+      ],
+      "caveats": "Les compositions viennent du magasin (dernier match aligné), pas de FotMob pour ce match. Les marchés de buts sont retirés, donc aucun avis dessus. Le classement et la forme sont ceux d'avant le 30/12."
+    },
+    "updatedAt": "2026-12-30T21:07:42.108Z",
+    "createdAt": "2026-12-30T21:07:42.108Z"
   }
 ]
