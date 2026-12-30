@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 894,
+    "minutesObservees": 1084,
     "minutesDeVeille": 0,
     "minutesArret": 64,
     "minutesEnErreur": 0,
-    "tours": 90,
-    "toursReussis": 90
+    "tours": 109,
+    "toursReussis": 109
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +25,9 @@
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 6,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 6,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -131,6 +131,26 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-30T17:54:40.595Z",
+        "raison": "périodique",
+        "debut": "2026-12-30T17:54:40.595Z",
+        "fin": "2026-12-30T18:05:54.508Z",
+        "dureeS": 674,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "iaAutoAvantMatch",
+            "statut": "warn",
+            "resume": "30 rencontres à venir entre 3 h et 48 h sans analyse : 13 analysées, 1 échec, 16 non favorites laissées sans analyse d'avance — Mode économe : 81,3 % du budget du jour (976 734 / 1 200 000 tokens)."
+          }
+        ]
       }
     ]
   },
@@ -145,7 +165,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-30T14:54:37.064Z",
+    "releves": "2026-12-30T18:05:48.849Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -170,14 +190,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 39,
-    "ok": 39,
-    "echecs": 0,
-    "tokens": 634920
+    "appels": 56,
+    "ok": 55,
+    "echecs": 1,
+    "tokens": 976734
   },
   "direct": {
     "suspensions": 1,
-    "minutesSuspendu": 770
+    "minutesSuspendu": 960
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -1048,11 +1068,42 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-30|etape-en-alerte|resultats365|18:05:54",
+      "le": "2026-12-30T18:05:54.508Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-30T17:54:40.595Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-30|etape-en-alerte|iaAutoAvantMatch|18:05:54",
+      "le": "2026-12-30T18:05:54.508Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "iaAutoAvantMatch",
+      "texte": "iaAutoAvantMatch : 30 rencontres à venir entre 3 h et 48 h sans analyse : 13 analysées, 1 échec, 16 non favorites laissées sans analyse d'avance — Mode économe : 81,3 % du budget du jour (976 734 / 1 200 000 tokens).",
+      "details": {
+        "passe": "2026-12-30T17:54:40.595Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "connue",
+      "cause": "ia-echec-isole",
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-04T23:21:56.318Z",
       "2026-12-05T03:00:18.280Z",
       "2026-12-05T06:02:07.497Z",
       "2026-12-05T09:05:46.165Z",
@@ -1251,7 +1302,8 @@
       "2026-12-30T05:43:14.432Z",
       "2026-12-30T08:47:12.612Z",
       "2026-12-30T11:49:26.693Z",
-      "2026-12-30T14:51:49.896Z"
+      "2026-12-30T14:51:49.896Z",
+      "2026-12-30T17:54:40.595Z"
     ],
     "alertes": {
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
@@ -2446,7 +2498,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-24",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-30"
       ],
       "classement-officiel": [
         "2026-11-20",
