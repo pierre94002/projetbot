@@ -104,7 +104,7 @@ function viderChampionnat() {
           <template v-if="!loadingForm" #icon><AppIcon name="trendUp" :size="14" /></template>
           Charger les formes
         </AppButton>
-        <span class="toolbar__hint"><AppIcon name="database" :size="12" />Lu dans le magasin local (FotMob) — aucun appel facturé.</span>
+        <span class="toolbar__hint"><AppIcon name="database" :size="12" />Lu dans le magasin local (FotMob jusqu'au 01/12, puis 365Scores) — aucun appel facturé.</span>
       </div>
     </div>
   </div>

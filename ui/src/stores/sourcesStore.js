@@ -6,7 +6,7 @@ import { sourcesApi } from '@/services/sourcesApi.js';
 // lit sur ce PC le calendrier FotMob et le dernier relevé de cotes The Odds
 // API. Le détail (fichiers, dates) vient de /api/sources → `origins`.
 const SOURCE_LABELS = {
-  'odds-api': 'FotMob + cotes The Odds API',
+  'odds-api': '365Scores + cotes The Odds API',
   sample: 'Jeu de test (généré sur ce PC)'
 };
 

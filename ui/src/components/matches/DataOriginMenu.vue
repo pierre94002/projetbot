@@ -118,7 +118,7 @@ const lignes = computed(() => {
       icone: 'calendar',
       ton: 'is-accent',
       nom: 'Calendrier et résultats',
-      fournisseur: 'FotMob',
+      fournisseur: "365Scores, résultats contrôlés par ESPN (FotMob jusqu'au 01/12)",
       texte: `Les rencontres sans cotes, et les reports.${o.calendar?.updatedAt ? ` Fichier mis à jour ${quand(o.calendar.updatedAt)}.` : ''}`,
       fichier: o.calendar?.file ?? null,
       compte: sansCotes.value
@@ -156,7 +156,7 @@ const lignes = computed(() => {
       icone: 'database',
       ton: 'is-violet',
       nom: 'Formes, statistiques, classements, compositions',
-      fournisseur: 'FotMob',
+      fournisseur: "FotMob jusqu'au 01/12, puis 365Scores",
       texte: "Le magasin local, une base SQLite tenue à jour par l'actualisation automatique.",
       fichier: o.store?.file ?? null,
       compte: null

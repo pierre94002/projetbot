@@ -54,7 +54,7 @@ const estActive = (item) => (item.nav ? entreeActive.value === item.nav : entree
 
     <div class="sidebar__footer">
       <span class="sidebar__footer-title">Moteur d'analyse de cotes</span>
-      <span class="sidebar__footer-text">Données FotMob · cotes The Odds API</span>
+      <span class="sidebar__footer-text">Données 365Scores (FotMob jusqu'au 01/12) · cotes The Odds API et gratuites</span>
     </div>
   </aside>
 </template>

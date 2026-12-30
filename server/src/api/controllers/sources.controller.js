@@ -44,10 +44,10 @@ function originesDesDonnees() {
     gratuites = []; // base d'avant les cotes gratuites
   }
   return {
-    calendar: { provider: 'FotMob', ...fichier(CALENDAR_FILE_PATH) },
+    calendar: { provider: "365Scores, résultats contrôlés par ESPN (FotMob jusqu'au 01/12)", ...fichier(CALENDAR_FILE_PATH) },
     odds: { provider: 'The Odds API', ...fichier(chemins.odds) },
     freeOdds: { provider: gratuites.map((s) => s.name).join(', ') || null, file: base, sources: gratuites },
-    store: { provider: 'FotMob', file: base },
+    store: { provider: "FotMob jusqu'au 01/12, puis 365Scores", file: base },
     sample: { provider: null, ...fichier(chemins.sampleMatches) }
   };
 }

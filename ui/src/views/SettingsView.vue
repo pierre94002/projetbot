@@ -469,7 +469,7 @@ async function handleRunAiAnalysis(limit) {
 
       <AppCard
         title="Santé des sources"
-        subtitle="FotMob, football-data, The Odds API, API-Football, Claude et les cotes gratuites : état, dernier relevé et limite de chacune, lus dans ce qu'elles ont répondu — jamais un appel de plus"
+        subtitle="FotMob (coupée depuis le 01/12), 365Scores, ESPN, football-data, The Odds API, API-Football, Claude et les cotes gratuites : état, dernier relevé et limite de chacune, lus dans ce qu'elles ont répondu — jamais un appel de plus"
         eyebrow="Sources"
         icon="globe"
       >
@@ -532,7 +532,7 @@ async function handleRunAiAnalysis(limit) {
       <!-- L'historique football-data (étape 13 du plan, 06/10/2026) : vingt saisons de plus que le magasin FotMob, rattachées par le vote. -->
       <AppCard
         title="Historique football-data"
-        subtitle="Les fichiers gratuits de football-data.co.uk depuis 2000 : saisons et matchs par championnat, clubs reconnus, rattachement à FotMob, cotes gardées, fichiers en échec et taille ajoutée à la base"
+        subtitle="Les fichiers gratuits de football-data.co.uk depuis 2000 : saisons et matchs par championnat, clubs reconnus par leur identifiant FotMob, rattachement aux rencontres du magasin local, cotes gardées, fichiers en échec et taille ajoutée à la base"
         eyebrow="Statistiques"
         icon="history"
       >

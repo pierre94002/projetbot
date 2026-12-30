@@ -411,7 +411,7 @@ test('la carte « Santé des sources » : huit lignes (état, dernier relevé, l
   const pied = texteDe(piedDe(t)[0]);
   const n = (etat) => serveur.sourcesBac.sources.filter((s) => s.etat === etat).length;
   assert.equal(pied, `Σ 8 sources ${n('ok')} en bon état · ${n('a-surveiller')} à surveiller · ${n('en-panne')} en panne · ${n('coupe')} coupée(s) · ${n('inconnu')} inconnue(s)`);
-  assert.match(bac.texte, /le plan de secours est dans docs\/plan-secours-fotmob\.md\. Rien ne bascule vers une autre source sans votre accord/);
+  assert.match(bac.texte, /FotMob a fermé l'accès aux programmes le 01\/12 : depuis le 02\/12, le calendrier et les résultats viennent de 365Scores, et ESPN contrôle les résultats\. Si 365Scores ne répond plus, rien n'est écrit à sa place : les résultats attendent, et les pronostics passent « à vérifier »\. Rien ne bascule vers une autre source sans votre accord/);
   // Le jeton : la date du réglage dans le champ ; par défaut, « à confirmer ».
   const claude = serveur.sourcesBac.sources.find((s) => s.cle === 'claude');
   assert.ok(bac.html.includes(`value="${claude.limite.expireLe}"`));

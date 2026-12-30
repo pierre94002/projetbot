@@ -146,7 +146,7 @@ const fichiers = (l) => (l?.provenance?.fichiers ?? []).filter(Boolean).join(' ;
       Une ligne par source
       <HelpTip
         titre="Comment l’état est lu"
-        texte="FotMob : chaque réponse que l’actualisation reçoit déjà (réussie ou non, et sa forme). The Odds API : les crédits renvoyés au dernier relevé que vous avez lancé. API-Football : le compteur renvoyé à son dernier appel. Claude : la date d’expiration du jeton, que vous saisissez ci-dessous, et le journal des appels. Jamais un appel de plus."
+        texte="FotMob : coupée depuis le 01/12, lue dans l’interrupteur du serveur et la date de bascule, sans requête. 365Scores : chaque réponse que les étapes 365Scores reçoivent, notée par le client. ESPN : chaque lecture du contrôle des résultats. The Odds API : les crédits renvoyés au dernier relevé que vous avez lancé. API-Football : le compteur renvoyé à son dernier appel. Claude : la date d’expiration du jeton, que vous saisissez ci-dessous, et le journal des appels. Jamais un appel de plus."
       />
     </h4>
     <div class="cm-table-wrap sh__wrap">
@@ -223,7 +223,7 @@ const fichiers = (l) => (l?.provenance?.fichiers ?? []).filter(Boolean).join(' ;
     <p class="sh__pied">
       <AppIcon name="shield" :size="12" />
       <span>
-        Si FotMob coupait l'accès : le plan de secours est dans docs/plan-secours-fotmob.md. Rien ne bascule vers une autre source sans votre accord ;
+        FotMob a fermé l'accès aux programmes le 01/12 : depuis le 02/12, le calendrier et les résultats viennent de 365Scores, et ESPN contrôle les résultats. Si 365Scores ne répond plus, rien n'est écrit à sa place : les résultats attendent, et les pronostics passent « à vérifier ». Rien ne bascule vers une autre source sans votre accord ;
         aucune source payante n'est appelée pour lire ses crédits ou son compteur.
       </span>
     </p>

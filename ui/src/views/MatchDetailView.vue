@@ -21,6 +21,7 @@ import MatchPlayerStats from '@/components/matches/MatchPlayerStats.vue';
 import MatchLineups from '@/components/matches/MatchLineups.vue';
 import MatchInfoPanel from '@/components/matches/MatchInfoPanel.vue';
 import { TEAM_STAT_GROUPS } from '@/constants/matchDetailTabs.js';
+import { sousTitreRencontre, sousTitreJoueurs } from '@/utils/sourceDite.js';
 
 const props = defineProps({ matchId: { type: String, required: true } });
 
@@ -216,7 +217,7 @@ const topStats = computed(() => TEAM_STAT_GROUPS[0]);
           <MatchupHeader :home="entry.homeName" :away="entry.awayName" :league="entry.league" :home-id="entry.homeId ?? null" :away-id="entry.awayId ?? null" :size="22" />
           <MatchStatBars :group="topStats" :home="entry.teamStats?.home" :away="entry.teamStats?.away" />
         </AppCard>
-        <AppCard v-if="entry.meta" title="Rencontre" subtitle="Stade, affluence, météo et arbitre publiés par FotMob." icon="mapPin">
+        <AppCard v-if="entry.meta" title="Rencontre" :subtitle="sousTitreRencontre(entry)" icon="mapPin">
           <MatchInfoPanel :meta="entry.meta" />
         </AppCard>
       </div>
@@ -240,7 +241,7 @@ const topStats = computed(() => TEAM_STAT_GROUPS[0]);
       </div>
 
       <!-- STATS JOUEURS -->
-      <AppCard v-else-if="tab === 'players'" title="Stats joueurs" subtitle="Les statistiques individuelles de la feuille de match, par famille, comme chez FotMob." icon="activity">
+      <AppCard v-else-if="tab === 'players'" title="Stats joueurs" :subtitle="sousTitreJoueurs(entry)" icon="activity">
         <MatchPlayerStats :entry="entry" />
       </AppCard>
 

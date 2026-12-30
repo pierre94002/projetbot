@@ -480,7 +480,7 @@ watch(() => [props.name, props.league, props.matchId], load, { immediate: true }
         <template #actions>
           <AppButton variant="secondary" size="sm" :loading="compo.loading" @click="chargerCompo">
             <template #icon><AppIcon name="refresh" :size="14" /></template>
-            Relire chez FotMob
+            Relire le dernier onze joué
           </AppButton>
         </template>
         <LoadingSpinner v-if="compo.loading && !compo.data" label="Lecture de la composition…" />
@@ -490,14 +490,14 @@ watch(() => [props.name, props.league, props.matchId], load, { immediate: true }
         <EmptyState
           v-else-if="!compo.data?.available"
           icon="matches"
-          title="Match introuvable chez FotMob"
-          description="FotMob ne liste pas encore ce match : pas de composition pour l'instant."
+          title="Composition annoncée : plus de source depuis le 01/12"
+          description="Les compositions annoncées n'ont plus de source depuis le 01/12, et le magasin local n'a encore aucun dernier onze joué pour ces équipes."
         />
         <EmptyState
           v-else
           icon="matches"
-          title="Composition pas encore publiée"
-          description="FotMob publie les compositions officielles en général une heure avant le coup d'envoi (parfois une prévision la veille pour les grosses affiches)."
+          title="Pas de composition annoncée"
+          description="Les compositions annoncées n'ont plus de source depuis le 01/12 : seul le dernier onze joué de chaque équipe peut s'afficher, et le magasin local n'en a pas encore."
         />
       </AppCard>
 
@@ -555,7 +555,7 @@ watch(() => [props.name, props.league, props.matchId], load, { immediate: true }
                 <th>Buts</th>
                 <th title="Passes décisives">P.D.</th>
                 <th title="Buts attendus">xG</th>
-                <th title="Note moyenne FotMob">Note</th>
+                <th title="Note moyenne FotMob, sur les matchs jusqu'au 01/12 (la note de 365Scores n'entre pas dans cette moyenne)">Note</th>
               </tr>
             </thead>
             <tbody>

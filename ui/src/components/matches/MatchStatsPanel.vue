@@ -124,7 +124,7 @@ function partDomicile(row) {
     <p class="cm-text-muted match-stats__footnote">
       <AppIcon name="info" :size="12" />
       <span>
-        Stats importées depuis FotMob par l'actualisation automatique de l'appli. Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).
+        Stats lues chez API-Football (plan gratuit). Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).
       </span>
     </p>
   </div>

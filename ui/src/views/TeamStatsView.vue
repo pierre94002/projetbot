@@ -243,7 +243,7 @@ watch(() => favoris.leagues.map((l) => l.name).join('|'), choisirParDefaut);
           <span class="cm-chip is-section"><AppIcon name="trophy" :size="11" />{{ leagueOptions.length }} compétition(s)</span>
           <span v-if="rows.length" class="cm-chip"><AppIcon name="users" :size="11" />{{ rows.length }} équipes</span>
           <span class="cm-chip"><AppIcon name="layers" :size="11" />34 champs</span>
-          <span class="cm-chip is-accent" title="Lu dans le magasin local, alimenté par FotMob : aucun appel facturé"><AppIcon name="database" :size="11" />FotMob</span>
+          <span class="cm-chip is-accent" title="Lu dans le magasin local, alimenté par FotMob jusqu'au 01/12, puis par 365Scores : aucun appel facturé"><AppIcon name="database" :size="11" />FotMob puis 365Scores</span>
         </span>
       </div>
       <p class="cm-hero__subtitle">
@@ -273,9 +273,9 @@ watch(() => favoris.leagues.map((l) => l.name).join('|'), choisirParDefaut);
       <!-- 1. LA SOURCE ET LA PÉRIODE : FotMob, lu en local, gratuit (03/10/2026). -->
       <AppCard
         icon="database"
-        eyebrow="Source : FotMob"
+        eyebrow="Source : FotMob jusqu'au 01/12, puis 365Scores"
         title="Statistiques du championnat"
-        subtitle="Chaque champ est la moyenne, pour chaque équipe du classement, de ses matchs de ce championnat, lus dans le magasin local que l'actualisation automatique remplit depuis FotMob — aucun appel facturé."
+        subtitle="Chaque champ est la moyenne, pour chaque équipe du classement, de ses matchs de ce championnat, lus dans le magasin local que l'actualisation automatique remplit (FotMob jusqu'au 01/12, puis 365Scores) — aucun appel facturé."
       >
         <div class="team-stats__body">
           <div class="cm-toolbar team-stats__source">
@@ -335,13 +335,13 @@ watch(() => favoris.leagues.map((l) => l.name).join('|'), choisirParDefaut);
           </section>
         </div>
       </AppCard>
-      <LoadingSpinner v-else-if="fullStatsLoading" label="Lecture des statistiques FotMob…" />
+      <LoadingSpinner v-else-if="fullStatsLoading" label="Lecture des statistiques du magasin local…" />
       <EmptyState v-else-if="moyennes.error" icon="alert" title="Statistiques indisponibles" :description="moyennes.error" />
       <EmptyState
         v-else
         icon="barChart"
         title="Aucune statistique en magasin"
-        description="FotMob n'a encore relevé aucune feuille de match de ce championnat sur cette période : choisissez une autre période, ou lancez une actualisation dans Réglages."
+        description="Le magasin local n'a encore aucune feuille de match avec statistiques de ce championnat sur cette période : choisissez une autre période, ou lancez une actualisation dans Réglages."
       />
     </template>
 
@@ -351,9 +351,9 @@ watch(() => favoris.leagues.map((l) => l.name).join('|'), choisirParDefaut);
     <AppCard
       v-if="selectedLeague"
       icon="history"
-      eyebrow="Source : FotMob et football-data.co.uk"
+      eyebrow="Source : magasin local et football-data.co.uk"
       title="Repères du championnat"
-      subtitle="Ce qu'est un match « normal » dans ce championnat, saison par saison : FotMob depuis 2023, football-data.co.uk avant. Calculés chaque nuit ; mesurés seulement, le moteur ne s'en sert pas encore."
+      subtitle="Ce qu'est un match « normal » dans ce championnat, saison par saison : le magasin local depuis 2023 (FotMob jusqu'au 01/12/2026, puis 365Scores), football-data.co.uk avant. Calculés chaque nuit ; mesurés seulement, le moteur ne s'en sert pas encore."
     >
       <LeagueBenchmarksPanel :league="selectedLeague" />
     </AppCard>
