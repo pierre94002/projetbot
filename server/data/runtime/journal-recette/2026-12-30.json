@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 354,
+    "minutesObservees": 714,
     "minutesDeVeille": 0,
     "minutesArret": 64,
     "minutesEnErreur": 0,
-    "tours": 36,
-    "toursReussis": 36
+    "tours": 72,
+    "toursReussis": 72
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +25,9 @@
     "trous": []
   },
   "passes": {
-    "total": 2,
+    "total": 4,
     "ok": 0,
-    "partielles": 2,
+    "partielles": 4,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -76,6 +76,46 @@
             "resume": "0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 0 sur 300 aujourd’hui). 48 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 48 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht – St"
           }
         ]
+      },
+      {
+        "id": "2026-12-30T08:47:12.612Z",
+        "raison": "périodique",
+        "debut": "2026-12-30T08:47:12.612Z",
+        "fin": "2026-12-30T08:49:26.460Z",
+        "dureeS": 134,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 0 sur 300 aujourd’hui). 48 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 48 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht – St"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-30T11:49:26.693Z",
+        "raison": "périodique",
+        "debut": "2026-12-30T11:49:26.693Z",
+        "fin": "2026-12-30T11:51:49.663Z",
+        "dureeS": 143,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "statistiques365",
+            "statut": "warn",
+            "resume": "0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 0 sur 300 aujourd’hui). 48 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 48 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht – St"
+          }
+        ]
       }
     ]
   },
@@ -90,7 +130,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-30T05:47:06.711Z",
+    "releves": "2026-12-30T11:51:41.866Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -122,7 +162,7 @@
   },
   "direct": {
     "suspensions": 1,
-    "minutesSuspendu": 230
+    "minutesSuspendu": 590
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -913,12 +953,74 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-30|etape-en-alerte|resultats365|08:49:26",
+      "le": "2026-12-30T08:49:26.460Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-30T08:47:12.612Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-30|etape-en-alerte|statistiques365|08:49:26",
+      "le": "2026-12-30T08:49:26.460Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 0 sur 300 aujourd’hui). 48 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 48 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht – St",
+      "details": {
+        "passe": "2026-12-30T08:47:12.612Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-30|etape-en-alerte|resultats365|11:51:49",
+      "le": "2026-12-30T11:51:49.663Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-30T11:49:26.693Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-30|etape-en-alerte|statistiques365|11:51:49",
+      "le": "2026-12-30T11:51:49.663Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "statistiques365",
+      "texte": "statistiques365 : 0 match complété (0 chiffre écrit) ; 0 requête (20 au plus par passe ; 0 sur 300 aujourd’hui). 48 matchs liés à un pari ou à un pronostic gelé, lus d’abord ; 48 matchs commencés il y a moins de 48 h : aucune requête, lus plus tard ; 2 pronostics gelés encore sans statistiques à J+2 : Anderlecht – St",
+      "details": {
+        "passe": "2026-12-30T11:49:26.693Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-04T13:21:30.581Z",
-      "2026-12-04T16:26:15.458Z",
       "2026-12-04T19:20:27.839Z",
       "2026-12-04T23:21:56.318Z",
       "2026-12-05T03:00:18.280Z",
@@ -1116,7 +1218,9 @@
       "2026-12-29T18:36:02.052Z",
       "2026-12-29T21:39:39.990Z",
       "2026-12-30T02:04:00.353Z",
-      "2026-12-30T05:43:14.432Z"
+      "2026-12-30T05:43:14.432Z",
+      "2026-12-30T08:47:12.612Z",
+      "2026-12-30T11:49:26.693Z"
     ],
     "alertes": {
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
