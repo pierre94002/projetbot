@@ -431,12 +431,12 @@ test('les compositions et les absents, la courbe des cotes et l’avis de l’IA
   const compos = entre('upcoming-compos', 'upcoming-courbe');
   const textCompos = texteDe(compos);
   assert.match(textCompos, /Compositions et absents/);
-  assert.match(textCompos, /Dernière composition alignée FotMob n'a pas encore publié le onze de ce match/);
+  assert.match(textCompos, /Dernière composition alignée Les compositions annoncées n'ont plus de source depuis le 01\/12 : voici le dernier onze joué de chaque équipe\./);
   assert.match(textCompos, /Dernière alignée/);
-  assert.match(textCompos, /Relire chez FotMob/);
+  assert.match(textCompos, /Relire le dernier onze joué/);
   assert.ok(compos.includes('class="lp-wrap"'), 'le terrain');
   // Étape 32 : le changement d'entraîneur est dans « Contexte du match » (une seule place par information).
-  assert.match(textCompos, /Actualités d'équipe Blessures et suspensions d'après FotMob, gratuit\./);
+  assert.match(textCompos, /Actualités d'équipe Blessures et suspensions : plus de source depuis le 01\/12 ; la note pour l'IA s'écrit toujours\./);
   // (d) La courbe : trois issues du résultat, de l'ouverture au dernier relevé, les mêmes cotes justes que l'onglet Cotes.
   const courbe = entre('upcoming-courbe', 'upcoming-ia');
   const mouvements = scenario.fixture.movement.filter((m) => m.market === '1x2');
@@ -474,7 +474,7 @@ test('des compositions officielles et des cotes d’avant leur annonce : l’ét
   assert.deepEqual(r.avertissements, []);
   const compos = r.html.slice(position(r.html, 'upcoming-compos'), position(r.html, 'upcoming-courbe'));
   assert.match(texteDe(compos), /Compo officielle/);
-  assert.doesNotMatch(texteDe(compos), /Dernière composition alignée FotMob n'a pas encore publié/);
+  assert.doesNotMatch(texteDe(compos), /Dernière composition alignée Les compositions annoncées n'ont plus de source depuis le 01\/12/);
   assert.match(texteDe(compos), /Liverpool Blessé/, 'l’absent annoncé');
   const home = ligneDe(r.html, 'Man City gagne');
   assert.ok(home.includes('vbadge is-a-rafraichir'));
@@ -547,8 +547,8 @@ test('un match sans cotes : chaque absence est dite — aucune cote, aucune valu
   assert.ok(P.fixtureSansCotes.missing.length >= 4);
   assert.match(courbe, new RegExp(P.fixtureSansCotes.missing[0].label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.doesNotMatch(r.html.slice(position(r.html, 'upcoming-courbe'), position(r.html, 'upcoming-ia')), /<svg class="otc__svg/);
-  // Les compositions : introuvables chez FotMob, dit ; le pourquoi et le détail restent.
-  assert.match(texteDe(r.html.slice(position(r.html, 'upcoming-compos'), position(r.html, 'upcoming-courbe'))), /Match introuvable chez FotMob/);
+  // Les compositions : plus de source depuis le 01/12, et aucun dernier onze joué au magasin, dit ; le pourquoi et le détail restent.
+  assert.match(texteDe(r.html.slice(position(r.html, 'upcoming-compos'), position(r.html, 'upcoming-courbe'))), /Composition annoncée : plus de source depuis le 01\/12 Les compositions annoncées, le stade et l'arbitre du match n'ont plus de source depuis le 01\/12, et le magasin local n'a encore aucun dernier onze joué pour ces équipes\./);
   // Étape 40 (lot 1) : le pourquoi est rempli — sans cote, il vient du modèle de buts.
   assert.match(r.texte, /Pourquoi ce pourcentage \?/);
   assert.match(r.texte, /Du modèle de buts/);
@@ -602,7 +602,7 @@ test('chaque onglet d’avant garde son contenu', options, async () => {
   };
   // Compositions : la carte d'avant, la dernière composition alignée.
   const compositions = await onglet('lineups');
-  assert.match(compositions.texte, /Compositions Le onze de chaque équipe, publié par FotMob ; à défaut, le dernier aligné\./);
+  assert.match(compositions.texte, /Compositions Le dernier onze joué de chaque équipe : les compositions annoncées n'ont plus de source depuis le 01\/12\./);
   assert.match(compositions.texte, /Dernière composition alignée/);
   assert.ok(!compositions.html.includes('id="upcoming-verdict"'), 'l’onglet Compositions n’affiche pas le verdict');
   // Statistiques : corners et tirs attendus, puis les moyennes par groupe.

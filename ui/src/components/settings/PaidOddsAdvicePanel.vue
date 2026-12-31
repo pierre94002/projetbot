@@ -327,7 +327,7 @@ async function enregistrer() {
         action="calculé"
         :vieux-apres-heures="null"
         variante="ligne"
-        :detail="`Matchs de la page Matchs, heure de vos cotes lue dans les archives (relevés The Odds API), compositions lues chez FotMob par la boucle des compositions, crédits du bilan ${credits?.fichier ?? 'du dernier relevé'}.`"
+        :detail="`Matchs de la page Matchs, heure de vos cotes lue dans les archives (relevés The Odds API), heure d'annonce des compositions calculée, une heure avant le coup d'envoi (les compositions elles-mêmes n'ont plus de source depuis le 01/12 : la boucle des compositions ne lit plus rien), crédits du bilan ${credits?.fichier ?? 'du dernier relevé'}.`"
       />
 
       <section v-if="variante === 'complete'" class="advice__setting">

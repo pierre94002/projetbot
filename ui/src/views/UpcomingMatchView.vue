@@ -835,11 +835,11 @@ const prixJuste = usePrixJuste(
         <PercentageWhyCard id="upcoming-pourquoi" class="upcoming__block" :analyse="analyse" :match="match" :home-id="clubsDeLaPage.home" :away-id="clubsDeLaPage.away" :provenance-buts="provenanceButs" />
 
         <!-- (c) Les compositions et les absents. -->
-        <AppCard id="upcoming-compos" class="upcoming__block" title="Compositions et absents" subtitle="Le onze de chaque équipe, publié par FotMob ; à défaut, le dernier aligné." icon="users">
+        <AppCard id="upcoming-compos" class="upcoming__block" title="Compositions et absents" subtitle="Le dernier onze joué de chaque équipe : les compositions annoncées n'ont plus de source depuis le 01/12." icon="users">
           <template #actions>
             <AppButton variant="secondary" size="sm" :loading="page.loading" @click="chargerPage">
               <template #icon><AppIcon name="refresh" :size="14" /></template>
-              Relire chez FotMob
+              Relire le dernier onze joué
             </AppButton>
           </template>
           <LoadingSpinner v-if="page.loading && !page.data" label="Lecture de la composition…" />
@@ -850,7 +850,7 @@ const prixJuste = usePrixJuste(
               <span class="cm-icon-box is-warning"><AppIcon name="users" :size="16" /></span>
               <div>
                 <p class="cm-note__title">Dernière composition alignée</p>
-                <p class="cm-note__text">FotMob n'a pas encore publié le onze de ce match : voici le dernier aligné par chaque équipe, relu toutes les 5 minutes à l'approche du coup d'envoi.</p>
+                <p class="cm-note__text">Les compositions annoncées n'ont plus de source depuis le 01/12 : voici le dernier onze joué de chaque équipe.</p>
               </div>
             </div>
             <AiLineupSnapshot :snapshot="page.data.lastLineups" pitch />
@@ -858,14 +858,14 @@ const prixJuste = usePrixJuste(
           <EmptyState
             v-else-if="!page.data?.available"
             icon="matches"
-            title="Match introuvable chez FotMob"
-            description="FotMob ne liste pas encore ce match : ni composition, ni stade, ni arbitre pour l'instant."
+            title="Composition annoncée : plus de source depuis le 01/12"
+            description="Les compositions annoncées, le stade et l'arbitre du match n'ont plus de source depuis le 01/12, et le magasin local n'a encore aucun dernier onze joué pour ces équipes."
           />
           <EmptyState
             v-else
             icon="matches"
-            title="Composition pas encore publiée"
-            description="FotMob publie les compositions officielles en général une heure avant le coup d'envoi (parfois une prévision la veille pour les grosses affiches)."
+            title="Pas de composition annoncée"
+            description="Les compositions annoncées n'ont plus de source depuis le 01/12 : seul le dernier onze joué de chaque équipe peut s'afficher, et le magasin local n'en a pas encore."
           />
         </AppCard>
 
@@ -938,11 +938,11 @@ const prixJuste = usePrixJuste(
       </template>
 
       <!-- COMPOSITIONS -->
-      <AppCard v-else-if="tab === 'lineups'" title="Compositions" subtitle="Le onze de chaque équipe, publié par FotMob ; à défaut, le dernier aligné." icon="users">
+      <AppCard v-else-if="tab === 'lineups'" title="Compositions" subtitle="Le dernier onze joué de chaque équipe : les compositions annoncées n'ont plus de source depuis le 01/12." icon="users">
         <template #actions>
           <AppButton variant="secondary" size="sm" :loading="page.loading" @click="chargerPage">
             <template #icon><AppIcon name="refresh" :size="14" /></template>
-            Relire chez FotMob
+            Relire le dernier onze joué
           </AppButton>
         </template>
         <LoadingSpinner v-if="page.loading && !page.data" label="Lecture de la composition…" />
@@ -953,7 +953,7 @@ const prixJuste = usePrixJuste(
             <span class="cm-icon-box is-warning"><AppIcon name="users" :size="16" /></span>
             <div>
               <p class="cm-note__title">Dernière composition alignée</p>
-              <p class="cm-note__text">FotMob n'a pas encore publié le onze de ce match : voici le dernier aligné par chaque équipe, relu toutes les 5 minutes à l'approche du coup d'envoi.</p>
+              <p class="cm-note__text">Les compositions annoncées n'ont plus de source depuis le 01/12 : voici le dernier onze joué de chaque équipe.</p>
             </div>
           </div>
           <AiLineupSnapshot :snapshot="page.data.lastLineups" pitch />
@@ -961,14 +961,14 @@ const prixJuste = usePrixJuste(
         <EmptyState
           v-else-if="!page.data?.available"
           icon="matches"
-          title="Match introuvable chez FotMob"
-          description="FotMob ne liste pas encore ce match : ni composition, ni stade, ni arbitre pour l'instant."
+          title="Composition annoncée : plus de source depuis le 01/12"
+          description="Les compositions annoncées, le stade et l'arbitre du match n'ont plus de source depuis le 01/12, et le magasin local n'a encore aucun dernier onze joué pour ces équipes."
         />
         <EmptyState
           v-else
           icon="matches"
-          title="Composition pas encore publiée"
-          description="FotMob publie les compositions officielles en général une heure avant le coup d'envoi (parfois une prévision la veille pour les grosses affiches)."
+          title="Pas de composition annoncée"
+          description="Les compositions annoncées n'ont plus de source depuis le 01/12 : seul le dernier onze joué de chaque équipe peut s'afficher, et le magasin local n'en a pas encore."
         />
       </AppCard>
 

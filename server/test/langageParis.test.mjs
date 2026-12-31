@@ -306,7 +306,7 @@ test("compte à rebours : un match du calendrier ne connaît que son jour — on
   assert.equal(jour('2026-10-07').texte, 'demain');
   assert.equal(jour('2026-10-10').texte, 'dans 4 jours');
   assert.deepEqual([jour('2026-10-05').etat, jour('2026-10-05').texte], ['termine', 'terminé']);
-  assert.match(jour('2026-10-07').titre, /heure du coup d'envoi à confirmer.*calendrier FotMob/);
+  assert.match(jour('2026-10-07').titre, /heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure\.$/);
   // Avec le midi UTC de repli (la forme du calendrier) : même chose, par le jour UTC.
   assert.equal(L.compteARebours({ coupDEnvoi: '2026-10-09T12:00:00Z', heureSure: false, maintenant: MAINTENANT }).texte, 'dans 3 jours');
   // Sans avis de l'appelant, le midi UTC pile (avec ou sans millisecondes) est lu comme un repli ; toute autre heure est exacte.

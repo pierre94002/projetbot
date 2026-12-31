@@ -118,7 +118,7 @@ const nombreAbsents = (e) => e.actu.longTermAbsences?.length ?? 0;
 </script>
 
 <template>
-  <AppCard title="Actualités d'équipe" subtitle="Blessures et suspensions d'après FotMob, gratuit." icon="userX" class="tnc">
+  <AppCard title="Actualités d'équipe" subtitle="Blessures et suspensions : plus de source depuis le 01/12 ; la note pour l'IA s'écrit toujours." icon="userX" class="tnc">
     <div class="tnc__body">
       <LoadingSpinner v-if="newsLoading" label="Recherche des blessures et suspensions…" />
 
@@ -149,8 +149,8 @@ const nombreAbsents = (e) => e.actu.longTermAbsences?.length ?? 0;
       <EmptyState
         v-else
         icon="userX"
-        title="Rien signalé par FotMob pour l'instant"
-        description="Jamais la preuve qu'il ne se passe rien, seulement que rien n'est publié."
+        title="Aucune blessure ni suspension connue"
+        description="Elles n'ont plus de source depuis le 01/12 : ce n'est jamais la preuve qu'il n'y en a pas."
         class="tnc__empty"
       />
 

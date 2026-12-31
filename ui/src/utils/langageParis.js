@@ -556,11 +556,11 @@ const ETATS_COMPOSITION = Object.freeze({
   },
   derniere: {
     libelle: 'Dernière alignée',
-    raison: "FotMob n'a rien publié pour ce match : voici la dernière composition alignée par chaque équipe (magasin FotMob). Elle sera remplacée par celle d'avant-match."
+    raison: "Aucune composition annoncée n'a été lue pour ce match (elles n'ont plus de source depuis le 01/12) : voici la dernière composition alignée par chaque équipe, gardée dans le magasin local."
   },
   absente: {
     libelle: 'Compo non publiée',
-    raison: 'Aucune composition connue pour ce match : ni publiée par FotMob, ni gardée dans le magasin.'
+    raison: "Aucune composition connue pour ce match : les compositions annoncées n'ont plus de source depuis le 01/12, et le magasin local ne garde aucun dernier onze joué de ces équipes."
   }
 });
 
@@ -638,7 +638,7 @@ export function compteARebours({ coupDEnvoi = null, heureSure = null, maintenant
     const auj = new Date(maintenant);
     const ecart = Math.round((Date.UTC(a, m - 1, j) - Date.UTC(auj.getFullYear(), auj.getMonth(), auj.getDate())) / JOUR_MS);
     const date = FORMAT_LONG_JOUR.format(new Date(instant));
-    const aConfirmer = `${date} — heure du coup d'envoi à confirmer : ce match n'est connu que par le calendrier FotMob, qui donne le jour sans l'heure.`;
+    const aConfirmer = `${date} — heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure.`;
     if (ecart < 0) return { etat: 'termine', texte: 'terminé', titre: `${aConfirmer} Ce jour est passé.` };
     if (ecart === 0) return { etat: 'jour', texte: "aujourd'hui", titre: aConfirmer };
     if (ecart === 1) return { etat: 'jour', texte: 'demain', titre: aConfirmer };

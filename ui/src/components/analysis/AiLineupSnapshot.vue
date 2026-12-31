@@ -133,7 +133,7 @@ const equipes = computed(() =>
       <p class="ais__status-text">
         <LineupStateBadge :snapshot="snapshot" class="ais__state" />
         Composition du match pas encore publiée : voici la dernière composition alignée {{ seule ? "par l'équipe" : 'par chaque équipe' }}.
-        Elle sera remplacée par la composition d'avant-match dès que FotMob la publie.
+        Les compositions annoncées n'ont plus de source depuis le 01/12 : elle ne sera pas remplacée par la composition d'avant-match.
       </p>
     </div>
     <div v-else class="ais__status">

@@ -122,8 +122,72 @@ for (const { fichier, neufs, anciens } of ENDROITS) {
   });
 }
 
+/**
+ * Lot L2a des libellés (30/12/2026) : la page d'un match à venir (ses compositions, ses absents), l'instantané des
+ * compositions, les raisons des états d'une composition, l'heure « à confirmer » et la provenance du conseil de relevé.
+ * Les compositions annoncées, les blessures et suspensions, le stade et l'arbitre n'ont plus de source depuis le 01/12 :
+ * jamais « 365Scores » pour eux. `fois` : la page du match a DEUX blocs des compositions (le Résumé et l'onglet
+ * « Compositions »), qui disent la même chose — chaque texte neuf y est deux fois.
+ */
+const ENDROITS_L2A = [
+  {
+    fichier: 'ui/src/views/UpcomingMatchView.vue',
+    fois: 2,
+    neufs: [
+      "subtitle=\"Le dernier onze joué de chaque équipe : les compositions annoncées n'ont plus de source depuis le 01/12.\" icon=\"users\">",
+      'Relire le dernier onze joué\n',
+      "<p class=\"cm-note__text\">Les compositions annoncées n'ont plus de source depuis le 01/12 : voici le dernier onze joué de chaque équipe.</p>",
+      'title="Composition annoncée : plus de source depuis le 01/12"',
+      "description=\"Les compositions annoncées, le stade et l'arbitre du match n'ont plus de source depuis le 01/12, et le magasin local n'a encore aucun dernier onze joué pour ces équipes.\"",
+      'title="Pas de composition annoncée"',
+      "description=\"Les compositions annoncées n'ont plus de source depuis le 01/12 : seul le dernier onze joué de chaque équipe peut s'afficher, et le magasin local n'en a pas encore.\""
+    ],
+    anciens: ['publié par FotMob ; à défaut', 'Relire chez FotMob', "FotMob n'a pas encore publié le onze", 'relu toutes les 5 minutes', 'introuvable chez FotMob', 'FotMob ne liste pas encore', 'FotMob publie les compositions', 'title="Composition pas encore publiée"']
+  },
+  {
+    fichier: 'ui/src/components/analysis/AiLineupSnapshot.vue',
+    fois: 1,
+    neufs: ["        Les compositions annoncées n'ont plus de source depuis le 01/12 : elle ne sera pas remplacée par la composition d'avant-match.\n"],
+    anciens: ['dès que FotMob la publie', "Elle sera remplacée par la composition d'avant-match"]
+  },
+  {
+    fichier: 'ui/src/utils/langageParis.js',
+    fois: 1,
+    neufs: [
+      "raison: \"Aucune composition annoncée n'a été lue pour ce match (elles n'ont plus de source depuis le 01/12) : voici la dernière composition alignée par chaque équipe, gardée dans le magasin local.\"",
+      "raison: \"Aucune composition connue pour ce match : les compositions annoncées n'ont plus de source depuis le 01/12, et le magasin local ne garde aucun dernier onze joué de ces équipes.\"",
+      "heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure.`;"
+    ],
+    anciens: ["FotMob n'a rien publié pour ce match", '(magasin FotMob)', "Elle sera remplacée par celle d'avant-match", 'ni publiée par FotMob', 'calendrier FotMob, qui donne']
+  },
+  {
+    fichier: 'ui/src/components/analysis/TeamNewsCard.vue',
+    fois: 1,
+    neufs: [
+      "subtitle=\"Blessures et suspensions : plus de source depuis le 01/12 ; la note pour l'IA s'écrit toujours.\"",
+      'title="Aucune blessure ni suspension connue"',
+      "description=\"Elles n'ont plus de source depuis le 01/12 : ce n'est jamais la preuve qu'il n'y en a pas.\""
+    ],
+    anciens: ["d'après FotMob, gratuit", 'Rien signalé par FotMob', "seulement que rien n'est publié"]
+  },
+  {
+    fichier: 'ui/src/components/settings/PaidOddsAdvicePanel.vue',
+    fois: 1,
+    neufs: ["heure de vos cotes lue dans les archives (relevés The Odds API), heure d'annonce des compositions calculée, une heure avant le coup d'envoi (les compositions elles-mêmes n'ont plus de source depuis le 01/12 : la boucle des compositions ne lit plus rien), crédits du bilan"],
+    anciens: ['compositions lues chez FotMob par la boucle des compositions', 'compositions annoncées : plus de source depuis le 01/12 (la boucle']
+  }
+];
+
+for (const { fichier, fois, neufs, anciens } of ENDROITS_L2A) {
+  test(`${fichier} (lot L2a) : les textes neufs, tels quels (${fois} fois), et plus aucune ancienne phrase fausse`, () => {
+    const texte = lire(fichier);
+    for (const t of neufs) assert.equal(texte.split(t).length - 1, fois, `texte neuf absent (ou pas ${fois} fois) : ${t}`);
+    for (const t of anciens) assert.ok(!texte.includes(t), `ancienne phrase encore là : ${t}`);
+  });
+}
+
 test('les fichiers du lot : LF seulement, UTF-8 sans BOM', () => {
-  for (const fichier of [...ENDROITS.map((e) => e.fichier), 'ui/src/utils/sourceDite.js', 'server/test/controleQuotidienEcran.test.mjs']) {
+  for (const fichier of [...ENDROITS.map((e) => e.fichier), 'ui/src/utils/sourceDite.js', 'server/test/controleQuotidienEcran.test.mjs', ...ENDROITS_L2A.map((e) => e.fichier), 'server/test/pageMatchDecisionEcran.test.mjs', 'server/test/contexteEcran.test.mjs', 'server/test/langageParis.test.mjs']) {
     const octets = fs.readFileSync(path.join(CODE, fichier));
     assert.ok(!octets.includes(13), `${fichier} : un CR`);
     assert.ok(!(octets[0] === 0xef && octets[1] === 0xbb && octets[2] === 0xbf), `${fichier} : un BOM`);

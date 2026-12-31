@@ -666,7 +666,7 @@ test('T-E5 une seule place sur la page d’un match à venir : l’encadré apr�
   assert.ok(!texteDe(resume).includes('3,6 / match'), 'jamais les moyennes que FotMob affiche');
   // « Actualités d'équipe » : blessures et suspensions, plus l'entraîneur (même quand l'actualité en annonce un).
   const actu = texteDe(r.html.slice(r.html.indexOf('Actualités d&#39;équipe'), position(r.html, 'upcoming-courbe')));
-  assert.ok(actu.includes('Actualités d\'équipe Blessures et suspensions d\'après FotMob, gratuit.'), actu.slice(0, 200));
+  assert.ok(actu.includes('Actualités d\'équipe Blessures et suspensions : plus de source depuis le 01/12 ; la note pour l\'IA s\'écrit toujours.'), actu.slice(0, 200));
   assert.ok(actu.includes('Liverpool Blessé'), 'les absents restent');
   assert.ok(!/Changement d.entraîneur|Nouveau Coach|Ancien Coach/.test(actu), 'pas d’entraîneur ici');
   // L'enjeu allumé : son chiffre dans SON encadré ; la ligne du contexte y renvoie sans le recopier.
