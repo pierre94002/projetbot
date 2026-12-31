@@ -48,7 +48,7 @@ const B = await imp(path.join(UI, 'src', 'utils', 'bancAvantApres.js'));
 const MOINS = '−';
 const MARQUE = 'data-modele-de-buts';
 /** Les mots que l'étape 27 ajoute aux écrans de match : aucun ne doit paraître sans la clé. */
-const MOTS_DE_L_ETAPE = [/Ce que disent les/, /Ce que dit le championnat/, /autre score/, /Moteur CôteMaster · (cote 1N2|xG FotMob|buts FotMob|moyennes du championnat)/, /Modèle de buts unique/, /Mesurée sur 2019-2023/, /Écart sur le 2,5/, /calé sur/i, /cotes \+ (xG|buts)/, /xG seuls|buts seuls/];
+const MOTS_DE_L_ETAPE = [/Ce que disent les/, /Ce que dit le championnat/, /autre score/, /Moteur CôteMaster · (cote 1N2|xG du magasin local|buts du magasin local|moyennes du championnat)/, /Modèle de buts unique/, /Mesurée sur 2019-2023/, /Écart sur le 2,5/, /calé sur/i, /cotes \+ (xG|buts)/, /xG seuls|buts seuls/];
 
 // ------------------------------------------------------------ les vraies analyses (une fois)
 
@@ -252,7 +252,7 @@ test('la provenance des pourcentages de buts dit le VRAI fournisseur de chaque m
     assert.equal(pr.detail, `${m.provenance.phrase.charAt(0).toUpperCase()}${m.provenance.phrase.slice(1)}.`);
     const cotes = x.regime.startsWith('cotes-');
     assert.equal(/ · cote 1N2 /.test(pr.source), cotes, nom);
-    assert.ok(pr.source.endsWith(x.regime.endsWith('-xg') || x.regime === 'xg-seuls' ? 'xG FotMob' : 'buts FotMob'), nom);
+    assert.ok(pr.source.endsWith(x.regime.endsWith('-xg') || x.regime === 'xg-seuls' ? 'xG du magasin local' : 'buts du magasin local'), nom);
     if (x.regime.includes('plusmoins')) {
       assert.ok(pr.source.includes(` + plus/moins 2,5 ${m.plusMoins.source} + `), nom);
       assert.match(m.plusMoins.source, /^(football-data \(moyenne du marché\)|ESPN \(moyenne de \d+ livres?\))$/);
@@ -274,7 +274,7 @@ test('la provenance des pourcentages de buts dit le VRAI fournisseur de chaque m
   }
   // Les cas qui ne viennent pas de l'échantillon : livres de référence, moyenne nommée de plusieurs livres, nombre seul.
   const base = { code: 'cotes-plusmoins-xg', court: 'cotes + xG', phrase: 'p', plusMoins: { source: 'football-data (moyenne du marché)', releveAt: '2026-10-05T10:00:00Z' } };
-  assert.equal(M.provenanceDuRegime({ ...base, livres: ['Pinnacle'] }).source, 'Moteur CôteMaster · cote 1N2 Pinnacle + plus/moins 2,5 football-data (moyenne du marché) + xG FotMob', 'l’exemple de la conception');
+  assert.equal(M.provenanceDuRegime({ ...base, livres: ['Pinnacle'] }).source, 'Moteur CôteMaster · cote 1N2 Pinnacle + plus/moins 2,5 football-data (moyenne du marché) + xG du magasin local', 'l’exemple de la conception');
   assert.match(M.provenanceDuRegime({ ...base, titres: ['Bet365', 'Unibet', 'Betclic', 'Winamax', 'PMU'] }).source, /cote 1N2 moyenne de Bet365, Unibet, Betclic et 2 autres \+/);
   assert.match(M.provenanceDuRegime({ ...base, bookmakers: 4 }).source, /cote 1N2 moyenne de 4 bookmakers relevés \+/);
   assert.match(M.provenanceDuRegime({ ...base, plusMoins: { source: null, releveAt: null } }).source, /plus\/moins 2,5 source non indiquée/);
@@ -287,17 +287,17 @@ test('la provenance des pourcentages de buts dit le VRAI fournisseur de chaque m
   assert.match(ecran, /titres: surCotes \? \(resultat\.market\?\.byBookmaker \?\? \[\]\)\.map\(\(x\) => x\?\.title \?\? x\?\.key \?\? null\)\.filter\(Boolean\) : null,/);
   assert.doesNotMatch(ecran, /\.slice\(0, 8\)/);
   // Constat 10 : des moyennes par défaut du moteur (championnat inconnu du magasin) sont dites telles quelles, jamais « du magasin FotMob ».
-  assert.match(M.provenanceDuRegime({ ...base, livres: ['Pinnacle'], ligueSource: 'défaut' }).source, /\+ plus\/moins 2,5 football-data \(moyenne du marché\) \+ moyennes par défaut du moteur \+ xG FotMob$/);
+  assert.match(M.provenanceDuRegime({ ...base, livres: ['Pinnacle'], ligueSource: 'défaut' }).source, /\+ plus\/moins 2,5 football-data \(moyenne du marché\) \+ moyennes par défaut du moteur \+ xG du magasin local$/);
   assert.equal(M.provenanceDuRegime({ code: 'moyennes-seules', court: 'moyennes du championnat', ligueSource: 'défaut' }).source, 'Moteur CôteMaster · moyennes par défaut du moteur (championnat inconnu du magasin)');
-  assert.equal(M.provenanceDuRegime({ code: 'moyennes-seules', court: 'moyennes du championnat', ligueSource: 'magasin' }).source, 'Moteur CôteMaster · moyennes du championnat (magasin FotMob)');
+  assert.equal(M.provenanceDuRegime({ code: 'moyennes-seules', court: 'moyennes du championnat', ligueSource: 'magasin' }).source, 'Moteur CôteMaster · moyennes du championnat (magasin local)');
   assert.match(fs.readFileSync(path.join(SERVEUR, 'src', 'data', 'screener.js'), 'utf8'), /ligueSource: m\.statistiques\?\.ligue\?\.source \?\? null/);
   // … et le bloc des forces non plus ne dit pas « la moyenne de leur championnat » pour des moyennes par défaut.
   const inconnus = (source) => M.forcesDites({ modeleDeButs: { provenance: { code: 'moyennes-seules' }, statistiques: { ligue: { source }, forces: { home: null, away: null } } } });
   const fd = inconnus('défaut');
-  assert.equal(fd.note, 'Aucun match de ces clubs ni de leur championnat au magasin FotMob : les moyennes par défaut du moteur.');
+  assert.equal(fd.note, 'Aucun match de ces clubs ni de leur championnat au magasin local : les moyennes par défaut du moteur.');
   assert.deepEqual([fd.equipes.home.resume, fd.equipes.home.titre], ['moyennes par défaut', 'Club inconnu du magasin : les moyennes par défaut du moteur.']);
   const fm = inconnus('saison');
-  assert.equal(fm.note, 'Aucun match de ces clubs au magasin FotMob : la moyenne de leur championnat.');
+  assert.equal(fm.note, 'Aucun match de ces clubs au magasin local : la moyenne de leur championnat.');
   assert.deepEqual([fm.equipes.home.resume, fm.equipes.home.titre], ['moyenne du championnat', 'Club inconnu du magasin : la moyenne de son championnat.']);
   // Constat 1 : le régime « buts » est décidé CLUB PAR CLUB — plus jamais « pas d’xG pour ce championnat ».
   for (const x of paires().paires) {

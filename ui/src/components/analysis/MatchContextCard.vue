@@ -56,7 +56,7 @@ const ancienApres = (p) => (p.vieuxApresHeures === null ? null : undefined);
     <template #actions>
       <HelpTip
         titre="Contexte du match"
-        texte="Calculé chaque nuit pour les matchs des 14 prochains jours, depuis le magasin FotMob, le calendrier de saison et la table des stades ; la météo, la pelouse du match et l’arbitre viennent de la page FotMob du match. Chaque facteur a été mesuré une fois au banc d’essai, avec un seuil sévère : « Effet mesuré » veut dire mesuré utile, pas encore dans les pourcentages."
+        texte="Calculé chaque nuit pour les matchs des 14 prochains jours, depuis le magasin local, le calendrier de saison et la table des stades ; la météo, la pelouse du match et l’arbitre venaient de la page FotMob du match : plus de source depuis le 01/12. Chaque facteur a été mesuré une fois au banc d’essai, avec un seuil sévère : « Effet mesuré » veut dire mesuré utile, pas encore dans les pourcentages."
       />
     </template>
     <div class="mcc__corps">

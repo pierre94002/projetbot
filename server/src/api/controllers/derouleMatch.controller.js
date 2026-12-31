@@ -19,6 +19,9 @@ import { resolveDbPath } from '../../data/db/matchStatsDb.js';
 import { ApiError } from '../middlewares/errorHandler.js';
 
 const estUnNombre = (x) => typeof x === 'number' && Number.isFinite(x);
+// La marque d'une rangée écrite par 365Scores est dans sa meta (rangee365.js : source '365scores' et rev365), comme pour
+// ui/src/utils/sourceDite.js ; jamais la date.
+const ecritePar365 = (meta) => Boolean(meta && typeof meta === 'object' && (meta.source === '365scores' || meta.rev365 != null));
 
 export function getDerouleDuMatch(req, res) {
   const entry = getMatchStatsById(req.params.matchId);
@@ -37,11 +40,12 @@ export function getDerouleDuMatch(req, res) {
     home: { name: entry.homeName ?? null, id: entry.homeId ?? null },
     away: { name: entry.awayName ?? null, id: entry.awayId ?? null },
     jouee,
-    // Les matchs lus depuis la mise en service de l'étape 43 portent les langues du texte minute par minute : c'est la marque
-    // d'une lecture récente (blessures et raisons des cartons relevées). Les autres sont dits tels quels, jamais redemandés à FotMob.
-    lectureRecente: typeof entry.meta?.tickerLangs === 'string',
+    // Les matchs lus chez FotMob depuis la mise en service de l'étape 43 portent les langues du texte minute par minute : c'est la
+    // marque d'une lecture récente (blessures et raisons des cartons relevées). Sans ces langues, une rangée FotMob est dite telle
+    // quelle (false), jamais redemandée à FotMob. Une rangée écrite par 365Scores ne les a jamais : sa lecture est inconnue (null).
+    lectureRecente: typeof entry.meta?.tickerLangs === 'string' ? true : (ecritePar365(entry.meta) ? null : false),
     majLe: entry.updatedAt ?? null,
-    provenance: { source: 'FotMob · événements du match rangés au magasin', fichier: resolveDbPath(), table: 'matches (colonnes events, shotmap, meta)' },
+    provenance: { source: 'FotMob jusqu’au 01/12, puis 365Scores · événements du match rangés au magasin', fichier: resolveDbPath(), table: 'matches (colonnes events, shotmap, meta)' },
     deroule
   });
 }

@@ -38,7 +38,7 @@ const MOTIFS = Object.freeze({ injury: 'blessé', suspension: 'suspendu', intern
 
 /** Les sources réelles, telles que les pastilles de provenance les écrivent (le vrai endroit des données). */
 export const SOURCES = Object.freeze({
-  parts: 'magasin FotMob (feuilles des matchs déjà joués)',
+  parts: 'magasin local (feuilles des matchs déjà joués)',
   compoPubliee: 'FotMob, page du match',
   compoDerniere: 'magasin (dernière compo alignée)',
   buts: 'modèle de buts de l’étape 27, sans les cotes, recalé au banc d’essai de l’étape 34',
@@ -50,7 +50,7 @@ export const SOURCES = Object.freeze({
 export const EN_TETE = Object.freeze({
   eyebrow: 'À blanc · pas encore un marché',
   titre: 'Joueurs',
-  sousTitre: 'Les chances de chaque joueur de marquer, de cadrer un tir, d’être averti et de faire une passe décisive, calculées depuis le magasin FotMob. Elles n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.'
+  sousTitre: 'Les chances de chaque joueur de marquer, de cadrer un tir, d’être averti et de faire une passe décisive, calculées depuis le magasin local. Elles n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.'
 });
 
 /** « 23 % » (un chiffre après la virgule sous 10 %). */
@@ -75,7 +75,7 @@ export function etatDit(bloc) {
     case 'pas-encore-mesure':
       return { cle: 'pas-encore-mesure', titre: 'Pas encore mesuré', texte: 'Pas encore mesuré au banc d’essai : aucun chiffre montré tant que le banc n’a pas parlé.', ton: 'is-info' };
     case 'pas-de-compo':
-      return { cle: 'pas-de-compo', titre: 'Pas encore de compo', texte: 'Pas encore de compo, ni de dernière compo au magasin : aucun chiffre.', ton: 'is-info' };
+      return { cle: 'pas-de-compo', titre: 'Aucune composition connue', texte: 'Pas de composition annoncée, ni de dernière compo au magasin : aucun chiffre.', ton: 'is-info' };
     case 'pas-encore-calcule':
       return { cle: 'pas-encore-calcule', titre: 'Pas encore calculé', texte: 'Pas encore calculé : la prochaine passe de nuit le fera.', ton: 'is-info' };
     case 'clubs-inconnus': {
@@ -101,7 +101,7 @@ export function ligneCompo(bloc) {
   const quand = ['home', 'away'].filter((camp) => c.dernieres?.[camp]).map((camp) => `${nom(camp)} le ${jjmm(c.dernieres[camp])}`);
   const banc = bloc.banc?.derniereAlignee;
   const retires = [...(c.retires?.home ?? []), ...(c.retires?.away ?? [])];
-  let texte = `Compo pas encore publiée : chiffres « s’il joue », sur la dernière compo alignée par chaque équipe${quand.length ? ` (${quand.join(', ')})` : ''} ; les joueurs annoncés absents par FotMob sont retirés${retires.length ? ` (${retires.map((r) => `${r.nom ?? `n° ${r.id}`}${r.motif ? `, ${MOTIFS[r.motif] ?? 'indisponible'}` : ''}`).join(' ; ')})` : ''}.`;
+  let texte = `Pas de composition annoncée : chiffres « s’il joue », sur la dernière compo alignée par chaque équipe${quand.length ? ` (${quand.join(', ')})` : ''}${retires.length ? ` ; les joueurs annoncés absents par FotMob sont retirés (${retires.map((r) => `${r.nom ?? `n° ${r.id}`}${r.motif ? `, ${MOTIFS[r.motif] ?? 'indisponible'}` : ''}`).join(' ; ')})` : ' ; les blessures et suspensions annoncées n’ont plus de source depuis le 01/12'}.`;
   if (banc && fini(banc.titulairesAuMatch)) texte += ` Au banc d’essai, ${nb(banc.titulairesAuMatch * 100, 0)} % des titulaires d’une dernière compo l’ont été au match suivant, ${nb(banc.entres * 100, 0)} % sont entrés en jeu.`;
   return { cle: 'derniere-alignee', texte };
 }

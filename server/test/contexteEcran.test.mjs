@@ -449,14 +449,15 @@ test('T-E1 les règles de l’écran (ui/src/utils/contexteDuMatch.js) sont PURE
   assert.deepEqual(ps.mentions, [`${syn.clubs.away.nom} joue sur gazon chez lui`]);
   assert.equal(U.phrasePelouse(nomsDe(syn), { fiche: syn.fiche, page: pageFotMob({ meta: { surface: 'Artificial turf' } }) }).texte, 'Pelouse synthétique (page FotMob du match).');
   assert.equal(U.phrasePelouse(n, { fiche: f, page: pageFotMob({ meta: { surface: 'Hybrid grass' } }) }).texte, 'Pelouse hybride (page FotMob du match).');
-  assert.equal(U.phrasePelouse(n, { fiche: { facteurs: { pelouse: { surface: null } } }, page: pageFotMob({ meta: { surface: undefined } }) }).texte, 'Pelouse inconnue : ni la page FotMob ni la table des stades ne la donnent.');
+  assert.equal(U.phrasePelouse(n, { fiche: { facteurs: { pelouse: { surface: null } } }, page: pageFotMob({ meta: { surface: undefined } }) }).texte, 'Pelouse inconnue : la table des stades ne la donne pas, et la pelouse du jour n’a plus de source depuis le 01/12.');
   // Météo : la prévision FotMob, le vent en km/h, les mots fixés.
   assert.equal(U.phraseMeteo(pageFotMob()), 'Prévision FotMob au coup d’envoi : 14 °C, nuageux, vent 43 km/h (vent fort).');
   assert.equal(U.phraseMeteo(pageFotMob({ meta: { temperature: 31, weather: 'Thunderstorm', windSpeed: 4, precipitation: 6.2 } })), 'Prévision FotMob au coup d’envoi : 31 °C (chaleur), orage, vent 14 km/h, précipitations prévues : 6,2 mm.');
   assert.equal(U.phraseMeteo(pageFotMob({ meta: { temperature: -2, weather: 'Snow', windSpeed: 0 } })), `Prévision FotMob au coup d’envoi : ${MOINS}2 °C (froid), neige.`);
   assert.equal(U.phraseMeteo(pageFotMob({ meta: { temperature: undefined, weather: undefined, windSpeed: undefined } })), 'Météo : FotMob ne la donne pas encore (elle paraît en général la veille ou le jour du match).');
-  assert.equal(U.phraseMeteo({ loading: true, error: null, data: null }), 'Météo : lecture de la page FotMob…');
-  assert.equal(U.phraseMeteo({ loading: false, error: 'FotMob indisponible', data: null }), 'Météo : la page FotMob du match n’a pas pu être lue.');
+  assert.equal(U.phraseMeteo({ loading: true, error: null, data: null }), 'Météo : plus de source depuis le 01/12.');
+  assert.equal(U.phraseMeteo({ loading: false, error: 'FotMob indisponible', data: null }), 'Météo : plus de source depuis le 01/12.');
+  assert.equal(U.phraseMeteo({ loading: false, error: null, data: { available: false, reason: 'fixture_not_found' } }), 'Météo : plus de source depuis le 01/12.');
   // Arbitre : ses moyennes AU MAGASIN, celles du championnat ; les homonymes ; aucun match ; pas désigné.
   const aj = serveur().arbitres.homonyme.ligne;
   const pa = U.phraseArbitre({ page: pageFotMob(), contexte: c });
@@ -469,12 +470,13 @@ test('T-E1 les règles de l’écran (ui/src/utils/contexteDuMatch.js) sont PURE
   assert.doesNotMatch(JSON.stringify(pa), /9,9|30,0/, 'jamais les moyennes que FotMob affiche');
   assert.equal(U.phraseArbitre({ page: pageFotMob({ referee: { name: 'Arbitre Jamais Vu', country: 'Italy' }, arbitre: serveur().arbitres.inconnu }), contexte: c }).texte, 'Arbitre Jamais Vu (Italy) : aucun de ses matchs n’est au magasin — pas de moyenne.');
   assert.equal(U.phraseArbitre({ page: pageFotMob({ referee: { name: 'Arbitre Jamais Vu', country: 'Italy' }, arbitre: serveur().arbitres.inconnu }), contexte: copie(serveur().premiereNuit) }).texte, 'Arbitre Jamais Vu (Italy) : ses moyennes au magasin ne sont pas encore calculées (la prochaine passe de nuit le fera).');
-  assert.equal(U.phraseArbitre({ page: pageFotMob({ referee: null }), contexte: c }).texte, 'Arbitre : pas encore désigné chez FotMob.');
+  assert.equal(U.phraseArbitre({ page: pageFotMob({ referee: null }), contexte: c }).texte, 'Arbitre : plus de source depuis le 01/12.');
+  assert.equal(U.phraseArbitre({ page: { loading: false, error: null, data: { available: false, reason: 'fixture_not_found' } }, contexte: c }).texte, 'Arbitre : plus de source depuis le 01/12.');
   // Entraîneur : une ligne par club ; nouveau (posé à la main sur la vraie forme) ; inconnu ; la composition publiée qui en montre un autre.
   const en = U.phraseEntraineur(n, { fiche: f, page: pageFotMob() });
   assert.equal(en.phrases.length, 2);
   assert.match(en.phrases[0].texte, new RegExp(`^${n.home} : `));
-  assert.ok(en.mentions.includes('D’après les compositions de ses derniers matchs : un changement fait depuis le dernier match n’apparaît qu’avec la composition publiée.'));
+  assert.ok(en.mentions.includes('D’après les compositions de ses derniers matchs : un changement fait depuis le dernier match n’apparaît qu’après le match (les compositions annoncées n’ont plus de source depuis le 01/12).'));
   const nouveau = copie(f);
   nouveau.facteurs.entraineur.home = { connu: true, nom: 'Pierre Sage', id: 1, depuisMatchs: 3, depuisLe: '2026-09-20', precedent: { nom: 'Franck Haise', id: 2 }, nouveau: true };
   nouveau.facteurs.entraineur.away = { connu: false, nom: null, id: null, depuisMatchs: null, depuisLe: null, precedent: null, nouveau: null };
@@ -489,7 +491,7 @@ test('T-E1 les règles de l’écran (ui/src/utils/contexteDuMatch.js) sont PURE
   assert.equal(U.phraseDuBanc('repos', c), 'Effet mesuré au banc : sur 16 870 matchs de juillet 2023 à septembre 2026 où un club avait moins de 4 jours de repos, les statistiques seules sous-estimaient les buts du club au repos court (de 5 à 7 % selon la période) et surestimaient ceux de son adversaire (de 4 à 7 % selon la période) ; les corriger réduit de 0,096 % l’erreur de prévision du score exact (fourchette 0,039 % à 0,153 %, en tenant compte des 9 essais faits). Pas encore dans le pourcentage.'.replace('16 870', (16870).toLocaleString('fr-FR')));
   assert.equal(U.phraseDuBanc('altitude', c), 'Effet mesuré au banc : sur 1 085 matchs de juillet 2023 à septembre 2026 où le club qui reçoit jouait à 2 000 m ou plus face à un visiteur venu d’en bas, les statistiques seules sous-estimaient les buts du club qui reçoit (de 11 à 13 % selon la période) et surestimaient ceux du visiteur (de 4 à 11 % selon la période) ; les corriger réduit de 0,55 % l’erreur de prévision du score exact (fourchette 0,05 % à 1,06 %, en tenant compte des 9 essais faits). Pas encore dans le pourcentage.'.replace('1 085', (1085).toLocaleString('fr-FR')).replace('2 000', (2000).toLocaleString('fr-FR')));
   assert.equal(U.phraseDuBanc('pelouse', c), `Mesuré au banc d’essai sur ${(2674).toLocaleString('fr-FR')} matchs de juillet 2023 à septembre 2026 : pas prouvé.`);
-  assert.match(U.phraseDuBanc('meteo', c), /^La météo des matchs passés a été relue après coup par FotMob \(c’est la météo observée, pas la prévision\) : elle ne peut pas être mesurée proprement au banc\. Les prévisions sont gardées depuis le 29\/09\/2026 : la mesure se fera sur vos matchs, dans un an environ\.$/);
+  assert.match(U.phraseDuBanc('meteo', c), /^La météo des matchs passés a été relue après coup par FotMob \(c’est la météo observée, pas la prévision\) : elle ne peut pas être mesurée proprement au banc\. Les prévisions ont été gardées du 29\/09\/2026 au 01\/12\/2026 : depuis, elles n’ont plus de source\.$/);
   assert.equal(U.phraseDuBanc('repos', { ...c, banc: null, statuts: R.statutsDesFacteurs(null) }), 'Pas encore mesuré au banc d’essai.');
   // La phrase d'ouverture.
   const dit = U.contexteDit({ contexte: c, analyse: PRET, page: pageFotMob(), simulation: ETEINT, match: n });
@@ -551,21 +553,21 @@ test('T-E3 la provenance de chaque ligne (§6.4) : magasin FotMob (calculé, l�
   const L = lignesRendues(recent.html);
   const prov = (html) => [...html.matchAll(/<span class="prov ([^"]+)" title="([^"]*)"[\s\S]*?<span class="prov__source">([\s\S]*?)<\/span>(?:<span class="prov__when">([\s\S]*?)<\/span>)?/g)].map((m) => ({ classe: m[1], titre: m[2], source: texteDe(m[3]), quand: texteDe(m[4] ?? '') }));
   const nuit = 'le 01/10 à 1 h 30';
-  assert.deepEqual(prov(L.repos).map((p) => [p.source, p.quand]), [['magasin FotMob (feuilles des matchs déjà joués)', `calculé ${nuit}`]]);
-  assert.deepEqual(prov(L.enchainement).map((p) => [p.source, p.quand]), [['calendrier de saison (FotMob)', `lu ${nuit}`]]);
+  assert.deepEqual(prov(L.repos).map((p) => [p.source, p.quand]), [['magasin local (feuilles des matchs déjà joués)', `calculé ${nuit}`]]);
+  assert.deepEqual(prov(L.enchainement).map((p) => [p.source, p.quand]), [['calendrier de saison (FotMob jusqu’au 01/12, puis 365Scores)', `lu ${nuit}`]]);
   assert.deepEqual(prov(L.deplacement).map((p) => [p.source, p.quand]), [['table des stades (venues.json, faite depuis FotMob)', 'faite le 06/10/2026']]);
   assert.deepEqual(prov(L.altitude).map((p) => [p.source, p.quand]), [['liste des altitudes faite à la main (± 50 m)', 'faite le 06/10/2026']]);
   assert.deepEqual(prov(L.pelouse).map((p) => p.source), ['FotMob, page du match']);
   assert.deepEqual(prov(L.meteo).map((p) => p.source), ['FotMob, page du match']);
-  assert.deepEqual(prov(L.arbitre).map((p) => [p.source, p.quand.startsWith('calculé') ? p.quand : 'relevé']), [['FotMob, page du match', 'relevé'], ['magasin FotMob (feuilles des matchs déjà joués)', `calculé ${nuit}`]]);
-  assert.deepEqual(prov(L.entraineur).map((p) => p.source), ['magasin FotMob (feuilles des matchs déjà joués)']);
+  assert.deepEqual(prov(L.arbitre).map((p) => [p.source, p.quand.startsWith('calculé') ? p.quand : 'relevé']), [['FotMob, page du match', 'relevé'], ['magasin local (feuilles des matchs déjà joués)', `calculé ${nuit}`]]);
+  assert.deepEqual(prov(L.entraineur).map((p) => p.source), ['magasin local (feuilles des matchs déjà joués)']);
   assert.deepEqual(prov(L.enjeu), [], 'éteint : rien à dater');
   for (const p of [...prov(L.repos), ...prov(L.meteo)]) assert.match(p.classe, /is-recent/);
   assert.match(prov(L.repos)[0].titre, /Lu dans la base du magasin \(match-stats\.db\)\./);
   assert.match(prov(L.enchainement)[0].titre, /Lu dans data\/runtime\/season-calendar\.json\./);
   // Le pied : la fiche, la page FotMob, les stades.
   const piedHtml = recent.html.slice(recent.html.indexOf('class="mcc__pied"'), recent.html.indexOf('data-contexte="banc-d-essai"'));
-  assert.deepEqual(prov(piedHtml).map((p) => p.source), ['Fiche : magasin FotMob', 'Page FotMob du match', 'Stades : venues.json']);
+  assert.deepEqual(prov(piedHtml).map((p) => p.source), ['Fiche : magasin local', 'Page FotMob du match', 'Stades : venues.json']);
   assert.equal(prov(piedHtml)[0].quand, `calculée ${nuit}`);
   assert.equal(prov(piedHtml)[2].quand, 'faite le 06/10/2026');
   // 30 heures après la nuit : l'ambre (la nuit n'est pas repassée) ; la table des stades, un jour sans heure, jamais ancienne.
@@ -576,7 +578,7 @@ test('T-E3 la provenance de chaque ligne (§6.4) : magasin FotMob (calculé, l�
   assert.match(prov(V.deplacement)[0].classe, /is-recent/, 'un jour seul : jamais « ancien »');
   // L'enjeu allumé : sa provenance, celle de l'étape 28.
   const allume = await carte(c, { simulation: { affichage: { saisons: 'allume', matchs: 'eteint' }, enjeu: { calcule: true, calculeLe: '2026-09-30T23:40:00.000Z', phrase: 'X joue l’Europe : 60 % en cas de victoire, 40 % en cas de défaite' } } });
-  assert.deepEqual(prov(lignesRendues(allume.html).enjeu).map((p) => p.source), ['Simulation CôteMaster, classement FotMob']);
+  assert.deepEqual(prov(lignesRendues(allume.html).enjeu).map((p) => p.source), ['Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)']);
 });
 
 // ================================================================ T-E4 les états vides
@@ -616,10 +618,10 @@ test('T-E4 les états vides, dits en mots (jamais « 0 », jamais le silence) : 
   assert.ok(texteDe(lignesRendues(avant.html).arbitre).includes('Jean Dupont (France) : '), 'la ligne de l’arbitre lit l’aperçu');
   // La page FotMob en lecture, puis en panne : dit sur chaque ligne qui la lit.
   const lue = await carte(lecture('calendrier'), { page: { loading: true, error: null, data: null } });
-  assert.ok(texteDe(lignesRendues(lue.html).meteo).includes('Météo : lecture de la page FotMob…'));
-  assert.ok(texteDe(lignesRendues(lue.html).arbitre).includes('Arbitre : lecture de la page FotMob…'));
+  assert.ok(texteDe(lignesRendues(lue.html).meteo).includes('Météo : plus de source depuis le 01/12.'));
+  assert.ok(texteDe(lignesRendues(lue.html).arbitre).includes('Arbitre : plus de source depuis le 01/12.'));
   const ratee = await carte(lecture('calendrier'), { page: { loading: false, error: 'FotMob indisponible', data: null } });
-  assert.ok(texteDe(lignesRendues(ratee.html).meteo).includes('Météo : la page FotMob du match n’a pas pu être lue.'));
+  assert.ok(texteDe(lignesRendues(ratee.html).meteo).includes('Météo : plus de source depuis le 01/12.'));
 });
 
 // ================================================================ T-E5 une seule place

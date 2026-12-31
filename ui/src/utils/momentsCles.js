@@ -14,6 +14,19 @@
  * le français simple, le vrai signe moins.
  */
 
+import { sourceDuMatch } from './sourceDite.js';
+
+/**
+ * La provenance du déroulé, par la date du match (règle de sourceDite.js) : FotMob jusqu'au 01/12, puis 365Scores, qui écrit
+ * aussi le déroulé de ses matchs au magasin (rangee365.js, et la porte de joueurs365 dans matchStatsDb.js). Sans date : la
+ * phrase du serveur, sinon la phrase mixte.
+ */
+export const PROVENANCES_DU_DEROULE = Object.freeze({
+  fotmob: 'FotMob · événements du match rangés au magasin',
+  '365scores': '365Scores · événements du match rangés au magasin',
+  inconnue: 'FotMob jusqu’au 01/12, puis 365Scores · événements du match rangés au magasin'
+});
+
 const fini = (x) => typeof x === 'number' && Number.isFinite(x);
 export const nombreDit = (n) => Number(n ?? 0).toLocaleString('fr-FR');
 export const pluriel = (n, un, plusieurs) => `${nombreDit(n)} ${Math.abs(Number(n ?? 0)) > 1 ? plusieurs : un}`;
@@ -55,7 +68,7 @@ function momentDe(f, noms, i) {
     return { ...base, genre: 'but', sousGenre: 'jeu', titre: `But de ${qui}`, detail: gesteDit(f.geste), score: apres, joueurDe: f.camp };
   }
   if (f.genre === 'penalty-manque') {
-    return { ...base, genre: 'penalty-manque', sousGenre: 'penalty-manque', titre: `Penalty manqué par ${f.joueur ?? 'un joueur inconnu'}`, detail: f.issue ? `${majuscule(f.issue)}.` : 'On ne sait pas comment il a été manqué : FotMob ne le dit pas pour ce penalty.', joueurDe: f.camp };
+    return { ...base, genre: 'penalty-manque', sousGenre: 'penalty-manque', titre: `Penalty manqué par ${f.joueur ?? 'un joueur inconnu'}`, detail: f.issue ? `${majuscule(f.issue)}.` : 'On ne sait pas comment il a été manqué : la source ne le dit pas pour ce penalty.', joueurDe: f.camp };
   }
   if (f.genre === 'carton' && f.expulsion) {
     const nature = f.carton === 'deuxieme-jaune' ? 'Deuxième jaune puis rouge' : 'Rouge direct';
@@ -78,7 +91,7 @@ export function momentsCles(reponse) {
   if (!reponse) return { etat: 'inconnu', ...vide, provenance: null };
   const d = reponse.deroule ?? null;
   const noms = { home: reponse.home?.name ?? null, away: reponse.away?.name ?? null };
-  const provenance = { source: reponse.provenance?.source ?? 'FotMob · événements du match', releveLe: reponse.majLe ?? null, fichier: reponse.provenance?.fichier ?? null, table: reponse.provenance?.table ?? null };
+  const provenance = { source: PROVENANCES_DU_DEROULE[sourceDuMatch({ date: reponse.date })] ?? reponse.provenance?.source ?? PROVENANCES_DU_DEROULE.inconnue, releveLe: reponse.majLe ?? null, fichier: reponse.provenance?.fichier ?? null, table: reponse.provenance?.table ?? null };
   if (reponse.jouee === false) return { etat: 'pas-joue', ...vide, provenance };
   if (!d?.disponible) return { etat: 'non-publie', ...vide, provenance };
 
@@ -88,7 +101,7 @@ export function momentsCles(reponse) {
     .sort((a, b) => a.ordre - b.ordre);
 
   const notes = [];
-  if (d.partiel && moments.length) notes.push({ cle: 'partiel', texte: 'FotMob n’a publié que les buts de ce match : ses cartons et ses remplacements ne sont pas connus. Il n’y a donc pas d’expulsion à lire ici, ce qui ne veut pas dire qu’il n’y en a pas eu.' });
+  if (d.partiel && moments.length) notes.push({ cle: 'partiel', texte: 'Le déroulé de ce match ne donne que les buts : ses cartons et ses remplacements ne sont pas connus. Il n’y a donc pas d’expulsion à lire ici, ce qui ne veut pas dire qu’il n’y en a pas eu.' });
   if (d.attribue) notes.push({ cle: 'attribue', texte: 'Résultat attribué hors du terrain : le score est celui de la fédération, le déroulé celui du match qui a été joué.' });
   if (d.coherent === false && !d.attribue && d.score) {
     notes.push({ cle: 'incomplet', texte: `Déroulé incomplet : ${pluriel((d.buts?.home ?? 0) + (d.buts?.away ?? 0), 'but listé', 'buts listés')} pour un score de ${d.score.home}-${d.score.away}. On n’en conclut rien sur ce qui manque.` });
@@ -96,6 +109,7 @@ export function momentsCles(reponse) {
   if (d.tirsAuBut) notes.push({ cle: 'tirs-au-but', texte: d.prolongation ? 'Après prolongation puis tirs au but : la séance n’est pas dans le score ni dans cette liste.' : 'Tirs au but après les 90 minutes : la séance n’est pas dans le score ni dans cette liste.' });
   else if (d.prolongation) notes.push({ cle: 'prolongation', texte: 'Après prolongation : le score la compte.' });
   if (reponse.lectureRecente === false) notes.push({ cle: 'ancienne-lecture', texte: 'Ce match a été relevé avant la mise en service de l’étape 43 (ou sans texte minute par minute) : les blessures et les raisons des cartons peuvent manquer. Rien n’est redemandé à FotMob pour un ancien match.' });
+  if (reponse.lectureRecente === null) notes.push({ cle: 'sans-blessures', texte: 'Le déroulé de ce match ne relève ni les blessures ni les raisons des cartons : « 0 blessure » veut dire « non relevé », pas « aucune blessure ».' });
 
   return { etat: moments.length ? 'pret' : 'sans-moment', moments, resume: resumeDe(moments), notes, pied: piedDe(moments), provenance, partiel: Boolean(d.partiel) };
 }
@@ -148,9 +162,9 @@ export function etatDesMoments({ chargement = false, erreur = null, reponse = nu
   if (chargement || !reponse) return { cle: 'chargement', ton: '', titre: 'Lecture en cours', texte: 'Lecture du déroulé…' };
   const lu = momentsCles(reponse);
   if (lu.etat === 'pas-joue') return { cle: 'pas-joue', ton: 'is-info', titre: 'Match pas encore joué', texte: `Les moments clés viennent du déroulé : ils apparaîtront une fois le match joué. ${garde}` };
-  if (lu.etat === 'non-publie') return { cle: 'non-publie', ton: 'is-warning', titre: 'Déroulé non publié', texte: `FotMob n’a pas publié le déroulé de ce match : on ne connaît ni ses buts, ni ses cartons, ni ses remplacements (ce n’est pas « aucun but »). ${garde}` };
+  if (lu.etat === 'non-publie') return { cle: 'non-publie', ton: 'is-warning', titre: 'Déroulé non publié', texte: `Le déroulé de ce match n’est pas au magasin : on ne connaît ni ses buts, ni ses cartons, ni ses remplacements (ce n’est pas « aucun but »). ${garde}` };
   if (lu.etat === 'sans-moment') {
-    return { cle: 'sans-moment', ton: 'is-info', titre: lu.partiel ? 'Aucun but dans le déroulé' : 'Rien de marquant', texte: lu.partiel ? `Aucun but dans le déroulé, et FotMob n’a publié que les buts de ce match : ses cartons et ses remplacements ne sont pas connus. ${garde}` : `Ni but, ni penalty manqué, ni expulsion, ni blessure dans le déroulé de ce match. ${garde}` };
+    return { cle: 'sans-moment', ton: 'is-info', titre: lu.partiel ? 'Aucun but dans le déroulé' : 'Rien de marquant', texte: lu.partiel ? `Aucun but dans le déroulé, qui ne donne que les buts de ce match : ses cartons et ses remplacements ne sont pas connus. ${garde}` : `Ni but, ni penalty manqué, ni expulsion, ni blessure dans le déroulé de ce match. ${garde}` };
   }
   return { cle: 'pret', ton: '', titre: null, texte: null };
 }

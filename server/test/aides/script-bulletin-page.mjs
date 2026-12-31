@@ -148,6 +148,22 @@ if (phase === 'deroule') {
   choix.pasJoue = { cle: c.cle };
   choix.recent = { cle: a.cle };
   choix.ancien = { cle: b.cle };
+  // Lot L2b2 : un septième match fabriqué, une rangée ÉCRITE PAR 365SCORES (lot E1-a, rangee365.js) : sa meta porte source
+  // '365scores' et rev365, jamais 'rev' ni les langues du texte minute par minute. Il est daté d'avant le 02/12 (la date dirait
+  // FotMob) et pris hors des matchs déjà choisis, pour n'en changer aucun.
+  const avantLe365 = new Set(db.prepare("SELECT match_key AS cle FROM matches WHERE date < '2026-12-02'").all().map((l) => l.cle));
+  const pris = new Set([a, b, c, d, e, ...Object.values(choix)].map((l) => l?.cle));
+  const r365 = lignes.find((l) => avantLe365.has(l.cle) && !pris.has(l.cle) && l.hg !== null && l.ag !== null && !metaDe(l).reason && !metaDe(l).awarded);
+  const m365 = metaDe(r365);
+  maj.run(
+    JSON.stringify([{ type: 'goal', minute: 33, side: 'home', player: 'Buteur 365' }]),
+    null,
+    JSON.stringify({ rev365: 1, kickoff: m365.kickoff ?? null, leagueKey: m365.leagueKey ?? null, round: m365.round ?? null, reason: null, noSheet: true, controle: 'espn', source: '365scores' }),
+    1,
+    0,
+    r365.cle
+  );
+  choix.rangee365 = { cle: r365.cle };
 
   const avant = ecritures();
   const reponses = {};

@@ -162,7 +162,7 @@ test('T-E1 les règles (ui/src/utils/cartonsABlanc.js) sont PURES ; chaque phras
   assert.deepEqual([...reglesPures('cartonsABlanc.js')].sort(), ['cartonsABlanc.js', 'contexteDuMatch.js', 'fotmobLabels.js', 'leagueDisplay.js'].sort());
   const c = lecture('pret');
   const d = dit(c);
-  assert.deepEqual(d.enTete, { eyebrow: 'À blanc · pas encore un marché', titre: 'Cartons attendus', sousTitre: 'Calculés depuis le magasin FotMob : ce que chaque équipe prend et fait prendre, l’arbitre et le championnat. Ils n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.' });
+  assert.deepEqual(d.enTete, { eyebrow: 'À blanc · pas encore un marché', titre: 'Cartons attendus', sousTitre: 'Calculés depuis le magasin local : ce que chaque équipe prend et fait prendre, l’arbitre et le championnat. Ils n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.' });
   // L'arbitre désigné (z connu) : le même bras, × e^(β·z), sa dispersion.
   const z = serveur().arbitres.connu.ligne.indice;
   const m = Math.exp(c.parametres.beta * z);
@@ -184,7 +184,7 @@ test('T-E1 les règles (ui/src/utils/cartonsABlanc.js) sont PURES ; chaque phras
   assert.equal(inconnu.attendus.avecArbitre, false);
   assert.equal(inconnu.attendus.invKTotal, c.parametres.sansArbitre.invKTotal, 'sans arbitre connu : la dispersion du bras sans arbitre');
   const sans = dit(c, { page: pageFotMob({ referee: null, arbitre: null }) });
-  assert.deepEqual(textes(ligne(sans, 'arbitre')), ['Arbitre pas encore désigné chez FotMob : cartons attendus sans lui.']);
+  assert.deepEqual(textes(ligne(sans, 'arbitre')), ['Arbitre : plus de source depuis le 01/12, cartons attendus sans lui.']);
   assert.ok(Math.abs(sans.attendus.total - c.sansArbitre.total) < 1e-12);
   const peu = copie(serveur().arbitres.connu);
   peu.ligne.matchs = 12;
@@ -247,19 +247,19 @@ test('T-E2 les pastilles : « Effet mesuré » + « pas encore un marché » (é
 test('T-E3 la provenance de chaque ligne : magasin FotMob (calculé, l’heure de la nuit, la base), page FotMob du match (relevé), banc d’essai de l’étape 33 (un jour sans heure, jamais ambre), la simulation pour l’enjeu allumé ; l’ambre au-delà de 24 h', optionsDuRendu, async () => {
   const c = lecture('pret');
   const d = dit(c);
-  assert.deepEqual(ligne(d, 'equipes').provenances, [{ source: 'magasin FotMob (déroulés des matchs déjà joués)', releveLe: c.calculeLe, action: 'calculé', quand: 'calculé le 24/07 à 12:00', fichier: 'la base du magasin (match-stats.db)' }].map((p) => ({ ...p, quand: ligne(d, 'equipes').provenances[0].quand })));
+  assert.deepEqual(ligne(d, 'equipes').provenances, [{ source: 'magasin local (déroulés des matchs déjà joués)', releveLe: c.calculeLe, action: 'calculé', quand: 'calculé le 24/07 à 12:00', fichier: 'la base du magasin (match-stats.db)' }].map((p) => ({ ...p, quand: ligne(d, 'equipes').provenances[0].quand })));
   assert.match(ligne(d, 'equipes').provenances[0].quand, /^calculé le 24\/07 à 12/);
-  assert.deepEqual(ligne(d, 'arbitre').provenances.map((p) => [p.source, p.action]), [['FotMob, page du match', 'relevé'], ['magasin FotMob (déroulés des matchs déjà joués)', 'calculé']]);
+  assert.deepEqual(ligne(d, 'arbitre').provenances.map((p) => [p.source, p.action]), [['FotMob, page du match', 'relevé'], ['magasin local (déroulés des matchs déjà joués)', 'calculé']]);
   assert.deepEqual(ligne(d, 'reglages').provenances, [{ source: 'banc d’essai de l’étape 33 (magasin 2023-2026)', releveLe: '2026-11-02', action: 'calculé', jourSeul: '02/11/2026', vieuxApresHeures: null }]);
   assert.deepEqual(ligne(d, 'enjeu').provenances, []);
   const allume = dit(c, { simulation: { affichage: { saisons: 'allume', matchs: 'eteint' }, enjeu: { calculeLe: '2026-07-24T03:00:00.000Z' } } });
-  assert.deepEqual(ligne(allume, 'enjeu').provenances.map((p) => p.source), ['Simulation CôteMaster, classement FotMob']);
+  assert.deepEqual(ligne(allume, 'enjeu').provenances.map((p) => p.source), ['Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)']);
   const frais = await carte(c, { heure: '2026-07-24T18:00:00.000Z' });
-  assert.match(frais.texte, /magasin FotMob \(déroulés des matchs déjà joués\) calculé le 24\/07 à 12/);
+  assert.match(frais.texte, /magasin local \(déroulés des matchs déjà joués\) calculé le 24\/07 à 12/);
   assert.match(frais.texte, /banc d’essai de l’étape 33 \(magasin 2023-2026\) calculé le 02\/11\/2026/);
   assert.doesNotMatch(frais.html, /class="prov is-ancien/);
   const vieux = await carte(c, { heure: '2026-07-26T18:00:00.000Z' });
-  assert.match(vieux.html, /class="prov is-ancien prov--ligne"[^>]*title="[^"]*magasin FotMob/);
+  assert.match(vieux.html, /class="prov is-ancien prov--ligne"[^>]*title="[^"]*magasin local/);
   assert.ok((vieux.html.match(/is-ancien/g) ?? []).length >= 3, 'les lignes du magasin passent à l’ambre au-delà de 24 h');
   const banc = vieux.html.slice(vieux.html.indexOf('data-ligne="reglages"'));
   assert.doesNotMatch(banc.slice(0, banc.indexOf('</li>')), /is-ancien/, 'le banc : jamais ambre');
@@ -271,7 +271,7 @@ test('T-E4 les états vides, dits en mots (jamais « 0 », jamais le silence) : 
     [lecture('avant'), 'pas-encore-calcule', 'Pas encore calculé : la prochaine passe de nuit le fera.'],
     [lecture('port'), 'clubs-inconnus', 'Cartons attendus indisponibles : Port n’est pas reconnu par son identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).'],
     [lecture('lesDeuxInconnus'), 'clubs-inconnus', 'Cartons attendus indisponibles : Port et Portsmouth ne sont pas reconnus par leur identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).'],
-    [lecture('sansCartons'), 'competition-sans-cartons', 'Liga Buts : moins de 30 matchs aux cartons relevés dans les 365 derniers jours (FotMob n’y publie pas le déroulé complet) — pas de cartons attendus.'],
+    [lecture('sansCartons'), 'competition-sans-cartons', 'Liga Buts : moins de 30 matchs aux cartons relevés dans les 365 derniers jours — pas de cartons attendus.'],
     [lecture('illisible'), 'illisible', 'Cartons attendus illisibles : la base n’a pas répondu. Les autres cartes ne sont pas touchées.']
   ];
   for (const [c, cle, texte] of cas) {
@@ -292,7 +292,7 @@ test('T-E4 les états vides, dits en mots (jamais « 0 », jamais le silence) : 
   assert.equal(dit(lecture('pret'), { analyse: { loading: true, error: null, result: null } }).etat.cle, 'chargement');
   assert.equal(dit(lecture('sansCartons')).lignes[1].phrases[0].texte, 'Liga Buts : moins de 30 matchs aux cartons relevés dans les 365 derniers jours — pas de moyenne.');
   const r = await carte(lecture('pret'), { page: { loading: true, error: null, data: null } });
-  assert.match(r.texte, /Lecture de la page FotMob du match…/);
+  assert.match(r.texte, /Arbitre : plus de source depuis le 01\/12, cartons attendus sans lui\./);
 });
 
 test('T-E5 une seule place : aucune famille « Cartons » dans MarketPicksBoard ; aucun pourcentage à blanc des corners ni des tirs ; la carte du moteur « Corners et tirs attendus » inchangée, la carte des cartons juste après, dans l’onglet Statistiques ; ni les moyennes brutes de l’arbitre ni le chiffre de l’enjeu dans la carte', optionsDuRendu, async () => {

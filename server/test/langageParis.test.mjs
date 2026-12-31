@@ -262,7 +262,7 @@ test("composition : officielle, probable, dernière alignée, pas publiée — l
   assert.equal(L.etatComposition({ source: 'magasin', home: {}, away: {} }).etat, 'derniere');
   for (const rien of [null, undefined, 'x', 12]) assert.equal(L.etatComposition(rien).etat, 'absente');
   // Les mots affichés.
-  assert.deepEqual(['officielle', 'probable', 'derniere', 'absente'].map((e) => L.decrireComposition(e).libelle), ['Compo officielle', 'Compo probable', 'Dernière alignée', 'Compo non publiée']);
+  assert.deepEqual(['officielle', 'probable', 'derniere', 'absente'].map((e) => L.decrireComposition(e).libelle), ['Compo officielle', 'Compo probable', 'Dernière alignée', 'Pas de composition annoncée']);
   assert.equal(L.decrireComposition('n’importe quoi').etat, 'absente');
 });
 

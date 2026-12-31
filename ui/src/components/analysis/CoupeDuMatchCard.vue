@@ -51,7 +51,7 @@ const iconeDeLaNote = (ton) => (ton === 'is-warning' ? 'alert' : 'info');
     <template #actions>
       <HelpTip
         titre="Coupe"
-        texte="Calculé chaque nuit depuis le magasin FotMob (tours, matchs aller, règle d’après 90 minutes de chaque coupe, stades habituels des clubs), puis, à l’ouverture de la page, sur le 1N2 qu’elle affiche. Rien de ceci n’entre dans les pronostics, la value ou le pari conseillé."
+        texte="Calculé chaque nuit depuis le magasin local (tours, matchs aller, règle d’après 90 minutes de chaque coupe, stades habituels des clubs), puis, à l’ouverture de la page, sur le 1N2 qu’elle affiche. Rien de ceci n’entre dans les pronostics, la value ou le pari conseillé."
       />
     </template>
     <div class="cdm__corps">

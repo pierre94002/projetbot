@@ -143,14 +143,15 @@ test('T-L2 l’écran = l’archive : les chiffres lus pour la compo publiée so
 
 test('T-E1 chaque phrase, exacte, sur les vraies formes', () => {
   const d = U.joueursDit(lecture('pret'));
-  assert.deepEqual(d.enTete, { eyebrow: 'À blanc · pas encore un marché', titre: 'Joueurs', sousTitre: 'Les chances de chaque joueur de marquer, de cadrer un tir, d’être averti et de faire une passe décisive, calculées depuis le magasin FotMob. Elles n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.' });
+  assert.deepEqual(d.enTete, { eyebrow: 'À blanc · pas encore un marché', titre: 'Joueurs', sousTitre: 'Les chances de chaque joueur de marquer, de cadrer un tir, d’être averti et de faire une passe décisive, calculées depuis le magasin local. Elles n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.' });
   assert.equal(d.compo.texte, 'Compo publiée par FotMob, lue à 13 h 10. FotMob ne dit pas si c’est l’officielle : à moins d’une heure du coup d’envoi, c’est presque toujours elle.');
   const p = lecture('pret');
   const r = p.base.recalees;
   const v = (x, n) => x.toLocaleString('fr-FR', { minimumFractionDigits: n, maximumFractionDigits: n });
   assert.equal(d.base.texte, `Buts attendus : Club 7001 ${v(r.home.lambda, 2)}, Club 7002 ${v(r.away.lambda, 2)} — calculés par le modèle de buts de l’étape 27 sans les cotes, recalé au banc d’essai de l’étape 34 (nuit du 09/06). Tirs cadrés attendus : ${v(r.home.S, 1)} et ${v(r.away.S, 1)}. Cartons attendus : ${v(r.home.C, 1)} et ${v(r.away.C, 1)} (étape 33).`);
   const dd = U.joueursDit(lecture('derniere'));
-  assert.equal(dd.compo.texte, 'Compo pas encore publiée : chiffres « s’il joue », sur la dernière compo alignée par chaque équipe (Club 7003 le 07/06, Club 7004 le 07/06) ; les joueurs annoncés absents par FotMob sont retirés (Joueur 700304, blessé). Au banc d’essai, 74 % des titulaires d’une dernière compo l’ont été au match suivant, 10 % sont entrés en jeu.');
+  assert.equal(dd.compo.texte, 'Pas de composition annoncée : chiffres « s’il joue », sur la dernière compo alignée par chaque équipe (Club 7003 le 07/06, Club 7004 le 07/06) ; les joueurs annoncés absents par FotMob sont retirés (Joueur 700304, blessé). Au banc d’essai, 74 % des titulaires d’une dernière compo l’ont été au match suivant, 10 % sont entrés en jeu.');
+  assert.equal(U.ligneCompo({ compo: { etat: 'derniere-alignee', retires: { home: [], away: [] } } }).texte, 'Pas de composition annoncée : chiffres « s’il joue », sur la dernière compo alignée par chaque équipe ; les blessures et suspensions annoncées n’ont plus de source depuis le 01/12.');
   // Une compo lue plus de 90 minutes avant le coup d'envoi : « ce peut être une prévision ».
   const tot = lecture('pret');
   tot.compo.minutesAvant = 300;
@@ -195,7 +196,7 @@ test('T-E2 les pastilles : « Effet mesuré » + « pas encore un marché » pou
 test('T-E3 la provenance : les sources réelles avec l’heure ; le banc : un jour sans heure inventée', () => {
   const d = U.joueursDit(lecture('pret'));
   assert.deepEqual(d.provenances.map((p) => [p.cle, p.source, p.action]), [
-    ['parts', 'magasin FotMob (feuilles des matchs déjà joués)', 'calculé'],
+    ['parts', 'magasin local (feuilles des matchs déjà joués)', 'calculé'],
     ['compo', 'FotMob, page du match', 'lue'],
     ['buts', 'modèle de buts de l’étape 27, sans les cotes, recalé au banc d’essai de l’étape 34', 'calculé'],
     ['cartons', 'étape 33 (moyenne du championnat pour ce côté)', 'calculé'],
@@ -214,7 +215,7 @@ test('T-E3 la provenance : les sources réelles avec l’heure ; le banc : un jo
 test('T-E4 les états vides, dits en mots ; les deux tableaux gardent leurs colonnes et leurs en-têtes', async (t) => {
   const vides = { avant: 'Pas encore calculé : la prochaine passe de nuit le fera.', clubsInconnus: 'Chiffres indisponibles : Club 7001 et Club 7002 ne sont pas reconnus par son identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).', illisible: 'Chiffres des joueurs illisibles : la base n’a pas répondu. Les autres onglets ne sont pas touchés.' };
   for (const [cle, texte] of Object.entries(vides)) assert.equal(U.joueursDit(lecture(cle)).etat.texte, texte, cle);
-  assert.equal(U.etatDit({ etat: 'pas-de-compo' }).texte, 'Pas encore de compo, ni de dernière compo au magasin : aucun chiffre.');
+  assert.equal(U.etatDit({ etat: 'pas-de-compo' }).texte, 'Pas de composition annoncée, ni de dernière compo au magasin : aucun chiffre.');
   assert.equal(U.etatDit(undefined).cle, 'ancien-serveur');
   assert.equal(U.etatDit({ etat: 'clubs-inconnus', raison: 'exterieur', clubs: { away: { nom: 'Port' } } }).texte, 'Chiffres indisponibles : Port n’est pas reconnu par son identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).');
   if (!interfacePrete) return t.skip(optionsDuRendu.skip);

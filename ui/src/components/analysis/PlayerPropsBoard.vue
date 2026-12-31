@@ -46,7 +46,7 @@ const ligue = computed(() => props.match?.league ?? null);
     <template #actions>
       <HelpTip
         titre="Chiffres des joueurs"
-        texte="Calculés chaque nuit depuis le magasin FotMob : la part de chaque joueur dans ce que produit son équipe (occasions, tirs cadrés, avertissements, passes), ses minutes, et ce qu’attend l’équipe. Mesurés une fois au banc d’essai, avec un seuil sévère. Gardés avant chaque match pour être jugés plus tard sur vos matchs. Pas encore un marché : ni pronostic, ni value, ni pari conseillé."
+        texte="Calculés chaque nuit depuis le magasin local : la part de chaque joueur dans ce que produit son équipe (occasions, tirs cadrés, avertissements, passes), ses minutes, et ce qu’attend l’équipe. Mesurés une fois au banc d’essai, avec un seuil sévère. Gardés avant chaque match pour être jugés plus tard sur vos matchs. Pas encore un marché : ni pronostic, ni value, ni pari conseillé."
       />
     </template>
     <div class="ppb__corps">

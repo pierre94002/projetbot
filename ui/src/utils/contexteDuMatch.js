@@ -41,12 +41,12 @@ export const FACTEURS = Object.freeze([
 
 /** Les sources réelles, telles que les pastilles de provenance les écrivent (la règle de Pierre : le vrai endroit des données). */
 export const SOURCES = Object.freeze({
-  magasin: 'magasin FotMob (feuilles des matchs déjà joués)',
-  calendrier: 'calendrier de saison (FotMob)',
+  magasin: 'magasin local (feuilles des matchs déjà joués)',
+  calendrier: 'calendrier de saison (FotMob jusqu’au 01/12, puis 365Scores)',
   stades: 'table des stades (venues.json, faite depuis FotMob)',
   altitudes: 'liste des altitudes faite à la main (± 50 m)',
   page: 'FotMob, page du match',
-  enjeu: 'Simulation CôteMaster, classement FotMob'
+  enjeu: 'Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)'
 });
 const FICHIERS = Object.freeze({
   magasin: 'la base du magasin (match-stats.db)',
@@ -231,8 +231,8 @@ export function phraseDuBanc(facteur, contexte) {
   const banc = contexte?.banc ?? null;
   const seuils = contexte?.seuils ?? SEUILS_PAR_DEFAUT;
   if (facteur === 'meteo') {
-    const depuis = contexte?.archiveDepuis ? `depuis le ${jjmmaaaa(contexte.archiveDepuis)}` : 'depuis la mise en service de l’étape 32';
-    return `La météo des matchs passés a été relue après coup par FotMob (c’est la météo observée, pas la prévision) : elle ne peut pas être mesurée proprement au banc. Les prévisions sont gardées ${depuis} : la mesure se fera sur vos matchs, dans un an environ.`;
+    const depuis = contexte?.archiveDepuis ? `du ${jjmmaaaa(contexte.archiveDepuis)}` : 'de la mise en service de l’étape 32';
+    return `La météo des matchs passés a été relue après coup par FotMob (c’est la météo observée, pas la prévision) : elle ne peut pas être mesurée proprement au banc. Les prévisions ont été gardées ${depuis} au 01/12/2026 : depuis, elles n’ont plus de source.`;
   }
   if (facteur === 'enjeu') return 'Non mesurable au banc : l’enjeu n’est calculé que depuis le 27/10/2026, sans historique des saisons passées ; la mesure se fera sur vos matchs.';
   if (!banc || !s || s.statut === 'pas-encore-mesure') return 'Pas encore mesuré au banc d’essai.';
@@ -401,7 +401,7 @@ export function phrasePelouse(n, { fiche, page }) {
   const surface = duJour ?? habituelle;
   const mentions = [];
   if (!surface) {
-    return { texte: autre ? 'Pelouse inconnue : match hors du stade habituel, et la page FotMob ne la donne pas.' : 'Pelouse inconnue : ni la page FotMob ni la table des stades ne la donnent.', mentions, source: null };
+    return { texte: autre ? 'Pelouse inconnue : match hors du stade habituel, et la pelouse du jour n’a plus de source depuis le 01/12.' : 'Pelouse inconnue : la table des stades ne la donne pas, et la pelouse du jour n’a plus de source depuis le 01/12.', mentions, source: null };
   }
   const v = fiche?.facteurs?.pelouse?.visiteurHabitue;
   if (surface === 'synthetique' && v === false) mentions.push(`${n.away} joue sur gazon chez lui`);
@@ -417,9 +417,9 @@ const aUneMeteo = (page) => {
 
 /** La météo PRÉVUE par FotMob (la page du match), le vent en km/h ; ou pourquoi elle manque. */
 export function phraseMeteo(page) {
-  if (page?.loading && !page?.data) return 'Météo : lecture de la page FotMob…';
-  if (page?.error && !page?.data) return 'Météo : la page FotMob du match n’a pas pu être lue.';
-  if (!page?.data || page.data.available === false) return 'Météo : FotMob ne liste pas encore ce match.';
+  if (page?.loading && !page?.data) return 'Météo : plus de source depuis le 01/12.';
+  if (page?.error && !page?.data) return 'Météo : plus de source depuis le 01/12.';
+  if (!page?.data || page.data.available === false) return 'Météo : plus de source depuis le 01/12.';
   const m = page.data.meta ?? {};
   const t = Number(m.temperature);
   const aT = m.temperature !== null && m.temperature !== undefined && m.temperature !== '' && Number.isFinite(t);
@@ -443,10 +443,10 @@ export function phraseMeteo(page) {
 export function phraseArbitre({ page, contexte }) {
   const mentions = [];
   const fixe = 'Les moyennes que FotMob affiche ne sont pas reprises, pour rester la même mesure que le banc d’essai : tous ses matchs relevés au magasin.';
-  if (page?.loading && !page?.data) return { texte: 'Arbitre : lecture de la page FotMob…', mentions, ligne: null };
-  if (page?.error && !page?.data) return { texte: 'Arbitre : la page FotMob du match n’a pas pu être lue.', mentions, ligne: null };
+  if (page?.loading && !page?.data) return { texte: 'Arbitre : plus de source depuis le 01/12.', mentions, ligne: null };
+  if (page?.error && !page?.data) return { texte: 'Arbitre : plus de source depuis le 01/12.', mentions, ligne: null };
   const ref = page?.data?.meta?.referee ?? null;
-  if (!ref?.name) return { texte: 'Arbitre : pas encore désigné chez FotMob.', mentions, ligne: null };
+  if (!ref?.name) return { texte: 'Arbitre : plus de source depuis le 01/12.', mentions, ligne: null };
   const qui = `${ref.name}${ref.country ? ` (${ref.country})` : ''}`;
   mentions.push(fixe);
   const aam = page?.data?.arbitreAuMagasin;
@@ -502,7 +502,7 @@ export function phraseEntraineur(n, { fiche, page }) {
     const publie = page?.data?.lineups?.[camp]?.coach ?? null;
     if (typeof publie === 'string' && publie.trim() && !meme(publie, e?.nom)) mentions.push(`Composition publiée : ${publie} sur le banc de ${club} (pas encore dans la fiche).`);
   }
-  mentions.push('D’après les compositions de ses derniers matchs : un changement fait depuis le dernier match n’apparaît qu’avec la composition publiée.');
+  mentions.push('D’après les compositions de ses derniers matchs : un changement fait depuis le dernier match n’apparaît qu’après le match (les compositions annoncées n’ont plus de source depuis le 01/12).');
   return { phrases, mentions };
 }
 
@@ -619,7 +619,7 @@ export function contexteDit({ contexte, analyse = null, page = null, simulation 
     return ligne;
   });
   const pied = [];
-  if (fiche) pied.push({ cle: 'fiche', source: 'Fiche : magasin FotMob', releveLe: fiche.calculeLe, action: 'calculée', quand: `calculée ${calculDit(fiche.calculeLe)}`, fichier: `${FICHIERS.magasin}, table contexte_fiches` });
+  if (fiche) pied.push({ cle: 'fiche', source: 'Fiche : magasin local', releveLe: fiche.calculeLe, action: 'calculée', quand: `calculée ${calculDit(fiche.calculeLe)}`, fichier: `${FICHIERS.magasin}, table contexte_fiches` });
   if (page?.data?.releveLe) pied.push({ cle: 'page', source: 'Page FotMob du match', releveLe: page.data.releveLe, action: 'relevée' });
   if (fiche && c?.stades?.faitLe) pied.push({ cle: 'stades', source: 'Stades : venues.json', releveLe: c.stades.faitLe, jourSeul: jjmmaaaa(c.stades.faitLe), action: 'faite', vieuxApresHeures: null, fichier: FICHIERS.stades });
   return { etat, ouverture: phraseDOuverture(lignes, c?.banc ?? null), lignes, tableau: tableauDuBanc(c?.banc ?? null, c), pied };

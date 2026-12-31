@@ -209,7 +209,7 @@ test('T-E3 — la provenance de chaque ligne ; l’ambre au-delà de 24 h ; le b
   ]);
   assert.deepEqual(ligne(d, 'home').provenances.map((p) => espaces(p.quand)), ['calculé le 08/09 à 2 h 40', 'calculé le 08/09 à 2 h 40 · banc du 09/11/2026', 'calculé le 08/09 à 2 h 40', 'calculées la nuit du 08/09']);
   assert.deepEqual(ligne(d, 'home').provenances.map((p) => p.detail ?? null), [null, 'La note du banc d’essai, calculée le 09/11/2026.', null, 'Fiches des joueurs du 07/09/2025.']);
-  assert.deepEqual(U.SOURCES_DEBUTS, { magasin: 'magasin FotMob (feuilles des matchs déjà joués)', modele: 'modèle de buts en essai (étape 27) et banc d’essai de l’étape 35', fiches: 'fiches des joueurs (étape 30)', liste: 'FotMob, liste du jour', banc: 'banc d’essai de l’étape 35 (magasin 2023-2026 ; football-data 2019-2023)' });
+  assert.deepEqual(U.SOURCES_DEBUTS, { magasin: 'magasin local (feuilles des matchs déjà joués)', modele: 'modèle de buts en essai (étape 27) et banc d’essai de l’étape 35', fiches: 'fiches des joueurs (étape 30)', liste: 'FotMob, liste du jour', banc: 'banc d’essai de l’étape 35 (magasin 2023-2026 ; football-data 2019-2023)' });
   // Une seule phrase (pas de modèle à citer), rien à comparer (pas de fiches des joueurs), en saison, la coupe (la ligne du club seule).
   assert.deepEqual(vu(ligne(dits('premier'), 'home')).map((p) => p[3]), ['la base du magasin (match-stats.db), table debuts_fiches', 'la base du magasin (match-stats.db), table debuts_clubs']);
   assert.deepEqual(vu(ligne(dits('enSaison'), 'home')).map((p) => p[3]), ['la base du magasin (match-stats.db), table debuts_fiches']);

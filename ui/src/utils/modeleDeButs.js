@@ -56,7 +56,7 @@ function coteDuResultat({ livres, titres, bookmakers }) {
  * relevées, quand aucun bookmaker de référence ne cote le match), bookmakers (leur nombre), calculeLe (l'heure du
  * calcul), ligueSource (« défaut » : les moyennes par défaut du moteur) }. Rend null sans régime ; sinon ce que dit la pastille de provenance
  * (ProvenanceChip) : { code, court, phrase, source, releveLe, action, vieuxApresHeures, manque, detail }.
- *   - source : « Moteur CôteMaster · cote 1N2 Pinnacle + plus/moins 2,5 football-data (moyenne du marché) + xG FotMob » ;
+ *   - source : « Moteur CôteMaster · cote 1N2 Pinnacle + plus/moins 2,5 football-data (moyenne du marché) + xG du magasin local » ;
  *   - releveLe / action : l'heure du relevé du plus/moins (ambre au-delà de 24 h), sinon l'heure du calcul ;
  *   - manque : la cote absente, dite (« aucune cote plus/moins relevée pour ce match »), ou null.
  */
@@ -68,7 +68,7 @@ export function provenanceDuRegime(p) {
   // Des moyennes de championnat que le magasin ne connaît pas assez : les valeurs par défaut du moteur, dites telles quelles.
   const parDefaut = p.ligueSource === 'défaut';
   const statistique =
-    code === 'moyennes-seules' ? (parDefaut ? 'moyennes par défaut du moteur (championnat inconnu du magasin)' : 'moyennes du championnat (magasin FotMob)') : avecXg(code) ? 'xG FotMob' : 'buts FotMob';
+    code === 'moyennes-seules' ? (parDefaut ? 'moyennes par défaut du moteur (championnat inconnu du magasin)' : 'moyennes du championnat (magasin local)') : avecXg(code) ? 'xG du magasin local' : 'buts du magasin local';
   const morceaux = [];
   if (cotes) morceaux.push(coteDuResultat(p));
   if (plusMoins) morceaux.push(`plus/moins 2,5 ${plusMoins.source ?? 'source non indiquée'}`);
@@ -198,9 +198,9 @@ export function forcesDites(result) {
     note:
       code === 'moyennes-seules'
         ? parDefaut
-          ? 'Aucun match de ces clubs ni de leur championnat au magasin FotMob : les moyennes par défaut du moteur.'
-          : 'Aucun match de ces clubs au magasin FotMob : la moyenne de leur championnat.'
-        : `Face à une équipe moyenne de son championnat, d’après ${xg ? 'les xG et les buts' : 'surtout les buts marqués et encaissés'} de ses matchs passés (magasin FotMob) : les plus récents comptent davantage.${xg ? '' : ' Trop peu d’xG connus pour l’une des deux équipes (moins de la moitié de ses matchs) : les buts comptent à leur place.'}`,
+          ? 'Aucun match de ces clubs ni de leur championnat au magasin local : les moyennes par défaut du moteur.'
+          : 'Aucun match de ces clubs au magasin local : la moyenne de leur championnat.'
+        : `Face à une équipe moyenne de son championnat, d’après ${xg ? 'les xG et les buts' : 'surtout les buts marqués et encaissés'} de ses matchs passés (magasin local) : les plus récents comptent davantage.${xg ? '' : ' Trop peu d’xG connus pour l’une des deux équipes (moins de la moitié de ses matchs) : les buts comptent à leur place.'}`,
     demarrage:
       partLigue <= 0
         ? null

@@ -136,7 +136,7 @@ test('T-E1 — chaque phrase, exacte : l’aller et le cumul (avance −2 à +2)
   assert.equal(lieu({ valeur: 'chez-le-visiteur', stade: 'Stade Club 15' }), 'Au Stade Club 15, stade habituel de Club 15 : pas un terrain neutre, Club 15 joue chez lui.');
   assert.equal(phrases(unique, 'lieu')[0], 'Au Stade Club 16, stade habituel de Club 16.');
   assert.equal(phrases(dit(bloc('retourArchive')), 'lieu')[0], 'Au Stade Club 22, stade habituel de Club 22.');
-  assert.equal(phrases(d, 'lieu')[0], 'Lieu pas encore publié par FotMob.');
+  assert.equal(phrases(d, 'lieu')[0], 'Lieu : inconnu, le stade du jour n’a plus de source depuis le 01/12.');
   // Les tirs au but (la phrase corrigée : aucune part « favorite » calculée), l'avance, les 90 minutes.
   assert.equal(phrases(d, 'tirsAuBut')[0], 'Tirs au but : pile ou face (50/50). Sur les quelque 700 séances connues, un petit avantage de la favorite (55 sur 100, par exemple) ne se verrait qu’une fois sur deux : le banc d’essai ne le compte pas.');
   assert.equal(phrases(d, 'avance')[0], 'Effet de l’avance au cumul sur les buts du retour : non mesuré au banc d’essai (trop peu de matchs retour, et le score de l’aller dit aussi la force des équipes).');
@@ -182,17 +182,17 @@ test('T-E3 — la provenance de chaque ligne ; l’ambre au-delà de 24 h ; votr
   const d = dit(bloc('unique'));
   const vu = (l) => l.provenances.map((p) => [p.source, p.action, p.releveLe, p.vieux ?? null]);
   assert.deepEqual(vu(ligne(d, 'tour')), [['FotMob, page du match', 'relevé', '2026-04-11T10:00:00.000Z', null]]);
-  assert.deepEqual(vu(ligne(d, 'aller')), [['magasin FotMob (feuilles des matchs déjà joués)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
+  assert.deepEqual(vu(ligne(d, 'aller')), [['magasin local (feuilles des matchs déjà joués)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
   assert.deepEqual(vu(ligne(d, 'chance')), [['Calcul CôteMaster, à blanc : le 1N2 de cette page', 'calculé', '2026-04-12T01:40:00.000Z', null]]);
-  assert.deepEqual(vu(ligne(d, 'apres90')), [['magasin FotMob (feuilles des matchs déjà joués)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
+  assert.deepEqual(vu(ligne(d, 'apres90')), [['magasin local (feuilles des matchs déjà joués)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
   assert.deepEqual(ligne(d, 'tirsAuBut').provenances, [{ source: 'votre décision du 02/11/2026', action: 'décidé', releveLe: null, jourSeul: '02/11/2026' }]);
-  assert.deepEqual(vu(ligne(d, 'lieu')), [['FotMob, page du match', 'relevé', '2026-04-11T10:00:00.000Z', null], ['magasin FotMob (stades des 365 derniers jours)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
+  assert.deepEqual(vu(ligne(d, 'lieu')), [['FotMob, page du match', 'relevé', '2026-04-11T10:00:00.000Z', null], ['magasin local (stades des 365 derniers jours, relevés chez FotMob jusqu’au 01/12)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
   assert.deepEqual(ligne(d, 'avance').provenances, []);
   assert.deepEqual(ligne(d, '90minutes').provenances, []);
   // Le tour déduit de l'aller vient du magasin ; le lieu lu dans une archive d'avant-match le dit ; l'aller à venir, le calendrier.
-  assert.deepEqual(vu(ligne(dit(bloc('retour')), 'tour')), [['magasin FotMob (feuilles des matchs déjà joués)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
+  assert.deepEqual(vu(ligne(dit(bloc('retour')), 'tour')), [['magasin local (feuilles des matchs déjà joués)', 'rangé', '2026-04-12T00:40:00.000Z', 24]]);
   assert.deepEqual(vu(ligne(dit(bloc('retourArchive')), 'lieu'))[0], ['archive d’avant-match (page FotMob relevée avant le coup d’envoi)', 'relevé', '2026-04-11T09:00:00.000Z', null]);
-  assert.deepEqual(vu(ligne(dit(bloc('aller')), 'aller')), [['calendrier de saison (FotMob)', 'lu', '2026-04-12T00:40:00.000Z', 24]]);
+  assert.deepEqual(vu(ligne(dit(bloc('aller')), 'aller')), [['calendrier de saison (FotMob jusqu’au 01/12, puis 365Scores)', 'lu', '2026-04-12T00:40:00.000Z', 24]]);
   // Rien lu au magasin (le club sans identifiant, la nuit jamais passée) : aucune provenance, jamais une date vide.
   for (const b of [bloc('sansIdentifiant'), { ...bloc('retour'), etat: 'pas-encore-calcule', calculeLe: null }]) {
     for (const l of dit(b).lignes) for (const p of l.provenances) assert.ok(p.releveLe || p.jourSeul, `${b.etat} ${l.cle} : ${JSON.stringify(p)}`);
@@ -236,10 +236,10 @@ test('T-E4 — les états vides, dits en mots ; toujours les huit lignes', () =>
   for (const k of LECTURES) assert.deepEqual(dit(bloc(k)).lignes.map((l) => l.cle), huit, k);
   assert.equal(phrases(dit(bloc('groupe')), 'aller')[0], 'Phase de groupes ou de ligue : personne n’est éliminé à l’issue de ce match.');
   assert.equal(phrases(dit(bloc('groupe')), 'chance')[0], 'Chance de qualification : sans objet en phase de groupes.');
-  assert.equal(phrases(dit(bloc('groupe')), 'tour')[0], 'Tour : tour pas encore publié par FotMob.');
+  assert.equal(phrases(dit(bloc('groupe')), 'tour')[0], 'Tour : inconnu, plus de source depuis le 01/12.');
   assert.equal(phrases(dit(bloc('aller')), 'aller')[0], 'Match aller d’une double confrontation : le retour se joue le 30 avril chez Club 19. La chance de qualification sera calculée avant le retour, avec le score de l’aller.');
   assert.equal(phrases(dit(bloc('aller')), 'chance')[0], 'Chance de qualification : calculée avant le retour, avec le score de l’aller.');
-  assert.equal(phrases(dit(bloc('portsmouth')), 'aller')[0], 'Tour pas encore connu (FotMob ne l’a pas publié) : chance de qualification non montrée.');
+  assert.equal(phrases(dit(bloc('portsmouth')), 'aller')[0], 'Tour inconnu (plus de source depuis le 01/12) : chance de qualification non montrée.');
   assert.equal(phrases(dit(bloc('portsmouth')), 'chance')[0], 'Chance de qualification non montrée : la nature du match n’est pas connue.');
   assert.deepEqual(dit(null), { montre: false }, 'pas un match de coupe : rien');
   assert.deepEqual(dit(undefined), { montre: false }, 'un serveur d’avant l’étape 36 : rien');

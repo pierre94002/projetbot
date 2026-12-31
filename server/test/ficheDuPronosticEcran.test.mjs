@@ -368,7 +368,7 @@ test('T-F7 — la fiche rendue sur la vraie réponse : trois familles et leurs l
   // Buts : les attendus (deux décimales) avec les logos, leur source ; puis les deux phrases, dans cet ordre.
   const eg = a.expectedGoals;
   assert.equal(eg.source, 'fotmob');
-  assert.equal(ligne(carte, 'attendus'), `${m.home} ${fr(eg.home, 2)} · ${m.away} ${fr(eg.away, 2)} — buts attendus par le modèle, à partir des moyennes de buts des deux équipes au magasin FotMob.`);
+  assert.equal(ligne(carte, 'attendus'), `${m.home} ${fr(eg.home, 2)} · ${m.away} ${fr(eg.away, 2)} — buts attendus par le modèle, à partir des moyennes de buts des deux équipes au magasin local.`);
   assert.equal(ligne(carte, 'buts-origine'), `${BUTS_SANS_COTE} ${BUTS_COMBINE}`);
   assert.ok(t.indexOf(BUTS_SANS_COTE) > 0 && t.indexOf(BUTS_SANS_COTE) < t.indexOf(BUTS_COMBINE), 'butsSansCote, puis butsCombine');
   // Corners et tirs : une décimale, le total ; d'où ils viennent ; la loi, une seule fois pour tous les championnats.
@@ -505,7 +505,7 @@ test('T-F8 — chaque état : les trois familles toujours là (chacune dit l’�
   const s = await etat({ analyse: lu(sc), match: { ...P().sansCotes.match, commenceTime: '2026-10-07T12:00:00Z' }, homeId: null, awayId: null });
   assert.equal(s.etat, 'pret');
   assert.deepEqual(lignesDe(s.carte).slice(0, 2), ['origine', 'compos']);
-  assert.equal(ligne(s.carte, 'origine'), `Du modèle de buts, à partir des ${sc.expectedGoals.source === 'league-baseline' ? 'valeurs de base du championnat, faute de moyennes des deux équipes' : 'moyennes de buts des deux équipes au magasin FotMob'}, faute de cote pour ce match ; ramené vers les fréquences habituelles du 1, du nul et du 2, parce que, seul, il exagère les écarts entre les équipes.`);
+  assert.equal(ligne(s.carte, 'origine'), `Du modèle de buts, à partir des ${sc.expectedGoals.source === 'league-baseline' ? 'valeurs de base du championnat, faute de moyennes des deux équipes' : 'moyennes de buts des deux équipes au magasin local'}, faute de cote pour ce match ; ramené vers les fréquences habituelles du 1, du nul et du 2, parce que, seul, il exagère les écarts entre les équipes.`);
   assert.equal(ligne(s.carte, 'compos'), 'Le modèle de buts ne lit pas les compositions : ce pourcentage n’en tient pas compte.');
   assert.equal(logos(s.carte).length, 0, 'sans identifiant : le nom seul, aucun logo');
   for (const [source, dit] of [['league-baseline', 'à partir des valeurs de base du championnat, faute de moyennes des deux équipes'], ['api-football', 'à partir des moyennes de buts des deux équipes chez API-Football'], [null, 'source des buts attendus non dite par l’analyse']]) {
@@ -518,7 +518,7 @@ test('T-F8 — chaque état : les trois familles toujours là (chacune dit l’�
   const provenanceButs = provenanceDuRegime({ code: 'cotes-xg', plusMoins: { source: 'football-data (moyenne du marché)', releveAt: '2026-10-05T10:00:00.000Z' }, livres: ['Pinnacle'], phrase: 'le total de buts part de la cote plus/moins 2,5' });
   const cand = await etat(fiche(a, { provenanceButs }));
   assert.deepEqual(lignesDe(cand.carte).slice(3, 5), ['provenance-buts', 'buts-origine']);
-  assert.match(ligne(cand.carte, 'provenance-buts'), /^Moteur CôteMaster · cote 1N2 Pinnacle \+ plus\/moins 2,5 football-data \(moyenne du marché\) \+ xG FotMob /);
+  assert.match(ligne(cand.carte, 'provenance-buts'), /^Moteur CôteMaster · cote 1N2 Pinnacle \+ plus\/moins 2,5 football-data \(moyenne du marché\) \+ xG du magasin local /);
   assert.equal(ligne(cand.carte, 'buts-origine'), BUTS_COMBINE);
   assert.doesNotMatch(texte(cand.f.buts), /aucune cote n’y entre|aucune cote de bookmaker n’est relevée/);
   // Statistiques absentes, ou en partie ; buts attendus absents.
@@ -526,7 +526,7 @@ test('T-F8 — chaque état : les trois familles toujours là (chacune dit l’�
   sansStats.statExpectations = null;
   const ss = await etat(fiche(sansStats));
   assert.deepEqual(lignesDe(ss.f.stats), ['stats-absentes']);
-  assert.equal(ligne(ss.carte, 'stats-absentes'), 'Aucun pronostic de corners ni de tirs pour ce match : l’une des deux équipes n’a pas 6 matchs relevés au magasin FotMob, ou le magasin ne la connaît pas.');
+  assert.equal(ligne(ss.carte, 'stats-absentes'), 'Aucun pronostic de corners ni de tirs pour ce match : l’une des deux équipes n’a pas 6 matchs relevés au magasin local, ou le magasin ne la connaît pas.');
   const partielles = copie(a);
   partielles.statExpectations = { corners: a.statExpectations.corners };
   const sp = await etat(fiche(partielles));

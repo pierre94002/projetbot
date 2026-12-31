@@ -347,11 +347,11 @@ test("LineupStateBadge : officielle, probable, dernière alignée, pas publiée 
   assert.equal(derniere.texte.trim(), 'Dernière alignée');
   const absente = await dit({ snapshot: null });
   assert.ok(absente.html.includes('is-absente'));
-  assert.equal(absente.texte.trim(), 'Compo non publiée');
-  assert.equal((await dit({})).texte.trim(), 'Compo non publiée');
+  assert.equal(absente.texte.trim(), 'Pas de composition annoncée');
+  assert.equal((await dit({})).texte.trim(), 'Pas de composition annoncée');
   // Un état déjà connu.
   assert.equal((await dit({ etat: 'probable' })).texte.trim(), 'Compo probable');
-  assert.equal((await dit({ etat: 'n’importe quoi' })).texte.trim(), 'Compo non publiée');
+  assert.equal((await dit({ etat: 'n’importe quoi' })).texte.trim(), 'Pas de composition annoncée');
   assert.ok((await dit({ etat: 'officielle', taille: 'sm' })).html.includes('lstate--sm'));
   // Ni vert ni rouge.
   for (const r of [officielle, probable, derniere, absente]) assert.doesNotMatch(r.html, /is-accent|cm-positive|cm-negative|is-danger/);
@@ -615,7 +615,7 @@ test("AiLineupSnapshot : l'état de la composition à côté de sa source, dans 
   assert.match(probable.texte, /600 min avant le coup d'envoi Compo probable/);
   const derniere = await rendre(composants.AiLineupSnapshot, { snapshot: D.derniereComposition() });
   assert.deepEqual(derniere.avertissements, []);
-  assert.match(derniere.texte, /Dernière alignée Composition du match pas encore publiée : voici la dernière composition alignée par chaque équipe/);
+  assert.match(derniere.texte, /Dernière alignée Aucune composition annoncée n'a été lue pour ce match : voici la dernière composition alignée par chaque équipe/);
   assert.ok(derniere.html.includes('is-derniere'));
   // Tout ce que la composition montrait avant est toujours là.
   for (const r of [officielle, derniere]) {

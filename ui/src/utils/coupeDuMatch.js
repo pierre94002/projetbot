@@ -19,7 +19,7 @@ import { parseLeagueLabel } from './leagueDisplay.js';
 /** La phrase « 90 minutes » (l'encadré et l'onglet Marchés : une seule constante). */
 export const PHRASE_90_MINUTES = 'Les pronostics de cette page comptent les 90 minutes et le temps additionnel : ni la prolongation, ni les tirs au but.';
 export const SUR_TITRE = 'Coupe · à blanc';
-export const SOUS_TITRE = 'Calculé par CôteMaster d’après le magasin FotMob et le 1N2 de cette page. Rien de ceci n’entre dans les pronostics, la value ou le pari conseillé.';
+export const SOUS_TITRE = 'Calculé par CôteMaster d’après le magasin local et le 1N2 de cette page. Rien de ceci n’entre dans les pronostics, la value ou le pari conseillé.';
 /** Les tirs au but (critique, constat 7 : la phrase corrigée ; aucune part « favorite » calculée). */
 export const PHRASE_TIRS_AU_BUT = 'Tirs au but : pile ou face (50/50). Sur les quelque 700 séances connues, un petit avantage de la favorite (55 sur 100, par exemple) ne se verrait qu’une fois sur deux : le banc d’essai ne le compte pas.';
 /** L'avance au cumul (critique, constat 2 : pas mesurée au lot 1). */
@@ -124,7 +124,7 @@ export function tableauDuBanc(banc) {
   };
 }
 
-const PROV_MAGASIN = (calculeLe) => ({ source: 'magasin FotMob (feuilles des matchs déjà joués)', action: 'rangé', releveLe: calculeLe ?? null, vieux: 24 });
+const PROV_MAGASIN = (calculeLe) => ({ source: 'magasin local (feuilles des matchs déjà joués)', action: 'rangé', releveLe: calculeLe ?? null, vieux: 24 });
 
 /** Faut-il la phrase « 90 minutes » près des pronostics ? Oui pour un match qui peut aller en prolongation (retour, match unique, finale, inconnu). */
 export function montrerLaPhrase90(coupe, tourDeLaPage = null) {
@@ -189,7 +189,7 @@ export function lignesDeLaCoupe({ coupe, page = null, analyse = null }) {
   const magasin = coupe.calculeLe ? [PROV_MAGASIN(coupe.calculeLe)] : [];
   // 1. Le tour.
   const ligneTour = (() => {
-    if (!libelle) return { ...vide('tour', 'Tour', 'Tour : tour pas encore publié par FotMob.'), provenances: magasin };
+    if (!libelle) return { ...vide('tour', 'Tour', 'Tour : inconnu, plus de source depuis le 01/12.'), provenances: magasin };
     const mentions = [];
     const brut = coupe.tour?.brut ?? (tourPage ? String(tourPage) : null);
     if (brut && brut !== libelle) mentions.push(`intitulé FotMob : « ${brut} »`);
@@ -215,10 +215,10 @@ export function lignesDeLaCoupe({ coupe, page = null, analyse = null }) {
     if (nature.valeur === 'match-unique' || nature.valeur === 'finale') return { ...cles, phrases: [`Match unique : le vainqueur se qualifie ; en cas d’égalité, ${apres}.`], clubs: [] };
     if (nature.valeur === 'aller') {
       const chez = coupe.retourPrevu?.chez === coupe.clubs?.away?.id ? ext : coupe.retourPrevu?.chez === coupe.clubs?.home?.id ? dom : null;
-      return { ...cles, phrases: [`Match aller d’une double confrontation : le retour se joue le ${jourDit(coupe.retourPrevu?.date)}${chez ? ` chez ${chez.nom}` : ''}. La chance de qualification sera calculée avant le retour, avec le score de l’aller.`], clubs: chez ? [chez] : [], provenances: coupe.calculeLe ? [{ source: 'calendrier de saison (FotMob)', action: 'lu', releveLe: coupe.calculeLe, vieux: 24 }] : [] };
+      return { ...cles, phrases: [`Match aller d’une double confrontation : le retour se joue le ${jourDit(coupe.retourPrevu?.date)}${chez ? ` chez ${chez.nom}` : ''}. La chance de qualification sera calculée avant le retour, avec le score de l’aller.`], clubs: chez ? [chez] : [], provenances: coupe.calculeLe ? [{ source: 'calendrier de saison (FotMob jusqu’au 01/12, puis 365Scores)', action: 'lu', releveLe: coupe.calculeLe, vieux: 24 }] : [] };
     }
     if (nature.valeur === 'groupe') return { ...cles, phrases: ['Phase de groupes ou de ligue : personne n’est éliminé à l’issue de ce match.'], clubs: [] };
-    return { ...cles, phrases: ['Tour pas encore connu (FotMob ne l’a pas publié) : chance de qualification non montrée.'], clubs: [] };
+    return { ...cles, phrases: ['Tour inconnu (plus de source depuis le 01/12) : chance de qualification non montrée.'], clubs: [] };
   })();
   // 3. La chance de se qualifier.
   const chance = coupe.chance ?? ((nature.valeur === 'match-unique' || nature.valeur === 'finale') && nature.source === 'tour-de-la-page' ? coupe.chanceSiMatchUnique ?? null : null);
@@ -256,7 +256,7 @@ export function lignesDeLaCoupe({ coupe, page = null, analyse = null }) {
     const provs = [];
     if (l.source === 'avant-match') provs.push({ source: 'archive d’avant-match (page FotMob relevée avant le coup d’envoi)', action: 'relevé', releveLe: l.releveLe ?? null });
     else if (l.source === 'page') provs.push({ source: 'FotMob, page du match', action: 'relevé', releveLe: l.releveLe ?? null });
-    if (coupe.calculeLe) provs.push({ source: 'magasin FotMob (stades des 365 derniers jours)', action: 'rangé', releveLe: coupe.calculeLe, vieux: 24 });
+    if (coupe.calculeLe) provs.push({ source: 'magasin local (stades des 365 derniers jours, relevés chez FotMob jusqu’au 01/12)', action: 'rangé', releveLe: coupe.calculeLe, vieux: 24 });
     const cles = { cle: 'lieu', titre: 'Lieu', mentions: [], pastille: { ...PASTILLE, sous: 'non mesurable au banc d’essai' }, provenances: provs };
     if (l.valeur === 'neutre') {
       const d = l.distances;
@@ -265,7 +265,7 @@ export function lignesDeLaCoupe({ coupe, page = null, analyse = null }) {
     }
     if (l.valeur === 'chez-le-visiteur') return { ...cles, phrases: [`Au ${l.stade}, stade habituel de ${ext.nom} : pas un terrain neutre, ${ext.nom} joue chez lui.`], clubs: [ext] };
     if (l.valeur === 'domicile') return { ...cles, phrases: [`Au ${l.stade}, stade habituel de ${dom.nom}.`], clubs: [dom] };
-    return { ...cles, phrases: ['Lieu pas encore publié par FotMob.'], clubs: [] };
+    return { ...cles, phrases: ['Lieu : inconnu, le stade du jour n’a plus de source depuis le 01/12.'], clubs: [] };
   })();
   // 7. L'avance au cumul.
   const ligneAvance = { cle: 'avance', titre: 'Avance au cumul', phrases: [nature.valeur === 'retour' ? PHRASE_AVANCE : 'Avance au cumul : sans objet (pas de match aller avant celui-ci).'], mentions: [], clubs: [], pastille: { ...PASTILLE, sous: 'non mesuré au banc d’essai' }, provenances: [] };

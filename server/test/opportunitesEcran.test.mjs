@@ -196,7 +196,7 @@ test('la page : un pari par ligne, la seule value verte en tête, la raison de c
   assert.ok(ligne('Lyon').includes('vbadge is-juge'));
   assert.match(texteDe(ligne('Fulham')), /\+3,8 % cote trop haute/);
   // La chute sans cote chez vos bookmakers : dite, sans pastille de value.
-  assert.match(texteDe(ligne('Milan')), /heure à confirmer .* Plus de 2,5 buts Buts 55 % cote juste 1\.82 pas de cote chez vos bookmakers pas de verdict −8,0 % chute · 2 sur 2 Compo non publiée dans 2 jours/);
+  assert.match(texteDe(ligne('Milan')), /heure à confirmer .* Plus de 2,5 buts Buts 55 % cote juste 1\.82 pas de cote chez vos bookmakers pas de verdict −8,0 % chute · 2 sur 2 Pas de composition annoncée dans 2 jours/);
   assert.ok(!ligne('Milan').includes('vbadge'));
   // La confiance : pas encore mesurée, sur chaque ligne (étape 38), jamais un niveau.
   assert.equal(compter(r.html, /cgauge is-non-mesuree/g), 6);

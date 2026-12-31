@@ -132,7 +132,7 @@ const equipes = computed(() =>
       <span class="cm-icon-box is-warning is-sm"><AppIcon name="clock" :size="14" /></span>
       <p class="ais__status-text">
         <LineupStateBadge :snapshot="snapshot" class="ais__state" />
-        Composition du match pas encore publiée : voici la dernière composition alignée {{ seule ? "par l'équipe" : 'par chaque équipe' }}.
+        Aucune composition annoncée n'a été lue pour ce match : voici la dernière composition alignée {{ seule ? "par l'équipe" : 'par chaque équipe' }}.
         Les compositions annoncées n'ont plus de source depuis le 01/12 : elle ne sera pas remplacée par la composition d'avant-match.
       </p>
     </div>

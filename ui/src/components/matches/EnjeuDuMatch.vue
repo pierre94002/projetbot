@@ -42,7 +42,7 @@ const loi = computed(() => {
         <p v-if="dit.quand" class="edm__petit">{{ dit.quand }}</p>
         <p v-if="loi" class="edm__petit">{{ loi }}</p>
         <ProvenanceChip
-          source="Simulation CôteMaster, classement FotMob"
+          source="Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)"
           :releve-le="enjeu.calculeLe ?? null"
           action="calculé"
           detail="10 000 fins de saison simulées la nuit ; l’enjeu, figé avant le coup d’envoi, n’entre dans aucun pourcentage du moteur."

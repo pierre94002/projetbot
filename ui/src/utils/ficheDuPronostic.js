@@ -53,9 +53,9 @@ export const MOTS_DE_LA_FICHE = Object.freeze({
   butsSansAttendus: 'Les buts attendus ne figurent pas dans l’analyse : ces pourcentages ne peuvent pas être expliqués ici.',
   butsSansCote: 'Les pourcentages du total de buts, de « les deux équipes marquent » et des buts d’une équipe sortent des buts attendus ci-dessus (chaque score possible y reçoit sa probabilité) : aucune cote n’y entre.',
   butsCombine: 'Pour « Résultat + total buts », la part du résultat vient du 1 / N / 2 ci-dessus ; le partage des buts vient du modèle.',
-  statsOrigine: 'La moyenne de ce que chaque équipe obtient sur ses 10 derniers matchs relevés au magasin FotMob et de ce que l’adversaire concède sur les siens (toutes compétitions, 6 matchs au moins), corrigée de l’avantage du terrain.',
+  statsOrigine: 'La moyenne de ce que chaque équipe obtient sur ses 10 derniers matchs relevés au magasin local et de ce que l’adversaire concède sur les siens (toutes compétitions, 6 matchs au moins), corrigée de l’avantage du terrain.',
   statsLoi: 'Le pourcentage de chaque ligne (plus ou moins de…) en sort par une loi de comptage réglée une seule fois, pour tous les championnats, sur la saison 2024-25.',
-  statsAbsentes: 'Aucun pronostic de corners ni de tirs pour ce match : l’une des deux équipes n’a pas 6 matchs relevés au magasin FotMob, ou le magasin ne la connaît pas.',
+  statsAbsentes: 'Aucun pronostic de corners ni de tirs pour ce match : l’une des deux équipes n’a pas 6 matchs relevés au magasin local, ou le magasin ne la connaît pas.',
   statAbsente: (nom) => `${nom} : pas assez de matchs relevés (6 au moins) pour l’une des deux équipes.`,
   cotesHors1N2: 'Hors du 1 / N / 2, aucune cote de vos bookmakers n’est relevée automatiquement : la cote montrée est la cote juste du moteur (1 divisée par sa probabilité). Une cote vue chez votre bookmaker se saisit à la main dans l’onglet Marchés : elle sert au verdict, sans changer ce pourcentage.',
   // Les cartes de l'IA (AiMarketCard).
@@ -178,7 +178,7 @@ export function releveDuResultat(result, match = null, maintenant = Date.now()) 
 }
 
 const SOURCES_DES_BUTS = Object.freeze({
-  fotmob: 'à partir des moyennes de buts des deux équipes au magasin FotMob',
+  fotmob: 'à partir des moyennes de buts des deux équipes au magasin local',
   'api-football': 'à partir des moyennes de buts des deux équipes chez API-Football',
   'league-baseline': 'à partir des valeurs de base du championnat, faute de moyennes des deux équipes'
 });

@@ -38,10 +38,10 @@ export const LIGNES = Object.freeze([
 
 /** Les sources réelles, telles que les pastilles de provenance les écrivent (le vrai endroit des données). */
 export const SOURCES = Object.freeze({
-  magasin: 'magasin FotMob (déroulés des matchs déjà joués)',
+  magasin: 'magasin local (déroulés des matchs déjà joués)',
   page: 'FotMob, page du match',
   banc: 'banc d’essai de l’étape 33 (magasin 2023-2026)',
-  enjeu: 'Simulation CôteMaster, classement FotMob'
+  enjeu: 'Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)'
 });
 const FICHIER_MAGASIN = 'la base du magasin (match-stats.db)';
 
@@ -164,7 +164,7 @@ export function etatDesCartons({ cartons, analyse = null, match = null }) {
   if (cartons.etat === 'pas-encore-calcule') return { cle: 'pas-encore-calcule', titre: 'Pas encore calculé', texte: 'Pas encore calculé : la prochaine passe de nuit le fera.', ton: 'is-info' };
   if (cartons.etat === 'competition-sans-cartons') {
     const c = competitionDite(cartons.ligue?.league ?? match?.league ?? null) ?? 'Cette compétition';
-    return { cle: 'competition-sans-cartons', titre: 'Pas de cartons attendus', texte: `${c} : moins de 30 matchs aux cartons relevés dans les 365 derniers jours (FotMob n’y publie pas le déroulé complet) — pas de cartons attendus.`, ton: 'is-info' };
+    return { cle: 'competition-sans-cartons', titre: 'Pas de cartons attendus', texte: `${c} : moins de 30 matchs aux cartons relevés dans les 365 derniers jours — pas de cartons attendus.`, ton: 'is-info' };
   }
   return { cle: 'pret', titre: null, texte: null, ton: null };
 }
@@ -246,9 +246,9 @@ export function phraseLigue(cartons, match) {
 export function phraseArbitre(arbitre, attendus) {
   const qui = arbitre?.nom ? `${arbitre.nom}${arbitre.pays ? ` (${arbitre.pays})` : ''}` : null;
   const mentions = [];
-  if (arbitre?.etat === 'chargement') return { phrases: ['Lecture de la page FotMob du match…'], mentions };
-  if (arbitre?.etat === 'illisible') return { phrases: [qui ? `${qui} : sa ligne au magasin est illisible — cartons attendus sans lui.` : 'Page FotMob du match illisible : cartons attendus sans l’arbitre.'], mentions };
-  if (!arbitre || arbitre.etat === 'pas-designe') return { phrases: ['Arbitre pas encore désigné chez FotMob : cartons attendus sans lui.'], mentions };
+  if (arbitre?.etat === 'chargement') return { phrases: ['Arbitre : plus de source depuis le 01/12, cartons attendus sans lui.'], mentions };
+  if (arbitre?.etat === 'illisible') return { phrases: [qui ? `${qui} : sa ligne au magasin est illisible — cartons attendus sans lui.` : 'Arbitre : plus de source depuis le 01/12, cartons attendus sans lui.'], mentions };
+  if (!arbitre || arbitre.etat === 'pas-designe') return { phrases: ['Arbitre : plus de source depuis le 01/12, cartons attendus sans lui.'], mentions };
   for (const h of arbitre.homonymes ?? []) mentions.push(`un autre arbitre du même nom (${h.pays || 'pays inconnu'}) n’est pas compté`);
   mentions.push('Les moyennes que FotMob affiche ne sont pas reprises : tous ses matchs relevés au magasin.');
   if (arbitre.etat === 'sans-match') return { phrases: [`${qui} : aucun de ses matchs relevés au magasin — sans effet sur les cartons attendus.`], mentions };
@@ -406,7 +406,7 @@ export function cartonsDit({ cartons, analyse = null, page = null, simulation = 
     enTete: {
       eyebrow: 'À blanc · pas encore un marché',
       titre: 'Cartons attendus',
-      sousTitre: 'Calculés depuis le magasin FotMob : ce que chaque équipe prend et fait prendre, l’arbitre et le championnat. Ils n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.'
+      sousTitre: 'Calculés depuis le magasin local : ce que chaque équipe prend et fait prendre, l’arbitre et le championnat. Ils n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.'
     },
     attendus,
     barres,
@@ -463,7 +463,7 @@ export function tableauDuBanc(banc) {
     somme: juges.length ? `Σ au moins ${nombre(Math.max(...juges))} matchs distincts` : 'Σ —',
     moyenne: mesurees.length ? `⌀ ${nombre(mesurees.reduce((s, x) => s + x, 0) / mesurees.length, 2)} pt` : '⌀ —',
     pied: `Banc d’essai : magasin de juillet 2023 à septembre 2026, deux moitiés croisées (chacune jugée avec ce qui a été appris sur l’autre), ${nombre(banc?.K ?? 8)} essais comptés, seuil sévère${banc?.calculeLe ? ` (calcul du ${jjmmaaaa(banc.calculeLe)})` : ''}. Corners et tirs : chaque championnat est comparé au réglage commun appris sur l’autre moitié.`,
-    preuve: 'Preuve sur vos matchs : reportée (étape 33, partie C2) ; l’arbitre désigné de chaque match est déjà gardé avant le coup d’envoi.'
+    preuve: 'Preuve sur vos matchs : reportée (étape 33, partie C2) ; l’arbitre désigné de chaque match a été gardé avant le coup d’envoi jusqu’au 01/12/2026 : depuis, il n’a plus de source.'
   };
 }
 

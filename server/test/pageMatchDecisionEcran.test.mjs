@@ -768,7 +768,7 @@ test('étape 27 — pendant l’essai à blanc, la page du match ne change pas :
       const r = await contexte.rendre(id, { onglet });
       assert.deepEqual(r.avertissements, [], `${nom} / ${onglet}`);
       assert.equal(r.html.includes('data-modele-de-buts'), false, `${nom} / ${onglet} : une marque de l’étape 27`);
-      for (const mot of [/Ce que disent les/, /autre score/, /Modèle de buts unique/, /Moteur CôteMaster · (cote 1N2|xG FotMob|buts FotMob)/, /Écart sur le 2,5/, /calé sur/i]) {
+      for (const mot of [/Ce que disent les/, /autre score/, /Modèle de buts unique/, /Moteur CôteMaster · (cote 1N2|xG du magasin local|buts du magasin local)/, /Écart sur le 2,5/, /calé sur/i]) {
         assert.doesNotMatch(r.texte, mot, `${nom} / ${onglet} : « ${mot} »`);
       }
     }

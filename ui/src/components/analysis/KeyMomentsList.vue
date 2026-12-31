@@ -169,7 +169,7 @@ const iconeDeLaNote = (ton) => (ton === 'is-danger' ? 'x' : ton === 'is-warning'
       <!-- 4. D'où vient ce déroulé. -->
       <footer class="km__provenance">
         <ProvenanceChip
-          :source="moments.provenance?.source ?? 'FotMob · événements du match rangés au magasin'"
+          :source="moments.provenance?.source ?? 'FotMob jusqu’au 01/12, puis 365Scores · événements du match rangés au magasin'"
           :releve-le="moments.provenance?.releveLe ?? null"
           action="relevé"
           :fichier="moments.provenance?.fichier ?? null"

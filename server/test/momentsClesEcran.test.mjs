@@ -4,8 +4,8 @@
  *   node --test test/momentsClesEcran.test.mjs        (depuis server/)
  *
  * Les réponses sont celles du VRAI serveur : la phase « deroule » de test/aides/script-bulletin-page.mjs appelle
- * GET /api/match-stats/:matchId/deroule dans une copie isolée de la base d'essai (cinq vrais matchs, six matchs fabriqués : lecture
- * récente, ancienne lecture, 0-0 sans moment, liste vide publiée, sans événements, pas joué). Le rendu est fait côté serveur, sans
+ * GET /api/match-stats/:matchId/deroule dans une copie isolée de la base d'essai (cinq vrais matchs, sept matchs fabriqués : lecture
+ * récente, ancienne lecture, 0-0 sans moment, liste vide publiée, sans événements, pas joué, rangée écrite par 365Scores). Le rendu est fait côté serveur, sans
  * navigateur (test/aides/rendu.mjs) : `fetch` remplacé — seules les routes données répondent, tout le reste est refusé et compté.
  *
  *  1. Les règles de l'écran (ui/src/utils/momentsCles.js), RECOMPTÉES sur les événements stockés : quels faits sont des moments clés,
@@ -122,7 +122,7 @@ test('règles : un but, un penalty, un but contre son camp, un penalty manqué, 
   assert.match(m.moments[2].detail, / joue désormais à dix\.$/);
   assert.match(m.moments[5].detail, /Raison : faute\./);
   assert.equal(m.moments[4].detail, 'Entrant le remplace.');
-  assert.equal(m.moments[1].detail, 'On ne sait pas comment il a été manqué : FotMob ne le dit pas pour ce penalty.');
+  assert.equal(m.moments[1].detail, 'On ne sait pas comment il a été manqué : la source ne le dit pas pour ce penalty.');
   // Un fait qui n'est pas un moment (jaune, remplacement ordinaire) n'y est pas : le 0-0 de la base n'en a aucun.
   assert.equal(U.momentsCles(R.sansMoment.corps).moments.length, 0);
 });
@@ -176,17 +176,21 @@ test('règles : ce qu’on ne sait pas se DIT — pas joué, non publié, seuls 
   assert.equal(U.momentsCles(R.sansMoment.corps).etat, 'sans-moment');
   const e = (r) => U.etatDesMoments({ reponse: r, matchId: 'x' });
   assert.equal(e(R.pasJoue.corps).cle, 'pas-joue');
-  assert.match(e(R.sansEvenements.corps).texte, /n’a pas publié le déroulé de ce match.*ce n’est pas « aucun but »/);
+  assert.match(e(R.sansEvenements.corps).texte, /^Le déroulé de ce match n’est pas au magasin : on ne connaît ni ses buts, ni ses cartons, ni ses remplacements \(ce n’est pas « aucun but »\)\./);
   assert.match(e(R.sansMoment.corps).texte, /^Ni but, ni penalty manqué, ni expulsion, ni blessure dans le déroulé de ce match\./);
   // Une liste vide publiée (rien du tout) : FotMob n'a publié que les buts — pas de « aucune expulsion ».
   const publieVide = e(R.videPublie.corps);
   assert.equal(publieVide.cle, 'sans-moment');
   assert.equal(publieVide.titre, 'Aucun but dans le déroulé');
-  assert.match(publieVide.texte, /FotMob n’a publié que les buts de ce match : ses cartons et ses remplacements ne sont pas connus/);
+  assert.match(publieVide.texte, /^Aucun but dans le déroulé, qui ne donne que les buts de ce match : ses cartons et ses remplacements ne sont pas connus\./);
   // Seuls les buts sont publiés : la note le dit, sans conclure à « aucune expulsion ».
   const partiel = U.momentsCles(R.penalty.corps);
   assert.equal(partiel.etat, 'pret');
-  assert.ok(partiel.notes.some((n) => n.cle === 'partiel' && /n’a publié que les buts de ce match/.test(n.texte) && /ne veut pas dire qu’il n’y en a pas eu/.test(n.texte)));
+  assert.ok(partiel.notes.some((n) => n.cle === 'partiel' && /^Le déroulé de ce match ne donne que les buts : ses cartons et ses remplacements ne sont pas connus\./.test(n.texte) && /ne veut pas dire qu’il n’y en a pas eu/.test(n.texte)));
+  // La provenance suit la date du match (sourceDite.js) : FotMob avant le 02/12, 365Scores ensuite ; sans date, la phrase du serveur.
+  assert.equal(U.momentsCles({ ...R.penalty.corps, date: '2026-12-20' }).provenance.source, '365Scores · événements du match rangés au magasin');
+  assert.equal(U.momentsCles({ ...R.penalty.corps, date: '2026-11-28' }).provenance.source, 'FotMob · événements du match rangés au magasin');
+  assert.equal(U.momentsCles({ ...R.penalty.corps, date: null }).provenance.source, 'FotMob jusqu’au 01/12, puis 365Scores · événements du match rangés au magasin');
   // Un match relevé avant l'étape 43 le dit ; un match de lecture récente non.
   assert.ok(U.momentsCles(R.penalty.corps).notes.some((n) => n.cle === 'ancienne-lecture'));
   assert.ok(!U.momentsCles(R.recent.corps).notes.some((n) => n.cle === 'ancienne-lecture'));
@@ -229,6 +233,40 @@ test('règles : retrouver le drapeau d’un joueur — même nom sans accents, s
   assert.equal(J.simplifier('Pascal Groß'), 'pascal gross');
   reglesPures('momentsCles.js');
   reglesPures('joueursDuMatch.js');
+});
+
+// Lot L2b2 : la note « relevé avant l'étape 43 » ne vaut que pour une rangée FotMob sans les langues du texte minute par minute.
+// Une rangée écrite par 365Scores (meta : source '365scores' et rev365, jamais ces langues) a une lecture inconnue : le serveur
+// dit null et la carte ne montre pas la note. La marque est lue dans la meta, jamais la date : la rangée 365Scores fabriquée est
+// datée d'avant le 02/12, où la date dirait « FotMob ».
+test('règles — rangée FotMob sans les langues du texte minute par minute : note « ancienne lecture » ; rangée écrite par 365Scores : lecture inconnue (null), aucune note', () => {
+  const fotmob = R.penalty;
+  assert.equal(fotmob.code, 200);
+  assert.equal(fotmob.stocke.meta?.source === '365scores' || fotmob.stocke.meta?.rev365 != null, false, 'la rangée du penalty ne porte aucune marque 365Scores');
+  assert.equal(fotmob.stocke.meta?.tickerLangs, undefined, 'la rangée du penalty n’a pas les langues du texte minute par minute');
+  assert.equal(fotmob.corps.lectureRecente, false);
+  assert.ok(U.momentsCles(fotmob.corps).notes.some((n) => n.cle === 'ancienne-lecture'), 'la note est montrée pour la rangée FotMob');
+  const r365 = R.rangee365;
+  assert.equal(r365.code, 200);
+  assert.equal(r365.stocke.meta.source, '365scores');
+  assert.equal(r365.stocke.meta.rev365, 1);
+  assert.equal(r365.stocke.meta.rev, undefined);
+  assert.equal(r365.stocke.meta.tickerLangs, undefined);
+  assert.ok(typeof r365.corps.date === 'string' && r365.corps.date < '2026-12-02', `la rangée 365Scores est datée d’avant le 02/12 (${r365.corps.date})`);
+  assert.equal(r365.corps.lectureRecente, null);
+  assert.ok(!U.momentsCles(r365.corps).notes.some((n) => n.cle === 'ancienne-lecture'), 'aucune note pour la rangée 365Scores');
+});
+
+// Reprise du lot L2b (relecture, constat 1) : une lecture inconnue (rangée écrite par 365Scores) ne relève ni les blessures ni les
+// raisons des cartons ; « 0 blessure » n'y veut pas dire « aucune blessure ». La note « sans-blessures » le dit, au texte exact.
+// Une rangée FotMob, d'ancienne ou de récente lecture, ne l'a pas.
+test('règles — rangée écrite par 365Scores : la note « sans-blessures », au texte exact ; ni la rangée FotMob ni la lecture récente ne l’ont', () => {
+  const SANS_BLESSURES = 'Le déroulé de ce match ne relève ni les blessures ni les raisons des cartons : « 0 blessure » veut dire « non relevé », pas « aucune blessure ».';
+  const notes365 = U.momentsCles(R.rangee365.corps).notes.filter((n) => n.cle === 'sans-blessures');
+  assert.equal(notes365.length, 1, 'une note « sans-blessures » pour la rangée 365Scores');
+  assert.equal(notes365[0].texte, SANS_BLESSURES);
+  assert.ok(!U.momentsCles(R.penalty.corps).notes.some((n) => n.cle === 'sans-blessures'), 'pas de note « sans-blessures » pour la rangée FotMob');
+  assert.ok(!U.momentsCles(R.recent.corps).notes.some((n) => n.cle === 'sans-blessures'), 'pas de note « sans-blessures » pour la lecture récente');
 });
 
 // ================================================================================ 2. la carte, dans chacun de ses états
@@ -283,7 +321,7 @@ test('carte — un vrai match où seuls les buts sont publiés : les buts avec l
   assert.ok(c.some((x) => /sur penalty/.test(x[2])), 'le penalty est dit');
   assert.deepEqual(c.map((x) => x[3]).at(-1), `${R.penalty.stocke.hg}-${R.penalty.stocke.ag}`, 'le dernier but porte le score final');
   trouve(r.html, /data-note="partiel"/);
-  assert.match(espaces(r.texte), /n’a publié que les buts de ce match/);
+  assert.match(espaces(r.texte), /Le déroulé de ce match ne donne que les buts : ses cartons et ses remplacements ne sont pas connus\./);
   trouve(r.html, /data-note="ancienne-lecture"/);
 });
 
@@ -333,10 +371,10 @@ test('carte — sans événements stockés : « non publié », jamais « aucun 
   const r = await carte(ok(R.sansEvenements.corps));
   const { t, tab } = structure(r);
   assert.ok(t.includes('Déroulé non publié'));
-  assert.match(t, /n’a pas publié le déroulé de ce match/);
+  assert.match(t, /Le déroulé de ce match n’est pas au magasin : on ne connaît ni ses buts/);
   assert.match(t, /ce n’est pas « aucun but »/);
   assert.equal(corps(tab).length, 1, 'une ligne qui dit pourquoi');
-  assert.match(espaces(texteDe(corps(tab)[0])), /n’a pas publié le déroulé de ce match/);
+  assert.match(espaces(texteDe(corps(tab)[0])), /Le déroulé de ce match n’est pas au magasin : on ne connaît ni ses buts/);
   const [sigma, moy] = pied(tab).map((x) => espaces(texteDe(x)));
   assert.equal(sigma, 'Σ Total 0 moment clé');
   assert.equal(moy, '⌀ Moyenne —');
@@ -358,7 +396,7 @@ test('carte — un match pas encore joué, un 0-0 sans moment, une liste vide pu
   const vide = await carte(ok(R.videPublie.corps));
   structure(vide);
   assert.match(espaces(vide.texte), /Aucun but dans le déroulé/);
-  assert.match(espaces(vide.texte), /n’a publié que les buts de ce match/);
+  assert.match(espaces(vide.texte), /Aucun but dans le déroulé, qui ne donne que les buts de ce match/);
 });
 
 test('carte — le serveur en erreur ou pas à jour : la raison est dite, le tableau (en-têtes, Σ, ⌀) reste', options, async () => {

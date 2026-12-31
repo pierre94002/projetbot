@@ -65,7 +65,7 @@ const ligue = computed(() => props.cartons?.ligue?.league ?? props.cartons?.stat
     <template #actions>
       <HelpTip
         titre="Cartons attendus"
-        texte="Calculés chaque nuit depuis le magasin FotMob : les cartons que chaque équipe prend et fait prendre sur ses 20 derniers matchs relevés, la moyenne et la tendance du championnat, et l’effet de l’arbitre désigné. Mesurés une fois au banc d’essai, avec un seuil sévère : « Effet mesuré » veut dire mesuré utile, pas encore un marché ni un pronostic."
+        texte="Calculés chaque nuit depuis le magasin local : les cartons que chaque équipe prend et fait prendre sur ses 20 derniers matchs relevés, la moyenne et la tendance du championnat, et l’effet de l’arbitre désigné. Mesurés une fois au banc d’essai, avec un seuil sévère : « Effet mesuré » veut dire mesuré utile, pas encore un marché ni un pronostic."
       />
     </template>
     <div class="cab__corps">

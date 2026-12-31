@@ -585,7 +585,8 @@ test('B10 TOUT ÉTEINT, la page du match : l’analyse sans le bloc de l’étap
   assert.ok(blocEnjeu.includes('Gros enjeu') && blocEnjeu.includes(enjeu.phrase), blocEnjeu.slice(0, 300));
   assert.ok(blocEnjeu.includes('Calculé la nuit du 05/10, refait chaque nuit jusqu’à la veille du match, puis gardé tel quel.'));
   assert.ok(blocEnjeu.includes('Loi : forces de buts du modèle de buts en service.'));
-  assert.ok(blocEnjeu.includes('Simulation CôteMaster, classement FotMob'));
+  assert.ok(blocEnjeu.includes('Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)'));
+  assert.ok(texteDe(allumee.html.slice(debutDe('upcoming-enjeu'), debutDe('upcoming-contexte'))).includes('Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)'), 'la puce de l’encadré « Enjeu » lui-même, pas celle de la carte du contexte');
   const blocDeroule = texteDe(allumee.html.slice(debutDe('upcoming-deroule')));
   assert.ok(blocDeroule.startsWith('Déroulé simulé'));
   assert.ok(blocDeroule.includes('Information, pas un pronostic.'));

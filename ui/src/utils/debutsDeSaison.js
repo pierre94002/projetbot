@@ -40,7 +40,7 @@ export const deNom = (nom) => (/^[aeiouyàâäéèêëîïôöùûü]/i.test(Str
 
 /** Les sources réelles, telles que les pastilles de provenance les écrivent (le vrai endroit des données). */
 export const SOURCES_DEBUTS = Object.freeze({
-  magasin: 'magasin FotMob (feuilles des matchs déjà joués)',
+  magasin: 'magasin local (feuilles des matchs déjà joués)',
   modele: 'modèle de buts en essai (étape 27) et banc d’essai de l’étape 35',
   fiches: 'fiches des joueurs (étape 30)',
   liste: 'FotMob, liste du jour',

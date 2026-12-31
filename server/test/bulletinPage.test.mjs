@@ -296,7 +296,7 @@ test('déroulé : un match inconnu répond 404 avec un message, POST est refusé
 
 test('déroulé : la provenance est dite — le fournisseur réel, la table, le fichier de la base', () => {
   const p = R.penalty.corps.provenance;
-  assert.equal(p.source, 'FotMob · événements du match rangés au magasin');
+  assert.equal(p.source, 'FotMob jusqu’au 01/12, puis 365Scores · événements du match rangés au magasin');
   assert.match(p.table, /matches/);
   assert.match(p.fichier, /match-stats\.db$/);
   assert.ok(!/Odds API|Cotes marché/.test(JSON.stringify(R.penalty.corps)));

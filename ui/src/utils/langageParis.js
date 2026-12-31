@@ -559,7 +559,7 @@ const ETATS_COMPOSITION = Object.freeze({
     raison: "Aucune composition annoncée n'a été lue pour ce match (elles n'ont plus de source depuis le 01/12) : voici la dernière composition alignée par chaque équipe, gardée dans le magasin local."
   },
   absente: {
-    libelle: 'Compo non publiée',
+    libelle: 'Pas de composition annoncée',
     raison: "Aucune composition connue pour ce match : les compositions annoncées n'ont plus de source depuis le 01/12, et le magasin local ne garde aucun dernier onze joué de ces équipes."
   }
 });
