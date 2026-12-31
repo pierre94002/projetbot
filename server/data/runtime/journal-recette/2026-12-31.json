@@ -4,21 +4,30 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 110,
+    "minutesObservees": 434,
     "minutesDeVeille": 0,
-    "minutesArret": 0,
+    "minutesArret": 7,
     "minutesEnErreur": 0,
-    "tours": 11,
-    "toursReussis": 11
+    "tours": 44,
+    "toursReussis": 44
   },
   "serveur": {
-    "demarrages": [],
+    "demarrages": [
+      {
+        "le": "2026-12-31T06:04:40.867Z",
+        "pid": 4456,
+        "commit": "7dd7bb202bcfb466a041fd046fb2600469e65255",
+        "type": "arret-du-serveur",
+        "id": "2026-12-31|arret-du-serveur|4456|06:04:40",
+        "empreinteDesCauses": "d918b9ecafa46bacf38918a9761ce132504670b3"
+      }
+    ],
     "trous": []
   },
   "passes": {
-    "total": 1,
+    "total": 3,
     "ok": 0,
-    "partielles": 1,
+    "partielles": 3,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -42,6 +51,36 @@
             "resume": "Fins de saison : 30 championnats simulés 10 000 fois, 18 non calculés (La Liga 2 - Spain : table et magasin en désaccord : Almería (table 16, magasin 19), Castellón (table 15, magas ; Serie B - Italy : table et magasin en désaccord : Palermo (table 19, magasin 20), Modena (table 19, magasin  ; Premi"
           }
         ]
+      },
+      {
+        "id": "2026-12-31T03:47:17.749Z",
+        "raison": "périodique",
+        "debut": "2026-12-31T03:47:17.749Z",
+        "fin": "2026-12-31T03:49:22.630Z",
+        "dureeS": 125,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
+      },
+      {
+        "id": "2026-12-31T06:05:40.926Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-31T06:05:40.926Z",
+        "fin": "2026-12-31T06:12:34.790Z",
+        "dureeS": 414,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -54,7 +93,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-31T00:47:15.255Z",
+    "releves": "2026-12-31T06:12:11.381Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -79,14 +118,14 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 31,
-    "ok": 31,
+    "appels": 32,
+    "ok": 32,
     "echecs": 0,
-    "tokens": 513734
+    "tokens": 522727
   },
   "direct": {
     "suspensions": 0,
-    "minutesSuspendu": 110
+    "minutesSuspendu": 300
   },
   "instantaneDuDepart": null,
   "evenements": [
@@ -409,12 +448,81 @@
       "classe": "info",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-31|etape-en-alerte|resultats365|03:49:22",
+      "le": "2026-12-31T03:49:22.630Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-31T03:47:17.749Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|arret-du-serveur|4456|06:04:40",
+      "le": "2026-12-31T06:04:40.867Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "4456",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 15200,
+        "commitAvant": "80931b0fa8d2617bc8109714edb42c0f671c0875",
+        "commit": "7dd7bb202bcfb466a041fd046fb2600469e65255",
+        "code": "change",
+        "ecartMin": 7,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|direct-repris|direct|06:08:41",
+      "le": "2026-12-31T06:08:41.133Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "source": "365Scores",
+        "nature": null,
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0,
+        "requetesDuJour": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|etape-en-alerte|resultats365|06:12:34",
+      "le": "2026-12-31T06:12:34.790Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-31T06:05:40.926Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-05T09:05:46.165Z",
-      "2026-12-05T12:07:38.012Z",
       "2026-12-05T15:10:07.235Z",
       "2026-12-05T18:13:00.093Z",
       "2026-12-05T21:20:42.855Z",
@@ -612,7 +720,9 @@
       "2026-12-30T14:51:49.896Z",
       "2026-12-30T17:54:40.595Z",
       "2026-12-30T21:05:54.759Z",
-      "2026-12-31T00:09:38.698Z"
+      "2026-12-31T00:09:38.698Z",
+      "2026-12-31T03:47:17.749Z",
+      "2026-12-31T06:05:40.926Z"
     ],
     "alertes": {
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
@@ -1724,7 +1834,7 @@
     "fotmob": "coupe",
     "sauvegarde": "2026-12-31T00:40:37.635Z",
     "restauration": "2026-12-29T01:44:08.927Z",
-    "direct": true,
+    "direct": false,
     "ia": {
       "2026-11-25": {
         "deSuite": true,
