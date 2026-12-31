@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 794,
+    "minutesObservees": 878,
     "minutesDeVeille": 0,
-    "minutesArret": 7,
+    "minutesArret": 11,
     "minutesEnErreur": 0,
-    "tours": 80,
-    "toursReussis": 80
+    "tours": 89,
+    "toursReussis": 89
   },
   "serveur": {
     "demarrages": [
@@ -20,14 +20,22 @@
         "type": "arret-du-serveur",
         "id": "2026-12-31|arret-du-serveur|4456|06:04:40",
         "empreinteDesCauses": "d918b9ecafa46bacf38918a9761ce132504670b3"
+      },
+      {
+        "le": "2026-12-31T13:32:51.375Z",
+        "pid": 11008,
+        "commit": "a990f4207aee33b283c4225992413ff88f250924",
+        "type": "redemarrage-rapide",
+        "id": "2026-12-31|redemarrage-rapide|11008|13:32:51",
+        "empreinteDesCauses": "d918b9ecafa46bacf38918a9761ce132504670b3"
       }
     ],
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 6,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 6,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -111,6 +119,21 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-31T13:33:51.440Z",
+        "raison": "au démarrage",
+        "debut": "2026-12-31T13:33:51.440Z",
+        "fin": "2026-12-31T13:39:41.482Z",
+        "dureeS": 350,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -123,7 +146,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-31T12:17:56.814Z",
+    "releves": "2026-12-31T13:39:36.923Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -148,10 +171,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 33,
-    "ok": 33,
+    "appels": 38,
+    "ok": 38,
     "echecs": 0,
-    "tokens": 548471
+    "tokens": 629739
   },
   "direct": {
     "suspensions": 0,
@@ -581,11 +604,64 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-31|redemarrage-rapide|11008|13:32:51",
+      "le": "2026-12-31T13:32:51.375Z",
+      "type": "redemarrage-rapide",
+      "signal": "S11",
+      "cle": "11008",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 4456,
+        "commitAvant": "7dd7bb202bcfb466a041fd046fb2600469e65255",
+        "commit": "a990f4207aee33b283c4225992413ff88f250924",
+        "code": "change",
+        "ecartMin": 4,
+        "marque": null,
+        "message": null,
+        "rapide": true
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|etape-en-alerte|resultats365|13:39:41",
+      "le": "2026-12-31T13:39:41.482Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-31T13:33:51.440Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|constat-nouveau|rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora|13:39:36",
+      "le": "2026-12-31T13:39:36.923Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Felgueiras 1932 – Estrela da Amadora du 31/12/2026 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2026-12-31T13:39:36.923Z",
+        "league": "Taça de Portugal"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-05T21:20:42.855Z",
       "2026-12-06T00:26:58.262Z",
       "2026-12-06T03:55:10.083Z",
       "2026-12-06T06:56:59.272Z",
@@ -784,7 +860,8 @@
       "2026-12-31T03:47:17.749Z",
       "2026-12-31T06:05:40.926Z",
       "2026-12-31T09:12:35.240Z",
-      "2026-12-31T12:14:54.366Z"
+      "2026-12-31T12:14:54.366Z",
+      "2026-12-31T13:33:51.440Z"
     ],
     "alertes": {
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
@@ -1891,7 +1968,8 @@
       "rencontres-sans-identifiant:2026-12-30-manchester-united-sunderland",
       "rencontres-sans-identifiant:2026-12-30-newcastle-united-nottingham-forest",
       "rencontres-sans-identifiant:2026-12-30-rangers-dundee-fc",
-      "rencontres-sans-identifiant:2026-12-30-st-johnstone-heart-of-midlothian"
+      "rencontres-sans-identifiant:2026-12-30-st-johnstone-heart-of-midlothian",
+      "rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-31T00:40:37.635Z",

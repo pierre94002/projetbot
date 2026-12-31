@@ -900,7 +900,131 @@
         }
       ]
     },
-    "updatedAt": "2026-12-29T14:30:41.974Z",
-    "createdAt": "2026-12-29T14:30:41.974Z"
+    "updatedAt": "2026-12-31T13:38:45.828Z",
+    "createdAt": "2026-12-29T14:30:41.974Z",
+    "postMatchReview": {
+      "summary": "Felgueiras 1932 a battu Estrela da Amadora 2-0 à domicile. Cela confirme la lecture d'avant-match, qui allait dans le sens du moteur (61 %) avec une confiance moyenne. Le déroulé du match n'est pas publié, donc on ne sait pas comment le score s'est construit.",
+      "whatWasRight": "Nous avions retenu Felgueiras favori grâce à sa forme (3 victoires sur 3) et à ses moyennes à domicile (2 buts marqués, 1 concédé). Nous avions aussi retenu la fragilité d'Estrela en déplacement, sans victoire à l'extérieur en championnat depuis 6 matchs. Le 2-0 correspond à ce scénario. La confiance moyenne, et non élevée, restait prudente face au risque de surprise propre à la coupe.",
+      "whatWasMissed": "Rien ne peut être démontré comme manqué. Nous avions craint la qualité d'Estrela (division supérieure) et une rotation, mais cela n'a pas pesé dans le résultat. Sans buts, minutes ni statistiques, on ne peut pas dire si la victoire a été dominée ou si elle tient à un facteur isolé.",
+      "outcomeVsEngine": "Le résultat va dans le sens du moteur : la victoire de Felgueiras était le scénario le plus probable (61 %, xG 2,03 contre 0,94). Le 2-0 est proche des buts attendus. Un seul match ne valide toutefois pas la calibration du moteur.",
+      "marketReviews": [
+        {
+          "market": "Résultat",
+          "marketId": "result",
+          "pick": "Felgueiras 1932 gagne",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": "confirme",
+          "aiConfidence": "moyenne",
+          "aiWasRight": true,
+          "explanation": "Felgueiras a gagné 2-0, donc le pronostic du moteur (61 %) était juste. Cela correspond à ses moyennes à domicile (2 buts marqués, 1 concédé) et à la faiblesse d'Estrela en déplacement. FotMob n'a pas publié les buts, leurs minutes ni les statistiques, donc on ne peut pas dire comment le match s'est déroulé.",
+          "lesson": "Garder la logique de ce marché : une équipe en forme qui joue à domicile contre un adversaire fragile en déplacement, même de division supérieure, peut être suivie. Une confiance moyenne reste adaptée en coupe. Il faut se méfier de la rotation d'effectif, mais elle n'a pas joué ici. Un seul match ne suffit pas à conclure."
+        },
+        {
+          "market": "Total buts",
+          "marketId": "totalGoals",
+          "pick": "Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Les 2 équipes marquent",
+          "marketId": "bothTeamsScore",
+          "pick": "Oui",
+          "minOdds": 1.2,
+          "outcome": "faux",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Résultat + Total buts",
+          "marketId": "resultAndTotal",
+          "pick": "Felgueiras 1932 & Plus de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Felgueiras 1932",
+          "marketId": "teamGoals",
+          "pick": "Felgueiras 1932 — Moins de 2.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        },
+        {
+          "market": "Buts — Estrela da Amadora",
+          "marketId": "teamGoals",
+          "pick": "Estrela da Amadora — Moins de 1.5 buts",
+          "minOdds": 1.2,
+          "outcome": "juste",
+          "aiVerdict": null,
+          "aiConfidence": null,
+          "aiWasRight": null,
+          "explanation": null,
+          "lesson": null
+        }
+      ],
+      "caveats": "Échantillon d'un seul match. Buts, minutes, cartons et statistiques n'ont pas été publiés, donc l'explication reste générale. Les compositions réelles sont inconnues. Les données de Felgueiras étaient partielles avant le match.",
+      "model": "claude-code:sonnet",
+      "fiche": "compacte",
+      "deroule": {
+        "disponible": false,
+        "faits": 0,
+        "commentaire": 0
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5401,
+        "cache_read_input_tokens": 4595,
+        "output_tokens": 1809,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5401,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1051,
+            "cache_read_input_tokens": 4595,
+            "cache_creation_input_tokens": 806,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 806
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.040621000000000004,
+      "createdAt": "2026-12-31T13:38:45.827Z"
+    }
   }
 ]
