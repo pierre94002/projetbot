@@ -357,7 +357,7 @@ function quandDuMatch(m) {
     return {
       jour: JOUR_COURT_UTC.format(t),
       heure: null,
-      titre: `${DATE_LONGUE_UTC.format(t)} — heure du coup d'envoi à confirmer : le match n'est connu que par le calendrier FotMob, qui donne le jour sans l'heure ; elle arrivera avec ses cotes.`
+      titre: `${DATE_LONGUE_UTC.format(t)} — heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure ; elle arrivera avec ses cotes.`
     };
   }
   return { jour: JOUR_COURT.format(t), heure: HEURE.format(t), titre: `Coup d'envoi : ${DATE_LONGUE.format(t)}` };
@@ -370,7 +370,7 @@ function celluleMoteur(m, k, libelle) {
   const xg = m.expectedGoals;
   const buts =
     xg && Number.isFinite(xg.home) && Number.isFinite(xg.away)
-      ? ` Buts attendus par le moteur : ${m.home} ${deuxDecimales(xg.home)}, ${m.away} ${deuxDecimales(xg.away)}${xg.source === 'fotmob' ? ' (moyennes de buts du magasin FotMob)' : xg.source ? ` (source : ${xg.source})` : ''}.`
+      ? ` Buts attendus par le moteur : ${m.home} ${deuxDecimales(xg.home)}, ${m.away} ${deuxDecimales(xg.away)}${xg.source === 'fotmob' ? ' (moyennes de buts du magasin local)' : xg.source ? ` (source : ${xg.source})` : ''}.`
       : '';
   return {
     texte: pct(k.engineProb),
@@ -398,7 +398,7 @@ function raisonSansMarche(m, libelle) {
   if (inconnus.length) {
     return absent(
       'club non reconnu',
-      `${inconnus.join(' et ')} ${inconnus.length > 1 ? 'ne sont pas reconnus' : "n'est pas reconnu"} dans le magasin FotMob : les cotes relevées gratuitement ne peuvent pas être rattachées à ce match.`
+      `${inconnus.join(' et ')} ${inconnus.length > 1 ? 'ne sont pas reconnus' : "n'est pas reconnu"} dans le magasin local : les cotes relevées gratuitement ne peuvent pas être rattachées à ce match.`
     );
   }
   if ((m.markets ?? []).every((x) => x.marketProb == null)) {
@@ -510,7 +510,7 @@ function celluleContexte(m, k, libelle, prior) {
   }
   const equipe = (nom, id, f, lieu) => {
     if (!f?.n) {
-      if (!id) return absent('club non reconnu', `${nom} n'est pas reconnu dans le magasin FotMob : pas de fréquence pour lui, l'estimation prend la moyenne du championnat (${pct(c.leagueRate)}).`);
+      if (!id) return absent('club non reconnu', `${nom} n'est pas reconnu dans le magasin local : pas de fréquence pour lui, l'estimation prend la moyenne du championnat (${pct(c.leagueRate)}).`);
       return absent('aucun match', `${nom} n'a joué aucun match ${lieu} cette saison dans le magasin : l'estimation prend pour lui la moyenne du championnat (${pct(c.leagueRate)}).`);
     }
     return {
@@ -609,7 +609,7 @@ const entetes = computed(() => {
   const l = libelleMarche.value;
   const prior = donnees.value?.priorMatches;
   return {
-    moteur: `Probabilité du moteur CôteMaster pour « ${l} » : modèle de buts nourri par le magasin FotMob, sans repli payant. Cliquer pour trier.`,
+    moteur: `Probabilité du moteur CôteMaster pour « ${l} » : modèle de buts nourri par le magasin local, sans repli payant. Cliquer pour trier.`,
     marche: "Probabilité juste des cotes relevées gratuitement (ESPN, football-data.co.uk, 365Scores, Kalshi, Smarkets), marge retirée par la méthode puissance : la moyenne des bookmakers, à défaut les bourses pondérées par l'argent échangé. Référence seulement.",
     ecart: `Moteur moins marché, en points de probabilité : en vert, le moteur croit davantage à « ${l} » que le marché ; en rouge, moins. Cliquer pour trier.`,
     cote: `1 / N / 2 seulement : la meilleure cote du relevé The Odds API (hors cotes gratuites de référence) et la valeur que le moteur y voit (probabilité × cote − 1).${en1N2.value ? ' Cliquer pour trier.' : ''}`,
@@ -714,7 +714,7 @@ const descriptionVide = computed(() => {
         <span v-if="calcul" class="screener__source">
           <span class="screener__source-for">Moteur et saison</span>
           <ProvenanceChip
-            source="Moteur CôteMaster · magasin FotMob et cotes relevées"
+            source="Moteur CôteMaster · magasin local et cotes relevées"
             action="calculé"
             :releve-le="donnees.generatedAt"
             :fichier="provenanceMoteur.fichier"
@@ -789,7 +789,7 @@ const descriptionVide = computed(() => {
       icon="cpu"
       eyebrow="Calcul en cours"
       title="Le moteur passe en revue les matchs de la semaine"
-      subtitle="Chaque match à venir des 7 prochains jours, sans repli payant (magasin FotMob seulement) : comptez une à deux minutes. L'écran se met à jour tout seul."
+      subtitle="Chaque match à venir des 7 prochains jours, sans repli payant (magasin local seulement) : comptez une à deux minutes. L'écran se met à jour tout seul."
     >
       <div class="screener__progress">
         <span class="cm-bar screener__bar"><span class="cm-bar__fill" :style="{ width: `${avancement?.pct ?? 0}%` }" /></span>
@@ -834,7 +834,7 @@ const descriptionVide = computed(() => {
         v-if="!tousLesMatchs.length"
         icon="matches"
         title="Aucun match à venir à classer"
-        :description="`Le repérage part des matchs de la page Matchs des ${donnees.days} prochains jours (relevé The Odds API et calendrier FotMob) : il n'y en a aucun pour l'instant. Recalculez après la prochaine actualisation du calendrier ou un nouveau relevé de cotes.`"
+        :description="`Le repérage part des matchs de la page Matchs des ${donnees.days} prochains jours (relevé The Odds API, et calendrier : FotMob jusqu'au 01/12, puis 365Scores) : il n'y en a aucun pour l'instant. Recalculez après la prochaine actualisation du calendrier ou un nouveau relevé de cotes.`"
       >
         <template #action>
           <AppButton variant="secondary" size="sm" :loading="enCalcul" @click="recalculer">
@@ -856,7 +856,7 @@ const descriptionVide = computed(() => {
                 {{ manques.sansAucuneCote > 1 ? "n'ont" : "n'a" }} aucune cote du marché : aucune source gratuite ne les couvre encore, ou leurs cotes ne sont pas publiées (les petits championnats ne sont souvent cotés que la veille ou le jour du match).
                 <template v-if="seulementAvecMarche">Ils sont masqués par « Seulement avec une cote du marché ».</template>
                 <span v-if="manques.avecClubInconnu" class="screener__gaps-detail">
-                  Pour {{ manques.avecClubInconnu }} d'entre eux, un club n'est pas reconnu dans le magasin FotMob, et leurs cotes ne peuvent pas être rattachées :
+                  Pour {{ manques.avecClubInconnu }} d'entre eux, un club n'est pas reconnu dans le magasin local, et leurs cotes ne peuvent pas être rattachées :
                   <span v-for="club in manques.clubsInconnus.slice(0, CLUBS_AFFICHES)" :key="`${club.league}|${club.nom}`" class="screener__club">
                     <TeamCrest :name="club.nom" :league="club.league" :size="14" />{{ club.nom }}
                   </span>

@@ -358,7 +358,7 @@ watch(() => favoris.leagues.map((l) => l.name).join('|'), choisirParDefaut);
                 <th class="player-stats__rank">#</th>
                 <th class="is-left player-stats__head-name">{{ roleNoun }}</th>
                 <th class="is-left">Équipe</th>
-                <th title="Âge du joueur aujourd'hui (date de naissance FotMob)">Âge</th>
+                <th title="Âge du joueur aujourd'hui (date de naissance relevée chez FotMob jusqu'au 01/12)">Âge</th>
                 <th
                   v-for="col in COLUMNS"
                   :key="col.key"

@@ -154,7 +154,7 @@ const iconeDeLaNote = (ton) => (ton === 'is-danger' ? 'x' : ton === 'is-warning'
         Les chiffres du style
         <HelpTip
           titre="Lire ce tableau"
-          texte="Chaque chiffre est une moyenne par match sur ses 20 derniers matchs de championnat, à côté de la moyenne des clubs de son championnat. « Au-dessus » ou « en dessous » : il s’en écarte nettement. Les parts de tirs viennent de la carte des tirs FotMob (les penalties ne comptent pas). En gras : les chiffres qui portent son étiquette."
+          texte="Chaque chiffre est une moyenne par match sur ses 20 derniers matchs de championnat, à côté de la moyenne des clubs de son championnat. « Au-dessus » ou « en dessous » : il s’en écarte nettement. Les passes dans le dernier tiers, les longs ballons, les centres et les parts de tirs (carte des tirs, penalties non comptés) viennent de FotMob, jusqu’au 01/12 : ces moyennes ne comptent que ses matchs d’avant. En gras : les chiffres qui portent son étiquette."
         />
       </h4>
       <div class="cm-table-wrap">
@@ -193,7 +193,7 @@ const iconeDeLaNote = (ton) => (ton === 'is-danger' ? 'x' : ton === 'is-warning'
         L’entraîneur
         <HelpTip
           titre="Le style de l’entraîneur"
-          texte="Lu dans les compositions publiées par FotMob : ses 20 derniers matchs de championnat, avec ce club et ceux qu’il a dirigés avant, chacun comparé à son championnat. Un nouvel entraîneur peut changer le style d’une équipe : le sien dit vers quoi elle peut aller."
+          texte="Lu dans les compositions du magasin local (FotMob jusqu’au 01/12, puis 365Scores) : ses 20 derniers matchs de championnat, avec ce club et ceux qu’il a dirigés avant, chacun comparé à son championnat. Un nouvel entraîneur peut changer le style d’une équipe : le sien dit vers quoi elle peut aller."
         />
       </h4>
       <section class="cm-block tst__coach" data-bloc="entraineur" data-style="entraineur">

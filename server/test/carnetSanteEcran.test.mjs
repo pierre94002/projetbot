@@ -187,7 +187,7 @@ test('les seuils de couleur, les pourcentages dits, les notes d’une ligne, les
   assert.equal(U.pourcentTexte(89.3).replace(/[  ]/g, ' '), '89,3 %');
   assert.equal(U.pourcentTexte(null), 'aucun match');
   const lettonie = serveur.pret.corps.carnet.find((l) => l.league === 'Virsliga - Latvia');
-  assert.deepEqual(U.noteDeLigne(lettonie).map((n) => n.replace(/[  ]/g, ' ')), ['xG non publiés par FotMob pour 64 des 64 matchs (couverture « lower »)', 'saison en cours']);
+  assert.deepEqual(U.noteDeLigne(lettonie).map((n) => n.replace(/[  ]/g, ' ')), ["xG non publiés par FotMob, jusqu'au 01/12, pour 64 des 64 matchs (couverture « lower »)", 'saison en cours']);
   assert.deepEqual(U.noteDeLigne({ couverture: { xG: 10 }, pourcent: { xg: 100 }, sansFeuille: 2, attribues: 1, partielle: 'le magasin commence le 2023-01-04', enCours: false }), [
     '2 sans feuille chez la source',
     '1 résultat(s) attribué(s), hors calcul',
@@ -212,7 +212,7 @@ test('la carte : chiffres clés, carnet de la saison en cours, Σ et ⌀ des lig
   const erreurs = Object.values(p.parType).reduce((n, t) => n + t.erreur, 0);
   assert.ok(texte.includes(`Anomalies ${nombre(p.anomaliesTotal)} dont ${nombre(erreurs)} erreur(s)`));
   assert.ok(texte.includes(`Complétude moyenne ${pct(p.totaux.moyenne)} des six données, sur ${nombre(p.totaux.matchs)} matchs joués de toutes les saisons`));
-  assert.match(texte, /Magasin FotMob · base SQLite \(lecture seule\)/);
+  assert.match(texte, /Magasin local · base SQLite \(lecture seule\)/);
   // Le carnet : la saison en cours par défaut, une ligne par championnat.
   const [carnetHtml, anomaliesHtml] = tableaux(html);
   const enCours = p.carnet.filter((l) => l.enCours);
@@ -234,7 +234,7 @@ test('la carte : chiffres clés, carnet de la saison en cours, Σ et ⌀ des lig
   assert.equal(sigma, `Σ ${enCours.length} ligne(s) ${nombre(t.matchs)} ${p.donnees.map((d) => nombre(t.avec[d.cle])).join(' ')} cases remplies`);
   assert.equal(moyenne, `⌀ sur tous ces matchs ${nombre(t.matchs)} ${p.donnees.map((d) => pct(t.pourcent[d.cle])).join(' ')} ${pct(t.moyenne)}`);
   // La Lettonie dit pourquoi ses xG sont rouges.
-  assert.match(texteDe(carnetHtml), /xG non publiés par FotMob pour 64 des 64 matchs \(couverture « lower »\)/);
+  assert.match(texteDe(carnetHtml), /xG non publiés par FotMob, jusqu'au 01\/12, pour 64 des 64 matchs \(couverture « lower »\)/);
   // Les anomalies : toutes (208 ≤ 300), chacune avec son match, sa sorte, sa gravité et la date du contrôle.
   const lignesAnomalies = corps(anomaliesHtml);
   assert.equal(lignesAnomalies.length, p.anomalies.length);
@@ -267,7 +267,7 @@ test('« Voir plus », favoris d’abord, recoupement avec le tableau de couvert
   const r = await contexte.carte({ reponse: avecRecoupement });
   assert.match(r.texte, /sur 38 254 matchs terminés du calendrier, 38 157 trouvés des deux façons, 36 seulement par les identifiants \(le tableau les compte sans statistiques\), 61 absents du magasin/);
   // Les pages de compétition FotMob : pas relues à ce contrôle (réseau), puis relues avec ce qui est avant le magasin compté à part.
-  assert.match(r.texte, /Pages de compétition FotMob \(le calendrier complet\) : pas relues toutes saisons à ce contrôle \(réseau, à la demande\) ; la saison en cours l'est à chaque passe par l'étape « omissions »/);
+  assert.match(r.texte, /Pages de compétition FotMob \(le calendrier complet\) : plus de source depuis le 01\/12 ; l'étape « omissions », qui relisait la saison en cours à chaque passe, ne tourne plus\./);
   const fotmob = { lu: true, le: '2026-10-06T18:10:12.888Z', competitions: 67, saisons: 341, jouees: 73812, signalees: 0, ecartees: { avantLeMagasin: 11383, horsPerimetre: 5482, importeesDepuis: 0, autreIdentifiant: 0 }, saisonMin: 2023, horsPerimetre: [{ league: 'League 2', season: 2022, saison: '2022-23', matchs: 5000 }, { league: 'EPL', season: 2022, saison: '2022-23', matchs: 482 }], echecs: [] };
   const lues = await contexte.carte({ reponse: { ...p, controle: { ...p.controle, fotmob } } });
   assert.match(lues.texte, /Pages de compétition FotMob \(le calendrier complet\) lues le .+ : 67 compétitions, 341 saisons — 0 rencontre\(s\) jouée\(s\) absente\(s\) du magasin ; avant sa première saison, 5 482 rencontres jouées que le magasin n'a jamais tenues \(saison 2022-23\), comptées à part, pas comme des anomalies\./);

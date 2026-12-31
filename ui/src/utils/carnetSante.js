@@ -95,7 +95,7 @@ export function noteDeLigne(ligne) {
   const total = Object.values(c).reduce((n, x) => n + x, 0);
   const sansXg = (c.ratings ?? 0) + (c.lower ?? 0);
   if (total && sansXg * 2 >= total && (ligne.pourcent?.xg ?? 0) < 50) {
-    notes.push(`xG non publiés par FotMob pour ${nombre(sansXg)} des ${nombre(total)} matchs (couverture ${(c.lower ?? 0) >= (c.ratings ?? 0) ? '« lower »' : '« ratings »'})`);
+    notes.push(`xG non publiés par FotMob, jusqu'au 01/12, pour ${nombre(sansXg)} des ${nombre(total)} matchs (couverture ${(c.lower ?? 0) >= (c.ratings ?? 0) ? '« lower »' : '« ratings »'})`);
   }
   if (ligne?.sansFeuille) notes.push(`${nombre(ligne.sansFeuille)} sans feuille chez la source`);
   if (ligne?.attribues) notes.push(`${nombre(ligne.attribues)} résultat(s) attribué(s), hors calcul`);

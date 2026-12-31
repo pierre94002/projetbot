@@ -414,11 +414,14 @@ const ageCotes = computed(() => {
         <div>
           <p class="cm-note__title">Comment ça tourne</p>
           <p class="cm-note__text refresh-panel__hint">
-            Tourne tant que l'appli est ouverte, sans Claude et sans quota payant (FotMob, football-data.co.uk) : une passe une minute après le
+            Tourne tant que l'appli est ouverte, sans quota payant : une passe une minute après le
             démarrage, qui rattrape tout ce qui s'est joué depuis la dernière passe réussie (jusqu'à 60 jours), puis toutes les
-            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. Le contrôle des scores et la relance des feuilles tardives passent
-            une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit (détail dans la carte
-            « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,
+            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. FotMob est fermé aux programmes depuis le 01/12 : les passes lisent
+            365Scores (calendrier, résultats contrôlés par ESPN, statistiques d'équipe, classements, joueurs) ; les cotes gratuites viennent de
+            football-data.co.uk, ESPN, 365Scores, Kalshi et Smarkets. Claude écrit les analyses d'avant et d'après match, le bulletin du jour,
+            le bilan de la semaine et le résumé du mois, par l'abonnement de Pierre, avec un budget par jour et par semaine (mode économe). Le
+            contrôle de cohérence des scores passe une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit
+            (détail dans la carte « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,
             4 semaines ou 12 mois dans CoteMaster\sauvegardes, restauration d'essai chaque semaine — détail dans la carte « Sauvegardes »).
           </p>
         </div>

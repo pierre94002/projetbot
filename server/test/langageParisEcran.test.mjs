@@ -522,7 +522,7 @@ test('Repérage : un seul vert sur six matchs, la raison de chaque cote qui n\'e
   const aides = [...r.html.matchAll(/class="helptip__btn"[^>]*aria-label="([^"]*)"|aria-label="([^"]*)"[^>]*class="helptip__btn"/g)].map((m) => decoder(m[1] ?? m[2]));
   assert.deepEqual(aides.sort(), ["Qu'est-ce que « Cote juste » ?", "Qu'est-ce que « Sûr / fragile » ?", "Qu'est-ce que « Value » ?"]);
   // D'où viennent les chiffres : le fournisseur réel et l'heure, colonne par colonne.
-  assert.match(r.texte, /Moteur et saison Moteur CôteMaster · magasin FotMob et cotes relevées Calculé à 09:35 en 1 min 20 s/);
+  assert.match(r.texte, /Moteur et saison Moteur CôteMaster · magasin local et cotes relevées Calculé à 09:35 en 1 min 20 s/);
   assert.match(r.texte, /Marché ESPN, football-data\.co\.uk, Kalshi relevé aujourd'hui à 09:48/);
   assert.match(r.texte, /Cote jouable The Odds API relevé le 21\/09 à 18:35 · il y a 15 jours payant/);
   assert.equal(compter(r.html, /prov is-ancien/g), 1, 'le relevé payant de 15 jours est en ambre');

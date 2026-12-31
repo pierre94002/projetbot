@@ -53,7 +53,7 @@ export function provenanceDeLIndex(reponse) {
   const p = reponse?.provenance ?? {};
   const morceaux = [p.faits, p.absents, p.entraineur, p.style, p.lecons].filter(Boolean);
   return {
-    source: 'Écrit par le code · magasin FotMob et carnet de l’IA',
+    source: 'Écrit par le code · magasin local et carnet de l’IA',
     releveLe: reponse?.calculeLe ?? null,
     action: 'mis à jour',
     fichier: reponse?.fichier ?? 'data/runtime/ai-dossiers.json',

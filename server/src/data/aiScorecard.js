@@ -135,7 +135,7 @@ export const RAISONS_DU_CARNET = Object.freeze({
 /** D'où viennent les chiffres : dit sur la page, tel quel. */
 export const PROVENANCE = Object.freeze({
   avis: 'Analyses d’avant-match de l’IA (data/runtime/match-ai-analyses.json) : l’analyse de référence de chaque match (celle d’avant le coup d’envoi quand il y en a une), ses avis rattachés aux pronostics du moteur gardés avec elle.',
-  resultats: 'Scores et statistiques du magasin FotMob (tables matches et team_stats), rencontre retrouvée par les identifiants FotMob des clubs, réglée comme au banc d’essai : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.',
+  resultats: 'Scores et statistiques du magasin local (FotMob jusqu’au 01/12, puis 365Scores ; tables matches et team_stats), rencontre retrouvée par les identifiants FotMob des clubs, réglée comme au banc d’essai : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.',
   cloture: 'Cotes gratuites archivées (tables odds_events et odds_quotes) : seuls le 1N2, le plus/moins de buts et « les deux équipes marquent » en ont.',
   juge: 'Juge de l’étape 16 (lignes appariées, tirées par match, fourchette élargie pour le nombre de marchés jugés ensemble).'
 });

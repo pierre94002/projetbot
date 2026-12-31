@@ -369,7 +369,7 @@ const provenance = computed(() => carnet.value?.provenance ?? data.value?.proven
       <!-- 6. D'où viennent ces chiffres. -->
       <footer class="carnet-ia__provenance">
         <ProvenanceChip
-          source="Analyses de l’IA · magasin FotMob · cotes gratuites archivées"
+          source="Analyses de l’IA · magasin local · cotes gratuites archivées"
           :releve-le="carnet?.calculeLe ?? null"
           action="calculé"
           fichier="data/runtime/carnet-ia.json (refait chaque nuit) ; data/runtime/match-ai-analyses.json ; magasin SQLite : tables matches, team_stats, engine_picks, odds_quotes"

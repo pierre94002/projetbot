@@ -58,12 +58,12 @@ export const COLONNES = Object.freeze([
   { cle: 'plus_2_5', titre: '+2,5 buts', aide: 'Part des matchs à 3 buts ou plus' },
   { cle: 'plus_3_5', titre: '+3,5 buts', aide: 'Part des matchs à 4 buts ou plus' },
   { cle: 'deux_marquent', titre: 'Les 2 marquent', aide: 'Part des matchs où les deux équipes marquent' },
-  { cle: 'buts_1re_mt', titre: '1re mi-temps', aide: 'Buts par match en première mi-temps (minute des buts chez FotMob, score à la mi-temps chez football-data)' },
+  { cle: 'buts_1re_mt', titre: '1re mi-temps', aide: 'Buts par match en première mi-temps (minute des buts au magasin local, score à la mi-temps chez football-data)' },
   { cle: 'buts_2e_mt', titre: '2e mi-temps', aide: 'Buts par match en seconde mi-temps' },
   { cle: 'corners', titre: 'Corners', aide: 'Corners par match, les deux équipes ensemble' },
   { cle: 'tirs', titre: 'Tirs', sous: 'tirs_cadres', aide: 'Tirs par match (en petit : tirs cadrés)' },
   { cle: 'cartons_jaunes', titre: 'Jaunes', sous: 'cartons_rouges', aide: 'Cartons jaunes par match (en petit : rouges)' },
-  { cle: 'penalties', titre: 'Penalties', sous: 'penalties_tires', aide: 'Penalties marqués par match (en petit : tirés, d’après la carte des tirs FotMob)' }
+  { cle: 'penalties', titre: 'Penalties', sous: 'penalties_tires', aide: 'Penalties marqués par match (en petit : tirés, d’après la carte des tirs FotMob, jusqu’au 01/12)' }
 ]);
 
 /** Toutes les clés que montre le tableau (colonnes et petites lignes). */
@@ -81,9 +81,9 @@ export const COURBES = Object.freeze([
 
 /** Le libellé d'une source, tel qu'on le dit : jamais une étiquette vague. */
 export function libelleSource(source) {
-  if (source === 'fotmob') return 'FotMob';
+  if (source === 'fotmob') return 'magasin local';
   if (source === 'football-data') return 'football-data.co.uk';
-  if (source === 'fotmob+football-data') return 'FotMob et football-data.co.uk';
+  if (source === 'fotmob+football-data') return 'magasin local et football-data.co.uk';
   return 'source inconnue';
 }
 
@@ -141,7 +141,7 @@ export function etatDuBloc(reponse, erreur = null) {
 export function notesDeSaison(s) {
   const notes = [];
   if (s.enCours) notes.push('saison en cours');
-  if (s.partielle) notes.push('saison partielle : commencée avant le magasin FotMob');
+  if (s.partielle) notes.push('saison partielle : le magasin local n’a pas ses premières journées');
   if (s.source === 'football-data' && s.fichier) notes.push(`fichier ${s.fichier}.csv${s.fichier.startsWith('new/') ? ' (par pays : score final seulement, playoffs compris)' : ''}`);
   const e = s.exclus;
   if (e) {

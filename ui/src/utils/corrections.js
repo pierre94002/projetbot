@@ -437,7 +437,7 @@ export function ecarteesDuTri(tri) {
 /** La provenance du tri : où il a été fait, quand, à partir de quoi. */
 export function provenanceDuTri(tri) {
   return {
-    source: 'Boucle de correction : pronostics gelés (table engine_picks du magasin) et résultats FotMob du magasin',
+    source: 'Boucle de correction : pronostics gelés (table engine_picks du magasin) et résultats du magasin local (FotMob jusqu’au 01/12, puis 365Scores)',
     releveLe: tri?.calculeLe ?? null,
     action: 'trié',
     fichier: 'table correction_tri du magasin SQLite (un tri figé ne se refait jamais)'

@@ -212,7 +212,7 @@ const formeRecente = computed(() => (j.value?.matches ?? []).filter((m) => forma
                   <th v-if="!gardien" title="Passes décisives">P.D.</th>
                   <th v-if="gardien">Clean sheets</th>
                   <th v-if="gardien" title="Buts encaissés">Encaissés</th>
-                  <th title="Note moyenne FotMob">Note</th>
+                  <th title="Note moyenne FotMob, sur les matchs jusqu'au 01/12 (la note de 365Scores n'entre pas dans cette moyenne)">Note</th>
                 </tr>
               </thead>
               <tbody>

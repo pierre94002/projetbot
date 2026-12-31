@@ -196,9 +196,9 @@ export function totauxParSaison(lignes) {
   };
 }
 
-/** Un écart de score en une phrase : « 12/09/2026 · Arsenal - Chelsea : 2-1 chez football-data, 2-2 chez FotMob ». */
+/** Un écart de score en une phrase : « 12/09/2026 · Arsenal - Chelsea : 2-1 chez football-data, 2-2 au magasin local ». */
 export function phraseEcart(e) {
   const jour = e?.date ? e.date.split('-').reverse().join('/') : 'date inconnue';
-  const fotmob = e?.scoreMagasin ? `${e.scoreMagasin} chez FotMob` : 'rencontre FotMob introuvable';
+  const fotmob = e?.scoreMagasin ? `${e.scoreMagasin} au magasin local` : 'rencontre introuvable au magasin local';
   return `${jour} · ${e?.dom ?? '?'} - ${e?.ext ?? '?'} : ${e?.scoreFootballData ?? '?'} chez football-data, ${fotmob}`;
 }

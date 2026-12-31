@@ -81,7 +81,7 @@ const ancienApres = (p) => (p.vieuxApresHeures === null ? null : undefined);
     <template #actions>
       <HelpTip
         titre="Arrivées et départs"
-        texte="Calculé chaque nuit depuis le magasin FotMob (les feuilles des matchs déjà joués), par identifiant de joueur : ceux qui comptaient la saison passée et ce qu’ils sont devenus, ceux qui sont arrivés. Un départ n’est dit que si le joueur a été vu jouer pour un autre club ; sinon « pas revu ». Explication seulement : rien de cette carte n’entre dans les pourcentages."
+        texte="Calculé chaque nuit depuis le magasin local (les feuilles des matchs déjà joués), par identifiant de joueur : ceux qui comptaient la saison passée et ce qu’ils sont devenus, ceux qui sont arrivés. Un départ n’est dit que si le joueur a été vu jouer pour un autre club ; sinon « pas revu ». Explication seulement : rien de cette carte n’entre dans les pourcentages."
       />
     </template>
 
@@ -108,7 +108,7 @@ const ancienApres = (p) => (p.vieuxApresHeures === null ? null : undefined);
       <!-- 1. Ceux qui comptaient la saison passée, et ce qu'ils sont devenus. -->
       <h4 class="cm-group-title efc__groupe">
         Ceux qui comptaient la saison passée
-        <HelpTip titre="Qui compte" :texte="`Un joueur compte s’il a joué ${dit.seuilDit}. « Parti » : vu jouer pour un autre club, avec la date ; sinon « pas revu », et la liste FotMob du jour quand elle dit pourquoi.`" />
+        <HelpTip titre="Qui compte" :texte="`Un joueur compte s’il a joué ${dit.seuilDit}. « Parti » : vu jouer pour un autre club, avec la date ; sinon « pas revu », et sa raison quand la liste FotMob des absents la donnait (plus de source depuis le 01/12).`" />
       </h4>
       <div class="cm-table-wrap">
         <table class="cm-table efc__table" data-tableau="reference">

@@ -107,8 +107,8 @@ export function phraseDeLaPlace(libelle, cote, percentile) {
 export function formuleDite(ligne) {
   if (!ligne) return null;
   return ligne.sansXg || ligne.formule === 'sans-xg'
-    ? 'Sans xG : FotMob n’en publie pas (ou trop peu) pour ce championnat. La force est faite des buts, des tirs, des tirs cadrés, des corners et de la possession.'
-    : 'Avec les xG : la force est faite des xG, des tirs, des tirs cadrés, des grosses occasions, des buts, des corners et de la possession.';
+    ? 'Sans xG : le magasin local a trop peu de matchs de ce club avec des xG, ou avec des grosses occasions (les grosses occasions ne sont relevées que chez FotMob, jusqu’au 01/12). La force est faite des buts, des tirs, des tirs cadrés, des corners et de la possession.'
+    : 'Avec les xG : la force est faite des xG, des tirs, des tirs cadrés, des grosses occasions (relevées chez FotMob seulement, jusqu’au 01/12), des buts, des corners et de la possession.';
 }
 
 // ------------------------------------------------------------ l'état du bloc
@@ -167,7 +167,7 @@ function caseDe(stat, ligne, etat) {
       placeTexte: null,
       ton: '',
       vide: true,
-      titre: `${stat.libelle} : non relevé pour ce club (FotMob ne publie pas cette statistique dans ce championnat, ou trop peu de fois).`
+      titre: `${stat.libelle} : non relevé pour ce club (le magasin local n’a pas cette statistique dans ce championnat, ou trop peu de fois).`
     };
   }
   return {
@@ -248,7 +248,7 @@ export function chiffresCles(lecture, etat = null) {
     memoire: tous
       ? {
           valeur: `${fr(tous.matchs)} matchs`,
-          detail: tous.sansXg ? 'dont aucun avec xG : repli sur les buts et les tirs' : `dont ${fr(tous.matchsXg ?? 0)} avec xG ; les plus récents comptent davantage`
+          detail: tous.sansXg ? 'trop peu avec xG et grosses occasions : repli sur les buts et les tirs' : `dont ${fr(tous.matchsXg ?? 0)} avec xG ; les plus récents comptent davantage`
         }
       : { valeur: 'non lu', detail: 'indice indisponible' }
   };
@@ -334,7 +334,7 @@ export function bancDit(banc) {
 export function provenanceDuBloc(reponse) {
   const jusquA = reponse?.jusquA ?? reponse?.lecture?.jusquA ?? null;
   return {
-    source: 'FotMob (magasin) · indice de force',
+    source: 'magasin local · indice de force',
     releveLe: reponse?.calculeLe ?? null,
     action: 'calculé',
     fichier: reponse?.base ?? null,

@@ -90,7 +90,7 @@ function toneOf(percent) {
         <div>
           <p class="cm-note__title">Source</p>
           <p class="cm-note__text stats-coverage__hint">
-            Complété par l'actualisation automatique depuis FotMob, source gratuite et sans clé. Les champs que la source ne publie pas
+            Complété par l'actualisation automatique (FotMob jusqu'au 01/12, puis 365Scores), sources gratuites et sans clé. Les champs que la source ne publie pas
             pour un match restent vides plutôt que d'être estimés. Calculé sur le calendrier de saison : une compétition ajoutée
             récemment n'y compte que les journées vues depuis son ajout.
           </p>

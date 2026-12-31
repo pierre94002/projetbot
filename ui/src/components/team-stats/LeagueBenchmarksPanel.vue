@@ -99,8 +99,8 @@ const sources = computed(() => ({
 const provenance = computed(() => {
   const morceaux = [];
   if (sources.value.footballData.length) morceaux.push('football-data.co.uk (fd_history)');
-  if (sources.value.fotmob.length) morceaux.push('FotMob (magasin)');
-  return morceaux.length ? morceaux.join(' · ') : 'FotMob (magasin) et football-data.co.uk';
+  if (sources.value.fotmob.length) morceaux.push('magasin local');
+  return morceaux.length ? morceaux.join(' · ') : 'magasin local et football-data.co.uk';
 });
 const detailProvenance = computed(() => {
   if (!d.value || d.value.etat !== 'pret') return 'Les repères sont calculés chaque nuit par l’actualisation.';
@@ -108,7 +108,7 @@ const detailProvenance = computed(() => {
   const fm = sources.value.fotmob;
   const morceaux = [];
   if (fd.length) morceaux.push(`${fd.length} saison(s) de football-data.co.uk (${texteSaisons(fd.at(-1).saison, fd[0].saison)}, ${nombre(fd.reduce((t, s) => t + s.matchs, 0))} matchs)`);
-  if (fm.length) morceaux.push(`${fm.length} saison(s) FotMob (${texteSaisons(fm.at(-1).saison, fm[0].saison)}, ${nombre(fm.reduce((t, s) => t + s.matchs, 0))} matchs)`);
+  if (fm.length) morceaux.push(`${fm.length} saison(s) du magasin local (${texteSaisons(fm.at(-1).saison, fm[0].saison)}, ${nombre(fm.reduce((t, s) => t + s.matchs, 0))} matchs)`);
   return `${morceaux.join(' ; ')}. Calcul du ${formatDateTime(d.value.calculeLe)}.`;
 });
 
@@ -193,7 +193,7 @@ const titreCase = (s, cle) => {
       <div class="cm-kpi is-section">
         <span class="cm-kpi__label">Saisons</span>
         <span class="cm-kpi__value">{{ toutes ? `${nombre(toutes.saisons)} saisons` : 'non lu' }}</span>
-        <span class="cm-kpi__detail">{{ toutes ? `${texteSaisons(toutes.premiere, toutes.derniere)} ; ${nombre(sources.footballData.length)} football-data.co.uk, ${nombre(sources.fotmob.length)} FotMob` : 'repères indisponibles' }}</span>
+        <span class="cm-kpi__detail">{{ toutes ? `${texteSaisons(toutes.premiere, toutes.derniere)} ; ${nombre(sources.footballData.length)} football-data.co.uk, ${nombre(sources.fotmob.length)} magasin local` : 'repères indisponibles' }}</span>
       </div>
       <div class="cm-kpi">
         <span class="cm-kpi__label">Matchs</span>
@@ -225,7 +225,7 @@ const titreCase = (s, cle) => {
       <div>
         <p class="cm-note__title">Une saison, une seule source</p>
         <p class="cm-note__text lbp__texte">
-          FotMob quand la saison est entière au magasin (depuis 2023), sinon football-data.co.uk : la source est écrite sur chaque ligne. football-data ne
+          Le magasin local quand la saison y est entière (depuis 2023), sinon football-data.co.uk : la source est écrite sur chaque ligne. football-data ne
           relève ni la minute des buts ni les penalties (« non relevé ») ; ses buts par mi-temps viennent du score à la mi-temps, et ses fichiers par pays n’ont
           que le score final. Seuls les matchs de championnat comptent : barrages, résultats attribués sur tapis vert et matchs prolongés sont écartés ; les
           coupes sont tenues à part.
@@ -238,7 +238,7 @@ const titreCase = (s, cle) => {
       Évolution
       <HelpTip
         titre="Lire la courbe"
-        texte="Saison par saison : un point par saison, de la plus ancienne à la plus récente ; un point plein vient de FotMob, un point creux de football-data.co.uk, la saison en cours est cerclée ; les tirets marquent la moyenne de toutes les saisons. Mois par mois : la forme d’une saison, toutes les saisons réunies (trait plein, mois d’au moins 10 matchs), et la saison la plus récente (tirets)."
+        texte="Saison par saison : un point par saison, de la plus ancienne à la plus récente ; un point plein vient du magasin local, un point creux de football-data.co.uk, la saison en cours est cerclée ; les tirets marquent la moyenne de toutes les saisons. Mois par mois : la forme d’une saison, toutes les saisons réunies (trait plein, mois d’au moins 10 matchs), et la saison la plus récente (tirets)."
       />
     </h4>
     <div class="lbp__commandes">
@@ -293,7 +293,7 @@ const titreCase = (s, cle) => {
         </div>
         <figcaption v-if="!courbe.vide" class="lbp__legende">
           <span class="cm-numeric">{{ courbe.premiere }}</span>
-          <span class="lbp__legende-milieu"><i class="lbp__pastille is-fd" /> football-data.co.uk <i class="lbp__pastille is-fotmob" /> FotMob <i class="lbp__tiret" /> moyenne de toutes les saisons</span>
+          <span class="lbp__legende-milieu"><i class="lbp__pastille is-fd" /> football-data.co.uk <i class="lbp__pastille is-fotmob" /> magasin local <i class="lbp__tiret" /> moyenne de toutes les saisons</span>
           <span class="cm-numeric">{{ courbe.derniere }}</span>
         </figcaption>
       </template>
@@ -425,24 +425,24 @@ const titreCase = (s, cle) => {
 
     <!-- 6. Les deux sources face à face. -->
     <h4 class="cm-group-title lbp__groupe">
-      FotMob et football-data.co.uk sur les mêmes saisons
+      Le magasin local et football-data.co.uk sur les mêmes saisons
       <HelpTip
         titre="Pourquoi ce recoupement"
-        texte="Les saisons que les deux sources publient (depuis 2023) viennent de FotMob ; football-data les a aussi. Les mêmes repères calculés des deux côtés disent si les vingt saisons d’avant, venues de football-data, se lisent comme celles de FotMob. Un écart sur le nombre de matchs vient d’un fichier par pays qui compte aussi les playoffs ou une autre phase."
+        texte="Les saisons présentes des deux côtés (depuis 2023) viennent du magasin local ; football-data les a aussi. Les mêmes repères calculés des deux côtés disent si les vingt saisons d’avant, venues de football-data, se lisent comme celles du magasin local. Un écart sur le nombre de matchs vient d’un fichier par pays qui compte aussi les playoffs ou une autre phase."
       />
     </h4>
     <p class="lbp__texte">
-      {{ recoupement ? `Saisons ${recoupement.saisons.join(', ')} : chaque repère calculé chez FotMob et chez football-data.co.uk.` : 'Pas de saison commune aux deux sources pour ce championnat (football-data.co.uk ne le publie pas, ou pas encore de saison finie depuis 2023).' }}
+      {{ recoupement ? `Saisons ${recoupement.saisons.join(', ')} : chaque repère calculé au magasin local et chez football-data.co.uk.` : 'Pas de saison commune aux deux sources pour ce championnat (football-data.co.uk ne le publie pas, ou pas encore de saison finie depuis 2023).' }}
     </p>
     <div class="cm-table-wrap lbp__wrap lbp__wrap--court">
       <table class="cm-table lbp__table">
         <thead>
           <tr>
             <th class="is-left">Repère</th>
-            <th>FotMob</th>
+            <th>magasin local</th>
             <th>football-data.co.uk</th>
             <th>Écart</th>
-            <th>Matchs (FotMob / football-data)</th>
+            <th>Matchs (magasin local / football-data)</th>
           </tr>
         </thead>
         <tbody>

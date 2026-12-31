@@ -76,13 +76,13 @@ export const ETATS_LECON = Object.freeze({
 /** Les états qui RETIRENT une leçon pour de bon. */
 export const ETATS_RETIRES = Object.freeze(['dementie', 'expiree']);
 
-/** D'où viennent les morceaux d'un dossier : dit tel quel à l'IA (en résumé) et à Pierre. */
+/** D'où viennent les morceaux d'un dossier : dit tel quel à Pierre (la route des dossiers l'envoie à l'écran ; le fichier des dossiers en garde une copie), jamais à l'IA. */
 export const PROVENANCE_DOSSIERS = Object.freeze({
-  faits: 'magasin FotMob : rencontres et scores (table du jour J, étape 17), classement officiel FotMob',
-  absents: 'absents annoncés par FotMob, relevés avant chaque match (enregistreurs, étape E)',
-  entraineur: 'entraîneurs des compositions FotMob (étape 37)',
+  faits: 'magasin local (FotMob jusqu’au 01/12, puis 365Scores) : rencontres et scores (table du jour J, étape 17), classement officiel (365Scores depuis le 14/12, FotMob avant)',
+  absents: 'absents annoncés : relevés chez FotMob avant chaque match jusqu’au 01/12 (enregistreurs, étape E), plus de source depuis le 01/12',
+  entraineur: 'entraîneurs des feuilles de match (FotMob jusqu’au 01/12, puis 365Scores ; étape 37)',
   style: 'styles de jeu calculés chaque nuit (étape 37)',
-  championnat: 'repères du championnat (étape 15) et classement officiel FotMob',
+  championnat: 'repères du championnat (étape 15) et classement officiel (365Scores depuis le 14/12, FotMob avant)',
   lecons: 'bilans d’après-match écrits par l’IA, gardés seulement quand son carnet (étape 21) les confirme',
   regle: 'écrit par le code, jamais par l’IA ; lu par l’IA seule, jamais par le moteur'
 });

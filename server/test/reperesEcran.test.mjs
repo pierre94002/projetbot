@@ -253,12 +253,12 @@ test('le bloc, prêt : chiffres clés, vraie provenance, courbe, tableau saison 
   const r = serveur.pret.corps;
   const { html, texte, avertissements: avert } = await contexte.bloc({ reponse: r });
   assert.deepEqual(avert, []);
-  assert.match(texte, /Saisons 4 saisons 2021-22 → 2026-27 ; 2 football-data\.co\.uk, 2 FotMob/);
+  assert.match(texte, /Saisons 4 saisons 2021-22 → 2026-27 ; 2 football-data\.co\.uk, 2 magasin local/);
   assert.ok(texte.includes(`Matchs ${espaces(Number(r.toutes.matchs).toLocaleString('fr-FR'))} matchs de championnat (barrages, résultats attribués et prolongations écartés)`));
   assert.ok(espaces(texte).includes(`Buts par match ${espaces(U.valeurTexte(r.toutes.reperes.buts.valeur))} retenue ${espaces(U.valeurTexte(r.toutes.reperes.buts.retenue))} ; moyenne des 16 championnats`));
   assert.match(texte, /Avantage du terrain [+-]?\d,\d\d but victoires à domicile/);
-  assert.match(texte, /football-data\.co\.uk \(fd_history\) · FotMob \(magasin\)/, 'la vraie provenance');
-  assert.match(texte, /Une saison, une seule source FotMob quand la saison est entière au magasin \(depuis 2023\), sinon football-data\.co\.uk/);
+  assert.match(texte, /football-data\.co\.uk \(fd_history\) · magasin local/, 'la vraie provenance');
+  assert.match(texte, /Une saison, une seule source Le magasin local quand la saison y est entière \(depuis 2023\), sinon football-data\.co\.uk/);
   // La courbe : un tracé et quatre points (deux creux football-data, deux pleins FotMob, la saison en cours cerclée).
   assert.match(html, /<path class="lbp__ligne" d="M[\d.,LM ]+"/);
   const points = (html.match(/<span class="[^"]*\blbp__point\b[^"]*"/g) ?? []).map((x) => x.split('"')[1].split(' '));
@@ -270,7 +270,7 @@ test('le bloc, prêt : chiffres clés, vraie provenance, courbe, tableau saison 
   assert.deepEqual(entetes(saisons), ['Saison', ...U.COLONNES.map((c) => c.titre), 'Scores fréquents']);
   const lignes = corps(saisons).map(texteDe);
   assert.equal(lignes.length, 4);
-  assert.match(lignes[0], /^2026-27 FotMob \d+ matchs saison en cours/);
+  assert.match(lignes[0], /^2026-27 magasin local \d+ matchs saison en cours/);
   assert.match(lignes[2], /^2022-23 football-data\.co\.uk 8 matchs fichier mmz4281\/2223\/E0\.csv 2,75 /);
   assert.match(lignes[3], /^2021-22 football-data\.co\.uk 10 matchs fichier mmz4281\/2122\/E0\.csv 2,50 \+0,50 50,0 % 30,0 % 20,0 % 70,0 % 50,0 % 30,0 % 40,0 % 1,33 1,22 8,11 22,10 8,30 2,60 0,20 non relevé par football-data\.co\.uk non relevé par football-data\.co\.uk 0-0 \(10,0 %\), 0-1 \(10,0 %\), 1-0 \(10,0 %\)$/);
   const [toutes, retenue, moyenne] = pied(saisons).map(texteDe);
@@ -285,7 +285,7 @@ test('le bloc, prêt : chiffres clés, vraie provenance, courbe, tableau saison 
   assert.match(d[1], /moteur 0,105/);
   assert.match(texte, /Mesuré seulement : le moteur garde 1,10 \/ 0,90 et ses dispersions fixes/);
   // Le recoupement : la saison commune et une ligne par repère relevé des deux côtés.
-  assert.match(texte, /Saisons 2025-26 : chaque repère calculé chez FotMob et chez football-data\.co\.uk\./);
+  assert.match(texte, /Saisons 2025-26 : chaque repère calculé au magasin local et chez football-data\.co\.uk\./);
   const rc = corps(recoupement).map(texteDe);
   assert.ok(rc.length >= 5 && rc[0].startsWith('Buts par match '), rc[0]);
   assert.deepEqual(interdits, []);

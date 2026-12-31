@@ -188,7 +188,7 @@ export function identiteDeLaFiche(fiche) {
     minutes: fr(fiche.minutes ?? 0),
     apparitions: fr(fiche.apparitions ?? 0),
     etablie: fiche.etablie === 1,
-    formule: fiche.formule === 'xg' ? 'avec les xG' : 'sans xG : repli sur les tirs et les passes clés (FotMob n’en publie pas pour ses matchs récents)',
+    formule: fiche.formule === 'xg' ? 'avec les xG' : 'sans xG : repli sur les tirs et les passes clés (moins de la moitié de ses minutes récentes ont des xG ; depuis le 01/12, ni xG ni tirs par joueur au magasin local)',
     dernierMatch: jour(fiche.dernier_match),
     valableDepuis: jour(fiche.jour),
     facteur: fini(fiche.facteur) ? fiche.facteur / 1000 : null
@@ -274,10 +274,10 @@ export function formeDite(courbe, { gardien = false } = {}) {
 export function provenanceDeLaFiche(reponse) {
   const jusqua = reponse?.jusqua ?? null;
   return {
-    source: 'FotMob (magasin) · fiches des joueurs',
+    source: 'magasin local · fiches des joueurs',
     releveLe: reponse?.calculeLe ?? null,
     action: 'calculé',
     fichier: reponse?.base ?? null,
-    detail: `${jusqua ? `Tient compte des matchs jusqu’au ${jusqua.slice(8, 10)}/${jusqua.slice(5, 7)}/${jusqua.slice(0, 4)}. ` : ''}Calculé chaque nuit par l’actualisation, à partir de la table du jour J (ce qu’on savait la veille de chaque match).`
+    detail: `Minutes, postes, passes clés et récupérations du magasin local (FotMob jusqu’au 01/12, puis 365Scores) ; xG, xA, tirs, duels, note, buts évités et carte des tirs (xG concédés) FotMob, jusqu’au 01/12. ${jusqua ? `Tient compte des matchs jusqu’au ${jusqua.slice(8, 10)}/${jusqua.slice(5, 7)}/${jusqua.slice(0, 4)}. ` : ''}Calculé chaque nuit par l’actualisation, à partir de la table du jour J (ce qu’on savait la veille de chaque match).`
   };
 }

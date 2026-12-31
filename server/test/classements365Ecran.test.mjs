@@ -502,7 +502,31 @@ test('T132. RefreshStatusPanel.vue : la note de l’alerte est un ajout pur, en 
   const AVANT_D2B = '781ccd04c1fa4cfe06f195ed5935a1686419d2ef';
   const DEBUTS = new Set(['// [365, séance 1 : ajout pur, début]', '<!-- [365, séance 1 : ajout pur, début] -->']);
   const FINS = new Set(['// [365, séance 1 : ajout pur, fin]', '<!-- [365, séance 1 : ajout pur, fin] -->']);
-  const texte = lireUi('components/settings/RefreshStatusPanel.vue');
+  // Lot L2c-3, 2e tour (31/12/2026, accord de Pierre) : seul le texte du paragraphe « Comment ça tourne » a changé.
+  // L'empreinte d'avant D-2b reste : l'ancien paragraphe est remis à la place du neuf, qui doit y être 1 fois (sinon le
+  // fichier d'avant passerait aussi).
+  const PARAGRAPHE_AVANT_L2C3 = [
+    "            Tourne tant que l'appli est ouverte, sans Claude et sans quota payant (FotMob, football-data.co.uk) : une passe une minute après le",
+    "            démarrage, qui rattrape tout ce qui s'est joué depuis la dernière passe réussie (jusqu'à 60 jours), puis toutes les",
+    "            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. Le contrôle des scores et la relance des feuilles tardives passent",
+    "            une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit (détail dans la carte",
+    "            « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,",
+    "            4 semaines ou 12 mois dans CoteMaster\\sauvegardes, restauration d'essai chaque semaine — détail dans la carte « Sauvegardes »)."
+  ].join('\n');
+  const PARAGRAPHE_L2C3 = [
+    "            Tourne tant que l'appli est ouverte, sans quota payant : une passe une minute après le",
+    "            démarrage, qui rattrape tout ce qui s'est joué depuis la dernière passe réussie (jusqu'à 60 jours), puis toutes les",
+    "            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. FotMob est fermé aux programmes depuis le 01/12 : les passes lisent",
+    "            365Scores (calendrier, résultats contrôlés par ESPN, statistiques d'équipe, classements, joueurs) ; les cotes gratuites viennent de",
+    "            football-data.co.uk, ESPN, 365Scores, Kalshi et Smarkets. Claude écrit les analyses d'avant et d'après match, le bulletin du jour,",
+    "            le bilan de la semaine et le résumé du mois, par l'abonnement de Pierre, avec un budget par jour et par semaine (mode économe). Le",
+    "            contrôle de cohérence des scores passe une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit",
+    "            (détail dans la carte « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,",
+    "            4 semaines ou 12 mois dans CoteMaster\\sauvegardes, restauration d'essai chaque semaine — détail dans la carte « Sauvegardes »)."
+  ].join('\n');
+  const lu = lireUi('components/settings/RefreshStatusPanel.vue');
+  assert.equal(lu.split(PARAGRAPHE_L2C3).length - 1, 1, 'le paragraphe « Comment ça tourne » du lot L2c-3, 1 fois');
+  const texte = lu.replace(PARAGRAPHE_L2C3, () => PARAGRAPHE_AVANT_L2C3);
   const garde = [];
   let dans = false;
   let blocs = 0;

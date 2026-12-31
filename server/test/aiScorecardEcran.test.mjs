@@ -291,7 +291,7 @@ test('écran : le carnet calculé, la coupure DÉSACTIVÉE — « Aucun marché 
     'Quand elle confirme',
     'Quand elle nuance',
     'Pronostics commentés qui n’entrent pas dans le carnet',
-    'Analyses de l’IA · magasin FotMob · cotes gratuites archivées',
+    'Analyses de l’IA · magasin local · cotes gratuites archivées',
     'serait retiré : l’IA n’apporte rien ici',
     'l’IA fait mieux que le moteur seul : elle commente',
     'pas de cote gratuite'

@@ -195,7 +195,7 @@ test('les seuils (objectif 95 %), l’état de l’import, les tailles, les cote
   assert.equal(p.matchs, saisons.reduce((n, s) => n + s.matchs, 0));
   assert.equal(p.parts.wh_1.pct, U.part(p.parts.wh_1.n, p.matchs));
   const e = serveur.complet.corps.resume.ecarts.liste[0];
-  assert.match(U.phraseEcart(e), new RegExp(`· .+ - .+ : ${e.scoreFootballData} chez football-data, ${e.scoreMagasin} chez FotMob$`));
+  assert.match(U.phraseEcart(e), new RegExp(`· .+ - .+ : ${e.scoreFootballData} chez football-data, ${e.scoreMagasin} au magasin local$`));
   assert.equal(U.codeDrapeau('SWZ'), 'SUI');
   assert.equal(U.codeDrapeau('DNK'), 'DEN');
   assert.equal(U.codeDrapeau('ENG'), 'ENG');
@@ -211,7 +211,7 @@ test('la carte, import complet : chiffres clés, championnats suivis avec Σ et 
   assert.match(texte, /Import Complet \d+ fichier\(s\) sur 6 ; ensuite, une mise à jour par semaine/);
   assert.match(texte, /Saisons gardées 27 saisons 2000-01 → 2026-27 ; /);
   const part = U.part(r.totaux.rattachees, r.totaux.periode);
-  assert.ok(texte.includes(`Rattachés à FotMob depuis 2023 ${pct(part)} ${nombre(r.totaux.rattachees)} sur ${nombre(r.totaux.periode)} matchs de la période commune, même score (objectif 95 %) ; ${nombre(r.totaux.ecarts)} écart(s) de score`), texte.slice(0, 900));
+  assert.ok(texte.includes(`Rattachés au magasin local depuis 2023 ${pct(part)} ${nombre(r.totaux.rattachees)} sur ${nombre(r.totaux.periode)} matchs de la période commune, même score (objectif 95 %) ; ${nombre(r.totaux.ecarts)} écart(s) de score`), texte.slice(0, 900));
   assert.ok(texte.includes(`Clubs reconnus ${nombre(r.totaux.clubsReconnus)} sur ${nombre(r.totaux.clubs)}`));
   assert.match(texte, /Taille ajoutée \d+(,\d)? (Ko|Mo) dans la base \(les trois tables de l’historique et leurs index\)/);
   assert.match(texte, /football-data\.co\.uk · fichiers CSV gratuits/);

@@ -203,7 +203,7 @@ test('la page : un pari par ligne, la seule value verte en tête, la raison de c
   // Le bandeau : les comptes, la value jouable (neutre), les chutes, le prochain coup d'envoi.
   assert.match(r.texte, /Opportunités du jour 6 paris 1 value jouable 2 chutes de cote Prochain match Arsenal – Chelsea dans 3 h 20/);
   // La provenance : le moteur, vos cotes (The Odds API, payant), les mouvements (relevés gratuits).
-  assert.match(r.texte, /Moteur Moteur CôteMaster · magasin FotMob et cotes relevées Calculé à 09:35 en 1 min 20 s/);
+  assert.match(r.texte, /Moteur Moteur CôteMaster · magasin local et cotes relevées Calculé à 09:35 en 1 min 20 s/);
   assert.match(r.texte, /Cotes de vos bookmakers The Odds API relevé aujourd'hui à 09:50 payant/);
   assert.match(r.texte, /Mouvements ESPN, football-data\.co\.uk, Kalshi relevé aujourd'hui à 09:48/);
   // La notification : l'interrupteur, et ce qu'en dit le navigateur (ici, aucun : rendu sans navigateur).

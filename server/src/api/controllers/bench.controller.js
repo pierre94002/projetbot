@@ -48,7 +48,7 @@ import { ApiError } from '../middlewares/errorHandler.js';
 
 /** D'où viennent les chiffres du banc : dit sur la page, tel quel. */
 export const PROVENANCE = Object.freeze({
-  magasin: 'Magasin SQLite (FotMob) et sa table du jour J : ce que l’appli savait la veille de chaque match.',
+  magasin: 'Magasin SQLite local (FotMob jusqu’au 01/12, puis 365Scores) et sa table du jour J : ce que l’appli savait la veille de chaque match.',
   footballData: 'football-data.co.uk, fichiers CSV gardés sur ce PC (table fd_history, 2000 → 2026) : scores, statistiques et cotes d’avant-match et de clôture.',
   prix: 'Avant-match football-data (vendredi ou mardi), cotes gratuites archivées (ESPN, 365Scores, bourses), vos relevés The Odds API (une heure avant le coup d’envoi au plus tard).',
   note: 'La note de départ est écrite dans le code (src/bench/noteDeDepart.js), d’après un rejeu du bac à sable.'

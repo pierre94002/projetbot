@@ -340,7 +340,7 @@ test('Historique moteur, le tri d’octobre : les mois triés, quatre chiffres c
   assert.equal(corps(tableauDe(r.html, 'regimes-du-tri')).length, 5);
   assert.equal(corps(tableauDe(r.html, 'journal')).length, r1.journal.corps.entrees.length);
   const t = texteDe(r.html);
-  for (const morceau of ['Écarts du mois : malchance ou vrai défaut (étape 26)', 'octobre 2026', 'Version jugée', 'n° 5', 'Marge du hasard', '22 cases × 12 mois', 'Seuil d’un vrai défaut', 'Par régime (pour comprendre, jamais jugé)', 'Calculé par une autre version du moteur', 'Le journal de la boucle de correction', 'Boucle de correction : pronostics gelés (table engine_picks du magasin) et résultats FotMob du magasin', 'Tri d’octobre 2026 figé : il ne sera jamais recalculé.']) assert.ok(espaces(t).includes(morceau), `panneau, manque : ${morceau}`);
+  for (const morceau of ['Écarts du mois : malchance ou vrai défaut (étape 26)', 'octobre 2026', 'Version jugée', 'n° 5', 'Marge du hasard', '22 cases × 12 mois', 'Seuil d’un vrai défaut', 'Par régime (pour comprendre, jamais jugé)', 'Calculé par une autre version du moteur', 'Le journal de la boucle de correction', 'Boucle de correction : pronostics gelés (table engine_picks du magasin) et résultats du magasin local (FotMob jusqu’au 01/12, puis 365Scores)', 'Tri d’octobre 2026 figé : il ne sera jamais recalculé.']) assert.ok(espaces(t).includes(morceau), `panneau, manque : ${morceau}`);
   assert.match(r.html, /<button[^>]*aria-pressed="true"[^>]*>octobre 2026<\/button>/);
   assert.doesNotMatch(r.html.replace(/<style[\s\S]*?<\/style>/g, ''), VERT);
   sansJargon(t, 'panneau d’Historique moteur');

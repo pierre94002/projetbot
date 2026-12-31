@@ -92,13 +92,13 @@ export function etatDuBloc({ chargement = false, erreur = null, reponse = null, 
 export function provenanceDuBloc(reponse) {
   const e = reponse?.etat ?? {};
   return {
-    source: 'FotMob (magasin) · styles de jeu',
+    source: 'magasin local · styles de jeu',
     releveLe: e.calculeLe ?? null,
     action: 'calculé',
     fichier: reponse?.base ?? null,
     detail: e.jusqua
-      ? `Statistiques d’équipe, carte des tirs et compositions FotMob des matchs joués jusqu’au ${jourDit(e.jusqua)}. Calculé chaque nuit par l’actualisation ; seules les rencontres nouvelles ou changées sont relues.`
-      : 'Calculé chaque nuit par l’actualisation, à partir des statistiques d’équipe, de la carte des tirs et des compositions FotMob.'
+      ? `Possession et compositions du magasin local (FotMob jusqu’au 01/12, puis 365Scores) ; passes, longs ballons, centres et carte des tirs FotMob, jusqu’au 01/12. Matchs joués jusqu’au ${jourDit(e.jusqua)}. Calculé chaque nuit par l’actualisation ; seules les rencontres nouvelles ou changées sont relues.`
+      : 'Calculé chaque nuit par l’actualisation : possession et compositions du magasin local (FotMob jusqu’au 01/12, puis 365Scores) ; passes, longs ballons, centres et carte des tirs FotMob, jusqu’au 01/12.'
   };
 }
 
@@ -161,7 +161,7 @@ export function prudences(style, reglages = {}) {
   if (style.provisoire) out.push({ cle: 'provisoire', texte: `Style provisoire : seulement ${accord(style.n, 'match', 'matchs')} de championnat relevés (${fr(etabli)} pour un style établi).` });
   if (Number.isFinite(style.n_saison) && style.n_saison < debut && style.n > style.n_saison) out.push({ cle: 'debut-saison', texte: `Début de saison : ${accord(style.n_saison, 'match joué', 'matchs joués')} depuis la trêve, le style est surtout lu sur la saison passée.` });
   if (style.entraineur && Number.isFinite(style.sous_lui) && style.sous_lui < Math.min(8, style.n / 2)) out.push({ cle: 'nouvel-entraineur', texte: `Nouvel entraîneur : il n’a dirigé que ${fr(style.sous_lui)} des ${fr(style.n)} matchs lus ; le style peut changer avec lui.` });
-  if (!fini(style.contre)) out.push({ cle: 'sans-carte', texte: 'Contre-attaque et coups de pied arrêtés non mesurés : FotMob ne publie pas assez de cartes des tirs pour ce club (au moins 6 matchs couverts).' });
+  if (!fini(style.contre)) out.push({ cle: 'sans-carte', texte: 'Contre-attaque et coups de pied arrêtés non mesurés : pas assez de cartes des tirs FotMob, jusqu’au 01/12, pour ce club (au moins 6 matchs couverts).' });
   return out;
 }
 
@@ -272,7 +272,7 @@ export function duelDit(reponse) {
 export function provenanceDuDuel(reponse) {
   const e = reponse?.etat ?? {};
   return {
-    source: 'FotMob (magasin) · styles de jeu',
+    source: 'magasin local · styles de jeu',
     releveLe: e.calculeLe ?? null,
     action: 'calculé',
     fichier: reponse?.base ?? null,

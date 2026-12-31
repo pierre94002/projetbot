@@ -212,6 +212,27 @@ async function showLiveMatchDetails(matchGroup) {
   }
 }
 
+/**
+ * Les deux équipes du direct, pour MatchStatsPanel. API-Football rend déjà la
+ * liste [{ teamId, teamName, stats }] : telle quelle. Un match joué est lu
+ * d'abord au magasin local (matchDetailsFromStore, côté serveur), qui rend
+ * { teams: { home, away }, stats: { home, away } } : le domicile puis
+ * l'extérieur, sans identifiant (sans équipe consultée, le tableau met alors la
+ * première à gauche et la seconde à droite ; deux identifiants lui feraient
+ * montrer deux fois le domicile). Rien de lisible, ou aucune statistique des
+ * deux côtés : [] (la phrase « pas encore publiées » reste).
+ */
+function equipesDuDirect(data) {
+  if (Array.isArray(data?.teams)) return data.teams;
+  const home = data?.stats?.home ?? {};
+  const away = data?.stats?.away ?? {};
+  if (!data?.teams?.home || !data?.teams?.away || (!Object.keys(home).length && !Object.keys(away).length)) return [];
+  return [
+    { teamId: null, teamName: data.teams.home.name ?? null, stats: home },
+    { teamId: null, teamName: data.teams.away.name ?? null, stats: away }
+  ];
+}
+
 async function remove(bet) {
   try {
     await betsStore.removeBet(bet.id);
@@ -932,8 +953,9 @@ onMounted(() => {
                           <span v-if="liveMatchDetailsByMatch[matchGroup.matchId].data.status?.long" class="live-panel__clock"> · {{ liveMatchDetailsByMatch[matchGroup.matchId].data.status.long }}</span>
                         </p>
                         <MatchStatsPanel
-                          v-if="liveMatchDetailsByMatch[matchGroup.matchId].data.teams?.length"
-                          :teams="liveMatchDetailsByMatch[matchGroup.matchId].data.teams"
+                          v-if="equipesDuDirect(liveMatchDetailsByMatch[matchGroup.matchId].data).length"
+                          :teams="equipesDuDirect(liveMatchDetailsByMatch[matchGroup.matchId].data)"
+                          :source="liveMatchDetailsByMatch[matchGroup.matchId].data.source"
                           :fallback-primary-name="matchGroup.homeName"
                           :fallback-opponent-name="matchGroup.awayName"
                           :league="leagueGroup.league"

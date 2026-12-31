@@ -395,8 +395,553 @@ test('lot L2b2 : la provenance du déroulé suit la date du match (FotMob avant 
   }
 });
 
+/**
+ * Lot L2c-1 (31/12/2026) : les pages Opportunités et Repérage, le tableau des prédicteurs, les repères du championnat et
+ * le classement corrigé par les xG. Le magasin est mixte (FotMob jusqu'au 01/12, puis 365Scores : les résultats depuis le
+ * 02/12, les statistiques d'équipe depuis le 07/12, les xG aussi sauf pour deux compétitions) : « magasin local ». Une
+ * heure inconnue se dit avec la phrase du lot L2a. Gardé parce que vrai : « Note FotMob » (365Scores n'écrit pas la note
+ * FotMob : joueurs365.js). La carte des tirs ne vient que de FotMob (une rangée 365Scores n'en a pas : rangee365.js) :
+ * « carte des tirs FotMob, jusqu’au 01/12 ». Le calcul des prédicteurs dit « Magasin local », plus « Magasin SQLite ».
+ * Chaque texte neuf est épinglé tel quel, avec le nombre de fois où il paraît dans son fichier ; chaque ancienne phrase
+ * fausse (y compris les premières versions de ce lot, remplacées le 31/12 sur décision du coordinateur) a disparu de
+ * son fichier.
+ */
+const ENDROITS_L2C1 = [
+  {
+    fichier: 'ui/src/views/OpportunitiesView.vue',
+    neufs: [
+      ["heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure.`", 1],
+      ['source="Moteur CôteMaster · magasin local et cotes relevées"', 1],
+      ['sans repli payant (magasin local seulement) : comptez une à deux minutes. La liste se met à jour toute seule.', 1]
+    ],
+    anciens: ['magasin FotMob', 'calendrier FotMob']
+  },
+  {
+    fichier: 'ui/src/views/ScreenerView.vue',
+    neufs: [
+      ["heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure ; elle arrivera avec ses cotes.`", 1],
+      ["' (moyennes de buts du magasin local)'", 1],
+      ['dans le magasin local : les cotes relevées gratuitement ne peuvent pas être rattachées à ce match.', 1],
+      ["n'est pas reconnu dans le magasin local : pas de fréquence pour lui", 1],
+      ['modèle de buts nourri par le magasin local, sans repli payant.', 1],
+      ['source="Moteur CôteMaster · magasin local et cotes relevées"', 1],
+      ["sans repli payant (magasin local seulement) : comptez une à deux minutes. L'écran se met à jour tout seul.", 1],
+      ["(relevé The Odds API, et calendrier : FotMob jusqu'au 01/12, puis 365Scores) : il n'y en a aucun pour l'instant.", 1],
+      ["un club n'est pas reconnu dans le magasin local, et leurs cotes ne peuvent pas être rattachées :", 1]
+    ],
+    anciens: ['magasin FotMob', 'le calendrier FotMob, qui donne', 'et calendrier FotMob)', 'calendrier (FotMob']
+  },
+  {
+    fichier: 'ui/src/components/analysis/PredictorsTable.vue',
+    neufs: [["const SOURCES = Object.freeze({ magasin: 'magasin local', 'football-data': 'football-data.co.uk' });", 1]],
+    anciens: ["'FotMob (magasin)'"]
+  },
+  {
+    fichier: 'ui/src/utils/predicteurs.js',
+    neufs: [
+      ["titre: 'Les équipes · magasin local' }),", 1],
+      ["titre: 'Les joueurs · magasin local' }),", 1],
+      ["source: 'magasin local · football-data.co.uk',", 1],
+      ['Magasin local (FotMob jusqu’au 01/12, puis 365Scores), par sa table du jour J :', 1]
+    ],
+    anciens: ['FotMob (magasin)', 'Magasin SQLite']
+  },
+  {
+    fichier: 'ui/src/components/team-stats/LeagueBenchmarksPanel.vue',
+    neufs: [
+      ["if (sources.value.fotmob.length) morceaux.push('magasin local');", 1],
+      [": 'magasin local et football-data.co.uk';", 1],
+      ['saison(s) du magasin local (${texteSaisons(fm.at(-1).saison, fm[0].saison)}', 1],
+      ['${nombre(sources.fotmob.length)} magasin local`', 1],
+      ['Le magasin local quand la saison y est entière (depuis 2023), sinon football-data.co.uk : la source est écrite sur chaque ligne.', 1],
+      ['un point plein vient du magasin local, un point creux de football-data.co.uk', 1],
+      ['<i class="lbp__pastille is-fotmob" /> magasin local <i class="lbp__tiret" />', 1],
+      ['Le magasin local et football-data.co.uk sur les mêmes saisons', 1],
+      ['Les saisons présentes des deux côtés (depuis 2023) viennent du magasin local ; football-data les a aussi.', 1],
+      ['se lisent comme celles du magasin local.', 1],
+      ['chaque repère calculé au magasin local et chez football-data.co.uk.', 1],
+      ['<th>magasin local</th>', 1],
+      ['<th>Matchs (magasin local / football-data)</th>', 1]
+    ],
+    anciens: ['FotMob (magasin)', 'saison(s) FotMob', '} FotMob`', 'FotMob quand la saison', 'vient de FotMob', '/> FotMob <', 'FotMob et football-data.co.uk', 'viennent de FotMob', 'que les deux sources publient', 'celles de FotMob', 'chez FotMob', '<th>FotMob</th>', 'Matchs (FotMob']
+  },
+  {
+    fichier: 'ui/src/utils/reperes.js',
+    neufs: [
+      ['(minute des buts au magasin local, score à la mi-temps chez football-data)', 1],
+      ["(en petit : tirés, d’après la carte des tirs FotMob, jusqu’au 01/12)'", 1],
+      ["if (source === 'fotmob') return 'magasin local';", 1],
+      ["if (source === 'fotmob+football-data') return 'magasin local et football-data.co.uk';", 1],
+      ["'saison partielle : le magasin local n’a pas ses premières journées'", 1]
+    ],
+    anciens: ['minute des buts chez FotMob', "return 'FotMob';", "'FotMob et football-data.co.uk'", 'commencée avant le magasin', 'carte des tirs FotMob)']
+  },
+  {
+    fichier: 'ui/src/components/matches/ExpectedPointsTable.vue',
+    neufs: [
+      ["la valeur des occasions créées et concédées, d'après le magasin local, sur ${pluriel(l.playedWithXg, 'match', 'matchs')}", 1],
+      ['Points attendus recalculés sur les xG du magasin local${saison}', 1],
+      ['title="Le magasin local n\'a pas de xG pour cette compétition"', 1],
+      ['la valeur des occasions créées et concédées, d\'après le magasin local">xG</th>', 1]
+    ],
+    anciens: ["d'après FotMob", 'recalculés sur les xG FotMob', 'FotMob ne publie pas de xG']
+  }
+];
+
+for (const { fichier, neufs, anciens } of ENDROITS_L2C1) {
+  test(`${fichier} (lot L2c-1) : les textes neufs, tels quels (chacun le bon nombre de fois), et plus aucune ancienne phrase fausse`, () => {
+    const texte = lire(fichier);
+    for (const [t, fois] of neufs) assert.equal(texte.split(t).length - 1, fois, `texte neuf absent (ou pas ${fois} fois) : ${t}`);
+    for (const t of anciens) assert.ok(!texte.includes(t), `ancienne phrase encore là : ${t}`);
+  });
+}
+
+/**
+ * Lot L2c-2 (31/12/2026) : les pages Équipe et Joueur (styles de jeu, indice de force, dossiers de l'IA, fiches des
+ * joueurs, carte « Effectif », âge et note des joueurs). Le magasin est mixte (FotMob jusqu'au 01/12, puis 365Scores) :
+ * « magasin local ». Ce qui ne vient QUE de FotMob se date « jusqu'au 01/12 » : la carte des tirs (une rangée 365Scores
+ * n'en a pas : rangee365.js), les passes, longs ballons, centres et grosses occasions d'une équipe (365Scores ne les
+ * écrit pas : statistiques365.js), la date de naissance (playerBirthdates.js). La liste des absents n'a plus de source
+ * depuis le 01/12. Les classements officiels : 365Scores depuis le 14/12, FotMob avant. Gardés parce que vrais :
+ * « identifiant FotMob », « Note FotMob ». Chaque texte neuf est épinglé tel quel, avec le nombre de fois où il paraît
+ * dans son fichier ; chaque ancienne phrase fausse a disparu de son fichier.
+ */
+const ENDROITS_L2C2 = [
+  {
+    fichier: 'ui/src/views/PlayerStatsView.vue',
+    neufs: [[`<th title="Âge du joueur aujourd'hui (date de naissance relevée chez FotMob jusqu'au 01/12)">Âge</th>`, 1]],
+    anciens: ['(date de naissance FotMob)']
+  },
+  {
+    fichier: 'ui/src/components/matches/EffectifCard.vue',
+    neufs: [
+      ['texte="Calculé chaque nuit depuis le magasin local (les feuilles des matchs déjà joués), par identifiant de joueur :', 1],
+      ['et sa raison quand la liste FotMob des absents la donnait (plus de source depuis le 01/12).`"', 1]
+    ],
+    anciens: ['magasin FotMob', 'la liste FotMob du jour']
+  },
+  {
+    fichier: 'ui/src/components/matches/TeamStyleCard.vue',
+    neufs: [
+      ['Les passes dans le dernier tiers, les longs ballons, les centres et les parts de tirs (carte des tirs, penalties non comptés) viennent de FotMob, jusqu’au 01/12 : ces moyennes ne comptent que ses matchs d’avant.', 1],
+      ['texte="Lu dans les compositions du magasin local (FotMob jusqu’au 01/12, puis 365Scores) : ses 20 derniers matchs de championnat,', 1]
+    ],
+    anciens: ['carte des tirs FotMob (les penalties', 'compositions publiées par FotMob', 'Les parts de tirs viennent de la carte des tirs FotMob']
+  },
+  {
+    fichier: 'ui/src/utils/stylesDeJeu.js',
+    neufs: [
+      ["source: 'magasin local · styles de jeu',", 2],
+      ['? `Possession et compositions du magasin local (FotMob jusqu’au 01/12, puis 365Scores) ; passes, longs ballons, centres et carte des tirs FotMob, jusqu’au 01/12. Matchs joués jusqu’au ${jourDit(e.jusqua)}. Calculé chaque nuit', 1],
+      [": 'Calculé chaque nuit par l’actualisation : possession et compositions du magasin local (FotMob jusqu’au 01/12, puis 365Scores) ; passes, longs ballons, centres et carte des tirs FotMob, jusqu’au 01/12.'", 1],
+      ["'Contre-attaque et coups de pied arrêtés non mesurés : pas assez de cartes des tirs FotMob, jusqu’au 01/12, pour ce club (au moins 6 matchs couverts).'", 1]
+    ],
+    anciens: ['FotMob (magasin)', 'compositions FotMob', 'FotMob ne publie pas']
+  },
+  {
+    fichier: 'ui/src/utils/indiceDeForce.js',
+    neufs: [
+      ["'Sans xG : le magasin local a trop peu de matchs de ce club avec des xG, ou avec des grosses occasions (les grosses occasions ne sont relevées que chez FotMob, jusqu’au 01/12). La force est faite des buts,", 1],
+      ["'Avec les xG : la force est faite des xG, des tirs, des tirs cadrés, des grosses occasions (relevées chez FotMob seulement, jusqu’au 01/12), des buts, des corners et de la possession.'", 1],
+      [': non relevé pour ce club (le magasin local n’a pas cette statistique dans ce championnat, ou trop peu de fois).`', 1],
+      ["source: 'magasin local · indice de force',", 1],
+      ["'trop peu avec xG et grosses occasions : repli sur les buts et les tirs'", 1]
+    ],
+    anciens: ['FotMob (magasin)', 'FotMob n’en publie pas', 'FotMob ne publie pas cette statistique', 'dont aucun avec xG']
+  },
+  {
+    fichier: 'ui/src/components/analysis/AiDossierCard.vue',
+    neufs: [["'Classement : pas de table officielle où ce club figure (classement 365Scores depuis le 14/12, FotMob avant).'", 1]],
+    anciens: ['table officielle FotMob']
+  },
+  {
+    fichier: 'ui/src/utils/dossiersIA.js',
+    neufs: [
+      ['`Un dossier s’écrit pour chaque club qui a joué dans l’année (match relevé au magasin local). ${garde}`', 1],
+      ['`Un dossier de championnat s’écrit pour chaque compétition où un club a joué dans l’année (match relevé au magasin local). ${garde}`', 1],
+      ["source: 'Écrit par le code · magasin local et carnet de l’IA',", 1]
+    ],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'ui/src/utils/indexDesDossiers.js',
+    neufs: [["source: 'Écrit par le code · magasin local et carnet de l’IA',", 1]],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'ui/src/views/PlayerView.vue',
+    neufs: [[`<th title="Note moyenne FotMob, sur les matchs jusqu'au 01/12 (la note de 365Scores n'entre pas dans cette moyenne)">Note</th>`, 1]],
+    anciens: ['title="Note moyenne FotMob"']
+  },
+  {
+    fichier: 'ui/src/utils/ficheJoueur.js',
+    neufs: [
+      ["'sans xG : repli sur les tirs et les passes clés (moins de la moitié de ses minutes récentes ont des xG ; depuis le 01/12, ni xG ni tirs par joueur au magasin local)'", 1],
+      ["source: 'magasin local · fiches des joueurs',", 1],
+      ['detail: `Minutes, postes, passes clés et récupérations du magasin local (FotMob jusqu’au 01/12, puis 365Scores) ; xG, xA, tirs, duels, note, buts évités et carte des tirs (xG concédés) FotMob, jusqu’au 01/12. ${jusqua ? `Tient compte des matchs', 1]
+    ],
+    anciens: ['FotMob (magasin)', 'FotMob n’en publie pas', 'n’en a pas pour ses matchs récents']
+  }
+];
+
+for (const { fichier, neufs, anciens } of ENDROITS_L2C2) {
+  test(`${fichier} (lot L2c-2) : les textes neufs, tels quels (chacun le bon nombre de fois), et plus aucune ancienne phrase fausse`, () => {
+    const texte = lire(fichier);
+    for (const [t, fois] of neufs) assert.equal(texte.split(t).length - 1, fois, `texte neuf absent (ou pas ${fois} fois) : ${t}`);
+    for (const t of anciens) assert.ok(!texte.includes(t), `ancienne phrase encore là : ${t}`);
+  });
+}
+
+/**
+ * Lot L2c-3 (31/12/2026) : les pages Historique, Bulletin, Réglages et Mes paris. Le magasin est mixte (FotMob jusqu'au
+ * 01/12, puis 365Scores : les résultats depuis le 02/12, les statistiques d'équipe depuis le 07/12) : « magasin local ».
+ * Les pages de compétition FotMob et l'étape « omissions » n'ont plus de source depuis le 01/12 (les étapes FotMob de la
+ * passe ne tournent plus : matchStatsAutoRefresh.js). Le niveau de couverture des xG ne vient que de FotMob (une rangée
+ * 365Scores n'en a pas : rangee365.js) : « FotMob, jusqu'au 01/12 ». Gardé parce que vrai : « identifiant FotMob », et
+ * ce qui raconte le passé (« lues le … », « avec les pages de compétition FotMob »). Chaque texte neuf est épinglé tel
+ * quel, avec le nombre de fois où il paraît dans son fichier ; chaque ancienne phrase fausse a disparu de son fichier.
+ * 2e tour (accord de Pierre, 31/12) : le paragraphe « Comment ça tourne » de RefreshStatusPanel.vue nomme les vraies
+ * sources de la passe (365Scores, ESPN, les cotes gratuites) et dit que Claude y écrit des textes, par l'abonnement de
+ * Pierre ; ses deux verrous à empreinte (classements365Ecran T132, joueurs365Ecran T81) y remettent l'ancien paragraphe.
+ */
+const PARAGRAPHE_ACTUALISATION_L2C3 = [
+  "            Tourne tant que l'appli est ouverte, sans quota payant : une passe une minute après le",
+  "            démarrage, qui rattrape tout ce qui s'est joué depuis la dernière passe réussie (jusqu'à 60 jours), puis toutes les",
+  "            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. FotMob est fermé aux programmes depuis le 01/12 : les passes lisent",
+  "            365Scores (calendrier, résultats contrôlés par ESPN, statistiques d'équipe, classements, joueurs) ; les cotes gratuites viennent de",
+  "            football-data.co.uk, ESPN, 365Scores, Kalshi et Smarkets. Claude écrit les analyses d'avant et d'après match, le bulletin du jour,",
+  "            le bilan de la semaine et le résumé du mois, par l'abonnement de Pierre, avec un budget par jour et par semaine (mode économe). Le",
+  "            contrôle de cohérence des scores passe une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit",
+  "            (détail dans la carte « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,",
+  "            4 semaines ou 12 mois dans CoteMaster\\sauvegardes, restauration d'essai chaque semaine — détail dans la carte « Sauvegardes »)."
+].join('\n');
+const ENDROITS_L2C3 = [
+  {
+    fichier: 'ui/src/components/analysis/AiScorecardPanel.vue',
+    neufs: [['source="Analyses de l’IA · magasin local · cotes gratuites archivées"', 1]],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'ui/src/utils/pageBulletin.js',
+    neufs: [["source: 'Analyses de l’IA · magasin local · cotes gratuites archivées',", 1]],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'ui/src/components/analysis/CalibrationPanel.vue',
+    neufs: [['source="Pronostics gelés du moteur · magasin local · cotes gratuites archivées"', 1]],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'ui/src/utils/corrections.js',
+    neufs: [["source: 'Boucle de correction : pronostics gelés (table engine_picks du magasin) et résultats du magasin local (FotMob jusqu’au 01/12, puis 365Scores)',", 1]],
+    anciens: ['résultats FotMob du magasin']
+  },
+  {
+    fichier: 'ui/src/components/settings/DailyChecksPanel.vue',
+    neufs: [['source="Magasin local · base SQLite (lecture seule) et notes des sources"', 1]],
+    anciens: ['Magasin FotMob']
+  },
+  {
+    fichier: 'ui/src/components/settings/DataHealthPanel.vue',
+    neufs: [
+      ['source="Magasin local · base SQLite (lecture seule)"', 1],
+      ["Pages de compétition FotMob (le calendrier complet) : plus de source depuis le 01/12 ; l'étape « omissions », qui relisait la saison en cours à\n        chaque passe, ne tourne plus.", 1]
+    ],
+    anciens: ['Magasin FotMob', 'pas relues toutes saisons à ce contrôle', "la saison en cours l'est à", 'dont le carnet reprend les rencontres encore absentes']
+  },
+  {
+    fichier: 'ui/src/utils/carnetSante.js',
+    neufs: [["notes.push(`xG non publiés par FotMob, jusqu'au 01/12, pour ${nombre(sansXg)} des ${nombre(total)} matchs (couverture ", 1]],
+    anciens: ['xG non publiés par FotMob pour']
+  },
+  {
+    fichier: 'ui/src/components/settings/FdHistoryPanel.vue',
+    neufs: [
+      ['<span class="cm-kpi__label">Rattachés au magasin local depuis 2023</span>', 1],
+      ['et la part des matchs depuis 2023 rattachés à leur rencontre du magasin local avec le même score. Un club', 1],
+      ['<th title="Matchs depuis 2023 rattachés à leur rencontre du magasin local avec le même score, sur les matchs de la période que couvre le magasin">Rattachés depuis 2023</th>', 1],
+      ['<th title="Matchs dont le score football-data diffère de celui du magasin local">Écarts</th>', 1],
+      ['Écarts de score entre football-data et le magasin local\n', 1],
+      ['mais dont le score diffère de celui du magasin local (résultat attribué sur tapis vert', 1],
+      ['<th>Magasin local</th>', 1],
+      ['<th class="is-left">Rencontre du magasin local</th>', 1]
+    ],
+    anciens: ['Rattachés à FotMob', 'rencontre FotMob avec le même score. Un club', 'rencontre FotMob avec le même score, sur les matchs', 'diffère de celui de FotMob', 'Écarts de score entre football-data et FotMob', '<th>FotMob</th>', 'Rencontre FotMob</th>']
+  },
+  {
+    fichier: 'ui/src/utils/historiqueFd.js',
+    neufs: [["const fotmob = e?.scoreMagasin ? `${e.scoreMagasin} au magasin local` : 'rencontre introuvable au magasin local';", 1], ['2-1 chez football-data, 2-2 au magasin local ».', 1]],
+    anciens: ['chez FotMob', 'rencontre FotMob introuvable']
+  },
+  {
+    fichier: 'ui/src/components/settings/MatchStatsCoveragePanel.vue',
+    neufs: [["Complété par l'actualisation automatique (FotMob jusqu'au 01/12, puis 365Scores), sources gratuites et sans clé.", 1]],
+    anciens: ['depuis FotMob, source gratuite']
+  },
+  {
+    fichier: 'ui/src/components/matches/MatchStatsPanel.vue',
+    neufs: [
+      [`Stats lues dans le magasin local (FotMob jusqu'au 01/12, puis 365Scores). Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).`, 1],
+      [`<span v-if="source === 'fotmob'">`, 1],
+      ["source: { type: String, default: 'api-football' }", 1]
+    ],
+    anciens: []
+  },
+  {
+    fichier: 'ui/src/components/settings/RefreshStatusPanel.vue',
+    neufs: [[PARAGRAPHE_ACTUALISATION_L2C3, 1]],
+    anciens: ['sans Claude et sans quota payant (FotMob, football-data.co.uk)', 'la relance des feuilles tardives']
+  }
+];
+
+for (const { fichier, neufs, anciens } of ENDROITS_L2C3) {
+  test(`${fichier} (lot L2c-3) : les textes neufs, tels quels (chacun le bon nombre de fois), et plus aucune ancienne phrase fausse`, () => {
+    const texte = lire(fichier);
+    for (const [t, fois] of neufs) assert.equal(texte.split(t).length - 1, fois, `texte neuf absent (ou pas ${fois} fois) : ${t}`);
+    for (const t of anciens) assert.ok(!texte.includes(t), `ancienne phrase encore là : ${t}`);
+  });
+}
+
+/**
+ * Lot L3-6, 2e tour (31/12/2026) : un rendu de MatchStatsPanel ne laisse aucun minuteur armé derrière lui. Ses logos
+ * (TeamCrest.vue, puis ui/src/utils/teamIds.js:52-53) partent en UN lot, POST /match-stats/team-ids, 40 ms après le
+ * premier rendu. Sans attente, ce lot partait après la fin de l'essai : dans le fetch refusé de l'essai suivant (compté
+ * dans SES interdits : l'essai du 2e tour L2c-3 rougissait derrière celui de Mes paris), ou dans le vrai fetch. Chaque
+ * essai le laisse donc partir dans son propre rendu (fetch encore refusé) avant de fermer, puis vérifie que rien d'autre
+ * n'est parti. L'attente est un minuteur de Node (node:timers/promises : jamais remplacé par le rendu, il garde le
+ * processus en vie) ; armé après celui des logos et plus long, il part forcément après lui. La garde « interdits » de
+ * chaque essai, faite avant, reste entière.
+ */
+const LOT_DES_LOGOS = 'POST http://localhost:4000/api/match-stats/team-ids';
+async function laisserPartirLesLogos() {
+  const { setTimeout: attendre } = await import('node:timers/promises');
+  await attendre(100);
+}
+function seulementLeLotDesLogos(interdits) {
+  assert.ok(interdits.length <= 1 && interdits.every((a) => a === LOT_DES_LOGOS), `après le rendu, seulement le lot des logos : ${JSON.stringify(interdits)}`);
+}
+
+/**
+ * Lot L2c-3, le défaut de Mes paris (le seul changement de comportement du lot). Pour un match joué, le serveur lit
+ * d'abord le magasin local (matchDetailsFromStore, server/src/data/db/matchStatsRead.js) et rend { source: 'fotmob',
+ * teams: { home, away }, stats: { home, away } } ; MyBetsView ne lisait que la liste d'API-Football (teams[]) et
+ * répondait « Statistiques détaillées pas encore publiées pour ce match. » à un match dont le magasin a les statistiques.
+ * equipesDuDirect(data) rend la liste telle quelle, sinon la forme du magasin en deux équipes (domicile, puis extérieur),
+ * sinon [] ; la note du tableau nomme le magasin local pour une rangée du magasin, et reste celle d'API-Football sinon.
+ * Les expressions de la balise <MatchStatsPanel> sont lues dans MyBetsView.vue et calculées telles quelles.
+ */
+test('lot L2c-3 : Mes paris montre les statistiques d’un match lu au magasin local (domicile à gauche), et la forme d’API-Football reste la même', async () => {
+  const NOTE_MAGASIN = `Stats lues dans le magasin local (FotMob jusqu'au 01/12, puis 365Scores). Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).`;
+  const NOTE_API = 'Stats lues chez API-Football (plan gratuit). Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).';
+  const vue = lire('ui/src/views/MyBetsView.vue');
+  const balise = /<MatchStatsPanel\b[^>]*?\/>/.exec(vue)?.[0];
+  assert.ok(balise, 'la balise <MatchStatsPanel … /> de MyBetsView');
+  const fonction = /^function equipesDuDirect\(data\) \{$[\s\S]*?^\}$/m.exec(vue)?.[0];
+  const equipesDuDirect = fonction ? new Function(`${fonction}\nreturn equipesDuDirect;`)() : undefined;
+  const calculer = (nom, data) => {
+    const expression = new RegExp(`\\s${nom}="([^"]*)"`).exec(balise)?.[1];
+    assert.ok(expression, `l’attribut ${nom} de la balise <MatchStatsPanel>`);
+    return new Function('liveMatchDetailsByMatch', 'matchGroup', 'equipesDuDirect', `return (${expression});`)({ 7: { loading: false, error: null, data } }, { matchId: 7 }, equipesDuDirect);
+  };
+  // Une rangée du magasin, comme matchDetailsFromStore la rend (identifiants en texte, comme au magasin).
+  const magasin = {
+    available: true, source: 'fotmob', fixtureId: '4815162', date: '2026-12-20', league: 'Premier League', status: 'FT', score: { home: 2, away: 1 },
+    teams: { home: { name: 'Alpha Town', id: '9825' }, away: { name: 'Beta Rovers', id: '8650' } },
+    stats: { home: { 'Total Shots': 14, 'Ball Possession': '58%' }, away: { 'Total Shots': 6, 'Ball Possession': '42%' } },
+    events: []
+  };
+  assert.ok(calculer('v-if', magasin), 'le tableau paraît pour une rangée du magasin');
+  const equipes = calculer(':teams', magasin);
+  assert.deepEqual(equipes, [
+    { teamId: null, teamName: 'Alpha Town', stats: { 'Total Shots': 14, 'Ball Possession': '58%' } },
+    { teamId: null, teamName: 'Beta Rovers', stats: { 'Total Shots': 6, 'Ball Possession': '42%' } }
+  ]);
+  assert.equal(calculer(':source', magasin), 'fotmob');
+  // La forme d'API-Football : la même liste, telle quelle (elle ne dit pas sa source : le défaut du tableau vaut).
+  const api = {
+    available: true, fixtureId: 1035, status: { short: '2H', long: 'Second Half', elapsed: 67 }, score: { home: 1, away: 0 },
+    teams: [{ teamId: 33, teamName: 'Manchester United', stats: { 'Total Shots': 9 } }, { teamId: 34, teamName: 'Newcastle', stats: { 'Total Shots': 4 } }]
+  };
+  assert.ok(calculer('v-if', api));
+  assert.equal(calculer(':teams', api), api.teams, 'la liste d’API-Football, la même');
+  assert.equal(calculer(':source', api), undefined);
+  // Rien à montrer : la phrase « pas encore publiées » reste.
+  for (const rien of [{ available: true, teams: [] }, { ...magasin, stats: { home: {}, away: {} } }, { available: true }, {}]) {
+    assert.ok(!calculer('v-if', rien), JSON.stringify(rien));
+    assert.deepEqual(calculer(':teams', rien), [], JSON.stringify(rien));
+  }
+  // Le tableau, rendu : domicile à gauche, extérieur à droite ; la note selon la source.
+  const { ouvrirLeRendu } = await import('./aides/rendu.mjs');
+  const rendu = await ouvrirLeRendu({ cibles: /nothing\.vue$/ });
+  try {
+    const Panneau = (await rendu.charger('/src/components/matches/MatchStatsPanel.vue')).default;
+    const valeurs = (html, libelle) => [...(html.split('class="match-stats__row').find((x) => x.includes(`>${libelle}<`)) ?? '').matchAll(/class="(?:[^"]* )?match-stats__value(?: [^"]*)?"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1].trim());
+    const noms = (html) => [...html.matchAll(/class="(?:[^"]* )?match-stats__club-name(?: [^"]*)?"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1].trim());
+    const duMagasin = await rendu.rendre(Panneau, { teams: equipes, source: calculer(':source', magasin), fallbackPrimaryName: 'Alpha Town', fallbackOpponentName: 'Beta Rovers', league: 'Premier League' });
+    assert.deepEqual(noms(duMagasin.html), ['Alpha Town', 'Beta Rovers']);
+    assert.deepEqual(valeurs(duMagasin.html, 'Tirs totaux'), ['14', '6']);
+    assert.ok(duMagasin.texte.includes(NOTE_MAGASIN), duMagasin.texte.slice(-300));
+    assert.ok(!duMagasin.texte.includes('API-Football'));
+    const dApi = await rendu.rendre(Panneau, { teams: api.teams, source: calculer(':source', api), fallbackPrimaryName: 'Manchester United', fallbackOpponentName: 'Newcastle', league: 'Premier League' });
+    assert.ok(dApi.texte.includes(NOTE_API), dApi.texte.slice(-300));
+    assert.ok(!dApi.texte.includes('magasin local'));
+    assert.deepEqual(rendu.interdits, []);
+  } finally {
+    await laisserPartirLesLogos();
+    await rendu.fermer();
+  }
+  seulementLeLotDesLogos(rendu.interdits);
+});
+
+/**
+ * Lot L2c-3, 2e tour (point A) : l'adversaire est « l'autre équipe que celle de gauche », par objet, plus par identifiant.
+ * Avant, sans primaryTeamId (null par défaut, comme dans MyBetsView), find(t.teamId !== null) rendait la 1re équipe aux
+ * deux places pour la forme d'API-Football (deux identifiants non nuls). La forme du magasin (identifiants nuls) et un
+ * primaryTeamId donné restent justes. 3e tour : une seule équipe de la forme d'API-Football ne reparaît pas à droite
+ * (avant : la même équipe aux deux places).
+ */
+test('lot L2c-3 (2e tour) : MatchStatsPanel montre domicile à gauche et extérieur à droite pour la forme d’API-Football sans primaryTeamId ; la forme du magasin et un primaryTeamId donné restent justes', async () => {
+  const { ouvrirLeRendu } = await import('./aides/rendu.mjs');
+  const rendu = await ouvrirLeRendu({ cibles: /nothing\.vue$/ });
+  try {
+    const Panneau = (await rendu.charger('/src/components/matches/MatchStatsPanel.vue')).default;
+    const valeurs = (html, libelle) => [...(html.split('class="match-stats__row').find((x) => x.includes(`>${libelle}<`)) ?? '').matchAll(/class="(?:[^"]* )?match-stats__value(?: [^"]*)?"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1].trim());
+    const noms = (html) => [...html.matchAll(/class="(?:[^"]* )?match-stats__club-name(?: [^"]*)?"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1].trim());
+    const api = [{ teamId: 33, teamName: 'Alpha Town', stats: { 'Total Shots': 14 } }, { teamId: 34, teamName: 'Beta Rovers', stats: { 'Total Shots': 6 } }];
+    const magasin = api.map((e) => ({ ...e, teamId: null }));
+    const commun = { fallbackPrimaryName: 'Alpha Town', fallbackOpponentName: 'Beta Rovers', league: 'Premier League' };
+    for (const [cas, props, attendus, chiffres] of [
+      ['API-Football, une seule équipe : la droite ne reprend pas la gauche', { teams: [api[0]] }, ['Alpha Town', 'Beta Rovers'], ['14', '—']],
+      ['API-Football, sans primaryTeamId', { teams: api }, ['Alpha Town', 'Beta Rovers'], ['14', '6']],
+      ['magasin local (identifiants nuls)', { teams: magasin, source: 'fotmob' }, ['Alpha Town', 'Beta Rovers'], ['14', '6']],
+      ['primaryTeamId de l’extérieur', { teams: api, primaryTeamId: 34 }, ['Beta Rovers', 'Alpha Town'], ['6', '14']],
+      ['primaryTeamId du domicile', { teams: api, primaryTeamId: 33 }, ['Alpha Town', 'Beta Rovers'], ['14', '6']]
+    ]) {
+      const r = await rendu.rendre(Panneau, { ...commun, ...props });
+      assert.deepEqual(noms(r.html), attendus, cas);
+      assert.deepEqual(valeurs(r.html, 'Tirs totaux'), chiffres, cas);
+    }
+    assert.deepEqual(rendu.interdits, []);
+  } finally {
+    await laisserPartirLesLogos();
+    await rendu.fermer();
+  }
+  seulementLeLotDesLogos(rendu.interdits);
+});
+
+/**
+ * Lot L3-6 (31/12/2026) : les provenances écrites par le serveur. Le banc d'essai, la connaissance du marché, le carnet
+ * de l'IA, la santé du moteur, la fiche d'après-match et les dossiers de l'IA disaient « magasin FotMob » ; depuis le
+ * 02/12, le magasin local reçoit les rangées de 365Scores (résultats contrôlés par ESPN, statistiques d'équipe depuis le
+ * 07/12, classements depuis le 14/12, joueurs et entraîneurs depuis le 28/12, rattrapés jusqu'au 01/12) : « magasin local
+ * (FotMob jusqu'au 01/12, puis 365Scores) ». Les absents annoncés n'ont plus de source depuis le 01/12. Un match reporté,
+ * annulé ou arrêté n'est noté que par FotMob : 365Scores n'en écrit jamais au magasin (rangee365.js, FINS_ECRITES_365).
+ * Gardé parce que vrai : « identifiant FotMob » (le registre des identités donne l'identifiant FotMob aux clubs d'une
+ * rangée 365Scores). Le texte des résultats de la calibration (server/src/data/calibration.js, scellé par le banc de
+ * l'étape 46) est récrit à l'affichage par la règle pure ui/src/utils/provenanceCalibration.js. Seulement des textes :
+ * aucune constante de version ne change (épinglées ici aussi).
+ */
+const ENDROITS_L36 = [
+  {
+    fichier: 'server/src/api/controllers/bench.controller.js',
+    neufs: [["  magasin: 'Magasin SQLite local (FotMob jusqu’au 01/12, puis 365Scores) et sa table du jour J : ce que l’appli savait la veille de chaque match.',", 1]],
+    anciens: ['Magasin SQLite (FotMob)']
+  },
+  {
+    fichier: 'server/src/api/controllers/marketKnowledge.controller.js',
+    neufs: [["  resultats: 'Résultats à la 90e minute : le magasin local de la base SQLite (FotMob jusqu’au 01/12, puis 365Scores ; table du jour J) et les scores de football-data.co.uk.',", 1]],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'server/src/data/aiScorecard.js',
+    neufs: [
+      ["  resultats: 'Scores et statistiques du magasin local (FotMob jusqu’au 01/12, puis 365Scores ; tables matches et team_stats), rencontre retrouvée par les identifiants FotMob des clubs, réglée comme au banc d’essai : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.',", 1],
+      ["  sansIdentifiant: 'Club sans identifiant FotMob (ni composition, ni gel, ni annuaire) : jamais rapproché par le nom seul',", 1]
+    ],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'server/src/data/santeDuMoteur.js',
+    neufs: [["source: { libelle: 'Pronostics gelés du moteur · magasin local (étape 20), bilan préparé par l’actualisation', fichier: ", 1]],
+    anciens: ['magasin FotMob']
+  },
+  {
+    fichier: 'server/src/data/fiche/ficheApresMatch.js',
+    neufs: [
+      ['export const VERSION_FICHE_APRES_MATCH = 1;', 1],
+      ["export const PROVENANCE_FICHE = 'Pronostics du moteur gelés avant le coup d’envoi (table engine_picks du magasin SQLite), réglés sur le score et les statistiques du magasin local (FotMob jusqu’au 01/12, puis 365Scores ; tables matches et team_stats) comme le bilan de la fiabilité : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.';", 1],
+      ["  introuvable: 'Cette rencontre n’est pas (ou plus) au magasin local : rien à régler.',", 1],
+      ["  sansIdentifiant: 'Les clubs de cette rencontre n’ont pas d’identifiant FotMob au magasin : ses pronostics gelés ne s’y rattachent pas.',", 1],
+      ["  sansResultat: 'Match reporté, annulé ou arrêté (noté par FotMob, jusqu’au 01/12) : aucun pronostic ne se règle.',", 1]
+    ],
+    anciens: ['magasin FotMob', 'arrêté (FotMob)']
+  },
+  {
+    fichier: 'server/src/core/ai/aiMemory.js',
+    neufs: [
+      ['export const VERSION_DOSSIERS = 1;', 1],
+      ["/** D'où viennent les morceaux d'un dossier : dit tel quel à Pierre (la route des dossiers l'envoie à l'écran ; le fichier des dossiers en garde une copie), jamais à l'IA. */", 1],
+      ["  faits: 'magasin local (FotMob jusqu’au 01/12, puis 365Scores) : rencontres et scores (table du jour J, étape 17), classement officiel (365Scores depuis le 14/12, FotMob avant)',", 1],
+      ["  absents: 'absents annoncés : relevés chez FotMob avant chaque match jusqu’au 01/12 (enregistreurs, étape E), plus de source depuis le 01/12',", 1],
+      ["  entraineur: 'entraîneurs des feuilles de match (FotMob jusqu’au 01/12, puis 365Scores ; étape 37)',", 1],
+      ["  championnat: 'repères du championnat (étape 15) et classement officiel (365Scores depuis le 14/12, FotMob avant)',", 1]
+    ],
+    anciens: ['magasin FotMob', 'classement officiel FotMob', 'absents annoncés par FotMob', '(enregistreurs, étape E) ; plus de source', 'entraîneurs des compositions FotMob', "dit tel quel à l'IA"]
+  },
+  {
+    fichier: 'ui/src/components/analysis/CalibrationPanel.vue',
+    neufs: [
+      ["import { provenanceDite } from '@/utils/provenanceCalibration.js';", 1],
+      ['const provenance = computed(() => provenanceDite(data.value?.provenance ?? null));', 1]
+    ],
+    anciens: ['magasin FotMob', 'const provenance = computed(() => data.value?.provenance ?? null);']
+  },
+  {
+    fichier: 'ui/src/utils/provenanceCalibration.js',
+    neufs: [["export const RESULTATS_DITS = 'Scores et statistiques du magasin local (FotMob jusqu’au 01/12, puis 365Scores ; tables matches et team_stats), réglés comme au banc d’essai : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.';", 1]],
+    anciens: []
+  }
+];
+
+for (const { fichier, neufs, anciens } of ENDROITS_L36) {
+  test(`${fichier} (lot L3-6) : les textes neufs, tels quels (chacun le bon nombre de fois), et plus aucune ancienne phrase fausse`, () => {
+    const texte = lire(fichier);
+    for (const [t, fois] of neufs) assert.equal(texte.split(t).length - 1, fois, `texte neuf absent (ou pas ${fois} fois) : ${t}`);
+    for (const t of anciens) assert.ok(!texte.includes(t), `ancienne phrase encore là : ${t}`);
+  });
+}
+
+/**
+ * Lot L3-6 : la règle pure de la calibration. Le texte `resultats` du serveur (calibration.js, scellé : lu ici, jamais
+ * importé) est récrit seulement s'il est exactement celui d'aujourd'hui ; tout autre texte, et les trois autres lignes,
+ * sont montrés tels quels ; la réponse n'est jamais changée. Le rendu de l'écran est vérifié dans calibrationEcran.test.mjs.
+ */
+test('lot L3-6 : la règle pure de la calibration récrit le seul texte exact des résultats d’aujourd’hui, montre tout autre texte tel quel et ne touche jamais aux trois autres lignes', async () => {
+  assert.deepEqual([...reglesPures('provenanceCalibration.js')], ['provenanceCalibration.js']);
+  assert.doesNotMatch(lire('ui/src/utils/provenanceCalibration.js'), /^import /m, 'aucun import');
+  const { RESULTATS_DU_SERVEUR, RESULTATS_DITS, provenanceDite } = await imp(path.join(UI, 'src', 'utils', 'provenanceCalibration.js'));
+  assert.equal(lire('server/src/data/calibration.js').split(`  resultats: '${RESULTATS_DU_SERVEUR}',`).length - 1, 1, 'le texte « resultats » de calibration.js, à l’octet');
+  const debut = 'Scores et statistiques du magasin local (FotMob jusqu’au 01/12, puis 365Scores ; tables matches et team_stats), ';
+  assert.ok(RESULTATS_DITS.startsWith(debut), 'les mots du carnet de l’IA');
+  assert.ok(lire('server/src/data/aiScorecard.js').includes(`'${debut}rencontre retrouvée`), 'les mêmes mots qu’au carnet de l’IA');
+  assert.ok(!RESULTATS_DITS.includes('magasin FotMob'));
+  assert.equal(RESULTATS_DITS.slice(debut.length), RESULTATS_DU_SERVEUR.slice(RESULTATS_DU_SERVEUR.indexOf('réglés comme')), 'la suite du texte d’aujourd’hui, inchangée');
+  const reponse = Object.freeze({ pronostics: 'P', resultats: RESULTATS_DU_SERVEUR, cloture: 'C', paris: 'B' });
+  assert.deepEqual(provenanceDite(reponse), { pronostics: 'P', resultats: RESULTATS_DITS, cloture: 'C', paris: 'B' });
+  assert.equal(reponse.resultats, RESULTATS_DU_SERVEUR, 'la réponse n’est jamais changée');
+  for (const autre of [`${RESULTATS_DU_SERVEUR} `, RESULTATS_DU_SERVEUR.replace('’', "'"), RESULTATS_DITS, 'Un autre texte', '', null, undefined]) {
+    const p = { pronostics: 'P', resultats: autre, cloture: 'C', paris: 'B' };
+    assert.equal(provenanceDite(p), p, `tel quel : ${String(autre).slice(0, 50)}`);
+  }
+  const sansResultats = { pronostics: 'P', cloture: 'C', paris: 'B' };
+  assert.equal(provenanceDite(sansResultats), sansResultats);
+  assert.equal(provenanceDite(null), null);
+  assert.equal(provenanceDite(undefined), null);
+  assert.equal(provenanceDite('un texte'), 'un texte');
+});
+
 test('les fichiers du lot : LF seulement, UTF-8 sans BOM', () => {
-  for (const fichier of [...ENDROITS.map((e) => e.fichier), 'ui/src/utils/sourceDite.js', 'server/test/controleQuotidienEcran.test.mjs', ...ENDROITS_L2A.map((e) => e.fichier), 'server/test/pageMatchDecisionEcran.test.mjs', 'server/test/contexteEcran.test.mjs', 'server/test/langageParis.test.mjs', ...ENDROITS_L2B1.map((e) => e.fichier), 'server/test/cartonsEcran.test.mjs', 'server/test/coupesEcran.test.mjs', 'server/test/debutsEcran.test.mjs', 'server/test/joueursEcran.test.mjs', 'server/test/langageParisEcran.test.mjs', 'server/test/opportunitesEcran.test.mjs', 'server/test/simulationEcrans.test.mjs', 'server/test/libellesSources.test.mjs', ...ENDROITS_L2B2.map((e) => e.fichier), 'server/test/modeleDeButsEcran.test.mjs', 'server/test/ficheDuPronosticEcran.test.mjs', 'server/test/momentsClesEcran.test.mjs', 'server/test/bulletinPage.test.mjs', 'server/test/aides/script-bulletin-page.mjs']) {
+  for (const fichier of [...ENDROITS.map((e) => e.fichier), 'ui/src/utils/sourceDite.js', 'server/test/controleQuotidienEcran.test.mjs', ...ENDROITS_L2A.map((e) => e.fichier), 'server/test/pageMatchDecisionEcran.test.mjs', 'server/test/contexteEcran.test.mjs', 'server/test/langageParis.test.mjs', ...ENDROITS_L2B1.map((e) => e.fichier), 'server/test/cartonsEcran.test.mjs', 'server/test/coupesEcran.test.mjs', 'server/test/debutsEcran.test.mjs', 'server/test/joueursEcran.test.mjs', 'server/test/langageParisEcran.test.mjs', 'server/test/opportunitesEcran.test.mjs', 'server/test/simulationEcrans.test.mjs', 'server/test/libellesSources.test.mjs', ...ENDROITS_L2B2.map((e) => e.fichier), 'server/test/modeleDeButsEcran.test.mjs', 'server/test/ficheDuPronosticEcran.test.mjs', 'server/test/momentsClesEcran.test.mjs', 'server/test/bulletinPage.test.mjs', 'server/test/aides/script-bulletin-page.mjs', ...ENDROITS_L2C1.map((e) => e.fichier), 'server/test/fichesEcran.test.mjs', 'server/test/reperesEcran.test.mjs', ...ENDROITS_L2C2.map((e) => e.fichier), 'server/test/stylesEcran.test.mjs', 'server/test/aiMemoireEcran.test.mjs', 'server/test/bulletinPageEcran.test.mjs', ...ENDROITS_L2C3.map((e) => e.fichier), 'ui/src/views/MyBetsView.vue', 'server/test/aiScorecardEcran.test.mjs', 'server/test/calibrationEcran.test.mjs', 'server/test/boucleCorrectionEcran.test.mjs', 'server/test/carnetSanteEcran.test.mjs', 'server/test/historiqueFdEcran.test.mjs', 'server/test/classements365Ecran.test.mjs', 'server/test/joueurs365Ecran.test.mjs', ...ENDROITS_L36.map((e) => e.fichier)]) {
     const octets = fs.readFileSync(path.join(CODE, fichier));
     assert.ok(!octets.includes(13), `${fichier} : un CR`);
     assert.ok(!(octets[0] === 0xef && octets[1] === 0xbb && octets[2] === 0xbf), `${fichier} : un BOM`);

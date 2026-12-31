@@ -144,7 +144,7 @@ test('style de jeu rendu — prêt : le club (logo), l’étiquette, la phrase a
   assert.ok(ligneDuClub.includes(`https://images.fotmob.com/image_resources/logo/teamlogo/${club.replace('fotmob-', '')}.png`), 'le logo du club, sur sa ligne');
   trouve(r.html, /data-style-id="direct"[^>]*>jeu direct</);
   assert.ok(t.includes(U.pourquoiCeStyle(c.style)), 'la phrase qui justifie, avec les chiffres du club et du championnat');
-  assert.ok(t.includes('FotMob (magasin) · styles de jeu calculé le 05/10 à 14:00'), 'la vraie provenance et l’heure');
+  assert.ok(t.includes('magasin local · styles de jeu calculé le 05/10 à 14:00'), 'la vraie provenance et l’heure');
   assert.ok(t.includes(`Matchs pris en compte jusqu’au ${U.jourDit(c.etat.jusqua)}`));
   const tab = tableauDe(r.html, 'chiffres-du-style');
   assert.deepEqual(entetes(tab), ['Chiffre', 'Le club', 'Son championnat', 'Écart']);
@@ -183,7 +183,7 @@ test('style de jeu rendu — jamais calculé, serveur en erreur, serveur pas à 
     assert.ok(corps(tab).every((x) => x.includes(mot)), `${cle} : chaque ligne dit « ${mot} »`);
     assert.equal(pied(tab).length, 2, `${cle} : Σ et ⌀ restent`);
     assert.equal(pied(tableauDe(r.html, 'style-par-mois')).length, 2);
-    assert.ok(t.includes(`FotMob (magasin) · styles de jeu ${heure}`), `${cle} : la provenance dit son heure, ou qu’elle n’en a pas`);
+    assert.ok(t.includes(`magasin local · styles de jeu ${heure}`), `${cle} : la provenance dit son heure, ou qu’elle n’en a pas`);
   }
   const sans = await rendu.rendre(Carte, { clubId: null, clubName: '', league: null }, []);
   assert.deepEqual(sans.appels, [], 'sans identifiant, aucune lecture');
@@ -209,7 +209,7 @@ test('duel de styles rendu — prêt : « Explication seulement », les deux clu
   assert.ok(t.includes(d.titre) && t.includes(d.scenario));
   assert.ok(t.includes(espaces(d.bancTexte)), 'ce que le banc a mesuré');
   assert.ok(t.includes(`possession ${fr(R.pret.duel.corps.home.poss)} %`), 'possession, virgule décimale');
-  assert.ok(t.includes('FotMob (magasin) · styles de jeu'));
+  assert.ok(t.includes('magasin local · styles de jeu'));
   assert.ok(!/is-mesure/.test(r.html), 'pas de vert sans preuve');
   const m = await rendu.rendre(Carte, props, [[ROUTE_DUEL, R.pret.mesure]]);
   trouve(m.html, /class="(?=[^"]*sdc__mention)(?=[^"]*is-mesure)[^"]*"/, 'la mention en vert : un effet prouvé');

@@ -187,7 +187,7 @@ function titreEcart(l) {
 }
 
 function titreXg(l) {
-  return `xG pour ${nombre2(l.xgFor)} – xG contre ${nombre2(l.xgAgainst)} (différence ${signe(l.xgDiff)}) : la valeur des occasions créées et concédées, d'après FotMob, sur ${pluriel(l.playedWithXg, 'match', 'matchs')}`;
+  return `xG pour ${nombre2(l.xgFor)} – xG contre ${nombre2(l.xgAgainst)} (différence ${signe(l.xgDiff)}) : la valeur des occasions créées et concédées, d'après le magasin local, sur ${pluriel(l.playedWithXg, 'match', 'matchs')}`;
 }
 
 function titreFinition(l) {
@@ -211,7 +211,7 @@ const ligneSource = computed(() => {
   if (!d) return '';
   const saison = d.seasonLabel ? ` — saison ${d.seasonLabel}` : '';
   const avecXg = d.matchesWithoutXg ? `, ${d.matchesWithXg} avec xG` : '';
-  return `Points attendus recalculés sur les xG FotMob du magasin${saison} · ${pluriel(d.matches, 'match joué', 'matchs joués')}${avecXg}`;
+  return `Points attendus recalculés sur les xG du magasin local${saison} · ${pluriel(d.matches, 'match joué', 'matchs joués')}${avecXg}`;
 });
 
 const noteMatchs = computed(() => {
@@ -263,7 +263,7 @@ const noteRang = computed(() => {
     <EmptyState
       v-else-if="data && !data.matchesWithXg"
       icon="target"
-      title="FotMob ne publie pas de xG pour cette compétition"
+      title="Le magasin local n'a pas de xG pour cette compétition"
       :description="sansXg"
     />
 
@@ -293,7 +293,7 @@ const noteRang = computed(() => {
               <th class="xpt__col-pts" title="Points pris sur les matchs avec xG">Pts</th>
               <th class="xpt__col-xpts" title="Points attendus : 3 × P(victoire) + P(nul), match par match, d'après les occasions">xPts</th>
               <th class="xpt__col-gap" title="Points pris − points attendus : positif, une réussite qui pourrait ne pas durer ; négatif, la malchance tourne souvent">Écart</th>
-              <th class="xpt__wide xpt__col-xg" title="xG pour – xG contre : la valeur des occasions créées et concédées, d'après FotMob">xG</th>
+              <th class="xpt__wide xpt__col-xg" title="xG pour – xG contre : la valeur des occasions créées et concédées, d'après le magasin local">xG</th>
               <th class="xpt__wide xpt__col-xgdiff" title="Différence de xG (pour − contre)">Diff</th>
               <th class="xpt__wide xpt__col-finish" title="Finition : buts marqués − xG pour / buts encaissés − xG contre">Finition</th>
             </tr>

@@ -204,7 +204,7 @@ test('règles : l’état de l’index des dossiers — chargement, pas lu, jama
   assert.match(I.resumeDeLIndex(D.calcule), /^Dossiers écrits : 7 équipes, 3 championnats · leçons gardées : 8 confirmées, 21 retirées · en tout : 8 confirmées, 55 retirées, 135 en attente du carnet$/);
   assert.equal(I.resumeDeLIndex(null), 'Rien à compter : les dossiers ne sont pas lus.');
   const p = I.provenanceDeLIndex(D.calcule);
-  assert.equal(p.source, 'Écrit par le code · magasin FotMob et carnet de l’IA');
+  assert.equal(p.source, 'Écrit par le code · magasin local et carnet de l’IA');
   assert.equal(p.releveLe, D.calcule.calculeLe);
   assert.equal(p.fichier, 'data/runtime/ai-dossiers.json');
 });

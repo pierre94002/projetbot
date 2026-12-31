@@ -47,7 +47,7 @@ export const LIEN_DU_BUDGET = Object.freeze({ to: '/reglages', texte: 'Détail e
  * compare les deux textes, pour qu'ils ne se séparent jamais.
  */
 export const PROVENANCE_DU_CARNET = Object.freeze({
-  source: 'Analyses de l’IA · magasin FotMob · cotes gratuites archivées',
+  source: 'Analyses de l’IA · magasin local · cotes gratuites archivées',
   action: 'calculé',
   fichier: 'data/runtime/carnet-ia.json (refait chaque nuit) ; data/runtime/match-ai-analyses.json ; magasin SQLite : tables matches, team_stats, engine_picks, odds_quotes'
 });

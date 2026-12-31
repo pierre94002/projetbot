@@ -161,7 +161,7 @@ const texteRegles = computed(() => {
 
     <div class="cq__entete">
       <ProvenanceChip
-        source="Magasin FotMob · base SQLite (lecture seule) et notes des sources"
+        source="Magasin local · base SQLite (lecture seule) et notes des sources"
         :releve-le="d?.le ?? null"
         action="contrôlé"
         :fichier="d?.fichier ?? null"

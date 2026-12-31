@@ -165,7 +165,7 @@ const texteRattachement = (l) => {
         <span class="cm-kpi__detail">{{ t ? `${texteSaisons(premiereSaison, derniereSaison)} ; ${nombre(t.matchs)} matchs, ${nombre(nbChampionnats)} championnats` : 'résumé indisponible' }}</span>
       </div>
       <div class="cm-kpi">
-        <span class="cm-kpi__label">Rattachés à FotMob depuis 2023</span>
+        <span class="cm-kpi__label">Rattachés au magasin local depuis 2023</span>
         <span class="cm-kpi__value fdh__pct" :class="`is-${tonRattachement(partRattachee)}`">{{ t ? pourcentTexte(partRattachee) : 'non lu' }}</span>
         <span class="cm-kpi__detail">{{ t ? `${nombre(t.rattachees)} sur ${nombre(t.periode)} matchs de la période commune, même score (objectif ${OBJECTIF_RATTACHEMENT} %) ; ${nombre(t.ecarts)} écart(s) de score` : 'résumé indisponible' }}</span>
       </div>
@@ -214,7 +214,7 @@ const texteRattachement = (l) => {
       Championnat par championnat
       <HelpTip
         titre="Comment lire ce tableau"
-        texte="Pour chaque championnat : les saisons et les matchs gardés, les clubs reconnus (ceux que le vote jour + score relie à leur identifiant FotMob, sur les saisons communes avec le magasin), et la part des matchs depuis 2023 rattachés à leur rencontre FotMob avec le même score. Un club qui n’a plus joué dans un championnat suivi depuis 2023 garde son nom football-data : il n’est jamais rapproché d’un nom qui lui ressemble."
+        texte="Pour chaque championnat : les saisons et les matchs gardés, les clubs reconnus (ceux que le vote jour + score relie à leur identifiant FotMob, sur les saisons communes avec le magasin), et la part des matchs depuis 2023 rattachés à leur rencontre du magasin local avec le même score. Un club qui n’a plus joué dans un championnat suivi depuis 2023 garde son nom football-data : il n’est jamais rapproché d’un nom qui lui ressemble."
       />
     </h4>
     <div class="fdh__choix" role="radiogroup" aria-label="Championnats affichés">
@@ -240,8 +240,8 @@ const texteRattachement = (l) => {
             <th class="is-left">Saisons</th>
             <th title="Matchs gardés, toutes saisons">Matchs</th>
             <th title="Clubs reliés à leur identifiant FotMob par le vote, sur tous les clubs du championnat">Clubs reconnus</th>
-            <th title="Matchs depuis 2023 rattachés à leur rencontre FotMob avec le même score, sur les matchs de la période que couvre le magasin">Rattachés depuis 2023</th>
-            <th title="Matchs dont le score football-data diffère de celui de FotMob">Écarts</th>
+            <th title="Matchs depuis 2023 rattachés à leur rencontre du magasin local avec le même score, sur les matchs de la période que couvre le magasin">Rattachés depuis 2023</th>
+            <th title="Matchs dont le score football-data diffère de celui du magasin local">Écarts</th>
             <th class="is-left" title="Date du dernier téléchargement d'un fichier de ce championnat">Dernier relevé</th>
           </tr>
         </thead>
@@ -407,10 +407,10 @@ const texteRattachement = (l) => {
 
     <!-- 6. Les écarts de score. -->
     <h4 class="cm-group-title fdh__groupe">
-      Écarts de score entre football-data et FotMob
+      Écarts de score entre football-data et le magasin local
       <HelpTip
         titre="Ce qu’est un écart de score"
-        texte="Un match de football-data que les deux clubs et la date désignent sans hésitation au magasin, mais dont le score diffère de celui de FotMob (résultat attribué sur tapis vert, erreur d’une des deux sources). Rien n’est corrigé : le contrôle quotidien (étape 14) les reprendra."
+        texte="Un match de football-data que les deux clubs et la date désignent sans hésitation au magasin, mais dont le score diffère de celui du magasin local (résultat attribué sur tapis vert, erreur d’une des deux sources). Rien n’est corrigé : le contrôle quotidien (étape 14) les reprendra."
       />
     </h4>
     <div class="cm-table-wrap fdh__wrap fdh__wrap--court">
@@ -419,8 +419,8 @@ const texteRattachement = (l) => {
           <tr>
             <th class="is-left">Match</th>
             <th>football-data</th>
-            <th>FotMob</th>
-            <th class="is-left">Rencontre FotMob</th>
+            <th>Magasin local</th>
+            <th class="is-left">Rencontre du magasin local</th>
           </tr>
         </thead>
         <tbody>

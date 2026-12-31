@@ -26,15 +26,15 @@ import { indicateursDUneRencontre } from '../db/dayTable.js';
 export const VERSION_FICHE_APRES_MATCH = 1;
 
 /** D'où viennent les chiffres de la fiche : dit sur la page, tel quel. */
-export const PROVENANCE_FICHE = 'Pronostics du moteur gelés avant le coup d’envoi (table engine_picks du magasin SQLite), réglés sur le score et les statistiques du magasin FotMob (tables matches et team_stats) comme le bilan de la fiabilité : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.';
+export const PROVENANCE_FICHE = 'Pronostics du moteur gelés avant le coup d’envoi (table engine_picks du magasin SQLite), réglés sur le score et les statistiques du magasin local (FotMob jusqu’au 01/12, puis 365Scores ; tables matches et team_stats) comme le bilan de la fiabilité : score de la 90e minute, match attribué écarté, 0-0 de corners ou de tirs = non relevé.';
 
 /** Les phrases des états où rien ne se règle (la structure de la page reste entière). */
 export const MOTS_FICHE_APRES_MATCH = Object.freeze({
-  introuvable: 'Cette rencontre n’est pas (ou plus) au magasin FotMob : rien à régler.',
+  introuvable: 'Cette rencontre n’est pas (ou plus) au magasin local : rien à régler.',
   sansIdentifiant: 'Les clubs de cette rencontre n’ont pas d’identifiant FotMob au magasin : ses pronostics gelés ne s’y rattachent pas.',
   aVenir: 'Le match n’a pas encore de score au magasin : les pronostics se régleront quand il sera importé.',
   sansScore: 'Rencontre au magasin sans score : rien à régler.',
-  sansResultat: 'Match reporté, annulé ou arrêté (FotMob) : aucun pronostic ne se règle.',
+  sansResultat: 'Match reporté, annulé ou arrêté (noté par FotMob, jusqu’au 01/12) : aucun pronostic ne se règle.',
   attribue: 'Match attribué sur tapis vert : aucun pronostic ne se règle.',
   prolongationSansScore90: 'Match prolongé dont le déroulé ne donne pas le score de la 90e minute : les buts ne se règlent pas.',
   prolongationStats: 'Match prolongé : ses corners et ses tirs couvrent 120 minutes, ils ne se règlent pas.'

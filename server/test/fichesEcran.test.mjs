@@ -106,7 +106,7 @@ test('indice de force : les treize statistiques, les trois lieux et les seuils s
   assert.equal(I.phraseDeLaPlace('Tirs concédés', 'contre', 68), 'Tirs concédés : il en concède moins que 68 % des clubs de son championnat.');
   assert.equal(I.jourDit('2026-09-21'), '21/09/2026');
   assert.equal(I.jourDit(null), 'jour inconnu');
-  assert.match(I.formuleDite({ sansXg: true }), /Sans xG : FotMob n’en publie pas/);
+  assert.match(I.formuleDite({ sansXg: true }), /Sans xG : le magasin local a trop peu de matchs de ce club avec des xG, ou avec des grosses occasions \(les grosses occasions ne sont relevées que chez FotMob, jusqu’au 01\/12\)\./);
   assert.match(I.formuleDite({ sansXg: false, formule: 'xg' }), /Avec les xG/);
 });
 
@@ -229,7 +229,7 @@ test('indice de force : l’état du bloc — chargement, club inconnu, jamais c
   const ancien = e({ erreur: 'Le serveur n\'est pas à jour : relancez demarrer-cotemaster.bat pour activer cette fonction.' });
   assert.deepEqual([ancien.cle, ancien.ton], ['pas-a-jour-serveur', 'is-warning']);
   const prov = I.provenanceDuBloc(pret.equipe.corps);
-  assert.equal(prov.source, 'FotMob (magasin) · indice de force');
+  assert.equal(prov.source, 'magasin local · indice de force');
   assert.equal(prov.releveLe, pret.equipe.corps.calculeLe);
   assert.equal(prov.fichier, pret.equipe.corps.base);
   assert.match(prov.detail, /jusqu’au 21\/09\/2026/);
@@ -350,7 +350,7 @@ test('fiche du joueur : l’état du bloc — chargement, jamais calculé, sans 
   assert.equal(J.etatDeLaFiche({ reponse: pret.joueurPeuJoue.corps }).peuJoue, true);
   assert.equal(J.etatDeLaFiche({ reponse: { ...pret.joueurEtabli.corps, etat: 'pas-a-jour' } }).aRefaire, true);
   const prov = J.provenanceDeLaFiche(pret.joueurEtabli.corps);
-  assert.deepEqual([prov.source, prov.releveLe, prov.fichier], ['FotMob (magasin) · fiches des joueurs', pret.joueurEtabli.corps.calculeLe, pret.joueurEtabli.corps.base]);
+  assert.deepEqual([prov.source, prov.releveLe, prov.fichier], ['magasin local · fiches des joueurs', pret.joueurEtabli.corps.calculeLe, pret.joueurEtabli.corps.base]);
 });
 
 // ================================================ 1 ter. les règles du tableau « ce qui prédit / ce qui trompe »
@@ -445,7 +445,7 @@ test('ce qui prédit : l’état du bloc et la phrase de chaque tableau, lue dan
   assert.equal(P.chiffresCles(vide.valeur.corps).mesurees.valeur, 'non lu');
   const prov = P.provenanceDuBloc(pret.valeur.corps);
   assert.equal(prov.releveLe, pret.valeur.corps.dernier.finiLe);
-  assert.equal(prov.source, 'FotMob (magasin) · football-data.co.uk');
+  assert.equal(prov.source, 'magasin local · football-data.co.uk');
   assert.equal(P.provenanceDuBloc(vide.valeur.corps).releveLe, null);
 });
 
@@ -475,7 +475,7 @@ test('indice de force rendu — prêt : le club (logo), les chiffres clés, la p
   assert.ok(t.includes(`À l’extérieur ${I.noteDite(lecture.lignes.ext.force)} · ${I.rangDit(lecture.lignes.ext.rang, lecture.lignes.ext.equipes)}`));
   assert.ok(t.includes(`Matchs en mémoire ${fr(tous.matchs)} matchs`));
   // La provenance réelle, avec l’heure du calcul (horloge figée au 22/10 18 h UTC).
-  assert.ok(t.includes('FotMob (magasin) · indice de force calculé le 05/10 à 14:00'), 'le vrai fournisseur et l’heure');
+  assert.ok(t.includes('magasin local · indice de force calculé le 05/10 à 14:00'), 'le vrai fournisseur et l’heure');
   assert.ok(t.includes('il y a 17 jours'), 'ancien : dit en mots');
   trouve(bloc, /prov is-ancien/, 'ambre au-delà de 48 h');
   assert.ok(t.includes('Matchs pris en compte jusqu’au 21/09/2026'));
@@ -534,7 +534,7 @@ test('indice de force rendu — jamais calculé, serveur en erreur, serveur pas 
     assert.ok(corps(tab).every((x) => (texteDe(x).match(new RegExp(mot, 'g')) ?? []).length === 3), `${cle} : chaque case dit « ${mot} »`);
     assert.equal(pied(tab).length, 2, `${cle} : Σ et ⌀ restent`);
     assert.ok(espaces(texteDe(pied(tab)[0])).includes('aucune statistique relevée'), `${cle} : Σ dit qu’il n’y a rien`);
-    assert.ok(t.includes(`FotMob (magasin) · indice de force ${heure}`), `${cle} : la provenance dit son heure, ou qu’elle n’en a pas`);
+    assert.ok(t.includes(`magasin local · indice de force ${heure}`), `${cle} : la provenance dit son heure, ou qu’elle n’en a pas`);
     const vides = cle === 'sans-ligne' ? 'pas d’indice pour ce club' : 'pas encore calculé';
     assert.ok(t.includes(`Points forts ${vides}`) && t.includes(`Points faibles ${vides}`), `${cle} : les deux listes restent`);
     assert.ok(t.includes('Pas encore de forme'), `${cle} : la forme dit pourquoi`);
@@ -612,7 +612,7 @@ test('fiche du joueur rendue — milieu établi : le joueur (drapeau, club et lo
   assert.ok(t.includes(`Apport défensif ${a.defensif.valeurTexte} ${a.defensif.place}`));
   assert.ok(t.includes(`Minutes ${fr(fiche.minutes)} ${fr(fiche.apparitions)} apparitions`));
   assert.ok(t.includes('Son poste Milieu 58 % de ses minutes à ce poste'));
-  assert.ok(t.includes('FotMob (magasin) · fiches des joueurs calculé le 05/10 à 14:00'), 'le vrai fournisseur et l’heure du calcul');
+  assert.ok(t.includes('magasin local · fiches des joueurs calculé le 05/10 à 14:00'), 'le vrai fournisseur et l’heure du calcul');
   // Les tuiles : celles du poste d’abord, avec la mémoire derrière.
   const tuiles = tuilesDe(bloc);
   assert.deepEqual(tuiles.map((x) => [x.id, x.poste]), [['xa', 'oui'], ['pc', 'oui'], ['recup', 'oui'], ['xgnp', 'oui'], ['note', 'oui'], ['xgot', 'non'], ['tirs', 'non'], ['duels', 'non'], ['xga', 'non']], 'celles du poste d’abord, puis les autres');
@@ -676,7 +676,7 @@ test('fiche du joueur rendue — gardien, peu joué, jamais calculé, sans fiche
     assert.deepEqual(entetes(tab), ['Apparition', 'Apport offensif', 'Apport défensif']);
     assert.equal(pied(tab).length, 2, `${cle} : Σ et ⌀ restent`);
     assert.ok(espaces(texteDe(corps(tab)[0])).includes('pas encore calculé'), `${cle} : le tableau dit pourquoi il est vide`);
-    assert.ok(espaces(r.texte).includes('FotMob (magasin) · fiches des joueurs heure du calcul inconnue'), `${cle} : la provenance dit qu’elle n’a pas d’heure`);
+    assert.ok(espaces(r.texte).includes('magasin local · fiches des joueurs heure du calcul inconnue'), `${cle} : la provenance dit qu’elle n’a pas d’heure`);
   }
   assert.deepEqual(rendu.interdits, []);
 });
@@ -696,7 +696,7 @@ test('ce qui prédit rendu — après le calcul : quatre tableaux, toutes leurs 
   assert.ok(t.includes(`Statistiques mesurées ${tout.length} statistiques d’équipe et de joueur jugées`));
   assert.ok(t.includes(`Celles qui comptent ${tout.filter((l) => l.verdict === 'compte').length}`));
   assert.ok(t.includes(`Celles qui trompent ${tout.filter((l) => l.verdict === 'trompe').length}`));
-  assert.ok(t.includes('FotMob (magasin) · football-data.co.uk calculé le 05/10 à 14:00'), 'la vraie provenance et l’heure');
+  assert.ok(t.includes('magasin local · football-data.co.uk calculé le 05/10 à 14:00'), 'la vraie provenance et l’heure');
   assert.ok(t.includes('Calculé du 01/02/2026 au 31/07/2026, jugé sur les matchs depuis le 01/08/2026'), 'la période réelle, lue dans le calcul');
   // Les quatre tableaux et leurs lignes : toutes, mesurées ou non.
   const attendu = { 'equipes-fotmob': 26, 'equipes-fd': 18, 'joueurs-fotmob': 16, 'fenetre-moteur': 6 };
@@ -741,7 +741,7 @@ test('ce qui prédit rendu — après le calcul : quatre tableaux, toutes leurs 
   const moteur = tableauDe(r.html, 'fenetre-moteur');
   assert.deepEqual(entetes(moteur), ['Marché', 'Source', 'Fenêtre actuelle', 'Meilleure fenêtre', 'Verdict']);
   const rm = corps(moteur).map((x) => espaces(texteDe(x)));
-  assert.ok(rm[0].startsWith('Les corners du match FotMob (magasin) 10 matchs 10 matchs'), rm[0]);
+  assert.ok(rm[0].startsWith('Les corners du match magasin local 10 matchs 10 matchs'), rm[0]);
   assert.ok(rm.slice(3).every((x) => x.includes('football-data.co.uk') && x.includes('pas mesuré dans ce calcul')));
   assert.ok(t.includes('Mesuré seulement : le moteur garde sa fenêtre de 10 matchs'));
   assert.ok(t.includes('cette page ne le lance jamais'), 'rien ne se lance d’ici');
@@ -765,7 +765,7 @@ test('ce qui prédit rendu — jamais calculé, serveur en erreur, serveur pas �
       assert.ok(corps(t).every((x) => /pas encore mesuré/.test(texteDe(x))), `${cle} ${tab} : « pas encore mesuré »`);
       assert.equal(pied(t).length, 2, `${cle} ${tab} : Σ et ⌀`);
     }
-    assert.ok(espaces(r.texte).includes('FotMob (magasin) · football-data.co.uk heure du calcul inconnue'));
+    assert.ok(espaces(r.texte).includes('magasin local · football-data.co.uk heure du calcul inconnue'));
     assert.ok(espaces(r.texte).includes('Statistiques mesurées non lu pas encore mesuré'));
   }
   // Un nouveau calcul en cours : le dernier reste lu, la page le dit.

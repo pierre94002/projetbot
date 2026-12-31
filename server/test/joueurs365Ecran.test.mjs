@@ -74,6 +74,33 @@ function blocsDe(texte, debuts, fins) {
 const DEPART_E = '1530eb34b053b89dd71f2b4bd5afabeec9a5d8d8';
 const DEPART_BARRE = 'bc0cc60a48f7a78d76673a92bc885d018cdf07dc';
 const AVANT_D2B_PANNEAU = '781ccd04c1fa4cfe06f195ed5935a1686419d2ef';
+// Lot L2c-3, 2e tour (31/12/2026, accord de Pierre) : seul le texte du paragraphe « Comment ça tourne » du panneau a
+// changé. L'empreinte d'avant D-2b reste : T81 lit le panneau avec l'ancien paragraphe remis à la place du neuf, qui doit
+// y être 1 fois (sinon le fichier d'avant passerait aussi).
+const PARAGRAPHE_AVANT_L2C3 = [
+  "            Tourne tant que l'appli est ouverte, sans Claude et sans quota payant (FotMob, football-data.co.uk) : une passe une minute après le",
+  "            démarrage, qui rattrape tout ce qui s'est joué depuis la dernière passe réussie (jusqu'à 60 jours), puis toutes les",
+  "            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. Le contrôle des scores et la relance des feuilles tardives passent",
+  "            une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit (détail dans la carte",
+  "            « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,",
+  "            4 semaines ou 12 mois dans CoteMaster\\sauvegardes, restauration d'essai chaque semaine — détail dans la carte « Sauvegardes »)."
+].join('\n');
+const PARAGRAPHE_L2C3 = [
+  "            Tourne tant que l'appli est ouverte, sans quota payant : une passe une minute après le",
+  "            démarrage, qui rattrape tout ce qui s'est joué depuis la dernière passe réussie (jusqu'à 60 jours), puis toutes les",
+  "            {{ Math.round((overview.intervalMinutes ?? 180) / 60) }} heures. FotMob est fermé aux programmes depuis le 01/12 : les passes lisent",
+  "            365Scores (calendrier, résultats contrôlés par ESPN, statistiques d'équipe, classements, joueurs) ; les cotes gratuites viennent de",
+  "            football-data.co.uk, ESPN, 365Scores, Kalshi et Smarkets. Claude écrit les analyses d'avant et d'après match, le bulletin du jour,",
+  "            le bilan de la semaine et le résumé du mois, par l'abonnement de Pierre, avec un budget par jour et par semaine (mode économe). Le",
+  "            contrôle de cohérence des scores passe une fois par jour, les cotes passées toutes les douze heures, le gel des pronostics du moteur chaque nuit",
+  "            (détail dans la carte « Enregistreurs »), la sauvegarde de la base chaque nuit (copie compressée gardée 7 jours,",
+  "            4 semaines ou 12 mois dans CoteMaster\\sauvegardes, restauration d'essai chaque semaine — détail dans la carte « Sauvegardes »)."
+].join('\n');
+/** Le panneau avec l'ancien paragraphe « Comment ça tourne » à la place du neuf (lève si le neuf n'y est pas 1 fois). */
+function panneauAvantL2c3(lu) {
+  assert.equal(lu.split(PARAGRAPHE_L2C3).length - 1, 1, 'le paragraphe « Comment ça tourne » du lot L2c-3, 1 fois');
+  return lu.replace(PARAGRAPHE_L2C3, () => PARAGRAPHE_AVANT_L2C3);
+}
 
 // ==================================================================================================== T17 (R83, R88)
 test('T17. E sans ses quatre blocs E2b-3 = le départ (sha1 en dur), de même AppTopbar.vue sans ses trois ; chaque bloc dit « Lot E2b-3 » (jumeau : une ligne vide hors bloc, dans E puis dans AppTopbar.vue → rouge)', () => {
@@ -135,7 +162,7 @@ test('T80. Chaque code de RAISONS_ALERTE_JOUEURS_365 a sa phrase dans le texte, 
 
 // ==================================================================================================== T81 (R83)
 test('T81. Le panneau : l’import, la valeur et la note DANS les trois blocs `[365, séance 1 : ajout pur]` (modèle T178), la note après celle des classements, « Lot E2b-3 » dans chaque bloc ; hors des blocs, le fichier d’avant D-2b à l’octet (T132) (jumeau : l’import hors bloc → rouge)', () => {
-  const panneau = lireUi('components/settings/RefreshStatusPanel.vue');
+  const panneau = panneauAvantL2c3(lireUi('components/settings/RefreshStatusPanel.vue'));
   const { hors, blocs } = blocsDe(panneau, DEBUTS_365, FINS_365);
   assert.equal(blocs.length, 3);
   assert.match(blocs[0], /import \{ texteAlerteJoueurs365 \} from '@\/utils\/alerteJoueurs365\.js';/);

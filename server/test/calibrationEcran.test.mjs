@@ -274,8 +274,17 @@ test('écran : le mois en cours — son état, les chiffres clés, la courbe et 
     'Pronostics gelés qui n’entrent pas dans cette lecture',
     'Mois précédents',
     'septembre 2026',
-    'Pronostics gelés du moteur · magasin FotMob · cotes gratuites archivées'
+    'Pronostics gelés du moteur · magasin local · cotes gratuites archivées'
   ]) assert.ok(tx.includes(morceau), `manque : ${morceau}`);
+  // Lot L3-6 (libellés, 31/12/2026) : la liste « provenance » dit la vraie source des résultats, récrite à l'affichage par la
+  // règle pure ui/src/utils/provenanceCalibration.js (calibration.js est scellé par le banc de l'étape 46) ; les trois
+  // autres lignes, telles que le serveur les donne.
+  const P = await imp(path.join(UI, 'src', 'utils', 'provenanceCalibration.js'));
+  const venue = reponses.enCours.provenance;
+  assert.equal(venue.resultats, P.RESULTATS_DU_SERVEUR, 'le vrai serveur dit encore le texte d’aujourd’hui');
+  assert.ok(tx.includes(P.RESULTATS_DITS), 'les résultats : le magasin local, FotMob jusqu’au 01/12, puis 365Scores');
+  assert.ok(!tx.includes(venue.resultats), 'plus le texte du serveur tel quel');
+  for (const cle of ['pronostics', 'cloture', 'paris']) assert.ok(tx.includes(venue[cle]), `la ligne « ${cle} », telle quelle`);
   assert.ok(tx.includes(R.SEULS_TROIS_MARCHES), 'la phrase des trois marchés cotés gratuitement');
   assert.match(tx, /Mois en cours, préparé par l’actualisation le 05\/10\/2026 à 14 h 00/);
   assert.doesNotMatch(r.html, /data-raison-sans-bilan/, 'un bilan est là : aucune raison d’absence à dire');

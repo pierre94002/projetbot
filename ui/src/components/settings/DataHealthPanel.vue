@@ -208,7 +208,7 @@ const texteCellule = (l, cle) => `${nombre(l.avec?.[cle])} match(s) sur ${nombre
     </div>
     <div class="sante__entete">
       <ProvenanceChip
-        source="Magasin FotMob · base SQLite (lecture seule)"
+        source="Magasin local · base SQLite (lecture seule)"
         :releve-le="c?.le ?? null"
         action="contrôlé"
         :fichier="d?.fichier ?? null"
@@ -382,8 +382,8 @@ const texteCellule = (l, cle) => `${nombre(l.avec?.[cle])} match(s) sur ${nombre
       <AppIcon name="search" :size="12" />
       <span v-if="c?.fotmob?.lu">{{ phraseFotmob }}</span>
       <span v-else>
-        Pages de compétition FotMob (le calendrier complet) : pas relues toutes saisons à ce contrôle (réseau, à la demande) ; la saison en cours l'est à
-        chaque passe par l'étape « omissions », dont le carnet reprend les rencontres encore absentes.
+        Pages de compétition FotMob (le calendrier complet) : plus de source depuis le 01/12 ; l'étape « omissions », qui relisait la saison en cours à
+        chaque passe, ne tourne plus.
       </span>
     </p>
     <p class="sante__pied">

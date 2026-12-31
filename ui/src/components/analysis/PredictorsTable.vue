@@ -68,7 +68,7 @@ const tableaux = computed(() =>
 );
 const raisonDeLaLigne = computed(() => (lu.value.cle === 'chargement' ? 'lecture en cours' : mesure.value ? 'pas mesuré dans ce calcul' : 'pas encore mesuré'));
 const iconeDeLaNote = (ton) => (ton === 'is-danger' ? 'x' : ton === 'is-warning' ? 'alert' : 'info');
-const SOURCES = Object.freeze({ magasin: 'FotMob (magasin)', 'football-data': 'football-data.co.uk' });
+const SOURCES = Object.freeze({ magasin: 'magasin local', 'football-data': 'football-data.co.uk' });
 </script>
 
 <template>

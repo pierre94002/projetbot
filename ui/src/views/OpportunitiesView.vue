@@ -250,7 +250,7 @@ function quandDuMatch(l) {
   const t = new Date(l.commenceTime);
   if (Number.isNaN(t.getTime())) return { jour: 'date inconnue', heure: null, titre: 'La liste des matchs ne donne pas de date pour cette rencontre.' };
   if (!l.exactKickoff) {
-    return { jour: JOUR_COURT_UTC.format(t), heure: null, titre: `${DATE_LONGUE_UTC.format(t)} — heure du coup d'envoi à confirmer : le match n'est connu que par le calendrier FotMob.` };
+    return { jour: JOUR_COURT_UTC.format(t), heure: null, titre: `${DATE_LONGUE_UTC.format(t)} — heure du coup d'envoi à confirmer : ce match n'est connu que par un calendrier qui donne le jour sans l'heure.` };
   }
   return { jour: JOUR_COURT.format(t), heure: HEURE.format(t), titre: `Coup d'envoi : ${DATE_LONGUE.format(t)}` };
 }
@@ -419,7 +419,7 @@ const descriptionVide = computed(() => {
       <div v-if="donnees" class="opps__sources">
         <span v-if="calcul" class="opps__source">
           <span class="opps__source-for">Moteur</span>
-          <ProvenanceChip source="Moteur CôteMaster · magasin FotMob et cotes relevées" action="calculé" :releve-le="donnees.generatedAt" :vieux-apres-heures="1" :detail="calcul.titre">
+          <ProvenanceChip source="Moteur CôteMaster · magasin local et cotes relevées" action="calculé" :releve-le="donnees.generatedAt" :vieux-apres-heures="1" :detail="calcul.titre">
             <template #quand="{ ancien, ilYA: depuis }">{{ calcul.texte }}<template v-if="ancien"> · {{ depuis }}</template></template>
           </ProvenanceChip>
         </span>
@@ -481,7 +481,7 @@ const descriptionVide = computed(() => {
       icon="cpu"
       eyebrow="Calcul en cours"
       title="Le moteur passe en revue les matchs de la semaine"
-      subtitle="Le calcul du Repérage, sans repli payant (magasin FotMob seulement) : comptez une à deux minutes. La liste se met à jour toute seule."
+      subtitle="Le calcul du Repérage, sans repli payant (magasin local seulement) : comptez une à deux minutes. La liste se met à jour toute seule."
     >
       <div class="opps__progress">
         <span class="cm-bar opps__bar"><span class="cm-bar__fill" :style="{ width: `${avancement?.pct ?? 0}%` }" /></span>

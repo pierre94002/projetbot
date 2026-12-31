@@ -35,6 +35,7 @@ import {
   lignesDesMoisFiges,
   SEULS_TROIS_MARCHES
 } from '@/utils/calibration.js';
+import { provenanceDite } from '@/utils/provenanceCalibration.js';
 
 /**
  * LA CALIBRATION DU MOIS (étape 20 du plan, 13/10/2026), bloc d'Historique moteur : ce que le moteur avait
@@ -118,7 +119,7 @@ const jugeGlobal = computed(() => jugeDit(global.value?.juge));
 const libelleLecture = computed(() => LECTURES.find((l) => l.value === lecture.value)?.label ?? '');
 const titreCourbe = computed(() => `${optionsMarches.value.find((o) => o.value === marche.value)?.label ?? 'Tous les marchés'} · ${moisDit(bilan.value?.mois)} · ${libelleLecture.value.toLowerCase()}`);
 const minimum = computed(() => nombreDit(data.value?.juge?.minBlocs ?? 200));
-const provenance = computed(() => data.value?.provenance ?? null);
+const provenance = computed(() => provenanceDite(data.value?.provenance ?? null));
 </script>
 
 <template>
@@ -451,7 +452,7 @@ const provenance = computed(() => data.value?.provenance ?? null);
       <!-- 8. D'où viennent ces chiffres. -->
       <footer class="calib__provenance">
         <ProvenanceChip
-          source="Pronostics gelés du moteur · magasin FotMob · cotes gratuites archivées"
+          source="Pronostics gelés du moteur · magasin local · cotes gratuites archivées"
           :releve-le="bilan?.fige ? bilan?.figeLe : bilan?.calculeLe"
           :action="bilan?.fige ? 'figé' : 'calculé'"
           fichier="Magasin SQLite : tables engine_picks, matches, team_stats, odds_quotes, calibration_monthly ; data/runtime/bets.json"

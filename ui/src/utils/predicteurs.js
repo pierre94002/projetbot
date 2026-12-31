@@ -88,9 +88,9 @@ export const CATALOGUE_MOTEUR = Object.freeze(
  * football-data).
  */
 export const SECTIONS = Object.freeze([
-  Object.freeze({ cle: 'equipes-fotmob', genre: 'statistique', echelle: 'equipe', source: 'magasin', titre: 'Les équipes · FotMob (magasin)' }),
+  Object.freeze({ cle: 'equipes-fotmob', genre: 'statistique', echelle: 'equipe', source: 'magasin', titre: 'Les équipes · magasin local' }),
   Object.freeze({ cle: 'equipes-fd', genre: 'statistique', echelle: 'equipe', source: 'football-data', titre: 'Les équipes · football-data.co.uk' }),
-  Object.freeze({ cle: 'joueurs-fotmob', genre: 'statistique', echelle: 'joueur', source: 'magasin', titre: 'Les joueurs · FotMob (magasin)' }),
+  Object.freeze({ cle: 'joueurs-fotmob', genre: 'statistique', echelle: 'joueur', source: 'magasin', titre: 'Les joueurs · magasin local' }),
   Object.freeze({ cle: 'fenetre-moteur', genre: 'moteur', echelle: 'equipe', source: null, titre: 'La fenêtre du moteur · corners, tirs, tirs cadrés' })
 ]);
 
@@ -348,12 +348,12 @@ export function chiffresCles(reponse) {
 export function provenanceDuBloc(reponse) {
   const dernier = reponse?.dernier ?? null;
   return {
-    source: 'FotMob (magasin) · football-data.co.uk',
+    source: 'magasin local · football-data.co.uk',
     releveLe: dernier?.finiLe ?? null,
     action: 'calculé',
     fichier: 'table stat_value de la base SQLite du magasin, sur ce PC',
     detail: dernier
-      ? `Calcul n° ${dernier.id} (${dernier.ou === 'serveur' ? 'lancé à la main dans le serveur' : dernier.ou === 'bac' ? 'lancé dans le bac à sable' : 'calcul d’essai'}). Magasin SQLite (FotMob), par sa table du jour J : ce que l’appli savait la veille de chaque match ; football-data.co.uk : fichiers CSV gardés sur ce PC.`
+      ? `Calcul n° ${dernier.id} (${dernier.ou === 'serveur' ? 'lancé à la main dans le serveur' : dernier.ou === 'bac' ? 'lancé dans le bac à sable' : 'calcul d’essai'}). Magasin local (FotMob jusqu’au 01/12, puis 365Scores), par sa table du jour J : ce que l’appli savait la veille de chaque match ; football-data.co.uk : fichiers CSV gardés sur ce PC.`
       : 'Aucun calcul fini : la valeur des statistiques se calcule à la main.'
   };
 }

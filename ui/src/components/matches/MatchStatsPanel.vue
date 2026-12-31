@@ -25,13 +25,17 @@ const props = defineProps({
   // Σ/⌀ (qui n'ont de sens que pour DEUX équipes d'un même match).
   singleTeam: { type: Boolean, default: false },
   // Compétition : retrouve le logo de chaque club d'après son nom.
-  league: { type: String, default: null }
+  league: { type: String, default: null },
+  // D'où viennent les chiffres, pour la note du bas : 'fotmob' = une rangée du
+  // magasin local (le serveur marque ainsi toute rangée du magasin, même lue chez
+  // 365Scores : matchDetailsFromStore) ; sinon API-Football, qui ne la dit pas.
+  source: { type: String, default: 'api-football' }
 });
 
 // L'ordre renvoyé par l'API n'est pas garanti domicile/extérieur : on réordonne
 // pour toujours afficher l'équipe consultée à gauche, quel que soit son statut.
 const primary = computed(() => props.teams.find((t) => t.teamId === props.primaryTeamId) ?? props.teams[0] ?? null);
-const opponent = computed(() => props.teams.find((t) => t.teamId !== props.primaryTeamId) ?? props.teams[1] ?? null);
+const opponent = computed(() => props.teams.find((t) => t !== primary.value) ?? props.teams[1] ?? null);
 
 const primaryName = computed(() => primary.value?.teamName ?? props.fallbackPrimaryName);
 const opponentName = computed(() => opponent.value?.teamName ?? props.fallbackOpponentName);
@@ -123,7 +127,10 @@ function partDomicile(row) {
 
     <p class="cm-text-muted match-stats__footnote">
       <AppIcon name="info" :size="12" />
-      <span>
+      <span v-if="source === 'fotmob'">
+        Stats lues dans le magasin local (FotMob jusqu'au 01/12, puis 365Scores). Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).
+      </span>
+      <span v-else>
         Stats lues chez API-Football (plan gratuit). Un "—" signifie que la source ne publie pas ce chiffre pour ce match (jamais estimé).
       </span>
     </p>

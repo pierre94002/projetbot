@@ -294,7 +294,7 @@ function blocCalibration(c) {
   const base = {
     cle: 'calibration',
     titre: 'Annoncé face à réalisé',
-    source: { libelle: 'Pronostics gelés du moteur · magasin FotMob (étape 20), bilan préparé par l’actualisation', fichier: 'data/runtime/calibration-en-cours.json (mois en cours) ; table calibration_monthly du magasin SQLite (mois figés)' },
+    source: { libelle: 'Pronostics gelés du moteur · magasin local (étape 20), bilan préparé par l’actualisation', fichier: 'data/runtime/calibration-en-cours.json (mois en cours) ; table calibration_monthly du magasin SQLite (mois figés)' },
     mesureLe: c.bilan?.fige ? c.bilan.figeLe : c.bilan?.calculeLe ?? null,
     action: c.bilan?.fige ? 'figé' : 'préparé',
     lien: lien('calibration')

@@ -171,7 +171,7 @@ const iconeDeLaNote = (ton) => (ton === 'is-danger' ? 'x' : ton === 'is-warning'
       <!-- 2. Les faits du moment. -->
       <h4 class="cm-group-title aid__groupe">Faits du moment</h4>
       <ul class="aid__faits" data-dossier="faits">
-        <li data-fait="classement"><AppIcon name="trophy" :size="13" /><span>{{ phrases?.classement ?? 'Classement : pas de table officielle FotMob où ce club figure.' }}</span></li>
+        <li data-fait="classement"><AppIcon name="trophy" :size="13" /><span>{{ phrases?.classement ?? 'Classement : pas de table officielle où ce club figure (classement 365Scores depuis le 14/12, FotMob avant).' }}</span></li>
         <li data-fait="series"><AppIcon name="activity" :size="13" /><span>{{ phrases?.series?.length ? `Séries en cours : ${phrases.series.join(', ')}.` : 'Séries en cours : aucune qui se remarque.' }}</span></li>
         <li data-fait="entraineur"><AppIcon name="users" :size="13" /><span>{{ phrases?.entraineur ?? 'Entraîneur : inconnu des compositions relevées.' }}</span></li>
         <li data-fait="style"><AppIcon name="target" :size="13" /><span>{{ phrases?.style ?? 'Style de jeu : pas encore lu (moins de 6 matchs de championnat relevés).' }}</span></li>

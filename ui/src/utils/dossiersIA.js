@@ -35,7 +35,7 @@ export function etatDuDossier({ chargement = false, erreur = null, reponse = nul
   if (chargement || !reponse) return { cle: 'chargement', ton: '', titre: 'Lecture en cours', texte: 'Lecture du dossier…' };
   if (reponse.etat === 'absent') return { cle: 'jamais', ton: 'is-info', titre: 'Pas encore calculé', texte: `Les dossiers de l’IA n’ont pas encore été écrits : la prochaine passe de nuit de l’actualisation le fera (quelques secondes, sans aucun appel à Claude). ${garde}` };
   if (reponse.etat === 'autreVersion') return { cle: 'autre-version', ton: 'is-warning', titre: 'Dossier d’une autre forme', texte: `Ce dossier a été écrit par une autre forme du calcul : la prochaine passe de nuit le refait, et l’IA ne le lit pas en attendant. ${garde}` };
-  if (!reponse.dossier) return { cle: 'sans-dossier', ton: 'is-info', titre: 'Pas de dossier pour ce club', texte: `Un dossier s’écrit pour chaque club qui a joué dans l’année (match relevé au magasin FotMob). ${garde}` };
+  if (!reponse.dossier) return { cle: 'sans-dossier', ton: 'is-info', titre: 'Pas de dossier pour ce club', texte: `Un dossier s’écrit pour chaque club qui a joué dans l’année (match relevé au magasin local). ${garde}` };
   return { cle: 'pret', ton: '', titre: null, texte: null };
 }
 
@@ -54,7 +54,7 @@ export function etatDuDossierChampionnat({ chargement = false, erreur = null, re
   if (chargement || !reponse) return { cle: 'chargement', ton: '', titre: 'Lecture en cours', texte: 'Lecture du dossier…' };
   if (reponse.etat === 'absent') return { cle: 'jamais', ton: 'is-info', titre: 'Pas encore calculé', texte: `Les dossiers de l’IA n’ont pas encore été écrits : la prochaine passe de nuit de l’actualisation le fera (quelques secondes, sans aucun appel à Claude). ${garde}` };
   if (reponse.etat === 'autreVersion') return { cle: 'autre-version', ton: 'is-warning', titre: 'Dossier d’une autre forme', texte: `Ce dossier a été écrit par une autre forme du calcul : la prochaine passe de nuit le refait, et l’IA ne le lit pas en attendant. ${garde}` };
-  if (!reponse.championnat) return { cle: 'sans-dossier', ton: 'is-info', titre: 'Pas de dossier pour ce championnat', texte: `Un dossier de championnat s’écrit pour chaque compétition où un club a joué dans l’année (match relevé au magasin FotMob). ${garde}` };
+  if (!reponse.championnat) return { cle: 'sans-dossier', ton: 'is-info', titre: 'Pas de dossier pour ce championnat', texte: `Un dossier de championnat s’écrit pour chaque compétition où un club a joué dans l’année (match relevé au magasin local). ${garde}` };
   return { cle: 'pret', ton: '', titre: null, texte: null };
 }
 
@@ -64,7 +64,7 @@ export function provenanceDuDossier(reponse) {
   const p = reponse?.provenance ?? {};
   const morceaux = [p.faits, p.absents, p.entraineur, p.style, p.lecons].filter(Boolean);
   return {
-    source: 'Écrit par le code · magasin FotMob et carnet de l’IA',
+    source: 'Écrit par le code · magasin local et carnet de l’IA',
     releveLe: d?.majLe ?? reponse?.calculeLe ?? null,
     action: 'mis à jour',
     fichier: reponse?.fichier ?? 'data/runtime/ai-dossiers.json',

@@ -34,7 +34,7 @@ import { ApiError, optionalStringParam } from '../middlewares/errorHandler.js';
 /** D'où viennent les chiffres : dit tel quel, avec le vrai fournisseur de chaque morceau. */
 export const PROVENANCE = Object.freeze({
   cotes: 'Cotes archivées dans la base SQLite de ce PC (table odds_quotes) : football-data.co.uk (fichiers CSV gardés sur ce PC, depuis 2000), ESPN, 365Scores, Kalshi et Smarkets (relevés gratuits, depuis le 04/10/2026) et The Odds API (vos bookmakers, relevés payants faits à la main).',
-  resultats: 'Résultats à la 90e minute : le magasin FotMob de la base SQLite (table du jour J) et les scores de football-data.co.uk.',
+  resultats: 'Résultats à la 90e minute : le magasin local de la base SQLite (FotMob jusqu’au 01/12, puis 365Scores ; table du jour J) et les scores de football-data.co.uk.',
   calcul: 'Calculé chaque nuit par l’actualisation (étape « connaitreMarche »), dans un processus à part ; rangé dans les tables market_knowledge_runs et market_knowledge. Rien n’est calculé en ouvrant la page.',
   regle: 'Mesuré seulement : le moteur ne lit rien de cette page, aucun de ses chiffres n’en dépend.'
 });

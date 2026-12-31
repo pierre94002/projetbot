@@ -286,7 +286,7 @@ test('la carte « Contrôle quotidien » : le feu, les échecs d’abord avec le
   assert.ok(texte.includes(`Contrôles ${p.controles.length} ${comptes.vert} verts, ${comptes.orange} orange, ${comptes.rouge} rouges, 0 en panne, ${comptes['non-fait']} pas faits`));
   assert.ok(texte.includes(`Durée de la passe ${U.duree(p.dureeMs)} ${nombre(p.fenetre.rencontres)} rencontres du 05/09/2026 au 05/10/2026 ; le serveur jamais tenu plus de ${p.blocMaxMs} ms d'affilée`));
   assert.ok(texte.includes(`Pronostics « à vérifier » ${U.pluriel(p.aVerifier.clubs, 'club', 'clubs')} aux données douteuses`));
-  assert.match(texte, /Magasin FotMob · base SQLite \(lecture seule\) et notes des sources/);
+  assert.match(texte, /Magasin local · base SQLite \(lecture seule\) et notes des sources/);
   assert.match(texte, /Rouge : des données impossibles ou contradictoires .* trouvées depuis moins de 24 h ; ensuite « connu », orange/);
   // Les contrôles en échec, rouges d'abord, chacun avec son constat et ses premiers constats (« nouveau »).
   // Un bloc par contrôle en échec : la classe « cq__echec » elle-même (pas « cq__echec-tete »).

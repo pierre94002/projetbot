@@ -66,7 +66,7 @@ test('règles : pures ; les états du bloc ; la provenance réelle ; la forme (�
   assert.equal(U.etatDuDossier({ clubId: 'fotmob-1', reponse: R.sansDossier }).cle, 'sans-dossier');
   assert.equal(U.etatDuDossier({ clubId: 'fotmob-1', reponse: R.pret }).cle, 'pret');
   const p = U.provenanceDuDossier(R.pret);
-  assert.deepEqual([p.source, p.releveLe, p.action, p.fichier], ['Écrit par le code · magasin FotMob et carnet de l’IA', R.pret.dossier.majLe, 'mis à jour', 'data/runtime/ai-dossiers.json']);
+  assert.deepEqual([p.source, p.releveLe, p.action, p.fichier], ['Écrit par le code · magasin local et carnet de l’IA', R.pret.dossier.majLe, 'mis à jour', 'data/runtime/ai-dossiers.json']);
   assert.match(p.detail, /Refait chaque nuit, seulement quand l’équipe a joué\.$/);
   const b = R.pret.dossier.forme.bilan;
   const f = U.lignesDeForme(R.pret.dossier);
@@ -100,7 +100,7 @@ test('mémoire de l’IA rendue — prêt : le club (logo), la provenance et l�
   assert.ok(t.startsWith('Écrit par le code chaque nuit · lu par l’IA seule Mémoire de l’IA'), t.slice(0, 120));
   const ligneDuClub = r.html.split('class="aid__club')[1]?.split('</p>')[0] ?? '';
   assert.ok(ligneDuClub.includes(logo(club)), 'le logo du club, sur sa ligne');
-  assert.ok(t.includes('Écrit par le code · magasin FotMob et carnet de l’IA mis à jour le 05/10 à 14:00'), 'la vraie provenance et l’heure');
+  assert.ok(t.includes('Écrit par le code · magasin local et carnet de l’IA mis à jour le 05/10 à 14:00'), 'la vraie provenance et l’heure');
   assert.ok(t.includes(`Matchs pris en compte jusqu’au ${U.jourDit(R.pret.dossier.jusquAu)}`));
   assert.ok(t.includes(espaces(R.pret.phrases.classement)), 'le classement');
   assert.ok(t.includes(espaces(R.pret.phrases.forme)), 'la forme en une phrase');
@@ -168,7 +168,7 @@ test('mémoire de l’IA rendue — jamais calculé, autre forme, club sans doss
       assert.equal(pied(tab).length, 2, `${cle} : Σ et ⌀ de ${nom}`);
       assert.ok(corps(tab).length >= 1, `${cle} : ${nom} dit qu’il est vide`);
     }
-    assert.ok(espaces(r.texte).includes('Écrit par le code · magasin FotMob et carnet de l’IA'), `${cle} : la provenance reste`);
+    assert.ok(espaces(r.texte).includes('Écrit par le code · magasin local et carnet de l’IA'), `${cle} : la provenance reste`);
   }
   const sans = await rendu.rendre(Carte, { clubId: null, clubName: '', league: null }, []);
   assert.deepEqual(sans.appels, [], 'sans identifiant, aucune lecture');
