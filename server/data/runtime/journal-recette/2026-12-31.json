@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 878,
+    "minutesObservees": 1068,
     "minutesDeVeille": 0,
     "minutesArret": 11,
     "minutesEnErreur": 0,
-    "tours": 89,
-    "toursReussis": 89
+    "tours": 108,
+    "toursReussis": 108
   },
   "serveur": {
     "demarrages": [
@@ -33,9 +33,9 @@
     "trous": []
   },
   "passes": {
-    "total": 6,
+    "total": 7,
     "ok": 0,
-    "partielles": 6,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -134,6 +134,21 @@
             "resume": "1 résultat écrit (1 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 1 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-31T16:39:41.666Z",
+        "raison": "périodique",
+        "debut": "2026-12-31T16:39:41.666Z",
+        "fin": "2026-12-31T16:52:40.224Z",
+        "dureeS": 779,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          }
+        ]
       }
     ]
   },
@@ -146,7 +161,7 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-31T13:39:36.923Z",
+    "releves": "2026-12-31T16:52:36.455Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -171,10 +186,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 38,
-    "ok": 38,
+    "appels": 58,
+    "ok": 58,
     "echecs": 0,
-    "tokens": 629739
+    "tokens": 979707
   },
   "direct": {
     "suspensions": 0,
@@ -658,11 +673,26 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-31|etape-en-alerte|resultats365|16:52:40",
+      "le": "2026-12-31T16:52:40.224Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-31T16:39:41.666Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-06T00:26:58.262Z",
       "2026-12-06T03:55:10.083Z",
       "2026-12-06T06:56:59.272Z",
       "2026-12-06T09:59:51.519Z",
@@ -861,7 +891,8 @@
       "2026-12-31T06:05:40.926Z",
       "2026-12-31T09:12:35.240Z",
       "2026-12-31T12:14:54.366Z",
-      "2026-12-31T13:33:51.440Z"
+      "2026-12-31T13:33:51.440Z",
+      "2026-12-31T16:39:41.666Z"
     ],
     "alertes": {
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
