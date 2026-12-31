@@ -4,12 +4,13 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1068,
+    "minutesObservees": 1428,
     "minutesDeVeille": 0,
     "minutesArret": 11,
     "minutesEnErreur": 0,
-    "tours": 108,
-    "toursReussis": 108
+    "tours": 144,
+    "toursReussis": 144,
+    "minutesNonObservees": 1
   },
   "serveur": {
     "demarrages": [
@@ -33,9 +34,9 @@
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -149,6 +150,26 @@
             "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
           }
         ]
+      },
+      {
+        "id": "2026-12-31T19:52:40.442Z",
+        "raison": "périodique",
+        "debut": "2026-12-31T19:52:40.442Z",
+        "fin": "2026-12-31T19:58:07.170Z",
+        "dureeS": 327,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "resultats365",
+            "statut": "warn",
+            "resume": "0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe)."
+          },
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3,3 s sur 1 159 rencontres des 30 derniers jours (le serveur jamais tenu plus de 300 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor"
+          }
+        ]
       }
     ]
   },
@@ -161,13 +182,14 @@
     ]
   },
   "controleDuJour": {
-    "releves": "2026-12-31T16:52:36.455Z",
-    "pire": "orange",
-    "rouges": [],
+    "releves": "2026-12-31T19:58:03.804Z",
+    "pire": "rouge",
+    "rouges": [
+      "chiffres-equipe"
+    ],
     "oranges": [
       "mauvaise-competition",
       "rencontres-sans-identifiant",
-      "chiffres-equipe",
       "classement-officiel",
       "hors-reperes-statistiques",
       "match-aberrant"
@@ -186,10 +208,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 58,
-    "ok": 58,
+    "appels": 62,
+    "ok": 62,
     "echecs": 0,
-    "tokens": 979707
+    "tokens": 1062382
   },
   "direct": {
     "suspensions": 0,
@@ -689,11 +711,76 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2026-12-31|etape-en-alerte|resultats365|19:58:07",
+      "le": "2026-12-31T19:58:07.170Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "resultats365",
+      "texte": "resultats365 : 0 résultat écrit (0 contrôlé par ESPN, 0 non contrôlé), 1 en attente de contrôle, 0 déjà connu ; 0 feuille lue. lointain : 0 journée(s) relue(s) ; complétude : contrôle de complétude déjà fait aujourd’hui (repère completudeLe).",
+      "details": {
+        "passe": "2026-12-31T19:52:40.442Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|etape-en-alerte|controleQuotidien|19:58:07",
+      "le": "2026-12-31T19:58:07.170Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3,3 s sur 1 159 rencontres des 30 derniers jours (le serveur jamais tenu plus de 300 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor",
+      "details": {
+        "passe": "2026-12-31T19:52:40.442Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|controle-couleur|chiffres-equipe|20:06:51",
+      "le": "2026-12-31T20:06:51.932Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "chiffres-equipe",
+      "texte": "Contrôle « Chiffres d’équipe impossibles » : orange → rouge.",
+      "details": {
+        "de": "orange",
+        "vers": "rouge",
+        "constat": "5 constats, dont : Accrington Stanley – Rotherham United du 29/12/2026 (3-3) — Accrington Stanley : 6 cadrés + 6 non cadrés + 1 contrés ≠ 12 tirs"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2026-12-31|constat-nouveau|chiffres-equipe:impossible:equipe:2026-12-29-accrington-stanley-rotherham-united|19:58:03",
+      "le": "2026-12-31T19:58:03.804Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "chiffres-equipe:impossible:equipe:2026-12-29-accrington-stanley-rotherham-united",
+      "texte": "Constat nouveau (chiffres-equipe) : Accrington Stanley – Rotherham United du 29/12/2026 (3-3) — Accrington Stanley : 6 cadrés + 6 non cadrés + 1 contrés ≠ 12 tirs",
+      "details": {
+        "controle": "chiffres-equipe",
+        "classe": "rouge",
+        "trouveLe": "2026-12-31T19:58:03.804Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-06T03:55:10.083Z",
       "2026-12-06T06:56:59.272Z",
       "2026-12-06T09:59:51.519Z",
       "2026-12-06T13:01:28.900Z",
@@ -892,7 +979,8 @@
       "2026-12-31T09:12:35.240Z",
       "2026-12-31T12:14:54.366Z",
       "2026-12-31T13:33:51.440Z",
-      "2026-12-31T16:39:41.666Z"
+      "2026-12-31T16:39:41.666Z",
+      "2026-12-31T19:52:40.442Z"
     ],
     "alertes": {
       "simulationSaisons": "{\"inconnus\":[\"{\\\"league\\\":\\\"Eliteserien - Norway\\\",\\\"noms\\\":[\\\"Kongsvinger\\\",\\\"Stabæk\\\"]}\",\"{\\\"league\\\":\\\"MLS\\\",\\\"noms\\\":[\\\"Winner QF 1\\\",\\\"Winner QF 2\\\"]}\"]}",
@@ -913,7 +1001,7 @@
       "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
       "rencontres-sans-identifiant": "orange",
-      "chiffres-equipe": "orange",
+      "chiffres-equipe": "rouge",
       "chiffres-joueurs": "vert",
       "classement-officiel": "orange",
       "jaunes-non-releves": "vert",
@@ -2000,7 +2088,8 @@
       "rencontres-sans-identifiant:2026-12-30-newcastle-united-nottingham-forest",
       "rencontres-sans-identifiant:2026-12-30-rangers-dundee-fc",
       "rencontres-sans-identifiant:2026-12-30-st-johnstone-heart-of-midlothian",
-      "rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora"
+      "rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora",
+      "chiffres-equipe:impossible:equipe:2026-12-29-accrington-stanley-rotherham-united"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-31T00:40:37.635Z",
