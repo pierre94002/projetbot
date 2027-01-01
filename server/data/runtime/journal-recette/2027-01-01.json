@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1234,
+    "minutesObservees": 1248,
     "minutesDeVeille": 0,
-    "minutesArret": 8,
+    "minutesArret": 188,
     "minutesEnErreur": 0,
-    "tours": 124,
-    "toursReussis": 124
+    "tours": 126,
+    "toursReussis": 126
   },
   "serveur": {
     "demarrages": [
@@ -20,13 +20,21 @@
         "type": "arret-du-serveur",
         "id": "2027-01-01|arret-du-serveur|16508|09:54:48",
         "empreinteDesCauses": "d918b9ecafa46bacf38918a9761ce132504670b3"
+      },
+      {
+        "le": "2027-01-01T22:38:58.727Z",
+        "pid": 12720,
+        "commit": "60c3ee9fa0191eba25a3823b8d4b0ed0d974ab7b",
+        "type": "arret-du-serveur",
+        "id": "2027-01-01|arret-du-serveur|12720|22:38:58",
+        "empreinteDesCauses": "d918b9ecafa46bacf38918a9761ce132504670b3"
       }
     ],
     "trous": []
   },
   "passes": {
-    "total": 8,
-    "ok": 0,
+    "total": 9,
+    "ok": 1,
     "partielles": 8,
     "enEchec": 0,
     "nuit": null,
@@ -161,6 +169,15 @@
             "resume": "Feu rouge : 35 contrôles en 3 s sur 1 132 rencontres des 30 derniers jours (le serveur jamais tenu plus de 317 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors norme"
           }
         ]
+      },
+      {
+        "id": "2027-01-01T22:39:58.700Z",
+        "raison": "au démarrage",
+        "debut": "2027-01-01T22:39:58.700Z",
+        "fin": "2027-01-01T22:47:37.413Z",
+        "dureeS": 459,
+        "issue": "ok",
+        "etapes": []
       }
     ]
   },
@@ -177,17 +194,14 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2027-01-01T19:34:25.072Z",
-    "pire": "rouge",
-    "rouges": [
-      "chiffres-equipe"
-    ],
+    "releves": "2027-01-01T22:47:32.373Z",
+    "pire": "orange",
+    "rouges": [],
     "oranges": [
       "mauvaise-competition",
-      "rencontres-sans-identifiant",
+      "chiffres-equipe",
       "classement-officiel",
-      "hors-reperes-statistiques",
-      "match-aberrant"
+      "hors-reperes-statistiques"
     ],
     "presentsAuDepart": 5
   },
@@ -203,10 +217,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 83,
-    "ok": 83,
+    "appels": 88,
+    "ok": 88,
     "echecs": 0,
-    "tokens": 1415864
+    "tokens": 1506332
   },
   "direct": {
     "suspensions": 2,
@@ -1112,6 +1126,75 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2027-01-01|arret-du-serveur|12720|22:38:58",
+      "le": "2027-01-01T22:38:58.727Z",
+      "type": "arret-du-serveur",
+      "signal": "S11",
+      "cle": "12720",
+      "texte": "CôteMaster a été arrêté : par vous ? (annonce périmée ; arrêt sans trace)",
+      "details": {
+        "pidAvant": 16508,
+        "commitAvant": "4e9539247bd8b17a75c622e1a6256c97ec134b60",
+        "commit": "60c3ee9fa0191eba25a3823b8d4b0ed0d974ab7b",
+        "code": "change",
+        "ecartMin": 180,
+        "marque": null,
+        "message": null,
+        "rapide": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|controle-couleur|rencontres-sans-identifiant|22:53:13",
+      "le": "2027-01-01T22:53:13.504Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant",
+      "texte": "Contrôle « Rencontre sans identifiant » : orange → vert.",
+      "details": {
+        "de": "orange",
+        "vers": "vert",
+        "constat": "Rien à signaler."
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|controle-couleur|chiffres-equipe|22:53:13",
+      "le": "2027-01-01T22:53:13.504Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "chiffres-equipe",
+      "texte": "Contrôle « Chiffres d’équipe impossibles » : rouge → orange.",
+      "details": {
+        "de": "rouge",
+        "vers": "orange",
+        "constat": "5 constats, dont : Accrington Stanley – Rotherham United du 29/12/2026 (3-3) — Accrington Stanley : 6 cadrés + 6 non cadrés + 1 contrés ≠ 12 tirs"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|controle-couleur|match-aberrant|22:53:13",
+      "le": "2027-01-01T22:53:13.504Z",
+      "type": "controle-couleur",
+      "signal": "S4",
+      "cle": "match-aberrant",
+      "texte": "Contrôle « Match hors norme » : orange → vert.",
+      "details": {
+        "de": "orange",
+        "vers": "vert",
+        "constat": "Rien à signaler. 1 constat déjà expliqué, montré à part."
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
     }
   ],
   "s365": {
@@ -1144,7 +1227,6 @@
   },
   "vus": {
     "passes": [
-      "2026-12-07T08:04:40.357Z",
       "2026-12-07T11:06:03.437Z",
       "2026-12-07T14:07:23.549Z",
       "2026-12-07T17:09:19.558Z",
@@ -1343,7 +1425,8 @@
       "2027-01-01T09:55:51.973Z",
       "2027-01-01T12:59:23.111Z",
       "2027-01-01T16:08:51.182Z",
-      "2027-01-01T19:16:34.022Z"
+      "2027-01-01T19:16:34.022Z",
+      "2027-01-01T22:39:58.700Z"
     ],
     "alertes": {
       "controle365": "{\"autres\":9,\"count\":19,\"parSorte\":{\"abandonne\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
@@ -1362,8 +1445,8 @@
       "club-deux-fois": "vert",
       "mauvaise-competition": "orange",
       "clubs-sans-identifiant": "vert",
-      "rencontres-sans-identifiant": "orange",
-      "chiffres-equipe": "rouge",
+      "rencontres-sans-identifiant": "vert",
+      "chiffres-equipe": "orange",
       "chiffres-joueurs": "vert",
       "classement-officiel": "orange",
       "jaunes-non-releves": "vert",
@@ -1376,7 +1459,7 @@
       "hors-reperes-buts": "vert",
       "hors-reperes-statistiques": "orange",
       "hors-reperes-cartons": "vert",
-      "match-aberrant": "orange",
+      "match-aberrant": "vert",
       "source-fotmob": "vert",
       "source-football-data": "vert",
       "source-odds-api": "vert",
