@@ -141,7 +141,7 @@ export const CONTROLES = Object.freeze([
   C('doublon-sens-inverse', 'doublons', 'Rencontre dans les deux sens', 'rouge', 'même jour, mêmes deux clubs, une fois dans chaque sens'),
   C('doublon-meme-identifiant', 'doublons', 'Même rencontre FotMob deux fois', 'rouge', 'un identifiant de rencontre FotMob sous deux clés du magasin'),
   C('club-deux-fois', 'doublons', 'Club deux fois le même jour', 'orange', 'un club qui joue deux matchs le même jour : club mal identifié ou date fausse'),
-  C('mauvaise-competition', 'doublons', 'Rencontre mal rangée', 'rouge', 'rangée dans une compétition que FotMob ne lui donnait pas (rencontres d’avant le 01/12), ou club absent du classement officiel'),
+  C('mauvaise-competition', 'doublons', 'Rencontre mal rangée', 'rouge', 'rangée dans une compétition que son intitulé ne lui donne pas (intitulé de FotMob jusqu’au 01/12, traduit de 365Scores depuis), ou club absent du classement officiel'),
   C('clubs-sans-identifiant', 'doublons', 'Club sans identifiant', 'orange', 'une rencontre dont un club n’a pas d’identifiant FotMob : rien ne s’y rattache sans le nom'),
   C('rencontres-sans-identifiant', 'doublons', 'Rencontre sans identifiant', 'orange', 'une rencontre sans identifiant de rencontre : ni FotMob, ni 365Scores (ou l’identifiant 0 de FotMob, partagé)'),
   C('joueurs-sans-identifiant', 'doublons', 'Joueurs sans identifiant', 'info', 'joueurs à l’identifiant 0 de FotMob, rangés par leur nom (limite connue de la source)'),
@@ -153,7 +153,7 @@ export const CONTROLES = Object.freeze([
   C('tirs-non-releves', 'non-releves', 'Tirs non relevés', 'orange', 'un championnat où la plupart des matchs ont 0 tir des deux côtés'),
   C('zeros-non-releves', 'non-releves', 'Autres zéros « non relevé »', 'orange', 'passes, tacles ou possession à 0, plusieurs champs défensifs à 0 ensemble'),
   C('rencontres-manquantes', 'completude', 'Match joué absent du magasin', 'rouge', 'joué selon la page de la compétition chez FotMob (étape « omissions », arrêtée depuis le 01/12 : contrôle pas fait), toujours absent après l’import'),
-  C('feuilles-en-retard', 'completude', 'Feuilles de match en retard', 'orange', 'un match joué depuis plus d’un jour sans statistiques, ni marqué « sans feuille » par la source'),
+  C('feuilles-en-retard', 'completude', 'Feuilles de match en retard', 'orange', 'un match toujours sans statistiques d’équipe 2 à 3 jours après (3 à 4 jours pour un match de 365Scores, dont l’appli lit les statistiques 48 h après le coup d’envoi) ; un match marqué « sans feuille » par FotMob n’est pas compté'),
   C('magasin-a-jour', 'completude', 'Magasin à jour', 'orange', `le magasin a-t-il reçu des rencontres dans les ${MAGASIN_HEURES} dernières heures ?`),
   C('hors-reperes-buts', 'reperes', 'Buts hors repères', 'orange', `buts, nuls, plus de 2,5 buts, les deux marquent, avantage du terrain de la saison en cours, à ${SEUIL_HORS_REPERES} écarts normaux ou plus de l’attendu`),
   C('hors-reperes-statistiques', 'reperes', 'Corners et tirs hors repères', 'orange', `corners, tirs et tirs cadrés de la saison en cours, à ${SEUIL_HORS_REPERES} écarts normaux ou plus de l’attendu`),
@@ -423,8 +423,10 @@ async function lireLaFenetre(ctx) {
   const cles = database.prepare('SELECT match_key FROM matches WHERE date >= ? AND date <= ?').all(du, au).map((r) => r.match_key);
   // Lot L3-4 (doute 1, oui de Pierre le 31/12/2026) : les rencontres écrites par 365Scores. Seules elles ont un source_ref,
   // de la forme « 365:<gameId> » (la forme stricte de matchStatsDb.js). Une lecture ratée laisse l'ensemble vide :
-  // chaque rencontre sans identifiant FotMob reste alors signalée, comme avant.
+  // chaque rencontre sans identifiant FotMob reste alors signalée, comme avant. 2e tour (relecture du 01/01/2027,
+  // constat 4) : la lecture ratée est notée (de365Illisible), pour que le constat dise « non lus », jamais « ni 365Scores ».
   let de365 = new Set();
+  let de365Illisible = false;
   try {
     de365 = new Set(
       database
@@ -435,6 +437,7 @@ async function lireLaFenetre(ctx) {
     );
   } catch {
     de365 = new Set();
+    de365Illisible = true;
   }
   const rencontres = new Map();
   const stats = new Map();
@@ -448,7 +451,7 @@ async function lireLaFenetre(ctx) {
     await ctx.pause('lecture de la fenêtre');
   }
   ctx.premiereDate = database.prepare('SELECT MIN(date) AS d FROM matches').get().d ?? null;
-  Object.assign(ctx, { cles, rencontres, stats, joueurs, impossibles, de365 });
+  Object.assign(ctx, { cles, rencontres, stats, joueurs, impossibles, de365, de365Illisible });
 }
 
 /** Les contrôles d'une rencontre (étape 12) sur chaque rencontre de la fenêtre. */
@@ -701,26 +704,45 @@ function identifiants(ctx) {
       clubs.push(constat({ controle: 'clubs-sans-identifiant', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} : ${qui} sans identifiant FotMob.` }));
     }
     // Lot L3-4 : une rencontre de 365Scores a son identifiant (source_ref « 365:<gameId> ») : elle n'est plus signalée.
-    // L'identifiant 0 de FotMob, partagé par plusieurs rencontres, reste signalé dans tous les cas.
+    // L'identifiant 0 de FotMob, partagé par plusieurs rencontres, reste signalé dans tous les cas. Si les source_ref
+    // n'ont pas pu être lus (de365Illisible), le constat ne dit pas « ni 365Scores » : il dit qu'ils n'ont pas été lus.
     if (r.fotmobId === '0' || (!r.fotmobId && !ctx.de365?.has(r.matchKey))) {
-      const quoi = r.fotmobId === '0' ? 'l’identifiant de rencontre FotMob 0, partagé par plusieurs rencontres' : 'ni identifiant de rencontre FotMob, ni identifiant 365Scores';
+      const quoi =
+        r.fotmobId === '0'
+          ? 'l’identifiant de rencontre FotMob 0, partagé par plusieurs rencontres'
+          : ctx.de365Illisible
+            ? 'pas d’identifiant de rencontre FotMob (identifiants 365Scores non lus à cette passe)'
+            : 'ni identifiant de rencontre FotMob, ni identifiant 365Scores';
       rencontres.push(constat({ controle: 'rencontres-sans-identifiant', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} : ${quoi}.` }));
     }
   }
   return { clubs, rencontres };
 }
 
-/** Feuilles en retard (match joué depuis plus d'un jour, sans statistiques ni « sans feuille ») et fraîcheur du magasin. */
+/**
+ * Feuilles en retard et fraîcheur du magasin. Une feuille en retard : un match joué, daté d'il y a 2 ou 3 jours (jours
+ * UTC), toujours sans statistiques d'équipe, et sans la marque « sans feuille » de FotMob. Lot L3-4, 2e tour (oui de
+ * Pierre le 01/01/2027 à 12 h 05) : une rencontre de 365Scores (ctx.de365) est regardée un jour plus tard, datée d'il y a
+ * 3 ou 4 jours, car l'appli ne demande ses statistiques que 48 h après le coup d'envoi (AGE_MIN_STATS_365_MS,
+ * etapes365.js, pas importé ici : un essai le garde) ; sa marque « sans feuille », posée à l'écriture et non par la
+ * source, ne l'excuse pas.
+ */
 function completude(ctx) {
   const { database, maintenant } = ctx;
   const avantHier = iso(maintenant - 3 * JOUR_MS);
   const hier = iso(maintenant - JOUR_MS);
+  const debut365 = iso(maintenant - 4 * JOUR_MS);
+  const fin365 = iso(maintenant - 2 * JOUR_MS);
   const retards = [];
   for (const r of ctx.rencontres.values()) {
-    if (r.date < avantHier || r.date >= hier) continue;
+    const de365 = Boolean(ctx.de365?.has(r.matchKey));
+    if (de365 ? r.date < debut365 || r.date >= fin365 : r.date < avantHier || r.date >= hier) continue;
     if (r.homeGoals === null || r.homeGoals === undefined || HORS_JEU.test(String(r.reason ?? '')) || r.awarded) continue;
-    if (ctx.stats.has(r.matchKey) || r.noSheet) continue;
-    retards.push(constat({ controle: 'feuilles-en-retard', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} (${r.homeGoals}-${r.awayGoals}) : pas encore de statistiques, ni « sans feuille » chez la source.` }));
+    if (ctx.stats.has(r.matchKey) || (r.noSheet && !de365)) continue;
+    const texte = de365
+      ? `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} (${r.homeGoals}-${r.awayGoals}) : pas encore de statistiques chez 365Scores.`
+      : `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} (${r.homeGoals}-${r.awayGoals}) : pas encore de statistiques, ni « sans feuille » chez la source.`;
+    retards.push(constat({ controle: 'feuilles-en-retard', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte }));
   }
   const recent = database.prepare('SELECT MAX(updated_at) AS u, COUNT(*) AS n FROM matches WHERE date >= ?').get(avantHier);
   const derniere = recent?.u ?? database.prepare('SELECT MAX(date) AS d FROM matches').get()?.d ?? null;
@@ -969,12 +991,17 @@ function separerLesExpliques(constats, liste, maintenant) {
   return { aRegarder, expliques };
 }
 
-/** Le bilan de la liste à cette passe (notes.expliques) : en vigueur, appliquées, changées, expirées, sans constat. Pur. */
-function bilanDesExpliques(liste, trouves, maintenant) {
+/**
+ * Le bilan de la liste à cette passe (notes.expliques) : en vigueur, appliquées, changées, expirées, sans constat, et non
+ * contrôlées. Pur. 2e tour (relecture du 01/01/2027, constat 1) : une entrée en vigueur dont le contrôle est en panne ou
+ * pas fait à cette passe (`statuts`, la même table que les contrôles) n'a rien pu retrouver : elle est « non contrôlée »,
+ * jamais « sans constat » (on ne sait pas).
+ */
+function bilanDesExpliques(liste, trouves, maintenant, statuts = new Map()) {
   const jour = iso(maintenant);
   const parId = new Map();
   for (const l of trouves.values()) for (const c of l) parId.set(c.id, c);
-  const bilan = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [] };
+  const bilan = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [], nonControlees: [] };
   for (const e of liste ?? []) {
     if (!(typeof e?.le === 'string' && e.le <= jour)) continue; // pas encore en vigueur : rien à dire
     const court = { cle: e.cle, raison: e.raison, le: e.le };
@@ -983,6 +1010,10 @@ function bilanDesExpliques(liste, trouves, maintenant) {
       continue;
     }
     bilan.enVigueur++;
+    if (statuts?.has(e.controle)) {
+      bilan.nonControlees.push(court);
+      continue;
+    }
     const c = parId.get(e.cle);
     if (!c) bilan.sansConstat.push(court);
     else if (gardeTient(e.garde, c)) bilan.appliquees++;
@@ -1164,7 +1195,7 @@ export async function lancerControleQuotidien({
     ligne.statutLe = statutDuControle(ligne, t);
     controles.push(ligne);
   }
-  notes.expliques = bilanDesExpliques(constatsExpliques, trouves, t);
+  notes.expliques = bilanDesExpliques(constatsExpliques, trouves, t, statuts);
   for (const s of controlesDesSources(sources)) controles.push({ ...s, statutLe: statutDuControle(s, t) });
   const ordre = new Map(CONTROLES.map((c, i) => [c.cle, i]));
   controles.sort((a, b) => ordre.get(a.cle) - ordre.get(b.cle));

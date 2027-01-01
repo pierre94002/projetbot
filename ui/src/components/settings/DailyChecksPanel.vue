@@ -107,7 +107,9 @@ const expliquesAutres = computed(() => {
   return [
     ...(b.changees ?? []).map((e) => ({ etat: 'change', cle: e.cle, phrase: `Expliqué le ${jourFr(e.le)}, mais le constat a changé : il est revenu parmi les constats à regarder. Raison notée : ${e.raison}` })),
     ...(b.expirees ?? []).map((e) => ({ etat: 'expiree', cle: e.cle, phrase: `Explication du ${jourFr(e.le)} arrivée à son terme le ${jourFr(e.jusquAu)} : le constat, s’il est encore là, est revenu parmi les constats à regarder. À revoir. Raison notée : ${e.raison}` })),
-    ...(b.sansConstat ?? []).map((e) => ({ etat: 'sans-constat', cle: e.cle, phrase: `Explication du ${jourFr(e.le)} sans constat à cette passe (sorti de la fenêtre des 30 jours, ou corrigé) : l’entrée pourra être retirée du code. Raison notée : ${e.raison}` }))
+    ...(b.sansConstat ?? []).map((e) => ({ etat: 'sans-constat', cle: e.cle, phrase: `Explication du ${jourFr(e.le)} : le contrôle n’a pas retrouvé ce constat à cette passe (championnat sans match dans les 30 derniers jours, match sorti de la fenêtre, ou corrigé). À retirer du code seulement après avoir vérifié que c’est corrigé. Raison notée : ${e.raison}` })),
+    // 2e tour (relecture du 01/01/2027) : le contrôle de l'entrée est en panne ou pas fait à cette passe ; à part, sans orange.
+    ...(b.nonControlees ?? []).map((e) => ({ etat: 'non-controlee', cle: e.cle, phrase: `Explication du ${jourFr(e.le)} : contrôle en panne ou pas fait à cette passe, on ne sait pas. Raison notée : ${e.raison}` }))
   ];
 });
 

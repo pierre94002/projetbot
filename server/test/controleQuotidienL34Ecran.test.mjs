@@ -8,6 +8,9 @@
  * (NOTES_DES_CONTROLES_365, ui/src/utils/controleQuotidien.js) est vide, et la carte, même avec ce contrôle en
  * orange, ne montre aucune note. Le tableau de tous les contrôles dit les nouvelles phrases du serveur.
  *
+ * 2e tour (relecture du 01/01/2027, constat 3, et oui de Pierre du 01/01/2027 à 12 h 05, T2-A) : « Rencontre mal rangée »
+ * sans la borne du 01/12, et la nouvelle phrase de « Feuilles de match en retard », mot pour mot.
+ *
  * La réponse de GET /api/health/checks est celle du VRAI serveur (phase « ecran » de
  * test/aides/script-controle-quotidien.mjs, dans une copie isolée rangée dans un bac simulé). Le rendu est fait
  * côté serveur (test/aides/rendu.mjs) : `fetch` remplacé, toute autre lecture refusée et comptée, rien d'écrit dans ui/.
@@ -104,12 +107,13 @@ test('la carte, « Rencontre sans identifiant » en orange : le contrôle en éc
   // 3. Le tableau de tous les contrôles : les phrases du serveur, mot pour mot ; plus les anciennes.
   const phrases = [
     'Rencontre sans identifiant une rencontre sans identifiant de rencontre : ni FotMob, ni 365Scores (ou l’identifiant 0 de FotMob, partagé)',
-    'Rencontre mal rangée rangée dans une compétition que FotMob ne lui donnait pas (rencontres d’avant le 01/12), ou club absent du classement officiel',
+    'Rencontre mal rangée rangée dans une compétition que son intitulé ne lui donne pas (intitulé de FotMob jusqu’au 01/12, traduit de 365Scores depuis), ou club absent du classement officiel',
+    'Feuilles de match en retard un match toujours sans statistiques d’équipe 2 à 3 jours après (3 à 4 jours pour un match de 365Scores, dont l’appli lit les statistiques 48 h après le coup d’envoi) ; un match marqué « sans feuille » par FotMob n’est pas compté',
     'Match joué absent du magasin joué selon la page de la compétition chez FotMob (étape « omissions », arrêtée depuis le 01/12 : contrôle pas fait), toujours absent après l’import',
     'FotMob répond-il, et ses réponses ont-elles la forme attendue ? (lu dans les réponses que l’actualisation reçoit déjà) ; « Coupée » depuis le 01/12 : fermé aux programmes, décision 75'
   ];
   for (const phrase of phrases) assert.ok(r.texte.includes(phrase), phrase);
-  for (const ancienne of ['Rencontre sans identifiant FotMob', 'que FotMob ne lui donne pas,', '(étape « omissions » de cette passe)']) {
+  for (const ancienne of ['Rencontre sans identifiant FotMob', 'que FotMob ne lui donne pas,', '(étape « omissions » de cette passe)', 'que FotMob ne lui donnait pas (rencontres d’avant le 01/12)', 'un match joué depuis plus d’un jour sans statistiques']) {
     assert.ok(!r.texte.includes(ancienne), `l’ancienne phrase « ${ancienne} » a disparu`);
   }
 });

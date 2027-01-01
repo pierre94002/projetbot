@@ -12,6 +12,11 @@
  * Tout ce qui ouvre une base tourne dans une copie isolée de la base d'essai, rangée dans un bac simulé
  * (test/aides/bacSimule.mjs : réseau coupé, heure figée au 05/10/2026 12 h UTC, jamais la vraie base) : la phase
  * « expliques » de test/aides/script-controle-quotidien.mjs. Les règles pures sont essayées ici même.
+ *
+ * 2e tour (relecture du 01/01/2027, constats 1, 2, 5 et 6) : une entrée en vigueur dont le contrôle est en panne ou pas
+ * fait à la passe est « non contrôlée » (notes.expliques.nonControlees), jamais « sans constat » ; les deux entrées de la
+ * Serbie valent jusqu'au 01/02/2027 ; trois passes de plus (p6 : deux expliqués sous un contrôle qui garde ses autres
+ * constats ; p5 : la liste du code au 02/01/2027 ; p8 : la même passe, fenêtre illisible).
  */
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,7 +30,7 @@ import { CONSTATS_EXPLIQUES, SORTES_EXPLIQUEES } from '../src/data/db/constatsEx
 const SCRIPT = path.join(SERVEUR, 'test', 'aides', 'script-controle-quotidien.mjs');
 const FICHIER_LISTE = path.join(SERVEUR, 'src', 'data', 'db', 'constatsExpliques.js');
 const ETAPES = ['fenêtre', 'contrôles par rencontre', 'doublons', 'audit des scores', 'scores face à football-data', 'scores des fichiers', 'scores dans le temps', 'identifiants', 'classements officiels', 'zéros non relevés', 'matchs manquants', 'complétude', 'hors repères', 'matchs hors norme'];
-const RIEN = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [] };
+const RIEN = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [], nonControlees: [] };
 
 /** Une phase du script d'essai, dans une copie neuve rangée dans un bac simulé (scripts du serveur compris). */
 function lancer(phase) {
@@ -112,7 +117,7 @@ test('une garde fausse ou vide, une entrée pas encore ou plus en vigueur, une c
   const [E1, E2, E3, E4, E5, E6] = liste;
   const court = (e) => ({ cle: e.cle, raison: e.raison, le: e.le });
   // Le bilan de la passe p2 : quatre entrées en vigueur (E1, E2, E5, E6), une appliquée.
-  assert.deepEqual(p2.expliques, { enVigueur: 4, appliquees: 1, changees: [court(E2), court(E6)], expirees: [{ ...court(E4), jusquAu: '2026-10-05' }], sansConstat: [court(E5)] });
+  assert.deepEqual(p2.expliques, { enVigueur: 4, appliquees: 1, changees: [court(E2), court(E6)], expirees: [{ ...court(E4), jusquAu: '2026-10-05' }], sansConstat: [court(E5)], nonControlees: [] });
   assert.deepEqual(p1.expliques, RIEN);
   assert.deepEqual(p3.expliques, RIEN);
   assert.ok(!JSON.stringify(p2.expliques).includes(E3.cle), 'une entrée pas encore en vigueur : rien à dire');
@@ -181,10 +186,48 @@ test('les règles pures : la garde, la vigueur (du jour « le » compris au jour
     appliquees: 1,
     changees: [{ cle: 'x:4', raison: 'R x:4.', le: '2026-10-01' }],
     expirees: [{ cle: 'x:3', raison: 'R x:3.', le: '2026-09-01', jusquAu: '2026-10-05' }],
-    sansConstat: [{ cle: 'x:9', raison: 'R x:9.', le: '2026-10-01' }]
+    sansConstat: [{ cle: 'x:9', raison: 'R x:9.', le: '2026-10-01' }],
+    nonControlees: []
   });
   assert.deepEqual(bilanDesExpliques([], trouves, t), RIEN);
   assert.deepEqual(bilanDesExpliques(null, trouves, t), RIEN);
+});
+
+test('2e tour (relecture du 01/01/2027, constat 1) : une entrée en vigueur dont le contrôle est en panne ou pas fait est « non contrôlée », jamais « sans constat », ni appliquée, ni changée ; une entrée expirée le reste', () => {
+  const { bilanDesExpliques } = D.__testing;
+  const t = Date.parse('2026-10-05T12:00:00.000Z');
+  const e = (cle, controle, le, jusquAu, garde = { score: '4-0' }) => ({ cle, controle, sorte: 'match-arrete', raison: `R ${cle}.`, preuve: `P ${cle}.`, le, jusquAu, garde });
+  const c = (id) => ({ id, score: '4-0', texte: 'Millwall – Bolton : FotMob 4-0, football-data 3-0.' });
+  const liste = [
+    e('x:1', 'x', '2026-10-01', '2026-11-01'), // son constat est là, garde juste
+    e('x:4', 'x', '2026-10-01', '2026-11-01', { score: '9-9' }), // son constat est là, garde fausse
+    e('x:9', 'x', '2026-10-01', '2026-11-01'), // pas de constat
+    e('x:3', 'x', '2026-09-01', '2026-10-05'), // expirée
+    e('x:6', 'x', '2026-10-06', '2026-11-01'), // pas encore en vigueur
+    e('y:1', 'y', '2026-10-01', '2026-11-01'), // pas de constat, contrôle fait
+    e('z:1', 'z', '2026-10-01', '2026-11-01') // contrôle pas fait
+  ];
+  const trouves = new Map([['x', [c('x:1'), c('x:4')]], ['y', []], ['z', []]]);
+  const court = (k) => ({ cle: k, raison: `R ${k}.`, le: k === 'x:3' ? '2026-09-01' : '2026-10-01' });
+  // Sans statut : le bilan d'avant, et une liste vide de non contrôlées.
+  const sans = { enVigueur: 5, appliquees: 1, changees: [court('x:4')], expirees: [{ ...court('x:3'), jusquAu: '2026-10-05' }], sansConstat: [court('x:9'), court('y:1'), court('z:1')], nonControlees: [] };
+  assert.deepEqual(bilanDesExpliques(liste, trouves, t), sans);
+  assert.deepEqual(bilanDesExpliques(liste, trouves, t, new Map()), sans);
+  // Le contrôle x en panne, z pas fait : leurs entrées en vigueur sont « non contrôlées », dans l'ordre de la liste.
+  const statuts = new Map([
+    ['x', { statut: 'erreur', raison: 'fenêtre illisible' }],
+    ['z', { statut: 'non-fait', raison: 'repères pas encore calculés' }]
+  ]);
+  assert.deepEqual(bilanDesExpliques(liste, trouves, t, statuts), {
+    enVigueur: 5,
+    appliquees: 0,
+    changees: [],
+    expirees: [{ ...court('x:3'), jusquAu: '2026-10-05' }],
+    sansConstat: [court('y:1')],
+    nonControlees: [court('x:1'), court('x:4'), court('x:9'), court('z:1')]
+  });
+  // La table des statuts n'est pas touchée.
+  assert.deepEqual([...statuts.keys()], ['x', 'z']);
 });
 
 // ---------------------------------------------------------------- test 4
@@ -255,7 +298,8 @@ test('la liste du code : les trois premières entrées, telles que relevées le 
   );
   const [radnicki, partizan, atletico] = CONSTATS_EXPLIQUES;
   for (const e of [radnicki, partizan]) {
-    assert.deepEqual([e.controle, e.sorte, e.le, e.jusquAu], ['classement-officiel', 'match-arrete', '2026-12-31', '2027-03-31']);
+    // 2e tour (relecture du 01/01/2027, constat 2) : jusqu'au 01/02/2027, avant la reprise du championnat serbe.
+    assert.deepEqual([e.controle, e.sorte, e.le, e.jusquAu], ['classement-officiel', 'match-arrete', '2026-12-31', '2027-02-01']);
     assert.deepEqual(e.garde, { texteContient: '1 rencontre manquante au moins' });
     assert.ok(e.raison.includes('FK Radnički 1923 – Partizan Belgrade du 10/12/2026 a été arrêté'));
     assert.ok(e.preuve.includes('gameId 4737544, statut « Abandoned »'));
@@ -309,4 +353,71 @@ test('la vraie passe et la vraie route : la liste du code, pas encore en vigueur
   assert.ok(!rouges.includes('score-football-data'));
   assert.equal(route.corps.compte.rouge, rouges.length);
   assert.ok(p1.controles['score-football-data'].statutLe === 'rouge');
+});
+
+// ---------------------------------------------------------------- 2e tour (relecture du 01/01/2027)
+
+test('2e tour (M5, M6, M9) : deux constats expliqués sous un contrôle qui garde ses autres constats — le total et les couleurs diminuent exactement, la phrase entière le dit, le bilan n’a rien d’autre', () => {
+  const { p1, p6, liste6, choisis6 } = s;
+  assert.deepEqual(p6.temps, ETAPES);
+  const avant = p1.controles['zeros-non-releves'];
+  const apres = p6.controles['zeros-non-releves'];
+  // p1, sans liste : les 17 zéros non relevés de la base d'essai, tous orange.
+  assert.deepEqual([avant.total, avant.parClasse, avant.statutLe], [17, { rouge: 0, orange: 17, info: 0 }, 'orange']);
+  assert.ok(avant.constat.startsWith('17 constats, dont : '), avant.constat.slice(0, 80));
+  // p6 : le 3e et le 4e à part, avec leur explication (garde juste, sans mesure) ; les quinze autres restent à regarder.
+  assert.deepEqual(liste6.map((e) => e.cle), choisis6.map((c) => c.id));
+  assert.ok(liste6.every((e) => e.controle === 'zeros-non-releves' && !('mesure' in e)));
+  // La section grise garde l'ordre où le contrôle les trouve (mesuré le 01/01/2027 : le 19/09 avant le 20/09), pas
+  // celui du tableau (le plus récent d'abord) : l'essai les compare sans l'ordre.
+  const parId = (l) => [...l].sort((a, b) => a.id.localeCompare(b.id));
+  assert.deepEqual(parId(apres.expliques), parId(choisis6.map((c, i) => ({ ...c, explication: explicationDe(liste6[i]) }))));
+  assert.deepEqual([apres.total, apres.parClasse, apres.statutLe], [15, { rouge: 0, orange: 15, info: 0 }, 'orange']);
+  assert.deepEqual(ids(apres.constats), ids(avant.constats).filter((id) => !liste6.some((e) => e.cle === id)), 'les autres constats, dans le même ordre');
+  // La phrase entière, mot pour mot : le compte des constats à regarder, le premier d'entre eux, puis les expliqués.
+  assert.equal(apres.constat, `${avant.constat.replace(/^17 constats/, '15 constats')} 2 constats déjà expliqués, montrés à part.`);
+  assert.ok(apres.constat.endsWith('. 2 constats déjà expliqués, montrés à part.'), apres.constat.slice(-80));
+  // Le bilan : deux entrées en vigueur, deux appliquées, rien d'autre.
+  assert.deepEqual(p6.expliques, { enVigueur: 2, appliquees: 2, changees: [], expirees: [], sansConstat: [], nonControlees: [] });
+  assert.deepEqual(Object.entries(p6.controles).filter(([, c]) => 'expliques' in c).map(([k]) => k), ['zeros-non-releves']);
+  // Rien d'autre ne change : les autres contrôles sont ceux de p1.
+  for (const [cle, c] of Object.entries(p6.controles)) {
+    // (La famille « complétude » suit l'heure de la passe : p1 et p6 n'ont pas la même.)
+    if (['zeros-non-releves', 'feuilles-en-retard', 'magasin-a-jour'].includes(cle)) continue;
+    assert.deepEqual([c.statut, c.statutLe, c.total, c.parClasse], [p1.controles[cle].statut, p1.controles[cle].statutLe, p1.controles[cle].total, p1.controles[cle].parClasse], cle);
+  }
+  assert.deepEqual(p6.vus, p1.vus, 'les dates de découverte sont gardées');
+});
+
+test('2e tour (M4) : la liste du code, par défaut, au 02/01/2027 (ses trois entrées en vigueur) — ni appliquée, ni changée : sans constat, car la base d’essai n’a ni la Serbie ni l’Atlético Madrid de décembre', () => {
+  const { p5 } = s;
+  const court = (e) => ({ cle: e.cle, raison: e.raison, le: e.le });
+  assert.equal(p5.le.slice(0, 10), '2027-01-02');
+  assert.ok(CONSTATS_EXPLIQUES.every((e) => e.le <= '2027-01-02' && '2027-01-02' < e.jusquAu), 'les trois entrées valent le 02/01/2027');
+  assert.deepEqual([p5.statuts['classement-officiel'], p5.statuts['match-aberrant']], ['fait', 'fait'], 'leurs contrôles sont faits');
+  assert.deepEqual(p5.expliques, { enVigueur: 3, appliquees: 0, changees: [], expirees: [], sansConstat: CONSTATS_EXPLIQUES.map(court), nonControlees: [] });
+  assert.deepEqual(p5.avecExpliques, []);
+});
+
+test('2e tour (constat 1, M8) : la même passe, dont la lecture de la fenêtre est refusée — les contrôles de la liste sont en panne : ses trois entrées sont « non contrôlées », aucune « sans constat »', () => {
+  const { p5, p8 } = s;
+  const court = (e) => ({ cle: e.cle, raison: e.raison, le: e.le });
+  assert.ok(p8.refus >= 1, `${p8.refus} lecture(s) refusée(s)`);
+  assert.equal(p8.le, p5.le);
+  assert.deepEqual([p8.statuts['classement-officiel'], p8.statuts['match-aberrant']], ['erreur', 'erreur'], 'leurs contrôles sont en panne');
+  assert.deepEqual(p8.expliques, { enVigueur: 3, appliquees: 0, changees: [], expirees: [], sansConstat: [], nonControlees: CONSTATS_EXPLIQUES.map(court) });
+  assert.deepEqual(p8.avecExpliques, []);
+  // Les contrôles qui ne lisent pas la fenêtre ne sont pas touchés.
+  for (const cle of ['score-football-data', 'score-calendrier', 'magasin-a-jour']) assert.equal(p8.statuts[cle], p5.statuts[cle], cle);
+});
+
+test('2e tour : les passes p6 et p8, gardées puis lues par la vraie route, servent leurs constats expliqués et leur bilan tels quels', () => {
+  const { p6, p8, route6, route8 } = s;
+  assert.deepEqual([route6.code, route6.corps.etat, route6.corps.le], [200, 'pret', p6.le]);
+  assert.deepEqual(route6.corps.notes.expliques, p6.expliques);
+  const zeros = route6.corps.controles.find((c) => c.cle === 'zeros-non-releves');
+  assert.deepEqual(zeros.expliques.map((x) => ({ id: x.id, trouveLe: x.trouveLe, explication: x.explication })), p6.controles['zeros-non-releves'].expliques.map((x) => ({ id: x.id, trouveLe: x.trouveLe, explication: x.explication })));
+  assert.deepEqual([route8.code, route8.corps.etat, route8.corps.le], [200, 'pret', p8.le]);
+  assert.deepEqual(route8.corps.notes.expliques, p8.expliques, 'les entrées non contrôlées passent telles quelles');
+  assert.deepEqual(route8.corps.controles.filter((c) => 'expliques' in c).map((c) => c.cle), []);
 });

@@ -8,6 +8,11 @@
  * test/aides/script-controle-quotidien.mjs (copie isolée rangée dans un bac simulé) garde une passe faite avec une liste
  * d'essai, puis la lit par la vraie route. Le rendu est fait côté serveur (test/aides/rendu.mjs) : `fetch` remplacé,
  * toute autre lecture refusée et comptée, rien d'écrit dans ui/.
+ *
+ * 2e tour (relecture du 01/01/2027, constat 1, mutants X14 et M7) : une entrée sans constat ne dit plus « pourra être
+ * retirée du code » (le contrôle n'a peut-être pas regardé) ; une entrée dont le contrôle est en panne ou pas fait est
+ * montrée à part, « non contrôlée », sans orange ; une passe avec des expliqués et un bilan sans changé, expiré, sans
+ * constat ni non contrôlé montre bien la section grise ; une entrée sans mesure, sans « Mesure ».
  */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,7 +26,7 @@ const options = optionsDuRendu;
 const U = await imp(path.join(UI, 'src', 'utils', 'controleQuotidien.js'));
 const ROUTE = /\/api\/health\/checks$/;
 const CARTE = path.join(UI, 'src', 'components', 'settings', 'DailyChecksPanel.vue');
-const RIEN = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [] };
+const RIEN = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [], nonControlees: [] };
 
 /** La phase « expliques » du script d'essai, dans une copie neuve rangée dans un bac simulé (scripts du serveur compris). */
 function reponsesDuServeur() {
@@ -87,7 +92,8 @@ test('la carte, une passe avec des constats expliqués : la section grise, avec 
     ['change', `Expliqué le 01/10/2026, mais le constat a changé : il est revenu parmi les constats à regarder. Raison notée : ${E2.raison}`],
     ['change', `Expliqué le 01/10/2026, mais le constat a changé : il est revenu parmi les constats à regarder. Raison notée : ${E6.raison}`],
     ['expiree', `Explication du 01/09/2026 arrivée à son terme le 05/10/2026 : le constat, s’il est encore là, est revenu parmi les constats à regarder. À revoir. Raison notée : ${E4.raison}`],
-    ['sans-constat', `Explication du 01/10/2026 sans constat à cette passe (sorti de la fenêtre des 30 jours, ou corrigé) : l’entrée pourra être retirée du code. Raison notée : ${E5.raison}`]
+    // 2e tour (relecture du 01/01/2027, constat 1 a) : le contrôle n'a peut-être pas regardé ; jamais « pourra être retirée du code ».
+    ['sans-constat', `Explication du 01/10/2026 : le contrôle n’a pas retrouvé ce constat à cette passe (championnat sans match dans les 30 derniers jours, match sorti de la fenêtre, ou corrigé). À retirer du code seulement après avoir vérifié que c’est corrigé. Raison notée : ${E5.raison}`]
   ]);
   assert.ok(texteDe(gris).includes('Σ 1 constat(s) expliqué(s) : ni orange ni rouge, pas comptés dans les constats du tableau.'));
   assert.equal(avecClasses(gris, 'cq__liste', 'cq__expliques'), 1, 'la liste grise');
@@ -152,4 +158,67 @@ test('la carte : écrite en LF sans BOM ; la section grise n’ajoute ni couleur
   // Toujours une seule lecture : celle de la carte.
   assert.equal(compter(vue, /healthApi\.\w+\(/g), 1);
   assert.match(vue, /healthApi\.checks\(\)/);
+});
+
+// ---------------------------------------------------------------- 2e tour (relecture du 01/01/2027)
+
+test('2e tour (T2-B, X14 et M7) : une passe avec des constats expliqués et un bilan sans changé, expiré, sans constat ni non contrôlé — la section grise montre chaque expliqué, sa raison et sa preuve, sans « Mesure » pour une entrée qui n’en a pas', options, async () => {
+  const p = serveur.route6.corps;
+  assert.equal(serveur.route6.code, 200);
+  assert.equal(p.etat, 'pret');
+  assert.deepEqual(p.notes.expliques, { enVigueur: 2, appliquees: 2, changees: [], expirees: [], sansConstat: [], nonControlees: [] }, 'le bilan : rien d’autre que les deux appliquées');
+  const zeros = p.controles.find((c) => c.cle === 'zeros-non-releves');
+  // Les deux expliqués, dans l'ordre où le contrôle les trouve (pas celui du tableau) : comparés sans l'ordre.
+  assert.deepEqual(zeros.expliques.map((x) => x.id).sort(), serveur.liste6.map((e) => e.cle).sort());
+  const entreeDe = (x) => serveur.liste6.find((e) => e.cle === x.id);
+  assert.ok(serveur.liste6.every((e) => !('mesure' in e)), 'des entrées sans mesure');
+  const { html, avertissements } = await carte({ code: 200, corps: p });
+  assert.deepEqual(avertissements, [], 'aucun avertissement de Vue');
+  assert.deepEqual(rendu.interdits, [], 'aucune autre lecture que la route de la carte');
+  const gris = section(html, EXPLIQUES, TOUS);
+  // Chaque expliqué : son contrôle, son texte, sa sorte, la date de l'explication, la raison, la preuve, son âge ; pas de mesure.
+  assert.deepEqual(
+    lignesExpliquees(gris),
+    zeros.expliques.map((x) => `${zeros.libelle} — ${x.texte} Match arrêté — expliqué le 01/10/2026 : ${entreeDe(x).raison} Preuve : ${entreeDe(x).preuve} Vu depuis le ${U.quand(x.trouveLe)}.`)
+  );
+  assert.ok(!texteDe(gris).includes('Mesure'), 'sans « Mesure »');
+  assert.deepEqual(lignesDuBilan(gris), [], 'aucune ligne de bilan');
+  assert.ok(texteDe(gris).includes('Σ 2 constat(s) expliqué(s) : ni orange ni rouge, pas comptés dans les constats du tableau.'));
+  assert.ok(!texteDe(gris).includes('Aucun constat expliqué à cette passe.'));
+  assert.equal(avecClasses(gris, 'cq__liste', 'cq__expliques'), 1, 'la liste grise');
+  assert.doesNotMatch(gris, /cm-chip|cq__echec|<table|is-danger|is-warning/);
+  // Au tableau, la ligne du contrôle dit ses quinze constats à regarder, puis les deux expliqués.
+  const tous = sansCommentaires(html).split(TOUS)[1].split('</table>')[0];
+  const ligne = tous.split(/<tr\b/).slice(1).map((r) => texteDe(`<tr${r}`)).find((r) => r.startsWith(`${zeros.libelle} `));
+  assert.ok(ligne, 'la ligne du contrôle au tableau');
+  assert.ok(ligne.endsWith(` ${zeros.constat} 15`), ligne.slice(-200));
+  assert.ok(zeros.constat.endsWith(' 2 constats déjà expliqués, montrés à part.'), zeros.constat.slice(-80));
+});
+
+test('2e tour (constat 1 b) : une passe dont la fenêtre ne se lit pas — les entrées de la liste sont « non contrôlées », à part, sans orange, avec leur date et leur raison ; jamais « sans constat » ni « pourra être retirée du code »', options, async () => {
+  const p = serveur.route8.corps;
+  assert.equal(serveur.route8.code, 200);
+  assert.equal(p.etat, 'pret');
+  const { html, texte, avertissements } = await carte({ code: 200, corps: p });
+  assert.deepEqual(avertissements, [], 'aucun avertissement de Vue');
+  assert.deepEqual(rendu.interdits, []);
+  const gris = section(html, EXPLIQUES, TOUS);
+  assert.deepEqual(lignesExpliquees(gris), []);
+  assert.deepEqual(
+    lignesDuBilan(gris),
+    p.notes.expliques.nonControlees.map((e) => ['non-controlee', `Explication du 31/12/2026 : contrôle en panne ou pas fait à cette passe, on ne sait pas. Raison notée : ${e.raison}`])
+  );
+  assert.equal(lignesDuBilan(gris).length, 3, 'les trois entrées du code');
+  assert.ok(lignesDuBilan(gris)[0][1].endsWith('le classement officiel le compte déjà.'), lignesDuBilan(gris)[0][1].slice(-80));
+  assert.ok(!texteDe(gris).includes('Σ'));
+  assert.ok(!texte.includes('pourra être retirée du code'));
+  assert.ok(!texte.includes('sans constat à cette passe'));
+  assert.doesNotMatch(gris, /cm-chip|cq__echec|<table|is-danger|is-warning/, 'aucune couleur d’alerte dans la section grise');
+});
+
+test('2e tour : plus jamais la phrase « l’entrée pourra être retirée du code » dans la carte', () => {
+  const vue = fs.readFileSync(CARTE, 'utf8');
+  assert.ok(!vue.includes('pourra être retirée du code'));
+  assert.equal(compter(vue, /etat: 'non-controlee'/g), 1);
+  assert.equal(compter(vue, /À retirer du code seulement après avoir vérifié que c’est corrigé\./g), 1);
 });

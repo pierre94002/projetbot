@@ -838,13 +838,19 @@ if (phase === 'scores') {
   // rencontres de coupe plantées (clubs d'essai, « sans feuille ») : (a) de 365Scores, sans identifiant FotMob ; (b) ni
   // l'un ni l'autre ; (c) « 365:0 » et (d) « 365:abc », des formes fausses ; (e) l'identifiant FotMob 0, partagé, avec un
   // source_ref. Puis le même contrôle sur la même base, dont seule la lecture des source_ref échoue.
+  // 2e tour (relecture du 01/01/2027, constat 7) : trois rencontres de plus, « sans feuille » elles aussi : (f) un vrai
+  // identifiant FotMob, sans source_ref ; (g) et (h) de 365Scores, au jour de la passe (05/10/2026) et au premier jour de
+  // la fenêtre (05/09/2026), les deux bords de la lecture des source_ref.
   const db = openDb();
   const CAS = [
     ['a', '2026-10-03', '365:4000001', null],
     ['b', '2026-10-03', null, null],
     ['c', '2026-10-02', '365:0', null],
     ['d', '2026-10-02', '365:abc', null],
-    ['e', '2026-10-02', '365:4000005', '0']
+    ['e', '2026-10-02', '365:4000005', '0'],
+    ['f', '2026-10-03', null, '990161'],
+    ['g', '2026-10-05', '365:4000007', null],
+    ['h', '2026-09-05', '365:4000008', null]
   ];
   const planter = db.prepare(
     `INSERT INTO matches (match_key, match_id, date, league, home_name, away_name, home_goals, away_goals, updated_at, meta, home_id, away_id, fotmob_id, source_ref)
@@ -857,14 +863,48 @@ if (phase === 'scores') {
     planter.run(cle, `essai-365-${cas}`, date, `${nom} Dom`, `${nom} Ext`, `fotmob-9901${i}1`, `fotmob-9901${i}2`, fotmob, ref);
     sortie.plantes[cas] = cle;
   });
+  // 2e tour, T2-A (oui de Pierre le 01/01/2027 à 12 h 05) : les feuilles de match en retard. Sept rencontres de coupe
+  // jouées (2-1), chacune avec son identifiant : cinq de 365Scores, « sans feuille » comme toute rangée de 365Scores,
+  // datées d'il y a 3 jours (j3), 4 jours (j4), 2 jours (j2) et 5 jours (j5), et une d'il y a 3 jours avec ses
+  // statistiques d'équipe (j3s) ; deux de FotMob, l'une « sans feuille » d'il y a 3 jours (f3), l'autre sans statistiques
+  // ni « sans feuille » d'il y a 2 jours (f2).
+  const FEUILLES = [
+    ['j3', '2026-10-02', '365:4000103', null, '{"noSheet":1}', false],
+    ['j4', '2026-10-01', '365:4000104', null, '{"noSheet":1}', false],
+    ['j2', '2026-10-03', '365:4000102', null, '{"noSheet":1}', false],
+    ['j5', '2026-09-30', '365:4000105', null, '{"noSheet":1}', false],
+    ['j3s', '2026-10-02', '365:4000106', null, '{"noSheet":1}', true],
+    ['f3', '2026-10-02', null, '990173', '{"noSheet":1}', false],
+    ['f2', '2026-10-03', null, '990172', '{}', false]
+  ];
+  const planterFeuille = db.prepare(
+    `INSERT INTO matches (match_key, match_id, date, league, home_name, away_name, home_goals, away_goals, updated_at, meta, home_id, away_id, fotmob_id, source_ref)
+     VALUES (?, ?, ?, 'EFL Cup', ?, ?, 2, 1, '2026-10-05T10:00:00.000Z', ?, ?, ?, ?, ?)`
+  );
+  const planterStats = db.prepare('INSERT INTO team_stats (match_key, side, corner_kicks) VALUES (?, ?, ?)');
+  sortie.feuilles = {};
+  FEUILLES.forEach(([cas, date, ref, fotmob, meta, avecStats], i) => {
+    const cle = `${date}-essai-feuille-${cas}-dom-essai-feuille-${cas}-ext`;
+    const nom = `Essai feuille ${cas.toUpperCase()}`;
+    planterFeuille.run(cle, `essai-feuille-${cas}`, date, `${nom} Dom`, `${nom} Ext`, meta, `fotmob-9902${i}1`, `fotmob-9902${i}2`, fotmob, ref);
+    if (avecStats) {
+      planterStats.run(cle, 'home', 6);
+      planterStats.run(cle, 'away', 3);
+    }
+    sortie.feuilles[cas] = cle;
+  });
   const sources = await sourcesDe();
+  const courts = (l) => (l ?? []).map((x) => ({ id: x.id, classe: x.classe, texte: x.texte, matchKey: x.matchKey, aVerifier: x.aVerifier }));
   const vue = (etat) => {
     const r = etat.controles.find((c) => c.cle === 'rencontres-sans-identifiant');
+    const f = etat.controles.find((c) => c.cle === 'feuilles-en-retard');
     return {
       temps: Object.keys(etat.temps),
       fenetre: etat.fenetre,
       statuts: Object.fromEntries(etat.controles.map((c) => [c.cle, c.statut ?? null])),
-      sansIdentifiant: { statut: r.statut, statutLe: r.statutLe, total: r.total, parClasse: r.parClasse, constat: r.constat, constats: r.constats.map((x) => ({ id: x.id, classe: x.classe, texte: x.texte, matchKey: x.matchKey, aVerifier: x.aVerifier })) }
+      cles: etat.controles.map((c) => c.cle),
+      sansIdentifiant: { statut: r.statut, statutLe: r.statutLe, total: r.total, parClasse: r.parClasse, constat: r.constat, constats: courts(r.constats) },
+      feuilles: { libelle: f.libelle, famille: f.famille, classe: f.classe, quoi: f.quoi, statut: f.statut, total: f.total, parClasse: f.parClasse, constats: courts(f.constats) }
     };
   };
   sortie.normal = vue(await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT, sources }));
@@ -975,7 +1015,44 @@ if (phase === 'scores') {
   sortie.ecrituresPendantLaPasse2 = ecrituresDe(db) - avant;
   const p2d = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT - HEURE, precedent: p1, sources });
   const p3 = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT, precedent: p2, sources, constatsExpliques: [] });
-  Object.assign(sortie, { p1: vue(p1), p2: vue(p2), p2d: vue(p2d), p3: vue(p3) });
+  // 2e tour (relecture du 01/01/2027 : constats 1, 5 et 6, mutants M4 à M9 et X14) :
+  //   p6 : à MAINTENANT − 1 h, la passe p1 pour précédent, deux entrées d'essai à garde juste et SANS mesure, sous
+  //        « zeros-non-releves » (le 3e et le 4e de ses constats) : le contrôle garde ses autres constats, et le bilan n'a
+  //        ni changé, ni expiré, ni sans constat, ni non contrôlé ;
+  //   p5 : la liste du code (par défaut), le 02/01/2027 à 12 h UTC, où ses trois entrées valent ;
+  //   p8 : la même passe, dont seule la lecture de la fenêtre est refusée : les trois entrées sont « non contrôlées ».
+  const zeros = p1.controles.find((c) => c.cle === 'zeros-non-releves').constats.filter((k) => k.classe === 'orange');
+  if (zeros.length < 4) throw new Error(`constats « zéros » introuvables (${zeros.length})`);
+  const LISTE6 = [zeros[2], zeros[3]].map((c) => entree(c.id, c.controle, { texteContient: c.texte }));
+  sortie.liste6 = LISTE6;
+  sortie.choisis6 = [court(zeros[2]), court(zeros[3])];
+  const p6 = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT - HEURE, precedent: p1, sources, constatsExpliques: LISTE6 });
+  const LE_02_01_2027 = Date.parse('2027-01-02T12:00:00.000Z');
+  const p5 = await D.lancerControleQuotidien({ database: db, maintenant: LE_02_01_2027, sources });
+  let refusFenetre = 0;
+  const fenetreRefusee = new Proxy(db, {
+    get(cible, nom) {
+      if (nom === 'prepare') {
+        return (sql, ...reste) => {
+          if (String(sql) === 'SELECT match_key FROM matches WHERE date >= ? AND date <= ?') {
+            refusFenetre++;
+            throw new Error('lecture de la fenêtre en échec (essai)');
+          }
+          return cible.prepare(sql, ...reste);
+        };
+      }
+      const v = Reflect.get(cible, nom, cible);
+      return typeof v === 'function' ? v.bind(cible) : v;
+    }
+  });
+  const p8 = await D.lancerControleQuotidien({ database: fenetreRefusee, maintenant: LE_02_01_2027, sources });
+  const bref = (etat) => ({
+    le: etat.le,
+    expliques: etat.notes?.expliques ?? null,
+    statuts: Object.fromEntries(etat.controles.map((c) => [c.cle, c.statut ?? null])),
+    avecExpliques: etat.controles.filter((c) => 'expliques' in c).map((c) => c.cle)
+  });
+  Object.assign(sortie, { p1: vue(p1), p2: vue(p2), p2d: vue(p2d), p3: vue(p3), p6: vue(p6), p5: bref(p5), p8: { ...bref(p8), refus: refusFenetre } });
   closeDb();
   // La vraie passe (module de la passe, liste du code), puis la vraie route.
   const { executerControleQuotidien } = await imp('data/controleQuotidien.js');
@@ -987,6 +1064,13 @@ if (phase === 'scores') {
   // La passe p2, gardée comme une passe la garde (JSON compact), lue par la vraie route : le corps de l'écran.
   ecrireRuntime('controle-quotidien.json', JSON.stringify(p2));
   sortie.route = await get('/api/health/checks');
+  closeDb();
+  // 2e tour : les passes p6 et p8, gardées de même, lues par la vraie route (deux autres corps de l'écran).
+  ecrireRuntime('controle-quotidien.json', JSON.stringify(p6));
+  sortie.route6 = await get('/api/health/checks');
+  closeDb();
+  ecrireRuntime('controle-quotidien.json', JSON.stringify(p8));
+  sortie.route8 = await get('/api/health/checks');
   closeDb();
 } else {
   throw new Error(`phase inconnue : ${phase}`);

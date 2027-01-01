@@ -22,6 +22,10 @@
  * Ajouter une entrée plus tard ne touche que ce fichier (jamais dailyChecks.js) ; c'est quand même un changement de
  * code : piste, essais, arrêt. Les identifiants des trois premières entrées ont été relevés le 01/01/2027 vers 6 h 12
  * sur une copie de la sauvegarde de la nuit (0 h 25), jamais sur la vraie base.
+ *
+ * Une entrée de classement-officiel ne nomme pas le match : vigueur courte, à revérifier à chaque renouvellement. (Relecture
+ * du 01/01/2027 : les deux entrées de la Serbie valent jusqu'au 01/02/2027, avant la reprise du championnat ; ne les
+ * renouveler qu'après avoir revérifié que c'est toujours le match arrêté du 10/12/2026 qui manque.)
  */
 export const SORTES_EXPLIQUEES = Object.freeze({
   'match-arrete': 'Match arrêté',
@@ -39,7 +43,7 @@ export const CONSTATS_EXPLIQUES = Object.freeze([
     raison: 'FK Radnički 1923 – Partizan Belgrade du 10/12/2026 a été arrêté (« Abandoned » chez 365Scores) : le match n’est pas au magasin, mais le classement officiel le compte déjà.',
     preuve: 'resultats-365.json, gameId 4737544, statut « Abandoned » ; vu sur la copie de la sauvegarde du 31/12/2026 à 1 h 40.',
     le: '2026-12-31',
-    jusquAu: '2027-03-31',
+    jusquAu: '2027-02-01',
     garde: Object.freeze({ texteContient: '1 rencontre manquante au moins' })
   }),
   Object.freeze({
@@ -49,7 +53,7 @@ export const CONSTATS_EXPLIQUES = Object.freeze([
     raison: 'FK Radnički 1923 – Partizan Belgrade du 10/12/2026 a été arrêté (« Abandoned » chez 365Scores) : le match n’est pas au magasin, mais le classement officiel le compte déjà.',
     preuve: 'resultats-365.json, gameId 4737544, statut « Abandoned » ; vu sur la copie de la sauvegarde du 31/12/2026 à 1 h 40.',
     le: '2026-12-31',
-    jusquAu: '2027-03-31',
+    jusquAu: '2027-02-01',
     garde: Object.freeze({ texteContient: '1 rencontre manquante au moins' })
   }),
   // Atlético Madrid 5-6 Real Betis : un vrai score, confirmé par ESPN. Le match sort de la fenêtre des 30 jours le 06/01/2027.
