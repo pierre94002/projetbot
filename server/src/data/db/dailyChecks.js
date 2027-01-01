@@ -83,6 +83,7 @@ import { valeursAttendues } from './leagueBenchmarks.js';
 import { lireResume } from '../providers/footballDataHistory.js';
 import { seasonOf, seasonLabel } from '../providers/seasonWindows.js';
 import { isCup, hasStandings } from '../providers/leagueCups.js';
+import { CONSTATS_EXPLIQUES, SORTES_EXPLIQUEES } from './constatsExpliques.js';
 
 /** Forme de l'état gardé : un état d'une autre version ne sert pas aux dates de découverte. */
 export const VERSION_CONTROLE = 1;
@@ -934,6 +935,65 @@ function phraseSansInformation(def, constats, enPlus = '') {
   return `${pluriel(n, 'constat', 'constats')}${n > 1 ? `, dont : ${premier}` : ` : ${premier}`}${enPlus}`;
 }
 
+/** Lot CQ-3 : une entrée de constatsExpliques.js vaut du jour `le` (compris) au jour `jusquAu` (exclu). */
+const enVigueur = (e, jour) => typeof e?.le === 'string' && typeof e?.jusquAu === 'string' && e.le <= jour && jour < e.jusquAu;
+
+/** Sa garde tient-elle encore sur ce constat ? Une garde vide n'explique rien. */
+function gardeTient(garde, c) {
+  const morceaux = garde?.texteContient === undefined ? [] : [].concat(garde.texteContient);
+  if (garde?.score === undefined && !morceaux.length) return false;
+  if (garde.score !== undefined && c.score !== garde.score) return false;
+  return morceaux.every((m) => typeof m === 'string' && m.length > 0 && String(c.texte ?? '').includes(m));
+}
+
+/**
+ * Lot CQ-3 (oui de Pierre le 31/12/2026) : les constats d'un contrôle, séparés en « à regarder » et « déjà expliqués ». Pur.
+ * Un constat expliqué n'est jamais effacé : il garde tout (texte, date de découverte) et reçoit son explication. Si sa garde
+ * ne tient plus, il reste à regarder et porte `expliqueMaisChange`.
+ */
+function separerLesExpliques(constats, liste, maintenant) {
+  const jour = iso(maintenant);
+  const parCle = new Map((liste ?? []).filter((e) => enVigueur(e, jour)).map((e) => [e.cle, e]));
+  const aRegarder = [];
+  const expliques = [];
+  for (const c of constats ?? []) {
+    const e = parCle.get(c.id);
+    if (!e) {
+      aRegarder.push(c);
+      continue;
+    }
+    const explication = { sorte: e.sorte, libelle: SORTES_EXPLIQUEES[e.sorte] ?? e.sorte, raison: e.raison, preuve: e.preuve, le: e.le, jusquAu: e.jusquAu, ...(e.mesure ? { mesure: e.mesure } : {}) };
+    if (gardeTient(e.garde, c)) expliques.push({ ...c, explication });
+    else aRegarder.push({ ...c, expliqueMaisChange: explication });
+  }
+  return { aRegarder, expliques };
+}
+
+/** Le bilan de la liste à cette passe (notes.expliques) : en vigueur, appliquées, changées, expirées, sans constat. Pur. */
+function bilanDesExpliques(liste, trouves, maintenant) {
+  const jour = iso(maintenant);
+  const parId = new Map();
+  for (const l of trouves.values()) for (const c of l) parId.set(c.id, c);
+  const bilan = { enVigueur: 0, appliquees: 0, changees: [], expirees: [], sansConstat: [] };
+  for (const e of liste ?? []) {
+    if (!(typeof e?.le === 'string' && e.le <= jour)) continue; // pas encore en vigueur : rien à dire
+    const court = { cle: e.cle, raison: e.raison, le: e.le };
+    if (!enVigueur(e, jour)) {
+      bilan.expirees.push({ ...court, jusquAu: e.jusquAu });
+      continue;
+    }
+    bilan.enVigueur++;
+    const c = parId.get(e.cle);
+    if (!c) bilan.sansConstat.push(court);
+    else if (gardeTient(e.garde, c)) bilan.appliquees++;
+    else bilan.changees.push(court);
+  }
+  return bilan;
+}
+
+/** La phrase d'un contrôle, avec ses constats déjà expliqués (montrés à part, jamais comptés ici). */
+const avecLesExpliques = (phrase, n) => (n ? `${phrase} ${pluriel(n, 'constat déjà expliqué, montré à part', 'constats déjà expliqués, montrés à part')}.` : phrase);
+
 /**
  * LE CONTRÔLE QUOTIDIEN. `precedent` : l'état gardé de la passe d'avant (les
  * dates de découverte) ; `omissions` : le rapport de l'étape « omissions » de
@@ -954,7 +1014,9 @@ export async function lancerControleQuotidien({
   enCours = null,
   fenetreJours = FENETRE_JOURS,
   rendreLaMain = () => new Promise((fin) => setImmediate(fin)),
-  journal = null
+  journal = null,
+  // Lot CQ-3 : la liste des constats déjà expliqués (par défaut celle du code) ; les essais passent la leur.
+  constatsExpliques = CONSTATS_EXPLIQUES
 } = {}) {
   const debut = chrono();
   const t = new Date(maintenant).getTime();
@@ -1075,11 +1137,14 @@ export async function lancerControleQuotidien({
   const controles = [];
   for (const def of CONTROLES) {
     if (def.famille === 'sources') continue;
-    const tous = trouves.get(def.cle);
-    for (const c of tous) {
+    const trouvesIci = trouves.get(def.cle);
+    // La date de découverte de TOUS les constats, expliqués compris : un constat dont l'explication tombe retrouve sa date.
+    for (const c of trouvesIci) {
       c.trouveLe = vusAvant[c.id] ?? maintenantIso;
       vus[c.id] = c.trouveLe;
     }
+    // Lot CQ-3 : les constats déjà expliqués sortent des constats à regarder (ni orange ni rouge), jamais de l'état.
+    const { aRegarder: tous, expliques: expliquesIci } = separerLesExpliques(trouvesIci, constatsExpliques, t);
     const tries = [...tous].sort((a, b) => (a.classe === b.classe ? String(b.date ?? '').localeCompare(String(a.date ?? '')) : a.classe === 'rouge' ? -1 : b.classe === 'rouge' ? 1 : 0));
     const gardes = [...tries.filter((c) => c.classe === 'rouge'), ...tries.filter((c) => c.classe !== 'rouge').slice(0, CONSTATS_GARDES)];
     const parClasse = { rouge: 0, orange: 0, info: 0 };
@@ -1090,14 +1155,16 @@ export async function lancerControleQuotidien({
       ...def,
       statut: force?.statut ?? 'fait',
       raisonNonFait: force?.raison ?? null,
-      constat: force ? (force.statut === 'erreur' ? `Contrôle en panne : ${force.raison}` : `Pas fait : ${force.raison}.`) : phraseDuControle(def, tries, enPlus),
+      constat: force ? (force.statut === 'erreur' ? `Contrôle en panne : ${force.raison}` : `Pas fait : ${force.raison}.`) : avecLesExpliques(phraseDuControle(def, tries, enPlus), expliquesIci.length),
       constats: gardes,
       total: tous.length,
-      parClasse
+      parClasse,
+      ...(expliquesIci.length ? { expliques: expliquesIci } : {})
     };
     ligne.statutLe = statutDuControle(ligne, t);
     controles.push(ligne);
   }
+  notes.expliques = bilanDesExpliques(constatsExpliques, trouves, t);
   for (const s of controlesDesSources(sources)) controles.push({ ...s, statutLe: statutDuControle(s, t) });
   const ordre = new Map(CONTROLES.map((c, i) => [c.cle, i]));
   controles.sort((a, b) => ordre.get(a.cle) - ordre.get(b.cle));
@@ -1223,4 +1290,4 @@ export function aVerifierDuMatch(etat, { league = null, date = null, homeId = nu
 }
 
 /** Pour les écrans et les tests : les sortes de constats de l'étape 12 reprises ici. */
-export const __testing = { DEPUIS_L_ETAPE_12, depuisAnomalie, scoresFootballData, nonRelevesParChampionnat, horsReperes, matchsAberrants, completude, scoresDansLeTemps, PAR_CLE };
+export const __testing = { DEPUIS_L_ETAPE_12, depuisAnomalie, scoresFootballData, nonRelevesParChampionnat, horsReperes, matchsAberrants, completude, scoresDansLeTemps, PAR_CLE, separerLesExpliques, bilanDesExpliques, gardeTient };

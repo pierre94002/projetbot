@@ -887,6 +887,107 @@ if (phase === 'scores') {
   });
   sortie.lectureRatee = { ...vue(await D.lancerControleQuotidien({ database: enPanne, maintenant: MAINTENANT, sources })), refus };
   closeDb();
+} else if (phase === 'expliques') {
+  // Lot CQ-3 (oui de Pierre le 31/12/2026) : les constats déjà expliqués, sur les écarts plantés (planterLesEcarts).
+  //   p1 : sans liste, à MAINTENANT − 2 h ;
+  //   p2 : une heure plus tard, la passe p1 pour précédent, avec une liste d'essai de six entrées :
+  //        E1 le rouge Millwall – Bolton (garde juste), E2 une garde fausse, E3 pas encore en vigueur, E4 expirée,
+  //        E5 une clé sans constat, E6 une garde vide ;
+  //   p2d : la même passe avec la liste du code (par défaut), en vigueur seulement à partir du 31/12/2026 : rien à dire ;
+  //   p3 : à MAINTENANT, la passe p2 pour précédent, sans liste : le constat E1 revient, avec sa date de découverte.
+  // Puis la vraie passe (data/controleQuotidien.js, liste du code) lue par la vraie route, et enfin p2, gardée dans la
+  // copie comme une passe la garde (data/runtime/controle-quotidien.json), lue par la vraie route GET /api/health/checks.
+  const { createApp } = await imp('app.js');
+  const app = createApp();
+  const get = (url) => requeteExpress(app, 'GET', url);
+  openDb();
+  closeDb();
+  sortie.jamais = await get('/api/health/checks');
+  closeDb();
+  const db = openDb();
+  sortie.plante = await planterLesEcarts(db);
+  const sources = await sourcesDe();
+  const court = (x) => ({
+    id: x.id,
+    controle: x.controle,
+    classe: x.classe,
+    texte: x.texte,
+    score: x.score,
+    matchKey: x.matchKey,
+    aVerifier: x.aVerifier,
+    trouveLe: x.trouveLe,
+    ...(x.expliqueMaisChange ? { expliqueMaisChange: x.expliqueMaisChange } : {}),
+    ...(x.explication ? { explication: x.explication } : {})
+  });
+  const vue = (etat) => ({
+    le: etat.le,
+    feu: etat.feu,
+    compte: etat.compte,
+    temps: Object.keys(etat.temps),
+    expliques: etat.notes?.expliques ?? null,
+    vus: etat.vus,
+    aVerifier: etat.aVerifier,
+    controles: Object.fromEntries(
+      etat.controles.map((c) => [
+        c.cle,
+        { statut: c.statut, statutLe: c.statutLe, total: c.total, parClasse: c.parClasse, constat: c.constat, constats: (c.constats ?? []).map(court), ...('expliques' in c ? { expliques: c.expliques.map(court) } : {}) }
+      ])
+    )
+  });
+  const p1 = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT - 2 * HEURE, sources, constatsExpliques: [] });
+  const e1 = p1.controles.find((c) => c.cle === 'score-football-data').constats.find((x) => x.matchKey === sortie.plante.cas.nonExplique);
+  // Les autres constats de l'essai : des constats orange pris tour à tour dans chaque contrôle (le premier de chaque
+  // contrôle, puis le deuxième, …), dans l'ordre des contrôles, hors de la famille « complétude » (ses constats suivent
+  // l'heure de la passe : ils changeraient d'une passe à l'autre). Sur la base d'essai, deux contrôles en ont : les
+  // cartons jaunes non relevés (4) et les zéros non relevés (17).
+  const oranges = p1.controles
+    .filter((c) => c.cle !== 'score-football-data' && c.famille !== 'completude')
+    .map((c) => (c.constats ?? []).filter((k) => k.classe === 'orange'));
+  const autres = [];
+  for (let rang = 0; autres.length < 4 && oranges.some((l) => l.length > rang); rang++) {
+    for (const l of oranges) if (l[rang] && autres.length < 4) autres.push(l[rang]);
+  }
+  if (!e1 || autres.length < 4) throw new Error(`constats d'essai introuvables (E1 ${e1 ? 'trouvé' : 'absent'}, ${autres.length} constats orange)`);
+  const [c2, c3, c4, c6] = autres;
+  const entree = (cle, controle, garde, { le = '2026-10-01', jusquAu = '2026-11-01', sorte = 'match-arrete', mesure = null } = {}) => ({
+    cle,
+    controle,
+    sorte,
+    raison: `Raison d’essai de ${cle}.`,
+    preuve: `Preuve d’essai de ${cle}.`,
+    le,
+    jusquAu,
+    garde,
+    ...(mesure ? { mesure } : {})
+  });
+  const LISTE = [
+    entree(e1.id, e1.controle, { score: e1.score, texteContient: ['Millwall', 'football-data'] }, { sorte: 'score-confirme-espn', mesure: { requete: 'q-essai.sql', le: '2026-10-02', resultat: 'Résultat d’essai.' } }),
+    entree(c2.id, c2.controle, { texteContient: 'un morceau qui n’est pas dans le texte' }),
+    entree(c3.id, c3.controle, { texteContient: c3.texte.slice(0, 12) }, { le: '2026-10-06' }),
+    entree(c4.id, c4.controle, { texteContient: c4.texte.slice(0, 12) }, { le: '2026-09-01', jusquAu: '2026-10-05' }),
+    entree('score-football-data:2026-09-06-essai-sans-constat', 'score-football-data', { score: '1-0' }),
+    entree(c6.id, c6.controle, {})
+  ];
+  sortie.liste = LISTE;
+  sortie.choisis = { e1: court(e1), c2: court(c2), c3: court(c3), c4: court(c4), c6: court(c6) };
+  const avant = ecrituresDe(db);
+  const p2 = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT - HEURE, precedent: p1, sources, constatsExpliques: LISTE });
+  sortie.ecrituresPendantLaPasse2 = ecrituresDe(db) - avant;
+  const p2d = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT - HEURE, precedent: p1, sources });
+  const p3 = await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT, precedent: p2, sources, constatsExpliques: [] });
+  Object.assign(sortie, { p1: vue(p1), p2: vue(p2), p2d: vue(p2d), p3: vue(p3) });
+  closeDb();
+  // La vraie passe (module de la passe, liste du code), puis la vraie route.
+  const { executerControleQuotidien } = await imp('data/controleQuotidien.js');
+  await executerControleQuotidien({ maintenant: MAINTENANT });
+  closeDb();
+  const reelle = await get('/api/health/checks');
+  closeDb();
+  sortie.passeReelle = { code: reelle.code, etat: reelle.corps?.etat ?? null, expliques: reelle.corps?.notes?.expliques ?? null, avecExpliques: (reelle.corps?.controles ?? []).filter((c) => 'expliques' in c).map((c) => c.cle) };
+  // La passe p2, gardée comme une passe la garde (JSON compact), lue par la vraie route : le corps de l'écran.
+  ecrireRuntime('controle-quotidien.json', JSON.stringify(p2));
+  sortie.route = await get('/api/health/checks');
+  closeDb();
 } else {
   throw new Error(`phase inconnue : ${phase}`);
 }

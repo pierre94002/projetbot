@@ -100,6 +100,16 @@ const chipDuStatut = (s) => TONS_CHIP[STATUTS[s]?.ton] ?? '';
 const montres = (c) => (ouverts.value.has(c.cle) ? c.constats ?? [] : (c.constats ?? []).slice(0, CONSTATS_MONTRES));
 /** Un contrôle qui n'a trouvé qu'un constat : sa phrase le dit déjà, la liste le répéterait. */
 const seul = (c) => (c.constats ?? []).length === 1 && (c.total ?? 0) === 1;
+// Lot CQ-3 : les constats déjà expliqués (à part, en gris, jamais comptés en orange ni en rouge) et le bilan de la liste.
+const expliques = computed(() => controles.value.flatMap((c) => (c.expliques ?? []).map((x) => ({ ...x, libelleDuControle: c.libelle }))));
+const expliquesAutres = computed(() => {
+  const b = d.value?.notes?.expliques ?? {};
+  return [
+    ...(b.changees ?? []).map((e) => ({ etat: 'change', cle: e.cle, phrase: `Expliqué le ${jourFr(e.le)}, mais le constat a changé : il est revenu parmi les constats à regarder. Raison notée : ${e.raison}` })),
+    ...(b.expirees ?? []).map((e) => ({ etat: 'expiree', cle: e.cle, phrase: `Explication du ${jourFr(e.le)} arrivée à son terme le ${jourFr(e.jusquAu)} : le constat, s’il est encore là, est revenu parmi les constats à regarder. À revoir. Raison notée : ${e.raison}` })),
+    ...(b.sansConstat ?? []).map((e) => ({ etat: 'sans-constat', cle: e.cle, phrase: `Explication du ${jourFr(e.le)} sans constat à cette passe (sorti de la fenêtre des 30 jours, ou corrigé) : l’entrée pourra être retirée du code. Raison notée : ${e.raison}` }))
+  ];
+});
 
 const kpiFeu = computed(() => {
   if (etat.value.error && !d.value) return { valeur: 'non lu', detail: 'état indisponible', ton: 'is-warn' };
@@ -218,6 +228,31 @@ const texteRegles = computed(() => {
     <p v-else class="cq__vide">
       {{ pret ? 'Aucun contrôle en échec : tout est vert.' : d?.etat === 'jamais' ? 'Pas encore de contrôle des données.' : 'Liste indisponible : contrôle non lu.' }}
     </p>
+
+    <!-- 2 bis. Lot CQ-3 (oui de Pierre le 31/12/2026) : les constats déjà expliqués, à part et en gris, avec leur raison et leur
+         preuve. Jamais orange ni rouge, jamais effacés ; la liste est dans le code du serveur (constatsExpliques.js). -->
+    <h4 class="cm-group-title cq__groupe">
+      Les constats déjà expliqués
+      <HelpTip
+        titre="Ce qu’est un constat expliqué"
+        texte="Un constat dont la cause est connue, preuve à l’appui : match arrêté, résultat donné sur tapis vert, vrai score confirmé par ESPN, ou écart réel aux repères du championnat, mesuré. Il reste montré ici, en gris, avec sa raison et sa preuve ; il ne compte plus en orange ni en rouge. S’il change, il revient parmi les constats à regarder. Le badge « à vérifier » ne change pas."
+      />
+    </h4>
+    <ul v-if="expliques.length || expliquesAutres.length" class="cq__liste cq__expliques">
+      <li v-for="x in expliques" :key="x.id" class="cq__item" data-explique>
+        <span class="cq__item-texte">{{ x.libelleDuControle }} — {{ x.texte }}</span>
+        <small class="cq__petit">
+          {{ x.explication.libelle }} — expliqué le {{ jourFr(x.explication.le) }} : {{ x.explication.raison }} Preuve : {{ x.explication.preuve }}
+          <template v-if="x.explication.mesure"> Mesure du {{ jourFr(x.explication.mesure.le) }} : {{ x.explication.mesure.resultat }}</template>
+          Vu depuis le {{ quand(x.trouveLe) }}.
+        </small>
+      </li>
+      <li v-for="e in expliquesAutres" :key="`${e.etat}:${e.cle}`" class="cq__item" :data-explique-etat="e.etat">{{ e.phrase }}</li>
+    </ul>
+    <p v-else class="cq__vide">
+      {{ pret ? 'Aucun constat expliqué à cette passe.' : d?.etat === 'jamais' ? 'Pas encore de contrôle des données.' : 'Liste indisponible : contrôle non lu.' }}
+    </p>
+    <small v-if="expliques.length" class="cq__petit">Σ {{ nombre(expliques.length) }} constat(s) expliqué(s) : ni orange ni rouge, pas comptés dans les constats du tableau.</small>
 
     <!-- 3. Tous les contrôles, famille par famille. -->
     <h4 class="cm-group-title cq__groupe">
@@ -475,6 +510,12 @@ const texteRegles = computed(() => {
 
 .cq__item-texte {
   margin-right: 6px;
+}
+
+/* Lot CQ-3 : les constats déjà expliqués, en gris. */
+.cq__expliques .cq__item,
+.cq__expliques .cq__petit {
+  color: var(--cm-text-muted);
 }
 
 .cq__petit {
