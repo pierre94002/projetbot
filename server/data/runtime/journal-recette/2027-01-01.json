@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 1034,
+    "minutesObservees": 1234,
     "minutesDeVeille": 0,
     "minutesArret": 8,
     "minutesEnErreur": 0,
-    "tours": 104,
-    "toursReussis": 104
+    "tours": 124,
+    "toursReussis": 124
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +25,9 @@
     "trous": []
   },
   "passes": {
-    "total": 7,
+    "total": 8,
     "ok": 0,
-    "partielles": 7,
+    "partielles": 8,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -146,18 +146,38 @@
             "resume": "Feu rouge : 35 contrôles en 3,7 s sur 1 105 rencontres des 30 derniers jours (le serveur jamais tenu plus de 365 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor"
           }
         ]
+      },
+      {
+        "id": "2027-01-01T19:16:34.022Z",
+        "raison": "périodique",
+        "debut": "2027-01-01T19:16:34.022Z",
+        "fin": "2027-01-01T19:34:28.116Z",
+        "dureeS": 1074,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3 s sur 1 132 rencontres des 30 derniers jours (le serveur jamais tenu plus de 317 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors norme"
+          }
+        ]
       }
     ]
   },
   "alertes": {
-    "posees": [],
+    "posees": [
+      "enregistreurs",
+      "enregistreurs"
+    ],
     "levees": [
-      "simulationSaisons"
+      "simulationSaisons",
+      "enregistreurs",
+      "enregistreurs"
     ],
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2027-01-01T16:16:30.043Z",
+    "releves": "2027-01-01T19:34:25.072Z",
     "pire": "rouge",
     "rouges": [
       "chiffres-equipe"
@@ -183,13 +203,13 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 49,
-    "ok": 49,
+    "appels": 83,
+    "ok": 83,
     "echecs": 0,
-    "tokens": 885255
+    "tokens": 1415864
   },
   "direct": {
-    "suspensions": 0,
+    "suspensions": 2,
     "minutesSuspendu": 0
   },
   "instantaneDuDepart": null,
@@ -414,11 +434,716 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2027-01-01|365scores|a-surveiller|16:48:48",
+      "le": "2027-01-01T16:48:48.928Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "a-surveiller",
+      "texte": "365Scores : ok → a-surveiller (3 appel(s) en échec de suite, le dernier le 2027-01-01T16:46:50.491Z).",
+      "details": {
+        "de": "ok",
+        "vers": "a-surveiller",
+        "raison": "3 appel(s) en échec de suite, le dernier le 2027-01-01T16:46:50.491Z",
+        "nature": "reseau"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|direct-suspendu|direct|16:48:48",
+      "le": "2027-01-01T16:48:48.928Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct arrêté jusqu'à 2027-01-01T16:57:50.492Z : 365Scores ne répond plus (un essai toutes les 10 minutes).",
+      "details": {
+        "source": "365Scores",
+        "nature": "pannes",
+        "suspenduJusqua": "2027-01-01T16:57:50.492Z",
+        "erreursConsecutives": 3,
+        "requetesDuJour": 268
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "direct suspendu en lisant 365Scores : pas une panne de FotMob",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|alerte-posee|enregistreurs|16:58:48",
+      "le": "2027-01-01T16:58:48.946Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "alerte des enregistreurs hors d’une panne de FotMob",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|365scores|ok|16:58:48",
+      "le": "2027-01-01T16:58:48.946Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "ok",
+      "texte": "365Scores : a-surveiller → ok.",
+      "details": {
+        "de": "a-surveiller",
+        "vers": "ok",
+        "raison": null,
+        "nature": "reseau"
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|direct-repris|direct|16:58:48",
+      "le": "2027-01-01T16:58:48.946Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "source": "365Scores",
+        "nature": null,
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0,
+        "requetesDuJour": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|alerte-levee|enregistreurs|17:08:48",
+      "le": "2027-01-01T17:08:48.951Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|alerte-posee|enregistreurs|17:58:48",
+      "le": "2027-01-01T17:58:48.987Z",
+      "type": "alerte-posee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » posée.",
+      "details": {
+        "signature": "{\"releves\":[\"direct\"]}",
+        "nombres": null
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "alerte des enregistreurs hors d’une panne de FotMob",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|365scores|a-surveiller|17:58:48",
+      "le": "2027-01-01T17:58:48.987Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "a-surveiller",
+      "texte": "365Scores : ok → a-surveiller (3 appel(s) en échec de suite, le dernier le 2027-01-01T17:52:06.000Z).",
+      "details": {
+        "de": "ok",
+        "vers": "a-surveiller",
+        "raison": "3 appel(s) en échec de suite, le dernier le 2027-01-01T17:52:06.000Z",
+        "nature": "reseau"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|direct-suspendu|direct|17:58:48",
+      "le": "2027-01-01T17:58:48.987Z",
+      "type": "direct-suspendu",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct arrêté jusqu'à 2027-01-01T18:03:06.010Z : 365Scores ne répond plus (un essai toutes les 10 minutes).",
+      "details": {
+        "source": "365Scores",
+        "nature": "pannes",
+        "suspenduJusqua": "2027-01-01T18:03:06.010Z",
+        "erreursConsecutives": 3,
+        "requetesDuJour": 295
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "direct suspendu en lisant 365Scores : pas une panne de FotMob",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|alerte-levee|enregistreurs|18:08:49",
+      "le": "2027-01-01T18:08:49.002Z",
+      "type": "alerte-levee",
+      "signal": "S3",
+      "cle": "enregistreurs",
+      "texte": "Alerte « enregistreurs » levée.",
+      "details": {
+        "signature": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|365scores|ok|18:08:49",
+      "le": "2027-01-01T18:08:49.002Z",
+      "type": "365scores",
+      "signal": "S5-365",
+      "cle": "ok",
+      "texte": "365Scores : a-surveiller → ok.",
+      "details": {
+        "de": "a-surveiller",
+        "vers": "ok",
+        "raison": null,
+        "nature": "reseau"
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|direct-repris|direct|18:08:49",
+      "le": "2027-01-01T18:08:49.002Z",
+      "type": "direct-repris",
+      "signal": "S8",
+      "cle": "direct",
+      "texte": "Direct repris.",
+      "details": {
+        "source": "365Scores",
+        "nature": null,
+        "suspenduJusqua": null,
+        "erreursConsecutives": 0,
+        "requetesDuJour": null
+      },
+      "classe": "info",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|etape-en-alerte|controleQuotidien|19:34:28",
+      "le": "2027-01-01T19:34:28.116Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3 s sur 1 132 rencontres des 30 derniers jours (le serveur jamais tenu plus de 317 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors norme",
+      "details": {
+        "passe": "2027-01-01T19:16:34.022Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-accrington-stanley-shrewsbury-town|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-accrington-stanley-shrewsbury-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Accrington Stanley – Shrewsbury Town du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-afc-wimbledon-peterborough-united|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-afc-wimbledon-peterborough-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : AFC Wimbledon – Peterborough United du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-barnsley-notts-county|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-barnsley-notts-county",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Barnsley – Notts County du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-birmingham-city-portsmouth|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-birmingham-city-portsmouth",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Birmingham City – Portsmouth du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-blackpool-doncaster-rovers|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-blackpool-doncaster-rovers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Blackpool – Doncaster Rovers du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-bristol-city-west-ham-united|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-bristol-city-west-ham-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bristol City – West Ham United du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-bromley-stevenage|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-bromley-stevenage",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Bromley – Stevenage du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-crewe-alexandra-oldham-athletic|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-crewe-alexandra-oldham-athletic",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Crewe Alexandra – Oldham Athletic du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-derby-county-blackburn-rovers|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-derby-county-blackburn-rovers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Derby County – Blackburn Rovers du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-grimsby-town-tranmere-rovers|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-grimsby-town-tranmere-rovers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Grimsby Town – Tranmere Rovers du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-leyton-orient-oxford-united|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-leyton-orient-oxford-united",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Leyton Orient – Oxford United du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-middlesbrough-preston-north-end|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-middlesbrough-preston-north-end",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Middlesbrough – Preston North End du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-newport-county-barnet|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-newport-county-barnet",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Newport County – Barnet du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-norwich-city-lincoln-city|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-norwich-city-lincoln-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Norwich City – Lincoln City du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-port-vale-fleetwood-town|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-port-vale-fleetwood-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Port Vale – Fleetwood Town du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-reading-milton-keynes-dons|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-reading-milton-keynes-dons",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Reading – Milton Keynes Dons du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-rochdale-chesterfield|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-rochdale-chesterfield",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Rochdale – Chesterfield du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-sheffield-wednesday-huddersfield-town|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-sheffield-wednesday-huddersfield-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Sheffield Wednesday – Huddersfield Town du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-southampton-cardiff-city|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-southampton-cardiff-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Southampton – Cardiff City du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-swansea-city-charlton-athletic|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-swansea-city-charlton-athletic",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Swansea City – Charlton Athletic du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-walsall-cheltenham-town|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-walsall-cheltenham-town",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Walsall – Cheltenham Town du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-watford-queens-park-rangers|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-watford-queens-park-rangers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Watford – Queens Park Rangers du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-west-bromwich-albion-stoke-city|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-west-bromwich-albion-stoke-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : West Bromwich Albion – Stoke City du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-wigan-athletic-bradford-city|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-wigan-athletic-bradford-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wigan Athletic – Bradford City du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-wrexham-bolton-wanderers|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-wrexham-bolton-wanderers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wrexham – Bolton Wanderers du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-wycombe-wanderers-leicester-city|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-wycombe-wanderers-leicester-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Wycombe Wanderers – Leicester City du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 1"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-york-city-salford-city|19:34:25",
+      "le": "2027-01-01T19:34:25.072Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-york-city-salford-city",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : York City – Salford City du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T19:34:25.072Z",
+        "league": "League 2"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
+  "s365": {
+    "transitions": [
+      {
+        "le": "2027-01-01T16:48:48.928Z",
+        "de": "ok",
+        "vers": "a-surveiller",
+        "raison": "3 appel(s) en échec de suite, le dernier le 2027-01-01T16:46:50.491Z"
+      },
+      {
+        "le": "2027-01-01T16:58:48.946Z",
+        "de": "a-surveiller",
+        "vers": "ok",
+        "raison": null
+      },
+      {
+        "le": "2027-01-01T17:58:48.987Z",
+        "de": "ok",
+        "vers": "a-surveiller",
+        "raison": "3 appel(s) en échec de suite, le dernier le 2027-01-01T17:52:06.000Z"
+      },
+      {
+        "le": "2027-01-01T18:08:49.002Z",
+        "de": "a-surveiller",
+        "vers": "ok",
+        "raison": null
+      }
+    ]
+  },
   "vus": {
     "passes": [
-      "2026-12-07T05:01:51.476Z",
       "2026-12-07T08:04:40.357Z",
       "2026-12-07T11:06:03.437Z",
       "2026-12-07T14:07:23.549Z",
@@ -617,7 +1342,8 @@
       "2027-01-01T08:51:59.455Z",
       "2027-01-01T09:55:51.973Z",
       "2027-01-01T12:59:23.111Z",
-      "2027-01-01T16:08:51.182Z"
+      "2027-01-01T16:08:51.182Z",
+      "2027-01-01T19:16:34.022Z"
     ],
     "alertes": {
       "controle365": "{\"autres\":9,\"count\":19,\"parSorte\":{\"abandonne\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
@@ -1726,7 +2452,34 @@
       "rencontres-sans-identifiant:2026-12-30-st-johnstone-heart-of-midlothian",
       "rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora",
       "chiffres-equipe:impossible:equipe:2026-12-29-accrington-stanley-rotherham-united",
-      "rencontres-sans-identifiant:2027-01-01-millwall-wolverhampton-wanderers"
+      "rencontres-sans-identifiant:2027-01-01-millwall-wolverhampton-wanderers",
+      "rencontres-sans-identifiant:2027-01-01-accrington-stanley-shrewsbury-town",
+      "rencontres-sans-identifiant:2027-01-01-afc-wimbledon-peterborough-united",
+      "rencontres-sans-identifiant:2027-01-01-barnsley-notts-county",
+      "rencontres-sans-identifiant:2027-01-01-birmingham-city-portsmouth",
+      "rencontres-sans-identifiant:2027-01-01-blackpool-doncaster-rovers",
+      "rencontres-sans-identifiant:2027-01-01-bristol-city-west-ham-united",
+      "rencontres-sans-identifiant:2027-01-01-bromley-stevenage",
+      "rencontres-sans-identifiant:2027-01-01-crewe-alexandra-oldham-athletic",
+      "rencontres-sans-identifiant:2027-01-01-derby-county-blackburn-rovers",
+      "rencontres-sans-identifiant:2027-01-01-grimsby-town-tranmere-rovers",
+      "rencontres-sans-identifiant:2027-01-01-leyton-orient-oxford-united",
+      "rencontres-sans-identifiant:2027-01-01-middlesbrough-preston-north-end",
+      "rencontres-sans-identifiant:2027-01-01-newport-county-barnet",
+      "rencontres-sans-identifiant:2027-01-01-norwich-city-lincoln-city",
+      "rencontres-sans-identifiant:2027-01-01-port-vale-fleetwood-town",
+      "rencontres-sans-identifiant:2027-01-01-reading-milton-keynes-dons",
+      "rencontres-sans-identifiant:2027-01-01-rochdale-chesterfield",
+      "rencontres-sans-identifiant:2027-01-01-sheffield-wednesday-huddersfield-town",
+      "rencontres-sans-identifiant:2027-01-01-southampton-cardiff-city",
+      "rencontres-sans-identifiant:2027-01-01-swansea-city-charlton-athletic",
+      "rencontres-sans-identifiant:2027-01-01-walsall-cheltenham-town",
+      "rencontres-sans-identifiant:2027-01-01-watford-queens-park-rangers",
+      "rencontres-sans-identifiant:2027-01-01-west-bromwich-albion-stoke-city",
+      "rencontres-sans-identifiant:2027-01-01-wigan-athletic-bradford-city",
+      "rencontres-sans-identifiant:2027-01-01-wrexham-bolton-wanderers",
+      "rencontres-sans-identifiant:2027-01-01-wycombe-wanderers-leicester-city",
+      "rencontres-sans-identifiant:2027-01-01-york-city-salford-city"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-31T23:25:47.268Z",
