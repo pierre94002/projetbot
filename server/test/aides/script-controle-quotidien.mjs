@@ -832,6 +832,61 @@ if (phase === 'scores') {
   sortie.carnet.nuit1 = nuit1 ? { buteurs: parId(nuit1), ids: nuit1.anomalies.map((a) => a.id).sort(), audit: nuit1.controle.audit, nouvelles: nuit1.controle.nouvellesAnomalies, levees: nuit1.controle.anomaliesLevees } : null;
   sortie.carnet.nuit2 = nuit2 ? { buteurs: parId(nuit2), ids: nuit2.anomalies.map((a) => a.id).sort(), audit: nuit2.controle.audit } : null;
   closeDb();
+} else if (phase === 'identifiants-365') {
+  // Lot L3-4 (01/2027, oui de Pierre le 31/12/2026) : une rencontre écrite par 365Scores a son identifiant (source_ref
+  // « 365:<gameId> », la forme stricte de matchStatsDb.js) : « rencontre sans identifiant » ne la signale plus. Cinq
+  // rencontres de coupe plantées (clubs d'essai, « sans feuille ») : (a) de 365Scores, sans identifiant FotMob ; (b) ni
+  // l'un ni l'autre ; (c) « 365:0 » et (d) « 365:abc », des formes fausses ; (e) l'identifiant FotMob 0, partagé, avec un
+  // source_ref. Puis le même contrôle sur la même base, dont seule la lecture des source_ref échoue.
+  const db = openDb();
+  const CAS = [
+    ['a', '2026-10-03', '365:4000001', null],
+    ['b', '2026-10-03', null, null],
+    ['c', '2026-10-02', '365:0', null],
+    ['d', '2026-10-02', '365:abc', null],
+    ['e', '2026-10-02', '365:4000005', '0']
+  ];
+  const planter = db.prepare(
+    `INSERT INTO matches (match_key, match_id, date, league, home_name, away_name, home_goals, away_goals, updated_at, meta, home_id, away_id, fotmob_id, source_ref)
+     VALUES (?, ?, ?, 'EFL Cup', ?, ?, 1, 0, '2026-10-05T10:00:00.000Z', '{"noSheet":1}', ?, ?, ?, ?)`
+  );
+  sortie.plantes = {};
+  CAS.forEach(([cas, date, ref, fotmob], i) => {
+    const cle = `${date}-essai-365-${cas}-dom-essai-365-${cas}-ext`;
+    const nom = `Essai 365 ${cas.toUpperCase()}`;
+    planter.run(cle, `essai-365-${cas}`, date, `${nom} Dom`, `${nom} Ext`, `fotmob-9901${i}1`, `fotmob-9901${i}2`, fotmob, ref);
+    sortie.plantes[cas] = cle;
+  });
+  const sources = await sourcesDe();
+  const vue = (etat) => {
+    const r = etat.controles.find((c) => c.cle === 'rencontres-sans-identifiant');
+    return {
+      temps: Object.keys(etat.temps),
+      fenetre: etat.fenetre,
+      statuts: Object.fromEntries(etat.controles.map((c) => [c.cle, c.statut ?? null])),
+      sansIdentifiant: { statut: r.statut, statutLe: r.statutLe, total: r.total, parClasse: r.parClasse, constat: r.constat, constats: r.constats.map((x) => ({ id: x.id, classe: x.classe, texte: x.texte, matchKey: x.matchKey, aVerifier: x.aVerifier })) }
+    };
+  };
+  sortie.normal = vue(await D.lancerControleQuotidien({ database: db, maintenant: MAINTENANT, sources }));
+  // La lecture des source_ref échoue, toutes les autres passent : seule cette requête est refusée.
+  let refus = 0;
+  const enPanne = new Proxy(db, {
+    get(cible, nom) {
+      if (nom === 'prepare') {
+        return (sql, ...reste) => {
+          if (String(sql).startsWith('SELECT match_key, source_ref FROM matches')) {
+            refus++;
+            throw new Error('lecture des source_ref en échec (essai)');
+          }
+          return cible.prepare(sql, ...reste);
+        };
+      }
+      const v = Reflect.get(cible, nom, cible);
+      return typeof v === 'function' ? v.bind(cible) : v;
+    }
+  });
+  sortie.lectureRatee = { ...vue(await D.lancerControleQuotidien({ database: enPanne, maintenant: MAINTENANT, sources })), refus };
+  closeDb();
 } else {
   throw new Error(`phase inconnue : ${phase}`);
 }

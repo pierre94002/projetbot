@@ -223,13 +223,11 @@ export function raisonAffichee365(r) {
 }
 
 /**
- * Le libellé que l'écran ajoute à un contrôle du jour (§ 5.3) : « rencontres-sans-identifiant » devient orange chaque
- * jour (une rangée 365Scores par match fini, sans identifiant FotMob : environ 58 par jour), sans effet sur « à vérifier ».
+ * Le libellé que l'écran ajoute à un contrôle du jour (§ 5.3). Lot L3-4 (01/2027) : plus aucun. « rencontres-sans-identifiant »
+ * ne signale plus les rangées de 365Scores (reconnues à leur source_ref) : un orange qui y reste est un vrai manque, jamais
+ * « attendu ». La table reste, vide, pour une note à venir.
  */
-export const NOTES_DES_CONTROLES_365 = Object.freeze({
-  'rencontres-sans-identifiant':
-    'Attendu depuis la bascule vers 365Scores (décisions 75 et 76) : chaque match fini écrit par 365Scores arrive sans identifiant de rencontre FotMob (environ 58 par jour). Sans effet sur « à vérifier ».'
-});
+export const NOTES_DES_CONTROLES_365 = Object.freeze({});
 
 /** Le libellé ajouté à un contrôle (sa clé), ou null. */
 export const noteDuControle365 = (cle) => NOTES_DES_CONTROLES_365[cle] ?? null;

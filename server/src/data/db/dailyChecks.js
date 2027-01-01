@@ -140,9 +140,9 @@ export const CONTROLES = Object.freeze([
   C('doublon-sens-inverse', 'doublons', 'Rencontre dans les deux sens', 'rouge', 'même jour, mêmes deux clubs, une fois dans chaque sens'),
   C('doublon-meme-identifiant', 'doublons', 'Même rencontre FotMob deux fois', 'rouge', 'un identifiant de rencontre FotMob sous deux clés du magasin'),
   C('club-deux-fois', 'doublons', 'Club deux fois le même jour', 'orange', 'un club qui joue deux matchs le même jour : club mal identifié ou date fausse'),
-  C('mauvaise-competition', 'doublons', 'Rencontre mal rangée', 'rouge', 'rangée dans une compétition que FotMob ne lui donne pas, ou club absent du classement officiel'),
+  C('mauvaise-competition', 'doublons', 'Rencontre mal rangée', 'rouge', 'rangée dans une compétition que FotMob ne lui donnait pas (rencontres d’avant le 01/12), ou club absent du classement officiel'),
   C('clubs-sans-identifiant', 'doublons', 'Club sans identifiant', 'orange', 'une rencontre dont un club n’a pas d’identifiant FotMob : rien ne s’y rattache sans le nom'),
-  C('rencontres-sans-identifiant', 'doublons', 'Rencontre sans identifiant FotMob', 'orange', 'une rencontre sans identifiant FotMob (ou l’identifiant 0, partagé)'),
+  C('rencontres-sans-identifiant', 'doublons', 'Rencontre sans identifiant', 'orange', 'une rencontre sans identifiant de rencontre : ni FotMob, ni 365Scores (ou l’identifiant 0 de FotMob, partagé)'),
   C('joueurs-sans-identifiant', 'doublons', 'Joueurs sans identifiant', 'info', 'joueurs à l’identifiant 0 de FotMob, rangés par leur nom (limite connue de la source)'),
   C('chiffres-equipe', 'impossibles', 'Chiffres d’équipe impossibles', 'rouge', 'tirs cadrés > tirs, possession qui ne fait pas 100 %, passes réussies > passes…'),
   C('chiffres-joueurs', 'impossibles', 'Chiffres de joueurs impossibles', 'rouge', 'trois jaunes, deux rouges, plus de tirs cadrés que de tirs, minutes impossibles…'),
@@ -151,14 +151,14 @@ export const CONTROLES = Object.freeze([
   C('corners-non-releves', 'non-releves', 'Corners non relevés', 'orange', 'un championnat où la plupart des matchs ont 0 corner des deux côtés'),
   C('tirs-non-releves', 'non-releves', 'Tirs non relevés', 'orange', 'un championnat où la plupart des matchs ont 0 tir des deux côtés'),
   C('zeros-non-releves', 'non-releves', 'Autres zéros « non relevé »', 'orange', 'passes, tacles ou possession à 0, plusieurs champs défensifs à 0 ensemble'),
-  C('rencontres-manquantes', 'completude', 'Match joué absent du magasin', 'rouge', 'joué selon la page de la compétition chez FotMob (étape « omissions » de cette passe), toujours absent après l’import'),
+  C('rencontres-manquantes', 'completude', 'Match joué absent du magasin', 'rouge', 'joué selon la page de la compétition chez FotMob (étape « omissions », arrêtée depuis le 01/12 : contrôle pas fait), toujours absent après l’import'),
   C('feuilles-en-retard', 'completude', 'Feuilles de match en retard', 'orange', 'un match joué depuis plus d’un jour sans statistiques, ni marqué « sans feuille » par la source'),
   C('magasin-a-jour', 'completude', 'Magasin à jour', 'orange', `le magasin a-t-il reçu des rencontres dans les ${MAGASIN_HEURES} dernières heures ?`),
   C('hors-reperes-buts', 'reperes', 'Buts hors repères', 'orange', `buts, nuls, plus de 2,5 buts, les deux marquent, avantage du terrain de la saison en cours, à ${SEUIL_HORS_REPERES} écarts normaux ou plus de l’attendu`),
   C('hors-reperes-statistiques', 'reperes', 'Corners et tirs hors repères', 'orange', `corners, tirs et tirs cadrés de la saison en cours, à ${SEUIL_HORS_REPERES} écarts normaux ou plus de l’attendu`),
   C('hors-reperes-cartons', 'reperes', 'Cartons hors repères', 'orange', `cartons jaunes et rouges de la saison en cours, à ${SEUIL_HORS_REPERES} écarts normaux ou plus de l’attendu`),
   C('match-aberrant', 'reperes', 'Match hors norme', 'orange', `un match à plus de ${ECARTS_MATCH_ABERRANT} écarts-types d’un match au-dessus de l’attendu de son championnat (buts, corners, tirs)`),
-  C('source-fotmob', 'sources', 'FotMob', 'rouge', 'répond-il, et ses réponses ont-elles la forme attendue ? (lu dans les réponses que l’actualisation reçoit déjà)'),
+  C('source-fotmob', 'sources', 'FotMob', 'rouge', 'répond-il, et ses réponses ont-elles la forme attendue ? (lu dans les réponses que l’actualisation reçoit déjà) ; « Coupée » depuis le 01/12 : fermé aux programmes, décision 75'),
   C('source-football-data', 'sources', 'football-data.co.uk', 'orange', 'fichiers lus sans échec ?'),
   C('source-odds-api', 'sources', 'The Odds API', 'orange', 'crédits restants au dernier relevé (jamais appelé pour les lire)'),
   C('source-api-football', 'sources', 'API-Football', 'orange', 'appels du jour face aux 100 du plan gratuit (lus dans les en-têtes du dernier vrai appel)'),
@@ -420,6 +420,21 @@ const TRANCHE = 250;
 async function lireLaFenetre(ctx) {
   const { database, du, au } = ctx;
   const cles = database.prepare('SELECT match_key FROM matches WHERE date >= ? AND date <= ?').all(du, au).map((r) => r.match_key);
+  // Lot L3-4 (doute 1, oui de Pierre le 31/12/2026) : les rencontres écrites par 365Scores. Seules elles ont un source_ref,
+  // de la forme « 365:<gameId> » (la forme stricte de matchStatsDb.js). Une lecture ratée laisse l'ensemble vide :
+  // chaque rencontre sans identifiant FotMob reste alors signalée, comme avant.
+  let de365 = new Set();
+  try {
+    de365 = new Set(
+      database
+        .prepare('SELECT match_key, source_ref FROM matches WHERE date >= ? AND date <= ? AND source_ref IS NOT NULL')
+        .all(du, au)
+        .filter((r) => /^365:[1-9]\d*$/.test(String(r.source_ref)))
+        .map((r) => r.match_key)
+    );
+  } catch {
+    de365 = new Set();
+  }
   const rencontres = new Map();
   const stats = new Map();
   const joueurs = new Map();
@@ -432,7 +447,7 @@ async function lireLaFenetre(ctx) {
     await ctx.pause('lecture de la fenêtre');
   }
   ctx.premiereDate = database.prepare('SELECT MIN(date) AS d FROM matches').get().d ?? null;
-  Object.assign(ctx, { cles, rencontres, stats, joueurs, impossibles });
+  Object.assign(ctx, { cles, rencontres, stats, joueurs, impossibles, de365 });
 }
 
 /** Les contrôles d'une rencontre (étape 12) sur chaque rencontre de la fenêtre. */
@@ -684,8 +699,11 @@ function identifiants(ctx) {
       const qui = [!r.homeId ? r.homeName : null, !r.awayId ? r.awayName : null].filter(Boolean).join(' et ');
       clubs.push(constat({ controle: 'clubs-sans-identifiant', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} : ${qui} sans identifiant FotMob.` }));
     }
-    if (!r.fotmobId || r.fotmobId === '0') {
-      rencontres.push(constat({ controle: 'rencontres-sans-identifiant', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} : pas d’identifiant de rencontre FotMob.` }));
+    // Lot L3-4 : une rencontre de 365Scores a son identifiant (source_ref « 365:<gameId> ») : elle n'est plus signalée.
+    // L'identifiant 0 de FotMob, partagé par plusieurs rencontres, reste signalé dans tous les cas.
+    if (r.fotmobId === '0' || (!r.fotmobId && !ctx.de365?.has(r.matchKey))) {
+      const quoi = r.fotmobId === '0' ? 'l’identifiant de rencontre FotMob 0, partagé par plusieurs rencontres' : 'ni identifiant de rencontre FotMob, ni identifiant 365Scores';
+      rencontres.push(constat({ controle: 'rencontres-sans-identifiant', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} : ${quoi}.` }));
     }
   }
   return { clubs, rencontres };
@@ -987,6 +1005,7 @@ export async function lancerControleQuotidien({
     ctx.stats = new Map();
     ctx.joueurs = new Map();
     ctx.impossibles = new Map();
+    ctx.de365 = new Set();
     ctx.cles = [];
   }
   await surFenetre('contrôles par rencontre', ['mauvaise-competition', 'chiffres-equipe', 'chiffres-joueurs', 'zeros-non-releves', 'joueurs-sans-identifiant'], () => ranger(controlesParRencontre(ctx)));
