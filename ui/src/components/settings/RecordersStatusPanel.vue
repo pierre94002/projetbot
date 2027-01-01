@@ -21,6 +21,7 @@ import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import { recordersApi } from '@/services/recordersApi.js';
 import { tourSansListe365Dit } from '@/utils/direct.js';
 import { formatDateTime } from '@/utils/format.js';
+import { fournisseursDits } from '@/utils/provenanceActualisation.js';
 
 const props = defineProps({
   /** Fin de la dernière passe d'actualisation : la carte se relit quand elle change. */
@@ -55,8 +56,9 @@ const CLES = [
   { cle: 'cotes-payantes', nom: 'Cotes payantes archivées' },
   { cle: 'gel', nom: 'Pronostics du moteur gelés' }
 ];
-const lignes = computed(() => CLES.map((c) => d.value?.enregistreurs?.find((e) => e.cle === c.cle) ?? { ...c, nonLu: true }));
-const deja = computed(() => d.value?.dejaGardes ?? []);
+// Lot L3-13 (01/01/2027) : trois fournisseurs disent la vraie source, à l'affichage (utils/provenanceActualisation.js) ; jamais le direct.
+const lignes = computed(() => fournisseursDits(CLES.map((c) => d.value?.enregistreurs?.find((e) => e.cle === c.cle) ?? { ...c, nonLu: true })));
+const deja = computed(() => fournisseursDits(d.value?.dejaGardes ?? []));
 const problemes = computed(() => d.value?.problemes ?? []);
 
 const nombre = (n) => Number(n ?? 0).toLocaleString('fr-FR');

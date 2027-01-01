@@ -23,6 +23,7 @@ import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import ProvenanceChip from '@/components/common/ProvenanceChip.vue';
 import { healthApi } from '@/services/healthApi.js';
 import { ETATS_SOURCE, SOURCES_DE_LA_CARTE_365, quand, jourFr, nombre } from '@/utils/controleQuotidien.js';
+import { sourcesDites } from '@/utils/provenanceActualisation.js';
 
 const props = defineProps({
   /** Fin de la dernière passe d'actualisation : la carte se relit quand elle change. */
@@ -51,10 +52,13 @@ watch(
 
 // ------------------------------------------------------------ présentation
 const d = computed(() => etat.value.data);
-/** Huit lignes toujours (lot C-6 : 365Scores et ESPN (contrôle) après FotMob) : celles du serveur, sinon les noms seuls, « non lu ». */
+/**
+ * Huit lignes toujours (lot C-6 : 365Scores et ESPN (contrôle) après FotMob) : celles du serveur, sinon les noms seuls, « non lu ».
+ * Lot L3-13 (01/01/2027) : la ligne football-data dit la vraie source de ses textes, à l'affichage (utils/provenanceActualisation.js).
+ */
 const lignes = computed(() => {
   const parCle = new Map((d.value?.sources ?? []).map((s) => [s.cle, s]));
-  return SOURCES_DE_LA_CARTE_365.map((s) => parCle.get(s.cle) ?? { ...s, etat: null, resume: etat.value.error ? 'Non lu : le serveur ne répond pas.' : 'Non lu.', details: [], limite: null, dernierReleve: null });
+  return sourcesDites(SOURCES_DE_LA_CARTE_365.map((s) => parCle.get(s.cle) ?? { ...s, etat: null, resume: etat.value.error ? 'Non lu : le serveur ne répond pas.' : 'Non lu.', details: [], limite: null, dernierReleve: null }));
 });
 const TONS_CHIP = { 'is-ok': 'is-accent', 'is-warn': 'is-warning', 'is-danger': 'is-danger', 'is-muted': '' };
 const chipDeLEtat = (e) => TONS_CHIP[ETATS_SOURCE[e]?.ton] ?? '';
