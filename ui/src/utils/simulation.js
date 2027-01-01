@@ -16,6 +16,7 @@
  */
 
 import { libelleDuDeroule } from './langageParis.js';
+import { sourceDeLaFinDeSaisonDite } from './provenanceDesCartes.js';
 
 const fini = (x) => typeof x === 'number' && Number.isFinite(x);
 const virgule = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -114,7 +115,7 @@ export function finDeSaisonDite(reponse) {
   return {
     etat: 'calcule',
     provenance: {
-      source: reponse.provenance?.source ?? 'source non indiquée',
+      source: sourceDeLaFinDeSaisonDite(reponse.provenance?.source) ?? 'source non indiquée',
       detail,
       calculeLe: reponse.provenance?.calculeLe ?? reponse.calculeLe ?? null
     },

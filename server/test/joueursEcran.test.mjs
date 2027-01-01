@@ -276,7 +276,7 @@ test('T-E8 « Tirs (plus de X) : pas calculé » et sa raison ; les mentions fix
   assert.deepEqual(d.mentions, [
     'Un but contre son camp ne compte pas pour un buteur. Les chiffres valent pour le temps réglementaire et le temps additionnel. Un joueur qui ne joue pas : pari remboursé chez la plupart des bookmakers (à vérifier chez le vôtre).',
     'Avertissement : un carton jaune ou rouge, deuxième jaune comprise ; un carton reçu sur le banc compte aussi dans ces chiffres (FotMob ne le distingue pas avant octobre 2026).',
-    'Tirs (plus de X) : pas calculé. Le magasin ne garde pas les tirs contrés d’un joueur ; ce sera possible après une correction du relevé FotMob.',
+    'Tirs (plus de X) : pas calculé. Le magasin local n’a pas les tirs contrés d’un joueur (FotMob, jusqu’au 01/12), et plus aucun tir de joueur depuis (l’appli n’écrit pas ceux de 365Scores).',
     JOUEURS_AU_BANC.statuts.marque.tireur ? 'Les penalties vont au tireur que l’appli reconnaît par son identifiant FotMob.' : 'Les penalties sont répartis comme d’habitude pour chaque poste : le tireur n’a pas été prouvé au banc d’essai.'
   ]);
 });

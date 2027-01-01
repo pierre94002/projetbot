@@ -32,6 +32,7 @@ import LoadingSpinner from '@/components/common/LoadingSpinner.vue';
 import ProvenanceChip from '@/components/common/ProvenanceChip.vue';
 import { matchStatsApi } from '@/services/matchStatsApi.js';
 import { formatDateTime } from '@/utils/format.js';
+import { reperesDits } from '@/utils/provenanceDesCartes.js';
 import {
   COLONNES,
   COURBES,
@@ -64,7 +65,7 @@ async function charger() {
   if (!ligue) return;
   etat.value = { ...etat.value, loading: true, error: null };
   try {
-    const data = await matchStatsApi.benchmarks(ligue);
+    const data = reperesDits(await matchStatsApi.benchmarks(ligue));
     if (props.league === ligue) etat.value = { loading: false, error: null, data };
   } catch (error) {
     if (props.league === ligue) etat.value = { loading: false, error: error.message, data: null };

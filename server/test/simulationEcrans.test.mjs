@@ -346,7 +346,7 @@ test('B10 « Fin de saison » : « ≥ 90 % » et « ≤ 10 % » aux extrêmes (
   const entetes = [...tableau.split('</thead>')[0].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => texteDe(m[1]));
   assert.deepEqual(entetes, ['#', 'Équipe', 'Pts', ...saison.tables[0].familles.map((f) => f.libelle)]);
   // La provenance réelle avec l'heure, la loi, la mesure.
-  assert.ok(t.includes('Simulation CôteMaster, classement FotMob'));
+  assert.ok(t.includes('Simulation CôteMaster, classement 365Scores depuis le 14/12 (FotMob avant)'));
   // Le détail de la nuit, écrit — sans la loi, que le serveur range au bout (conception §5) et que l'écran dit sur sa
   // propre ligne : jamais deux fois la même phrase (vu dans le bac le 27/10/2026).
   const finDeLoi = ` · ${saison.loi.phrase}`;

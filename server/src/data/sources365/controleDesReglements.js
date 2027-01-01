@@ -301,7 +301,7 @@ export function texteGele365(code, texte, { de365 = false, interrupteurFerme = f
   if (typeof texte !== 'string') return texte;
   if (code === 'fin-inconnue') return interrupteurFerme ? FIN_INCONNUE_FERME : texte;
   const f = RECRITURES_365[code];
-  return de365 && f ? f(texte) : texte;
+  return (de365 || code === 'erreur') && f ? f(texte) : texte;
 }
 
 // ---------------------------------------------------------------------------

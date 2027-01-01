@@ -261,8 +261,11 @@ test('E.5 code par code : textes récrits à la lettre pour une sélection 365Sc
     assert.equal(lu365.code, code, `le code ne change jamais (${code})`);
     assert.equal(lu365.texte, apres ?? avant, `E.5 ${code}, sélection 365Scores`);
     if (apres !== null) assert.ok(!/FotMob/.test(lu365.texte), `« FotMob » laissé dans ${code}`);
-    assert.deepEqual(ferme.reglements[`${code}-fm`][0], reglements[`${code}-fm`][0], `${code} : résultat d’une autre source, texte inchangé`);
+    if (code !== 'erreur') assert.deepEqual(ferme.reglements[`${code}-fm`][0], reglements[`${code}-fm`][0], `${code} : résultat d’une autre source, texte inchangé`);
   }
+  // Lot L3-5 des libellés (01/01/2027) : « erreur » (le magasin n'a pas pu être lu) est récrit pour toute sélection, même
+  // d'une autre source : le texte exact, le code et l'état jamais changés.
+  assert.deepEqual(ferme.reglements['erreur-fm'][0], { etat: 'en-attente', code: 'erreur', texte: "En attente : le magasin n'a pas pu être lu. Nouvel essai à la prochaine actualisation." }, "erreur : récrit aussi pour une sélection d'une autre source");
   // fin-inconnue : selon l'interrupteur seulement.
   assert.deepEqual(ferme.reglements.fi[0], { etat: 'en-attente', code: 'fin-inconnue', texte: FIN_INCONNUE_FERME });
   const ouvert = controlePourLaLecture({ bets, reglements, sourceDuResultat, interrupteurFerme: false });

@@ -17,6 +17,7 @@
  */
 
 import { nombre, MOINS, heureDite, jjmm, jjmmaaaa } from './contexteDuMatch.js';
+import { motsDesJoueursDits } from './provenanceDesCartes.js';
 
 const fini = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -212,7 +213,7 @@ export function piedDuCamp(bloc, camp) {
 
 /** Les mentions fixes (une ligne grise chacune ; critique, constat 16). */
 export function mentionsFixes(bloc) {
-  const m = bloc?.mots ?? {};
+  const m = motsDesJoueursDits(bloc?.mots ?? {});
   return [m.regles, m.averti, m.tirs, bloc?.tireur ? m.penaltiesAuTireur : m.penaltiesAuPoste].filter((x) => typeof x === 'string' && x);
 }
 

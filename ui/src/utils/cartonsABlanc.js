@@ -24,6 +24,7 @@
  */
 
 import { nombre, MOINS, calculDit, jjmmaaaa, competitionDite } from './contexteDuMatch.js';
+import { motsDesCartonsDits } from './provenanceDesCartes.js';
 
 const fini = (x) => typeof x === 'number' && Number.isFinite(x);
 
@@ -400,7 +401,7 @@ export function cartonsDit({ cartons, analyse = null, page = null, simulation = 
     pied: 'À blanc : ni un pronostic, ni une cote juste. Le moteur ne calcule pas encore les cartons (étape 33, lot 2).'
   };
 
-  const mots = { ...MOTS_PAR_DEFAUT, ...(cartons?.mots ?? {}) };
+  const mots = motsDesCartonsDits({ ...MOTS_PAR_DEFAUT, ...(cartons?.mots ?? {}) });
   return {
     etat,
     enTete: {

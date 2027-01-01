@@ -159,7 +159,7 @@ test('T-L2 l’APERÇU : l’arbitre désigné dans la table des cartons (clé �
 // ================================================================ T-E : l'écran
 
 test('T-E1 les règles (ui/src/utils/cartonsABlanc.js) sont PURES ; chaque phrase, exacte, sur les vraies formes : en-tête, barres, équipes, championnat, arbitre (connu, de moins, sans match, pas désigné, homonyme, peu de matchs), enjeu, corners et tirs par championnat, banc, total, mentions', () => {
-  assert.deepEqual([...reglesPures('cartonsABlanc.js')].sort(), ['cartonsABlanc.js', 'contexteDuMatch.js', 'fotmobLabels.js', 'leagueDisplay.js'].sort());
+  assert.deepEqual([...reglesPures('cartonsABlanc.js')].sort(), ['cartonsABlanc.js', 'contexteDuMatch.js', 'fotmobLabels.js', 'leagueDisplay.js', 'provenanceDesCartes.js'].sort());
   const c = lecture('pret');
   const d = dit(c);
   assert.deepEqual(d.enTete, { eyebrow: 'À blanc · pas encore un marché', titre: 'Cartons attendus', sousTitre: 'Calculés depuis le magasin local : ce que chaque équipe prend et fait prendre, l’arbitre et le championnat. Ils n’entrent dans aucun pronostic, aucune value et aucun pari conseillé.' });
@@ -204,9 +204,9 @@ test('T-E1 les règles (ui/src/utils/cartonsABlanc.js) sont PURES ; chaque phras
   assert.equal(d.total.pied, 'À blanc : ni un pronostic, ni une cote juste. Le moteur ne calcule pas encore les cartons (étape 33, lot 2).');
   assert.deepEqual(d.mentions, [
     'Cartons comptés : jaunes et rouges, temps additionnel compris ; un joueur exclu après deux jaunes compte pour deux cartons (le premier jaune, puis le second qui est le rouge).',
-    'Les cartons du banc et des entraîneurs comptent comme les autres : FotMob ne les distingue pas sur les matchs d’avant octobre 2026.',
-    'Comptés sur le déroulé du match : depuis octobre 2026, FotMob publie des cartons jaunes à 0 dans treize championnats, alors que le déroulé les donne.',
-    'Les matchs prolongés et ceux dont FotMob ne publie pas le déroulé complet ne comptent pas.'
+    'Les cartons du banc comptent comme les autres ; ceux des entraîneurs aussi pour les matchs lus chez FotMob (jusqu’au 01/12/2026), mais pas pour ceux lus chez 365Scores : son déroulé ne garde que les cartons des joueurs.',
+    'Comptés sur le déroulé du match : d’octobre au 01/12/2026, FotMob publiait des cartons jaunes à 0 dans treize championnats alors que le déroulé les donnait ; depuis, l’appli n’écrit plus le total des jaunes d’une équipe au magasin local.',
+    'Les matchs prolongés et ceux dont le déroulé complet manque au magasin local (FotMob jusqu’au 01/12, puis 365Scores) ne comptent pas ; un match lu chez 365Scores sans aucun carton non plus (le total des jaunes, qui confirmait le zéro, n’est plus écrit).'
   ]);
   // Peu de matchs relevés pour une équipe ; une équipe sans aucun.
   const peuDeMatchs = copie(c);
