@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 654,
+    "minutesObservees": 664,
     "minutesDeVeille": 0,
     "minutesArret": 8,
     "minutesEnErreur": 0,
-    "tours": 66,
-    "toursReussis": 66
+    "tours": 67,
+    "toursReussis": 67
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +25,9 @@
     "trous": []
   },
   "passes": {
-    "total": 4,
+    "total": 5,
     "ok": 0,
-    "partielles": 4,
+    "partielles": 5,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -101,6 +101,21 @@
             "resume": "Feu rouge : 35 contrôles en 10,6 s sur 1 104 rencontres des 30 derniers jours (le serveur jamais tenu plus de 1 129 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors "
           }
         ]
+      },
+      {
+        "id": "2027-01-01T09:55:51.973Z",
+        "raison": "au démarrage",
+        "debut": "2027-01-01T09:55:51.973Z",
+        "fin": "2027-01-01T09:59:22.794Z",
+        "dureeS": 211,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 4,3 s sur 1 104 rencontres des 30 derniers jours (le serveur jamais tenu plus de 365 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor"
+          }
+        ]
       }
     ]
   },
@@ -112,7 +127,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2027-01-01T08:57:34.979Z",
+    "releves": "2027-01-01T09:59:18.400Z",
     "pire": "rouge",
     "rouges": [
       "chiffres-equipe"
@@ -301,11 +316,27 @@
       "classe": "a-expliquer",
       "cause": null,
       "rodage": true
+    },
+    {
+      "id": "2027-01-01|etape-en-alerte|controleQuotidien|09:59:22",
+      "le": "2027-01-01T09:59:22.794Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 4,3 s sur 1 104 rencontres des 30 derniers jours (le serveur jamais tenu plus de 365 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor",
+      "details": {
+        "passe": "2027-01-01T09:55:51.973Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-06T19:07:01.051Z",
       "2026-12-06T22:14:27.670Z",
       "2026-12-07T01:21:36.023Z",
       "2026-12-07T05:01:51.476Z",
@@ -504,7 +535,8 @@
       "2026-12-31T22:58:07.388Z",
       "2027-01-01T02:35:08.741Z",
       "2027-01-01T05:43:57.542Z",
-      "2027-01-01T08:51:59.455Z"
+      "2027-01-01T08:51:59.455Z",
+      "2027-01-01T09:55:51.973Z"
     ],
     "alertes": {
       "controle365": "{\"autres\":9,\"count\":19,\"parSorte\":{\"abandonne\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
