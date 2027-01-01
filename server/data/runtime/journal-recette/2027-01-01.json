@@ -4,12 +4,12 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 664,
+    "minutesObservees": 1034,
     "minutesDeVeille": 0,
     "minutesArret": 8,
     "minutesEnErreur": 0,
-    "tours": 67,
-    "toursReussis": 67
+    "tours": 104,
+    "toursReussis": 104
   },
   "serveur": {
     "demarrages": [
@@ -25,9 +25,9 @@
     "trous": []
   },
   "passes": {
-    "total": 5,
+    "total": 7,
     "ok": 0,
-    "partielles": 5,
+    "partielles": 7,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
@@ -116,6 +116,36 @@
             "resume": "Feu rouge : 35 contrôles en 4,3 s sur 1 104 rencontres des 30 derniers jours (le serveur jamais tenu plus de 365 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor"
           }
         ]
+      },
+      {
+        "id": "2027-01-01T12:59:23.111Z",
+        "raison": "périodique",
+        "debut": "2027-01-01T12:59:23.111Z",
+        "fin": "2027-01-01T13:08:50.877Z",
+        "dureeS": 568,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 8,9 s sur 1 104 rencontres des 30 derniers jours (le serveur jamais tenu plus de 914 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor"
+          }
+        ]
+      },
+      {
+        "id": "2027-01-01T16:08:51.182Z",
+        "raison": "périodique",
+        "debut": "2027-01-01T16:08:51.182Z",
+        "fin": "2027-01-01T16:16:33.810Z",
+        "dureeS": 463,
+        "issue": "partial",
+        "etapes": [
+          {
+            "cle": "controleQuotidien",
+            "statut": "warn",
+            "resume": "Feu rouge : 35 contrôles en 3,7 s sur 1 105 rencontres des 30 derniers jours (le serveur jamais tenu plus de 365 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor"
+          }
+        ]
       }
     ]
   },
@@ -127,7 +157,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2027-01-01T09:59:18.400Z",
+    "releves": "2027-01-01T16:16:30.043Z",
     "pire": "rouge",
     "rouges": [
       "chiffres-equipe"
@@ -153,10 +183,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 16,
-    "ok": 16,
+    "appels": 49,
+    "ok": 49,
     "echecs": 0,
-    "tokens": 303635
+    "tokens": 885255
   },
   "direct": {
     "suspensions": 0,
@@ -333,12 +363,61 @@
       "cause": null,
       "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
       "rodage": true
+    },
+    {
+      "id": "2027-01-01|etape-en-alerte|controleQuotidien|13:08:50",
+      "le": "2027-01-01T13:08:50.877Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 8,9 s sur 1 104 rencontres des 30 derniers jours (le serveur jamais tenu plus de 914 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor",
+      "details": {
+        "passe": "2027-01-01T12:59:23.111Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|etape-en-alerte|controleQuotidien|16:16:33",
+      "le": "2027-01-01T16:16:33.810Z",
+      "type": "etape-en-alerte",
+      "signal": "S2",
+      "cle": "controleQuotidien",
+      "texte": "controleQuotidien : Feu rouge : 35 contrôles en 3,7 s sur 1 105 rencontres des 30 derniers jours (le serveur jamais tenu plus de 365 ms d'affilée) — rouge : chiffres d’équipe impossibles — orange : rencontre mal rangée, rencontre sans identifiant fotmob, classement officiel, corners et tirs hors repères, match hors nor",
+      "details": {
+        "passe": "2027-01-01T16:08:51.182Z",
+        "statut": "warn",
+        "figeeParLaVeille": false
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "raison": "contrôle Match joué absent du magasin en panne (non-fait)",
+      "rodage": true
+    },
+    {
+      "id": "2027-01-01|constat-nouveau|rencontres-sans-identifiant:2027-01-01-millwall-wolverhampton-wanderers|16:16:30",
+      "le": "2027-01-01T16:16:30.043Z",
+      "type": "constat-nouveau",
+      "signal": "S4",
+      "cle": "rencontres-sans-identifiant:2027-01-01-millwall-wolverhampton-wanderers",
+      "texte": "Constat nouveau (rencontres-sans-identifiant) : Millwall – Wolverhampton Wanderers du 01/01/2027 : pas d’identifiant de rencontre FotMob.",
+      "details": {
+        "controle": "rencontres-sans-identifiant",
+        "classe": "orange",
+        "trouveLe": "2027-01-01T16:16:30.043Z",
+        "league": "Championship"
+      },
+      "classe": "a-expliquer",
+      "cause": null,
+      "rodage": true
     }
   ],
   "vus": {
     "passes": [
-      "2026-12-06T22:14:27.670Z",
-      "2026-12-07T01:21:36.023Z",
       "2026-12-07T05:01:51.476Z",
       "2026-12-07T08:04:40.357Z",
       "2026-12-07T11:06:03.437Z",
@@ -536,7 +615,9 @@
       "2027-01-01T02:35:08.741Z",
       "2027-01-01T05:43:57.542Z",
       "2027-01-01T08:51:59.455Z",
-      "2027-01-01T09:55:51.973Z"
+      "2027-01-01T09:55:51.973Z",
+      "2027-01-01T12:59:23.111Z",
+      "2027-01-01T16:08:51.182Z"
     ],
     "alertes": {
       "controle365": "{\"autres\":9,\"count\":19,\"parSorte\":{\"abandonne\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
@@ -1644,7 +1725,8 @@
       "rencontres-sans-identifiant:2026-12-30-rangers-dundee-fc",
       "rencontres-sans-identifiant:2026-12-30-st-johnstone-heart-of-midlothian",
       "rencontres-sans-identifiant:2026-12-31-felgueiras-1932-estrela-da-amadora",
-      "chiffres-equipe:impossible:equipe:2026-12-29-accrington-stanley-rotherham-united"
+      "chiffres-equipe:impossible:equipe:2026-12-29-accrington-stanley-rotherham-united",
+      "rencontres-sans-identifiant:2027-01-01-millwall-wolverhampton-wanderers"
     ],
     "fotmob": "coupe",
     "sauvegarde": "2026-12-31T23:25:47.268Z",
