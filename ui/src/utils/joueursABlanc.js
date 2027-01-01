@@ -80,8 +80,8 @@ export function etatDit(bloc) {
     case 'pas-encore-calcule':
       return { cle: 'pas-encore-calcule', titre: 'Pas encore calculé', texte: 'Pas encore calculé : la prochaine passe de nuit le fera.', ton: 'is-info' };
     case 'clubs-inconnus': {
-      const qui = bloc.raison === 'les-deux' ? `${nom('home')} et ${nom('away')} ne sont pas reconnus` : `${nom(bloc.raison === 'domicile' ? 'home' : 'away')} n’est pas reconnu`;
-      return { cle: 'clubs-inconnus', titre: 'Chiffres indisponibles', texte: `Chiffres indisponibles : ${qui} par son identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).`, ton: 'is-warning' };
+      const qui = bloc.raison === 'les-deux' ? `${nom('home')} et ${nom('away')} ne sont pas reconnus par leur identifiant FotMob` : `${nom(bloc.raison === 'domicile' ? 'home' : 'away')} n’est pas reconnu par son identifiant FotMob`;
+      return { cle: 'clubs-inconnus', titre: 'Chiffres indisponibles', texte: `Chiffres indisponibles : ${qui} (l’appli ne rapproche jamais deux noms qui se ressemblent).`, ton: 'is-warning' };
     }
     default:
       return { cle: 'illisible', titre: 'Chiffres illisibles', texte: 'Chiffres des joueurs illisibles : la base n’a pas répondu. Les autres onglets ne sont pas touchés.', ton: 'is-warning' };

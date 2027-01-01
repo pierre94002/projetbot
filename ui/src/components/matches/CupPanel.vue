@@ -121,7 +121,7 @@ const resume = computed(() => {
     v-else-if="cups.list.length === 0"
     icon="matches"
     title="Aucune coupe en magasin"
-    description="FotMob ne publie pas de relevés pour les coupes de ce championnat, ou elles n'ont pas encore été importées."
+    description="Aucune coupe n’est reliée à ce championnat dans l’appli, ou le magasin local (FotMob jusqu’au 01/12, puis 365Scores) n’a encore aucun match de ses coupes."
   />
 
   <div v-else class="cups">

@@ -213,7 +213,7 @@ test('T-E3 la provenance : les sources réelles avec l’heure ; le banc : un jo
 });
 
 test('T-E4 les états vides, dits en mots ; les deux tableaux gardent leurs colonnes et leurs en-têtes', async (t) => {
-  const vides = { avant: 'Pas encore calculé : la prochaine passe de nuit le fera.', clubsInconnus: 'Chiffres indisponibles : Club 7001 et Club 7002 ne sont pas reconnus par son identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).', illisible: 'Chiffres des joueurs illisibles : la base n’a pas répondu. Les autres onglets ne sont pas touchés.' };
+  const vides = { avant: 'Pas encore calculé : la prochaine passe de nuit le fera.', clubsInconnus: 'Chiffres indisponibles : Club 7001 et Club 7002 ne sont pas reconnus par leur identifiant FotMob (l’appli ne rapproche jamais deux noms qui se ressemblent).', illisible: 'Chiffres des joueurs illisibles : la base n’a pas répondu. Les autres onglets ne sont pas touchés.' };
   for (const [cle, texte] of Object.entries(vides)) assert.equal(U.joueursDit(lecture(cle)).etat.texte, texte, cle);
   assert.equal(U.etatDit({ etat: 'pas-de-compo' }).texte, 'Pas de composition annoncée, ni de dernière compo au magasin : aucun chiffre.');
   assert.equal(U.etatDit(undefined).cle, 'ancien-serveur');
