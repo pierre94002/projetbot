@@ -2,20 +2,20 @@
   "version": 1,
   "jour": "2027-01-02",
   "canal": "claude-code",
-  "majLe": "2027-01-02T05:16:04.371Z",
+  "majLe": "2027-01-02T12:31:03.865Z",
   "totaux": {
-    "appels": 6,
-    "ok": 6,
+    "appels": 9,
+    "ok": 9,
     "echecs": 0,
     "sansTokens": 0,
     "tokens": {
-      "entree": 14,
-      "ecritureCache": 39531,
-      "lectureCache": 28645,
-      "sortie": 20330,
-      "total": 88520
+      "entree": 22,
+      "ecritureCache": 63076,
+      "lectureCache": 47983,
+      "sortie": 32985,
+      "total": 144066
     },
-    "equivalentApiUsd": 0.367181,
+    "equivalentApiUsd": 0.591795,
     "parType": {
       "avance": {
         "appels": 5,
@@ -44,6 +44,20 @@
           "total": 4622
         },
         "equivalentApiUsd": 0.023968
+      },
+      "coup-d-envoi": {
+        "appels": 3,
+        "ok": 3,
+        "echecs": 0,
+        "sansTokens": 0,
+        "tokens": {
+          "entree": 8,
+          "ecritureCache": 23545,
+          "lectureCache": 19338,
+          "sortie": 12655,
+          "total": 55546
+        },
+        "equivalentApiUsd": 0.224614
       }
     }
   },
@@ -240,6 +254,105 @@
         "total": 4622
       },
       "equivalentApiUsd": 0.023968
+    },
+    {
+      "id": "2027-01-02T11:00:49.111Z-19308-1-45cd68",
+      "at": "2027-01-02T11:00:49.111Z",
+      "jour": "2027-01-02",
+      "debut": "2027-01-02T11:00:26.382Z",
+      "dureeMs": 22729,
+      "canal": "claude-code",
+      "type": "coup-d-envoi",
+      "detail": "avant-match (coup-d-envoi)",
+      "match": {
+        "matchId": "cal-2027-01-02-cagliari-genoa",
+        "home": "Cagliari",
+        "away": "Genoa",
+        "league": "Serie A - Italy"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 8812
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 10073,
+        "lectureCache": 0,
+        "sortie": 3177,
+        "total": 13252
+      },
+      "equivalentApiUsd": 0.072066
+    },
+    {
+      "id": "2027-01-02T12:00:42.795Z-19308-2-a3b186",
+      "at": "2027-01-02T12:00:42.795Z",
+      "jour": "2027-01-02",
+      "debut": "2027-01-02T12:00:22.621Z",
+      "dureeMs": 20174,
+      "canal": "claude-code",
+      "type": "coup-d-envoi",
+      "detail": "avant-match (coup-d-envoi)",
+      "match": {
+        "matchId": "cal-2027-01-02-dundee-fc-dundee-united",
+        "home": "Dundee FC",
+        "away": "Dundee United",
+        "league": "Premiership - Scotland"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9684
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 2,
+        "ecritureCache": 5836,
+        "lectureCache": 4470,
+        "sortie": 2820,
+        "total": 13128
+      },
+      "equivalentApiUsd": 0.052442
+    },
+    {
+      "id": "2027-01-02T12:31:03.861Z-19308-3-4076c9",
+      "at": "2027-01-02T12:31:03.861Z",
+      "jour": "2027-01-02",
+      "debut": "2027-01-02T12:30:24.717Z",
+      "dureeMs": 39144,
+      "canal": "claude-code",
+      "type": "coup-d-envoi",
+      "detail": "avant-match (coup-d-envoi)",
+      "match": {
+        "matchId": "cal-2027-01-02-rayo-vallecano-atletico-madrid",
+        "home": "Rayo Vallecano",
+        "away": "Atlético Madrid",
+        "league": "La Liga - Spain"
+      },
+      "mode": "normal",
+      "fiche": "compacte",
+      "taille": {
+        "consignes": 6612,
+        "message": 9614
+      },
+      "modele": "claude-code:sonnet",
+      "statut": "ok",
+      "erreur": null,
+      "tokens": {
+        "entree": 4,
+        "ecritureCache": 7636,
+        "lectureCache": 14868,
+        "sortie": 6658,
+        "total": 29166
+      },
+      "equivalentApiUsd": 0.100106
     }
   ]
 }
