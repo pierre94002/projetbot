@@ -12,6 +12,8 @@
  *  - puis les lignes nommées, hors vote (`scripts/sources365/lignes-nommees-365.json`), preuve « nommee » : chacune
  *    porte dans son bloc `nommee` sa preuve écrite, sa décision et sa date. Au 03/12, une seule : 365Scores 261
  *    (Vicenza) → fotmob-9877, décision de l'orchestrateur ; son jumeau au magasin, fotmob-145007, est écarté.
+ *    Au 02/01/2027, 12 de plus : les clubs promus de 2027 (CQ-1, point 3 ; lot CQ-1a), décision de l'orchestrateur,
+ *    sans jumeau. Atlético FC (Équateur, 365Scores 83318) reste inconnu, faute de numéro FotMob sûr.
  *
  * Ce module :
  *  - rend { teamId, nomFotmob } pour un identifiant de la table, null sinon (jamais d'apprentissage, jamais de nom

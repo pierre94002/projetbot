@@ -7,8 +7,8 @@
  * porter le nom que FotMob écrivait. MIEUX VAUT UN CLUB NON RECONNU QU'UN CLUB MAL RECONNU.
  *
  * Dans l'ordre (§ 5.4) :
- *  1. LA TABLE DE B d'abord : clubDe365 (clubs365.js : les 949 lignes du vote, plus la ligne nommée de Vicenza,
- *     365Scores 261 → fotmob-9877). Les deux clubs dans la table : identité « table ».
+ *  1. LA TABLE DE B d'abord : clubDe365 (clubs365.js : les 949 lignes du vote, plus les lignes nommées : Vicenza,
+ *     365Scores 261 → fotmob-9877, et 12 promus le 02/01/2027). Les deux clubs dans la table : identité « table ».
  *  2. LE NOM ÉCRIT : nomFotmobActuel — le nom de la rangée la plus récente du magasin pour cet identifiant, sinon
  *     `nom_fotmob` de B. C'est le nom que FotMob écrivait juste avant la fermeture : le calendrier gardé et le magasin
  *     le retrouvent tel quel (T1 : 0 entrée créée en double).

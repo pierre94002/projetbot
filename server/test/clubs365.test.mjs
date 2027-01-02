@@ -5,8 +5,9 @@
  *   node --test server/test/clubs365.test.mjs        (depuis la racine `code` de la piste)
  *
  * Aucun réseau, aucune base : seule la table est lue, par le module.
- *   K1 la table chargée : les 949 lignes du vote de B, à l'octet (sha1 de table-365.json), puis 1 ligne nommée ;
- *      0 anomalie ; chaque ligne de B rend son club et son nom FotMob.
+ *   K1 la table chargée : les 949 lignes du vote de B, à l'octet (sha1 de table-365.json), puis 13 lignes nommées
+ *      (Vicenza, puis les 12 clubs promus du 02/01/2027) ; 0 anomalie ; chaque ligne de B rend son club et son
+ *      nom FotMob.
  *   K2 un pour un : identifiant 365Scores et club FotMob uniques dans toute la table ; un doublon d'id365 injecté
  *      (même vers le même club), un id365 à deux clubs, un club à deux id365 → écartés (null) et listés.
  *   K3 le jumeau fotmob-145007 (LR Vicenza) n'est jamais rendu, même par une ligne injectée qui le donnerait.
@@ -17,6 +18,12 @@
  *   K7 pureté : entrées intactes, une réponse neuve à chaque appel.
  *   K8 (lot C-0b, 03/12) la règle des lignes nommées, recopiée dans clubsEspn.js (lot C-1) : même texte dans les deux
  *      copies (RE_CLUB, RE_DATE, texte, PREUVE_NOMMEE, fauteDeLigneNommee), mêmes réponses sur les cas de K5.
+ *   K9 (lot CQ-1a, 02/01/2027) les 12 clubs promus nommés (CQ-1, point 3) : chacun rend son club et son nom FotMob,
+ *      avec sa preuve, sa décision et sa date, hors vote, sans jumeau ; Atlético FC (365Scores 83318) reste inconnu.
+ *      Témoins : une ligne retirée n'est plus rendue ; un club repris par un autre numéro fait écarter les deux.
+ *   K10 (lot CQ-1a, relecture du 02/01/2027) la table suit le fichier des lignes nommées : ses 13 lignes nommées sont
+ *      celles de scripts/sources365/lignes-nommees-365.json, à l'identique (une preuve retouchée dans le fichier sans
+ *      reposer la table, ou dans la table à la main, rougit).
  * Rouges connus (sur une copie, compte rendu lot-C0-C1.md) : un doublon d'id365 injecté dans la table (K1, K2) ; la
  * preuve retirée de la ligne nommée (K1, K4) ; le contrôle des doublons ou celui de la preuve retiré du module (K2, K5) ;
  * une des deux copies de la règle qui dérive (K8, témoins rouges intégrés).
@@ -45,10 +52,10 @@ const NOMMEE = Object.freeze({
 });
 const avecNommee = (champs) => ({ ...NOMMEE, nommee: { ...NOMMEE.nommee, ...champs } });
 
-test('K1 la table chargée : les 949 lignes de B à l\'octet, puis la ligne nommée ; 0 anomalie', () => {
+test('K1 la table chargée : les 949 lignes de B à l\'octet, puis les 13 lignes nommées ; 0 anomalie', () => {
   assert.deepEqual(ANOMALIES_CLUBS_365, []);
   assert.equal(TABLE_CLUBS_365.length, 949);
-  assert.equal(LIGNES_NOMMEES_CLUBS_365.length, 1);
+  assert.equal(LIGNES_NOMMEES_CLUBS_365.length, 13);
   assert.equal(sha1(JSON.stringify(TABLE_CLUBS_365, null, 1) + '\n'), SHA1_TABLE_B);
   for (const l of TABLE_CLUBS_365) {
     assert.equal(l.preuve, PREUVE_VOTE_365);
@@ -233,4 +240,56 @@ test('K8 la règle des lignes nommées, recopiée dans clubsEspn.js : même text
   assert.equal(new Set(reponses).size, 5, `réponses vues : ${[...new Set(reponses)].join(' | ')}`);
   assert.ok(reponses.includes(null));
   assert.equal(PREUVE_NOMMEE_ESPN, PREUVE_NOMMEE);
+});
+
+/** Les 12 clubs promus nommés le 02/01/2027 (CQ-1, point 3 ; lot CQ-1a) : 365Scores → club FotMob et nom FotMob. */
+const PROMUS_2027 = [
+  [1909, 'fotmob-6545', 'Falkenbergs FF'],
+  [1902, 'fotmob-8449', 'IFK Norrköping'],
+  [23765, 'fotmob-581838', 'Novorizontino'],
+  [1782, 'fotmob-109706', 'Vila Nova'],
+  [837, 'fotmob-2201', 'Cork City'],
+  [843, 'fotmob-1578', 'UCD'],
+  [8636, 'fotmob-4407', 'Deportes Quindío'],
+  [8635, 'fotmob-7731', 'Real Cartagena'],
+  [11917, 'fotmob-568706', 'Deportivo Madryn'],
+  [873, 'fotmob-10227', 'Godoy Cruz'],
+  [57844, 'fotmob-1134568', 'Nueve de Octubre'],
+  [1936, 'fotmob-6701', 'FC KTP']
+];
+
+test('K9 les 12 clubs promus nommés le 02/01/2027 : chacun rend son club et son nom FotMob, hors vote et sans jumeau ; Atlético FC (83318) reste inconnu', () => {
+  assert.deepEqual(LIGNES_NOMMEES_CLUBS_365.slice(1).map((l) => [l.id365, l.team_id, l.nom_fotmob]), PROMUS_2027);
+  for (const [id365, teamId, nomFotmob] of PROMUS_2027) {
+    assert.deepEqual(clubDe365(id365), { teamId, nomFotmob }, `${id365}`);
+    const l = LIGNES_NOMMEES_CLUBS_365.find((x) => x.id365 === id365);
+    assert.equal(l.preuve, PREUVE_NOMMEE);
+    assert.equal(fauteDeLigneNommee(l), null);
+    assert.equal(l.nommee.decision, 'décision de l\'orchestrateur');
+    assert.equal(l.nommee.date, '2027-01-02');
+    assert.equal(l.nommee.jumeau_ecarte, undefined, `${id365} : aucun jumeau`);
+    assert.ok(l.nommee.preuve.startsWith(`365Scores ${id365} `), `${id365} : la preuve nomme le club 365Scores`);
+    assert.ok(l.nommee.preuve.includes(teamId.slice('fotmob-'.length)), `${id365} : la preuve nomme le club FotMob`);
+    assert.ok(!TABLE_CLUBS_365.some((x) => x.id365 === id365 || x.team_id === teamId), `${id365} : hors vote`);
+  }
+  // Mieux vaut un club non reconnu qu'un club mal reconnu : Atlético FC (Équateur) n'a pas de numéro FotMob sûr.
+  assert.equal(clubDe365(83318), null);
+  assert.deepEqual(JUMEAUX_ECARTES_365, ['fotmob-145007']);
+  // Témoin : sans la ligne de Cork City, 837 n'est plus rendu ; rien d'autre ne bouge.
+  const sans = indexerClubs365([...TABLE_CLUBS_365, ...LIGNES_NOMMEES_CLUBS_365.filter((x) => x.id365 !== 837)]);
+  assert.equal(clubDe365(837, sans.index), null);
+  assert.deepEqual(sans.anomalies, []);
+  assert.equal(sans.index.size, TOUTES.length - 1);
+  // Témoin : un autre numéro 365Scores qui reprendrait le club de Falkenbergs fait écarter les deux (un pour un).
+  const double = indexerClubs365([...TOUTES, { ...LIGNES_NOMMEES_CLUBS_365[1], id365: 83318 }]);
+  assert.equal(clubDe365(83318, double.index), null);
+  assert.equal(clubDe365(1909, double.index), null);
+  assert.deepEqual(double.anomalies.map((a) => a.motif), ['club FotMob à plusieurs identifiants 365Scores']);
+});
+
+/** poser-clubs365.mjs recopie les lignes nommées telles quelles, après les 949 du vote : la table suit le fichier. */
+test('K10 la table suit le fichier des lignes nommées : ses 13 lignes nommées sont celles de lignes-nommees-365.json, à l\'identique', () => {
+  const source = JSON.parse(fs.readFileSync(new URL('../scripts/sources365/lignes-nommees-365.json', import.meta.url), 'utf8'));
+  assert.equal(source.length, 13);
+  assert.deepEqual([...LIGNES_NOMMEES_CLUBS_365], source);
 });
