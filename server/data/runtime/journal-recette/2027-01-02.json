@@ -4,25 +4,44 @@
   "phase": "rodage",
   "nonSurveille": "Non surveillé par l'essai : la boucle des compositions, la boucle des cotes gratuites, et le détail de l'analyse au coup d'envoi (ses échecs ne sont dits que dans la fenêtre du serveur). Coût de la veille (matchs commencés pendant que le PC dormait) : non compté : aucune heure de coup d’envoi lisible sans la base.",
   "couverture": {
-    "minutesObservees": 200,
+    "minutesObservees": 390,
     "minutesDeVeille": 0,
     "minutesArret": 0,
     "minutesEnErreur": 0,
-    "tours": 20,
-    "toursReussis": 20
+    "tours": 39,
+    "toursReussis": 39
   },
   "serveur": {
     "demarrages": [],
     "trous": []
   },
   "passes": {
-    "total": 0,
-    "ok": 0,
+    "total": 2,
+    "ok": 2,
     "partielles": 0,
     "enEchec": 0,
     "nuit": null,
     "rattrapages": [],
-    "liste": []
+    "liste": [
+      {
+        "id": "2027-01-02T01:47:37.708Z",
+        "raison": "périodique",
+        "debut": "2027-01-02T01:47:37.708Z",
+        "fin": "2027-01-02T02:13:42.961Z",
+        "dureeS": 1565,
+        "issue": "ok",
+        "etapes": []
+      },
+      {
+        "id": "2027-01-02T05:13:43.170Z",
+        "raison": "périodique",
+        "debut": "2027-01-02T05:13:43.170Z",
+        "fin": "2027-01-02T05:16:06.875Z",
+        "dureeS": 144,
+        "issue": "ok",
+        "etapes": []
+      }
+    ]
   },
   "alertes": {
     "posees": [],
@@ -30,7 +49,7 @@
     "changees": []
   },
   "controleDuJour": {
-    "releves": "2027-01-01T22:47:32.373Z",
+    "releves": "2027-01-02T05:16:04.458Z",
     "pire": "orange",
     "rouges": [],
     "oranges": [
@@ -53,10 +72,10 @@
   },
   "restauration": null,
   "ia": {
-    "appels": 5,
-    "ok": 5,
+    "appels": 6,
+    "ok": 6,
     "echecs": 0,
-    "tokens": 83898
+    "tokens": 88520
   },
   "direct": {
     "suspensions": 0,
@@ -85,8 +104,6 @@
   ],
   "vus": {
     "passes": [
-      "2026-12-07T11:06:03.437Z",
-      "2026-12-07T14:07:23.549Z",
       "2026-12-07T17:09:19.558Z",
       "2026-12-07T20:11:20.757Z",
       "2026-12-07T23:27:09.416Z",
@@ -284,7 +301,9 @@
       "2027-01-01T12:59:23.111Z",
       "2027-01-01T16:08:51.182Z",
       "2027-01-01T19:16:34.022Z",
-      "2027-01-01T22:39:58.700Z"
+      "2027-01-01T22:39:58.700Z",
+      "2027-01-02T01:47:37.708Z",
+      "2027-01-02T05:13:43.170Z"
     ],
     "alertes": {
       "controle365": "{\"autres\":9,\"count\":19,\"parSorte\":{\"abandonne\":1,\"au-dela-90-sans-espn\":2,\"hors-perimetre\":5,\"incoherent\":1,\"statut-inconnu\":1,\"trou-prolongation\":9},\"paris\":[]}",
