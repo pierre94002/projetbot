@@ -84,6 +84,7 @@ import { lireResume } from '../providers/footballDataHistory.js';
 import { seasonOf, seasonLabel } from '../providers/seasonWindows.js';
 import { isCup, hasStandings } from '../providers/leagueCups.js';
 import { CONSTATS_EXPLIQUES, SORTES_EXPLIQUEES } from './constatsExpliques.js';
+import { MOTIF_TIRS_IMPOSSIBLES_365, etatDesTirsAuMagasin365 } from '../sources365/tirsAuMagasin365.js';
 
 /** Forme de l'état gardé : un état d'une autre version ne sert pas aux dates de découverte. */
 export const VERSION_CONTROLE = 1;
@@ -417,6 +418,31 @@ function depuisAnomalie(a, ctx, clubsEnPlus = null) {
 /** Les lectures se font par tranches de rencontres, en rendant la main entre deux. */
 const TRANCHE = 250;
 
+/**
+ * Lot CQ-2 (oui de Pierre le 01/01/2027 à 12 h 05) : le motif que statistiques365.js garde sur la marque « ecrit »
+ * (meta.stats365) d'un match où 365Scores a publié des tirs impossibles — le total des tirs gardé, leur détail laissé vide
+ * (à une première écriture seulement). 2e tour : pris du module pur sources365/tirsAuMagasin365.js (sans import), celui
+ * que lit aussi scripts/sources365/tirs-vides-365.mjs ; un essai garde qu'il est bien l'un de MOTIFS_STATISTIQUES_365.
+ */
+const MOTIF_TIRS_VIDES_365 = MOTIF_TIRS_IMPOSSIBLES_365;
+
+/**
+ * Lot CQ-2 : les rencontres de la fenêtre dont la marque porte ce motif. Lue à part, sous `catch`, comme les source_ref du
+ * lot L3-4 : une lecture ratée rend `illisible` et une liste vide, jamais une panne du contrôle. Un meta qui n'est pas du
+ * JSON n'est pas lu (json_valid) : il ne fait jamais rater la lecture des autres.
+ */
+function lireTirsVides365(database, du, au) {
+  try {
+    const cles = database
+      .prepare("SELECT match_key FROM matches WHERE date >= ? AND date <= ? AND CASE WHEN json_valid(meta) THEN json_extract(meta, '$.stats365.motif') END = ? ORDER BY date, match_key")
+      .all(du, au, MOTIF_TIRS_VIDES_365)
+      .map((r) => r.match_key);
+    return { cles, illisible: false };
+  } catch {
+    return { cles: [], illisible: true };
+  }
+}
+
 /** Les rencontres de la fenêtre (clés par l'index des dates), lues une fois, par tranches. */
 async function lireLaFenetre(ctx) {
   const { database, du, au } = ctx;
@@ -439,6 +465,8 @@ async function lireLaFenetre(ctx) {
     de365 = new Set();
     de365Illisible = true;
   }
+  // Lot CQ-2 : les matchs où 365Scores a publié des tirs impossibles (leur détail laissé vide), et si leurs marques ont été lues.
+  const { cles: tirsVides365, illisible: tirsVides365Illisible } = lireTirsVides365(database, du, au);
   const rencontres = new Map();
   const stats = new Map();
   const joueurs = new Map();
@@ -451,7 +479,7 @@ async function lireLaFenetre(ctx) {
     await ctx.pause('lecture de la fenêtre');
   }
   ctx.premiereDate = database.prepare('SELECT MIN(date) AS d FROM matches').get().d ?? null;
-  Object.assign(ctx, { cles, rencontres, stats, joueurs, impossibles, de365, de365Illisible });
+  Object.assign(ctx, { cles, rencontres, stats, joueurs, impossibles, de365, de365Illisible, tirsVides365, tirsVides365Illisible });
 }
 
 /** Les contrôles d'une rencontre (étape 12) sur chaque rencontre de la fenêtre. */
@@ -462,6 +490,42 @@ function controlesParRencontre(ctx) {
       const c = depuisAnomalie(a, ctx);
       if (c) out.push(c);
     }
+  }
+  return out;
+}
+
+/**
+ * Lot CQ-2 (oui de Pierre le 01/01/2027 à 12 h 05 : « Oui, ajoute-les, en orange ») : sous « Chiffres d'équipe
+ * impossibles », une ligne ORANGE par match de la fenêtre où 365Scores a publié des tirs impossibles ; jamais « à
+ * vérifier ». Sa clé, « tirs-vides-365:<match_key> », n'est jamais celle d'un rouge du même contrôle
+ * (« impossible:equipe:<match_key> », depuisAnomalie). 2e tour (relecture Fable du 02/01/2027) : le texte suit l'état
+ * des tirs AU MAGASIN, etatDesTirsAuMagasin365 des rangées team_stats du match lues par lireStatsEquipes (ctx.stats, le
+ * même lecteur que les règles rouges, de la même lecture que ctx.rencontres : une clé absente = aucune rangée) :
+ *   - « vide » : le total gardé, le détail laissé vide (les règles rouges, qui exigent des valeurs, ne le voient plus) ;
+ *   - « a-nettoyer » : le détail faux écrit avant est encore au magasin (le rouge du même match reste, sous sa clé) ;
+ *   - « sans-total » : aucun total des tirs au magasin ;
+ *   - « juste » : AUCUNE ligne (rien ne manque, rien n'est faux ; scripts/sources365/tirs-vides-365.mjs la liste quand
+ *     même).
+ * Une rangée écrite pendant la lecture, absente des rencontres lues, est vue à la passe suivante. Les marques non lues à
+ * cette passe (tirsVides365Illisible) : une ligne orange le dit, le reste du contrôle continue.
+ */
+function tirsVides365(ctx) {
+  const SUITES = {
+    vide: 'le total des tirs est gardé, leur détail est laissé vide.',
+    'a-nettoyer': 'le détail faux écrit avant est encore au magasin, à nettoyer.',
+    'sans-total': 'aucun total des tirs n’est au magasin.'
+  };
+  const out = [];
+  for (const k of ctx.tirsVides365 ?? []) {
+    const r = ctx.rencontres.get(k);
+    if (!r) continue;
+    const s = ctx.stats.get(k);
+    const suite = SUITES[etatDesTirsAuMagasin365(s ? [s.home, s.away] : [])];
+    if (!suite) continue; // « juste » : aucune ligne
+    out.push(constat({ controle: 'chiffres-equipe', cle: `tirs-vides-365:${r.matchKey}`, classe: 'orange', r, familles: ['tirs'], aVerifier: false, texte: `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} : 365Scores a publié des tirs impossibles ; ${suite}` }));
+  }
+  if (ctx.tirsVides365Illisible) {
+    out.push(constat({ controle: 'chiffres-equipe', cle: 'tirs-vides-365-non-lus', classe: 'orange', familles: ['tirs'], aVerifier: false, texte: 'Marques des statistiques de 365Scores non lues à cette passe : les matchs où 365Scores a publié des tirs impossibles (total gardé, détail laissé vide) n’ont pas pu être listés.' }));
   }
   return out;
 }
@@ -740,7 +804,7 @@ function completude(ctx) {
     if (r.homeGoals === null || r.homeGoals === undefined || HORS_JEU.test(String(r.reason ?? '')) || r.awarded) continue;
     if (ctx.stats.has(r.matchKey) || (r.noSheet && !de365)) continue;
     const texte = de365
-      ? `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} (${r.homeGoals}-${r.awayGoals}) : pas encore de statistiques chez 365Scores.`
+      ? `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} (${r.homeGoals}-${r.awayGoals}) : toujours sans statistiques d’équipe de 365Scores au magasin.`
       : `${r.homeName} – ${r.awayName} du ${jourFr(r.date)} (${r.homeGoals}-${r.awayGoals}) : pas encore de statistiques, ni « sans feuille » chez la source.`;
     retards.push(constat({ controle: 'feuilles-en-retard', cle: r.matchKey, classe: 'orange', r, aVerifier: false, texte }));
   }
@@ -1099,9 +1163,14 @@ export async function lancerControleQuotidien({
     ctx.joueurs = new Map();
     ctx.impossibles = new Map();
     ctx.de365 = new Set();
+    ctx.tirsVides365 = [];
     ctx.cles = [];
   }
-  await surFenetre('contrôles par rencontre', ['mauvaise-competition', 'chiffres-equipe', 'chiffres-joueurs', 'zeros-non-releves', 'joueurs-sans-identifiant'], () => ranger(controlesParRencontre(ctx)));
+  // Lot CQ-2 : les lignes orange des tirs laissés vides, sous « Chiffres d'équipe impossibles », au même temps (aucun temps neuf).
+  await surFenetre('contrôles par rencontre', ['mauvaise-competition', 'chiffres-equipe', 'chiffres-joueurs', 'zeros-non-releves', 'joueurs-sans-identifiant'], () => {
+    ranger(controlesParRencontre(ctx));
+    ranger(tirsVides365(ctx));
+  });
   await surFenetre('doublons', ['doublon-meme-sens', 'doublon-sens-inverse', 'doublon-meme-identifiant', 'club-deux-fois'], () => ranger(doublons(ctx)));
   await surFenetre('audit des scores', ['buteurs-score', 'gardiens-score'], async () => ranger(await audit(ctx)));
   await etape('scores face à football-data', ['score-football-data', 'score-football-data-explique'], () => {
@@ -1144,6 +1213,9 @@ export async function lancerControleQuotidien({
   await etape('complétude', ['feuilles-en-retard', 'magasin-a-jour'], () => {
     const r = completude(ctx);
     ranger(r.retards);
+    // Lot CQ-2 (relecture Fable du 01/01/2027 à 18 h 40) : les source_ref non lus, on ne sait pas quels matchs sont de
+    // 365Scores (regardés un jour plus tard) : le contrôle le dit « pas fait », jamais « rien à signaler ».
+    if (ctx.de365Illisible) statuts.set('feuilles-en-retard', { statut: 'non-fait', raison: 'identifiants 365Scores non lus à cette passe : les matchs de 365Scores n’ont pas pu être regardés' });
     ranger(r.magasin);
     notes.derniereMiseAJour = r.derniereMiseAJour;
   });
@@ -1321,4 +1393,4 @@ export function aVerifierDuMatch(etat, { league = null, date = null, homeId = nu
 }
 
 /** Pour les écrans et les tests : les sortes de constats de l'étape 12 reprises ici. */
-export const __testing = { DEPUIS_L_ETAPE_12, depuisAnomalie, scoresFootballData, nonRelevesParChampionnat, horsReperes, matchsAberrants, completude, scoresDansLeTemps, PAR_CLE, separerLesExpliques, bilanDesExpliques, gardeTient };
+export const __testing = { DEPUIS_L_ETAPE_12, depuisAnomalie, scoresFootballData, nonRelevesParChampionnat, horsReperes, matchsAberrants, completude, scoresDansLeTemps, PAR_CLE, separerLesExpliques, bilanDesExpliques, gardeTient, MOTIF_TIRS_VIDES_365, lireTirsVides365, tirsVides365 };

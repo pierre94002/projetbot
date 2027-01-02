@@ -147,7 +147,7 @@ test('la lecture des source_ref échoue : rien ne tombe en panne, chaque rencont
   assert.equal(r.refus, 1, 'la lecture des source_ref a bien été tentée, une fois, et refusée');
   // Aucun contrôle en panne : les 23 contrôles qui lisent la fenêtre ont le même statut qu'avec une lecture réussie.
   assert.deepEqual(Object.entries(r.statuts).filter(([, st]) => st === 'erreur'), [], 'aucun contrôle en panne');
-  assert.deepEqual(r.statuts, n.statuts, 'les mêmes statuts, contrôle par contrôle');
+  assert.deepEqual(r.statuts, { ...n.statuts, 'feuilles-en-retard': 'non-fait' }, 'les mêmes statuts, contrôle par contrôle, sauf « Feuilles de match en retard », pas fait (lot CQ-2)');
   assert.deepEqual(r.temps, ETAPES);
   assert.equal(r.fenetre.rencontres, n.fenetre.rencontres);
   // La rencontre de 365Scores redevient « sans identifiant » : l'ensemble des rencontres de 365Scores est vide.
@@ -183,8 +183,8 @@ test('T2-A (oui de Pierre du 01/01/2027 à 12 h 05) : une rencontre de 365Scores
   assert.deepEqual(n.cles, CLES_35, 'les 35 contrôles, dans l’ordre');
   assert.deepEqual(r.cles, CLES_35);
   // 365Scores, 3 jours après (02/10/2026) puis 4 jours après (01/10/2026), sans statistiques : orange, le texte exact.
-  assert.deepEqual(feuilleDe(n, f.j3), attendu(f.j3, `${nom('j3')} du 02/10/2026 (2-1) : pas encore de statistiques chez 365Scores.`));
-  assert.deepEqual(feuilleDe(n, f.j4), attendu(f.j4, `${nom('j4')} du 01/10/2026 (2-1) : pas encore de statistiques chez 365Scores.`));
+  assert.deepEqual(feuilleDe(n, f.j3), attendu(f.j3, `${nom('j3')} du 02/10/2026 (2-1) : toujours sans statistiques d’équipe de 365Scores au magasin.`));
+  assert.deepEqual(feuilleDe(n, f.j4), attendu(f.j4, `${nom('j4')} du 01/10/2026 (2-1) : toujours sans statistiques d’équipe de 365Scores au magasin.`));
   // 365Scores, 2 jours après (03/10/2026 : l'appli n'a pas encore lu ses statistiques), 5 jours après (30/09/2026),
   // ou 3 jours après avec ses statistiques : rien.
   assert.equal(feuilleDe(n, f.j2), null, 'j2 : 2 jours après');
@@ -194,7 +194,7 @@ test('T2-A (oui de Pierre du 01/01/2027 à 12 h 05) : une rencontre de 365Scores
   assert.equal(feuilleDe(n, f.f3), null, 'f3 : « sans feuille » chez FotMob');
   assert.deepEqual(feuilleDe(n, f.f2), attendu(f.f2, `${nom('f2')} du 03/10/2026 (2-1) : pas encore de statistiques, ni « sans feuille » chez la source.`));
   // Les rencontres des identifiants : seule (e), de 365Scores (son source_ref), 3 jours après, sans statistiques.
-  assert.deepEqual(feuilleDe(n, p.e), attendu(p.e, 'Essai 365 E Dom – Essai 365 E Ext du 02/10/2026 (1-0) : pas encore de statistiques chez 365Scores.'));
+  assert.deepEqual(feuilleDe(n, p.e), attendu(p.e, 'Essai 365 E Dom – Essai 365 E Ext du 02/10/2026 (1-0) : toujours sans statistiques d’équipe de 365Scores au magasin.'));
   for (const cas of ['a', 'b', 'c', 'd', 'f', 'g', 'h']) assert.equal(feuilleDe(n, p[cas]), null, cas);
   const plantees = new Set([...Object.values(p), ...Object.values(f)]);
   const parmiLesPlantees = (vue) => vue.feuilles.constats.filter((c) => plantees.has(c.matchKey)).map((c) => c.matchKey).sort();
@@ -207,5 +207,5 @@ test('T2-A (oui de Pierre du 01/01/2027 à 12 h 05) : une rencontre de 365Scores
   assert.deepEqual(parmiLesPlantees(r), [f.f2]);
   assert.deepEqual(feuilleDe(r, f.f2), feuilleDe(n, f.f2));
   assert.equal(r.feuilles.total, FEUILLES_DE_LA_BASE + 1);
-  assert.equal(r.feuilles.statut, 'fait');
+  assert.equal(r.feuilles.statut, 'non-fait', 'lot CQ-2 : les source_ref non lus, les matchs de 365Scores n’ont pas pu être regardés');
 });

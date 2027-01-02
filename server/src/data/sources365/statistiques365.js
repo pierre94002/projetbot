@@ -6,6 +6,8 @@
  *
  *   traduireStatistiques365(reponse, { gameId, revision, finDeLaRangee })
  *     → { etat: 'ecrit' | 'vide' | 'refus' | 'attendre', motif, home: { colonne: nombre|null }, away: {…}, illisibles }
+ *     Lot CQ-2 : « ecrit » rend aussi `manquantes` et `incoherents` ([{ camp, groupe, total, valeurs }] : les tirs d'un camp
+ *     qui ne font pas leur total, laissés NULL, le total gardé) ; son motif vaut alors « tirs-impossibles », sinon null.
  *
  * `reponse` = la réponse de game/stats/?games=<gameId> (client365.js, `statistiques`, champ `donnees`).
  *  - LE CÔTÉ (I4) est pris dans la réponse elle-même : `games[0].id` = gameId, `isHomeAwayInverted` faux, chaque
@@ -123,11 +125,13 @@ export const ETATS_STATISTIQUES_365 = Object.freeze(['ecrit', 'vide', 'refus', '
  * déjà écrits restent, `ecritRevision` le dit). Lot Q6-b (C3) : valeurs-exclues (vide, posé par l'écrivain : une rangée
  * jamais écrite dont toutes les valeurs de la réponse sont dans des colonnes exclues pour sa compétition, par exemple
  * xG et xGOT seuls en Russie ; elle suit le calendrier des « vide » au lieu d'être redemandée à chaque passe).
+ * Lot CQ-2 (oui de Pierre le 01/01/2027) : tirs-impossibles (ecrit, le seul motif qu'une marque « ecrit » garde : 365Scores
+ * a publié pour un camp des tirs qui ne font pas leur total ; ce détail reste NULL, le total est gardé, `incoherents` le dit).
  */
 export const MOTIFS_STATISTIQUES_365 = Object.freeze([
   'camp-inconnu', 'un-seul-camp', 'fin-differente', 'forme-inconnue', 'autre-match',
   'juste-fini', 'sans-statistiques', 'aucune-valeur', 'valeurs-illisibles', 'introuvable', 'identifiant-illisible',
-  'colonnes-manquantes', 'camp-inverse', 'rien-de-neuf', 'valeurs-exclues'
+  'colonnes-manquantes', 'camp-inverse', 'rien-de-neuf', 'valeurs-exclues', 'tirs-impossibles'
 ]);
 /** Une marque « vide » ou « refus » revient au plus une fois par révision, et pas avant 24 h (I3, I2 (d)). */
 export const ESSAIS_MAX_STATS_365 = 2;
@@ -349,6 +353,31 @@ export function traduireStatistiques365(reponse, { gameId, revision = REVISION_3
       sortie.illisibles.push({ camp, colonne, valeur: lues.get(`${l.id}|${camp}`)?.value ?? '?' });
     }
   }
+  // Lot CQ-2 (contrôle quotidien, « chiffres d'équipe impossibles ») : le détail des tirs d'un camp qui ne fait pas son
+  // total — cadrés > tirs, cadrés + non cadrés + contrés ≠ tirs, ou dans + hors de la surface ≠ tirs (leur somme > 0) :
+  // les règles de dataHealth.js:532-536, au tir près. Le total (l'ancre) est gardé ; le groupe fautif de ce camp reste
+  // NULL (jamais inventé, jamais corrigé) et il est dit dans `incoherents` ; le motif de l'« ecrit » est alors
+  // « tirs-impossibles » (la trace gardée par marqueStatistiques365). Un terme NULL : la règle ne se juge pas, comme au
+  // contrôle. Placé après le 0 de remplissage : le xG cadré y est jugé sur les tirs cadrés publiés.
+  const incoherents = [];
+  for (const camp of ['home', 'away']) {
+    const x = sortie[camp];
+    const tirs = x[ANCRE_TIRS_365];
+    if (typeof tirs !== 'number') continue;
+    const nb = (colonne) => (typeof x[colonne] === 'number' ? x[colonne] : null);
+    const [cadres, nonCadres, contres, dedans, dehors] = ['shots_on_goal', 'shots_off_goal', 'blocked_shots', 'shots_insidebox', 'shots_outsidebox'].map(nb);
+    const fautifs = [];
+    if (cadres !== null && (cadres > tirs || (nonCadres !== null && contres !== null && cadres + nonCadres + contres !== tirs))) {
+      fautifs.push(['cadres', ['shots_on_goal', 'shots_off_goal', 'blocked_shots']]);
+    }
+    if (dedans !== null && dehors !== null && dedans + dehors > 0 && dedans + dehors !== tirs) fautifs.push(['surface', ['shots_insidebox', 'shots_outsidebox']]);
+    for (const [groupe, colonnesDuGroupe] of fautifs) {
+      const videes = colonnesDuGroupe.filter((colonne) => typeof x[colonne] === 'number');
+      incoherents.push({ camp, groupe, total: tirs, valeurs: Object.fromEntries(videes.map((colonne) => [colonne, x[colonne]])) });
+      for (const colonne of videes) x[colonne] = null;
+      valeurs -= videes.length;
+    }
+  }
   if (!valeurs) return issue(sortie.illisibles.length ? 'refus' : 'vide', sortie.illisibles.length ? 'valeurs-illisibles' : 'aucune-valeur', { illisibles: sortie.illisibles });
 
   // m1 (lot E2a-b) : le côté recoupé par le score — celui de la réponse égal à celui de la rangée À L'ENVERS (et non
@@ -370,7 +399,7 @@ export function traduireStatistiques365(reponse, { gameId, revision = REVISION_3
   if (manquantes.length && typeof ageMs === 'number' && Number.isFinite(ageMs) && ageMs < ATTENTE_COLONNES_365_MS) {
     return issue('attendre', 'colonnes-manquantes', { detail: `${manquantes.map((x) => `${x.colonne} (${x.camp})`).join(', ')} : relu tant que le match a moins de 24 h`, manquantes });
   }
-  return { etat: 'ecrit', motif: null, ...sortie, manquantes };
+  return { etat: 'ecrit', motif: incoherents.length ? 'tirs-impossibles' : null, ...sortie, manquantes, incoherents };
 }
 
 /**
@@ -431,12 +460,17 @@ export function revisionDesAttendus365({ revision = REVISION_365, colonnes = COL
  * marque d'une autre révision repart de 1), jamais une panne ni un « attendre ».
  * Lot Q6 (m4) : une marque « vide » ou « refus » posée sur une rangée qui a déjà des chiffres garde `ecritRevision` (la
  * révision de ces chiffres, revisionEcrite365 de `avant`) ; une marque « ecrit » ne le porte pas (sa révision le dit).
+ * Lot CQ-2 : une marque « ecrit » garde le seul motif « tirs-impossibles » (la trace des tirs laissés vides, lue par le
+ * contrôle quotidien et par scripts/sources365/tirs-vides-365.mjs), et seulement à une PREMIÈRE écriture
+ * (revisionEcrite365(avant) null) : la seule où la garde vide vraiment le détail au magasin. À une relecture, l'écrivain
+ * n'écrit que les colonnes neuves et ne remplace jamais un nombre : rien n'est vidé, le motif devient null (2e tour,
+ * relecture Fable du 02/01/2027). Tout autre motif d'une marque « ecrit » y devient null.
  */
 export function marqueStatistiques365({ etat, motif = null, avant = null, le, gameId, revision = REVISION_365 }) {
   if (!['ecrit', 'vide', 'refus'].includes(etat)) throw new TypeError(`statistiques365 : marque « ${etat} » impossible`);
   const memeRevision = estObjet(avant) && Number.isInteger(avant.revision) && avant.revision === revision;
   const essais = (memeRevision && Number.isInteger(avant.essais) && avant.essais > 0 ? avant.essais : 0) + 1;
-  const marque = { etat, motif: etat === 'ecrit' ? null : motif, essais, le, gameId: Number(gameId), revision };
+  const marque = { etat, motif: etat === 'ecrit' ? (motif === 'tirs-impossibles' && revisionEcrite365(avant) === null ? motif : null) : motif, essais, le, gameId: Number(gameId), revision };
   const ecrite = etat === 'ecrit' ? null : revisionEcrite365(avant);
   if (ecrite !== null) marque.ecritRevision = ecrite;
   return marque;

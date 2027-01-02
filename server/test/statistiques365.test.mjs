@@ -415,7 +415,7 @@ test('13. Lot E2a-Q7 (décision de Pierre, Q7) : les tirs écrits pour une répo
   }
   // Un « 0 » publié est un 0.
   const zero = copie(r);
-  zero.statistics.find((s) => s.id === 4 && s.competitorId === 308).value = '0';
+  for (const [id, valeur] of [[4, '0'], [5, '10']]) zero.statistics.find((s) => s.id === id && s.competitorId === 308).value = valeur; // lot CQ-2 : 0 + 10 + 5 = 15 tirs, un détail juste
   assert.equal(traduireStatistiques365(zero, { gameId: 4732631 }).home.shots_on_goal, 0);
   // Pas de famille à moitié : « Total Shots » retiré pour Venezia → les autres tirs de Venezia restent NULL, Udinese intacte,
   // les autres familles écrites, et le camp est dit dans « manquantes » (l'étape le compte « écrit sans tirs »).

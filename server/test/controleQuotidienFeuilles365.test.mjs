@@ -102,8 +102,8 @@ test('T2-A : une rencontre de 365Scores sans statistiques d’équipe, 3 jours p
   assert.deepEqual(
     [constatDe(retards, 'j3'), constatDe(retards, 'j4')].map((c) => c && { id: c.id, controle: c.controle, classe: c.classe, texte: c.texte, aVerifier: c.aVerifier, matchKey: c.matchKey, score: c.score }),
     [
-      { id: `feuilles-en-retard:${cle('j3')}`, controle: 'feuilles-en-retard', classe: 'orange', texte: 'Feuille j3 Dom – Feuille j3 Ext du 02/10/2026 (2-1) : pas encore de statistiques chez 365Scores.', aVerifier: false, matchKey: cle('j3'), score: '2-1' },
-      { id: `feuilles-en-retard:${cle('j4')}`, controle: 'feuilles-en-retard', classe: 'orange', texte: 'Feuille j4 Dom – Feuille j4 Ext du 01/10/2026 (2-1) : pas encore de statistiques chez 365Scores.', aVerifier: false, matchKey: cle('j4'), score: '2-1' }
+      { id: `feuilles-en-retard:${cle('j3')}`, controle: 'feuilles-en-retard', classe: 'orange', texte: 'Feuille j3 Dom – Feuille j3 Ext du 02/10/2026 (2-1) : toujours sans statistiques d’équipe de 365Scores au magasin.', aVerifier: false, matchKey: cle('j3'), score: '2-1' },
+      { id: `feuilles-en-retard:${cle('j4')}`, controle: 'feuilles-en-retard', classe: 'orange', texte: 'Feuille j4 Dom – Feuille j4 Ext du 01/10/2026 (2-1) : toujours sans statistiques d’équipe de 365Scores au magasin.', aVerifier: false, matchKey: cle('j4'), score: '2-1' }
     ]
   );
 });
@@ -129,7 +129,7 @@ test('T2-A : la lecture des source_ref a raté (aucune rencontre reconnue de 365
   const retards = retardsDe(contexte({ de365Lus: false }));
   // j3 et j2, « sans feuille », sont excusées ; j4 et j5 sont hors de la fenêtre de FotMob.
   assert.deepEqual(retards.map((c) => c.matchKey).sort(), ['f2', 'f3n'].map(cle).sort());
-  assert.ok(retards.every((c) => !c.texte.includes('chez 365Scores')));
+  assert.ok(retards.every((c) => !c.texte.includes('de 365Scores au magasin')));
 });
 
 test('T2-A : les bords des deux fenêtres, en jours UTC, quelle que soit l’heure de la passe', () => {
